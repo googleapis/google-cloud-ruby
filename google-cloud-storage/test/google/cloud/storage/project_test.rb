@@ -472,6 +472,21 @@ describe Google::Cloud::Storage::Project, :mock_storage do
     _(bucket.name).must_equal bucket_name
   end
 
+  it "creates a bucket with predefined default acl owner alias" do
+    mock = Minitest::Mock.new
+    created_bucket = create_bucket_gapi bucket_name
+    resp_bucket = bucket_with_location created_bucket
+    mock.expect :insert_bucket, resp_bucket, [project, created_bucket], predefined_acl: nil, predefined_default_object_acl: "bucketOwnerFullControl", user_project: nil, enable_object_retention: nil, projection: nil, options: {}
+    storage.service.mocked_service = mock
+
+    bucket = storage.create_bucket bucket_name, default_acl: :owner_full
+
+    mock.verify
+
+    _(bucket).must_be_kind_of Google::Cloud::Storage::Bucket
+    _(bucket.name).must_equal bucket_name
+  end
+
   it "creates a bucket with retention_period" do
     mock = Minitest::Mock.new
 
