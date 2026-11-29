@@ -115,6 +115,40 @@ describe Google::Cloud::Storage::Bucket, :soft_delete_policy, :mock_storage do
     _(file.bucket).must_equal bucket_name
   end
 
+  it "restores a file with copy_source_acl true" do
+    mock = Minitest::Mock.new
+    mock.expect :restore_object, restore_file_gapi(bucket_name, file_name, generation),
+                [bucket_name, file.name, generation],
+                **restore_object_args(copy_source_acl: true)
+    bucket.service.mocked_service = mock
+
+    restored_file = bucket.restore_file file_name, generation, copy_source_acl: true
+
+    mock.verify
+
+    _(restored_file).must_be_kind_of Google::Cloud::Storage::File
+    _(restored_file.name).must_equal file_name
+    _(restored_file.bucket).must_equal bucket_name
+    _(restored_file.generation).must_equal generation
+  end
+
+  it "restores a file with copy_source_acl false" do
+    mock = Minitest::Mock.new
+    mock.expect :restore_object, restore_file_gapi(bucket_name, file_name, generation),
+                [bucket_name, file.name, generation],
+                **restore_object_args(copy_source_acl: false)
+    bucket.service.mocked_service = mock
+
+    restored_file = bucket.restore_file file_name, generation, copy_source_acl: false
+
+    mock.verify
+
+    _(restored_file).must_be_kind_of Google::Cloud::Storage::File
+    _(restored_file.name).must_equal file_name
+    _(restored_file.bucket).must_equal bucket_name
+    _(restored_file.generation).must_equal generation
+  end
+
   def patch_bucket_gapi soft_delete_policy: nil
     Google::Apis::StorageV1::Bucket.new(
       soft_delete_policy: soft_delete_policy
