@@ -19,6 +19,7 @@ require "google/cloud/storage/file/list"
 require "google/cloud/storage/file/verifier"
 require "google/cloud/storage/file/signer_v2"
 require "google/cloud/storage/file/signer_v4"
+require "tempfile"
 require "zlib"
 
 module Google
@@ -2293,20 +2294,52 @@ module Google
         #   will either be a `::File` object referencing the local file
         #   system or a StringIO instance.
         def gzip_decompress local_file
-          if local_file.respond_to? :path
-            gz = ::File.open Pathname(local_file).to_path, "rb" do |f|
-              Zlib::GzipReader.new StringIO.new(f.read)
+          return gzip_decompress_file local_file if local_file.respond_to? :path
+          gzip_decompress_io local_file
+        end
+
+        def gzip_decompress_file local_file
+          local_path = Pathname(local_file).to_path
+          local_file.flush if local_file.respond_to?(:flush) && !local_file.closed?
+          temp_file = open_gzip_temp_file ::File.dirname(local_path)
+          begin
+            Zlib::GzipReader.open local_path do |gz|
+              IO.copy_stream gz, temp_file
             end
-            uncompressed_string = gz.read
-            ::File.open Pathname(local_file).to_path, "w" do |f|
-              f.write uncompressed_string
-              f
+            temp_file.rewind
+            ::File.open local_path, "wb" do |decompressed_file|
+              IO.copy_stream temp_file, decompressed_file
+              decompressed_file
             end
-          else # local_file is StringIO
-            local_file.rewind
-            gz = Zlib::GzipReader.new StringIO.new(local_file.read)
-            StringIO.new gz.read
+          ensure
+            temp_file.close!
           end
+        end
+
+        def open_gzip_temp_file dest_dir
+          Tempfile.new "google-cloud-storage-gzip", dest_dir, binmode: true
+        rescue Errno::EACCES, Errno::EROFS
+          Tempfile.new "google-cloud-storage-gzip", binmode: true
+        end
+
+        def gzip_decompress_io local_file
+          local_file.rewind
+          output = StringIO.new
+          gz = Zlib::GzipReader.new local_file
+          begin
+            IO.copy_stream gz, output
+            gz.finish
+          ensure
+            unless gz.closed?
+              begin
+                gz.finish
+              rescue Zlib::Error
+                nil
+              end
+            end
+          end
+          output.rewind
+          output
         end
 
         ##

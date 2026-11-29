@@ -234,7 +234,7 @@ describe Google::Cloud::Storage::File, :mock_storage do
   end
 
   it "can download and decompress itself to a file when Content-Encoding gzip response header" do
-    data = "Hello world!"
+    data = "example-line-data\n" * 4096
     gzipped_data = gzip_data data
 
     # Stub the crc32c to match.
@@ -252,9 +252,38 @@ describe Google::Cloud::Storage::File, :mock_storage do
 
       bucket.service.mocked_service = mock
 
-      downloaded = file.download tmpfile
-      _(downloaded).must_be_kind_of File
-      _(tmpfile.read).must_equal data
+      with_chunked_gzip_reader_guard do
+        downloaded = file.download tmpfile
+        _(downloaded).must_be_kind_of File
+        _(tmpfile.read).must_equal data
+      end
+
+      mock.verify
+    end
+  end
+
+  it "streams gzip decompression when downloading to a file path" do
+    data = "example-line-data\n" * 4096
+    gzipped_data = gzip_data data
+
+    file.gapi.crc32c = Digest::CRC32c.base64digest gzipped_data
+
+    Tempfile.open "google-cloud" do |tmpfile|
+      tmpfile.binmode
+      tmpfile.write gzipped_data
+      tmpfile.flush
+
+      mock = Minitest::Mock.new
+      mock.expect :get_object, [nil, download_http_resp(gzip: true)],
+        [bucket.name, file.name], download_dest: tmpfile.path, generation: generation, user_project: nil, options: {}
+
+      bucket.service.mocked_service = mock
+
+      with_chunked_gzip_reader_guard do
+        downloaded = file.download tmpfile.path
+        _(downloaded).must_be_kind_of File
+        _(::File.binread(tmpfile.path)).must_equal data
+      end
 
       mock.verify
     end
@@ -357,22 +386,34 @@ describe Google::Cloud::Storage::File, :mock_storage do
   end
 
   it "can download and decompress itself to an IO when Content-Encoding gzip response header" do
-    data = "Hello world!"
+    data = "example-line-data\n" * 4096
     gzipped_data = gzip_data data
     downloadio = StringIO.new
+    source_io = StringIO.new gzipped_data
+    source_io.singleton_class.prepend(Module.new do
+      define_method :read do |*args|
+        raise "IO#read called without a length limit" if args.empty? || args.first.nil?
+        super(*args)
+      end
+    end)
 
     # Stub the crc32c to match.
     file.gapi.crc32c = Digest::CRC32c.base64digest gzipped_data
 
     mock = Minitest::Mock.new
-    mock.expect :get_object, [StringIO.new(gzipped_data), download_http_resp(gzip: true)],
+    mock.expect :get_object, [source_io, download_http_resp(gzip: true)],
       [bucket.name, file.name], download_dest: downloadio, generation: generation, user_project: nil, options: {}
 
     bucket.service.mocked_service = mock
 
-    downloaded = file.download downloadio
-    _(downloaded).must_be_kind_of StringIO
-    _(downloaded.read).must_equal data
+    with_chunked_gzip_reader_guard do
+      downloaded = file.download downloadio
+      _(downloaded).must_be_kind_of StringIO
+      result = downloaded.read
+      _(result).must_equal data
+      _(result.encoding).must_equal data.encoding
+      _(source_io).wont_be :closed?
+    end
 
     mock.verify
   end
@@ -1622,5 +1663,48 @@ describe Google::Cloud::Storage::File, :mock_storage do
     z.close # write the gzip footer
 
     gz.string
+  end
+
+  def with_chunked_gzip_reader_guard
+    chunk_reads = 0
+    read_guard = Module.new do
+      define_method :read do |*args|
+        raise "Zlib::GzipReader#read called without a length limit" if args.empty? || args.first.nil?
+        result = super(*args)
+        chunk_reads += 1 if result && !result.empty?
+        result
+      end
+
+      define_method :readpartial do |*args|
+        raise "Zlib::GzipReader#readpartial called without a length limit" if args.empty? || args.first.nil?
+        result = super(*args)
+        chunk_reads += 1 unless result.empty?
+        result
+      end
+    end
+
+    orig_new = Zlib::GzipReader.method :new
+    orig_open = Zlib::GzipReader.method :open
+
+    stub_new = lambda do |*args, **kwargs|
+      gz = orig_new.call(*args, **kwargs)
+      gz.singleton_class.prepend read_guard
+      gz
+    end
+
+    stub_open = lambda do |*args, **kwargs, &block|
+      orig_open.call(*args, **kwargs) do |gz|
+        gz.singleton_class.prepend read_guard
+        block.call gz
+      end
+    end
+
+    Zlib::GzipReader.stub :new, stub_new do
+      Zlib::GzipReader.stub :open, stub_open do
+        yield
+      end
+    end
+
+    _(chunk_reads).must_be :>, 1
   end
 end
