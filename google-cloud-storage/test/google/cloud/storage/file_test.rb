@@ -13,6 +13,7 @@
 # limitations under the License.
 
 require "helper"
+require "tmpdir"
 
 describe Google::Cloud::Storage::File, :mock_storage do
   let(:bucket_gapi) { Google::Apis::StorageV1::Bucket.from_json random_bucket_hash(name: "bucket").to_json }
@@ -289,6 +290,88 @@ describe Google::Cloud::Storage::File, :mock_storage do
     end
   end
 
+  [Errno::EACCES, Errno::EROFS].each do |error_class|
+    it "falls back to system tmpdir when destination directory raises #{error_class} during gzip download" do
+      data = "example-line-data\n" * 4096
+      gzipped_data = gzip_data data
+
+      file.gapi.crc32c = Digest::CRC32c.base64digest gzipped_data
+
+      Dir.mktmpdir "google-cloud-gzip" do |dir|
+        dest_path = ::File.join dir, "downloaded.txt"
+        ::File.binwrite dest_path, gzipped_data
+
+        created, failed_dirs = ::File.open dest_path, "rb" do |dest_file|
+          mock = Minitest::Mock.new
+          mock.expect :get_object, [dest_file, download_http_resp(gzip: true)],
+            [bucket.name, file.name], download_dest: dest_path, generation: generation, user_project: nil, options: {}
+
+          bucket.service.mocked_service = mock
+
+          result = capture_gzip_temp_files fail_in_dir: dir, error_class: error_class do
+            downloaded = file.download dest_path
+            _(downloaded).must_be_kind_of File
+            _(::File.binread(dest_path)).must_equal data
+          end
+
+          mock.verify
+          result
+        end
+
+        _(failed_dirs).must_equal [dir]
+        _(created.size).must_equal 1
+        fallback_temp_file, fallback_temp_path, fallback_dir_arg = created.first
+        _(fallback_dir_arg).must_be_nil
+        _(fallback_temp_file).must_be :closed?
+        _(::File.exist?(fallback_temp_path)).must_equal false
+      end
+    end
+  end
+
+  gzip_failure_payloads = {
+    "truncated" => ->(gzipped) { gzipped[0, gzipped.bytesize / 2] },
+    "corrupt" => ->(_gzipped) { "invalid-gzip-data" },
+    "checksum footer" => ->(gzipped) { gzipped.dup.tap { |bytes| bytes.setbyte(-8, bytes.getbyte(-8) ^ 0xFF) } }
+  }
+
+  gzip_failure_payloads.each do |label, build_payload|
+    it "cleans up temporary file when downloading #{label} gzip content to a file" do
+      gzipped_data = gzip_data("example-line-data\n" * 4096)
+      payload = build_payload.call gzipped_data
+
+      file.gapi.crc32c = Digest::CRC32c.base64digest payload
+
+      Dir.mktmpdir "google-cloud-gzip" do |dir|
+        dest_path = ::File.join dir, "downloaded.txt"
+        ::File.binwrite dest_path, payload
+
+        created, = ::File.open dest_path, "rb" do |dest_file|
+          mock = Minitest::Mock.new
+          mock.expect :get_object, [dest_file, download_http_resp(gzip: true)],
+            [bucket.name, file.name], download_dest: dest_path, generation: generation, user_project: nil, options: {}
+
+          bucket.service.mocked_service = mock
+
+          result = capture_gzip_temp_files do
+            assert_raises Zlib::Error do
+              file.download dest_path
+            end
+          end
+
+          mock.verify
+          result
+        end
+
+        _(created.size).must_equal 1
+        created_temp_file, created_temp_path, = created.first
+        _(created_temp_file).must_be :closed?
+        _(::File.exist?(created_temp_path)).must_equal false
+        _(Dir.children(dir)).must_equal ["downloaded.txt"]
+        _(::File.binread(dest_path)).must_equal payload
+      end
+    end
+  end
+
   it "can download itself to a file when Content-Encoding gzip response header with skip_decompress" do
     data = "Hello world!"
     gzipped_data = gzip_data data
@@ -416,6 +499,30 @@ describe Google::Cloud::Storage::File, :mock_storage do
     end
 
     mock.verify
+  end
+
+  gzip_failure_payloads.each do |label, build_payload|
+    it "keeps source IO open when downloading #{label} gzip content to an IO" do
+      gzipped_data = gzip_data("example-line-data\n" * 4096)
+      payload = build_payload.call gzipped_data
+      downloadio = StringIO.new
+      source_io = StringIO.new payload
+
+      file.gapi.crc32c = Digest::CRC32c.base64digest payload
+
+      mock = Minitest::Mock.new
+      mock.expect :get_object, [source_io, download_http_resp(gzip: true)],
+        [bucket.name, file.name], download_dest: downloadio, generation: generation, user_project: nil, options: {}
+
+      bucket.service.mocked_service = mock
+
+      assert_raises Zlib::Error do
+        file.download downloadio
+      end
+
+      _(source_io).wont_be :closed?
+      mock.verify
+    end
   end
 
   it "can download itself to an IO when Content-Encoding gzip response header with skip_decompress" do
@@ -1706,5 +1813,27 @@ describe Google::Cloud::Storage::File, :mock_storage do
     end
 
     _(chunk_reads).must_be :>, 1
+  end
+
+  def capture_gzip_temp_files fail_in_dir: nil, error_class: nil
+    created = []
+    failed_dirs = []
+    orig_new = Tempfile.method :new
+    stub_new = lambda do |basename, *args, **kwargs|
+      if basename == "google-cloud-storage-gzip" && fail_in_dir && args.first == fail_in_dir
+        failed_dirs << fail_in_dir
+        raise error_class, fail_in_dir
+      end
+
+      orig_new.call(basename, *args, **kwargs).tap do |temp_file|
+        created << [temp_file, temp_file.path, args.first] if basename == "google-cloud-storage-gzip"
+      end
+    end
+
+    Tempfile.stub :new, stub_new do
+      yield
+    end
+
+    [created, failed_dirs]
   end
 end
