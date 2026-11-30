@@ -532,7 +532,7 @@ module Google
           updater.check_for_mutable_cors!
           updater.check_for_mutable_lifecycle!
           gapi = service.insert_bucket \
-            new_bucket, acl: acl_rule(acl), default_acl: acl_rule(default_acl),
+            new_bucket, acl: acl_rule(acl), default_acl: default_acl_rule(default_acl),
                         user_project: user_project,
                         enable_object_retention: enable_object_retention,
                         projection: projection
@@ -896,6 +896,10 @@ module Google
 
         def acl_rule option_name
           Bucket::Acl.predefined_rule_for option_name
+        end
+
+        def default_acl_rule option_name
+          Bucket::DefaultAcl.predefined_rule_for option_name
         end
       end
     end
