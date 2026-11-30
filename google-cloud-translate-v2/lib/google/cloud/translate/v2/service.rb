@@ -175,15 +175,18 @@ module Google
           # Verifies that the credentials' universe domain matches the service's
           # effective universe domain unless the credential explicitly opts out
           # (e.g. GCE metadata credentials prior to universe domain discovery).
+          # Credentials with a `nil` universe domain are only accepted for the
+          # default universe (`googleapis.com`); non-default universes fail closed.
           def verify_universe_domain!
             return unless @credentials.is_a? Google::Auth::Credentials
             return if @credentials.disable_universe_domain_check
 
             creds_universe = @credentials.universe_domain
-            return if creds_universe.nil? || creds_universe == @universe_domain
+            return if creds_universe == @universe_domain
+            return if creds_universe.nil? && @universe_domain == DEFAULT_UNIVERSE_DOMAIN
 
             raise Google::Cloud::Error,
-                  "Universe domain is #{@universe_domain} but credentials are in #{creds_universe}"
+                  "Universe domain is #{@universe_domain} but credentials are in #{creds_universe || 'nil'}"
           end
 
           ##

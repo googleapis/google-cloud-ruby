@@ -222,6 +222,17 @@ describe Google::Cloud::Translate::V2::Service, :service do
     _(err2.message).must_include "Universe domain is googleapis.com but credentials are in mydomain4.com"
   end
 
+  it "allows nil credentials universe_domain on default universe but fails closed on non-default universes" do
+    nil_universe_creds = Google::Cloud::Translate::V2::Credentials.new Signet::OAuth2::Client.new
+    svc = Google::Cloud::Translate::V2::Service.new project, nil_universe_creds
+    _(svc.universe_domain).must_equal "googleapis.com"
+
+    err = _(proc {
+      Google::Cloud::Translate::V2::Service.new project, nil_universe_creds, universe_domain: "myuniverse.com"
+    }).must_raise Google::Cloud::Error
+    _(err.message).must_include "Universe domain is myuniverse.com but credentials are in nil"
+  end
+
   it "skips universe_domain check when disable_universe_domain_check is true" do
     gce_creds = Google::Cloud::Translate::V2::Credentials.new Google::Auth::GCECredentials.new
     svc = Google::Cloud::Translate::V2::Service.new project, gce_creds, universe_domain: "mydomain5.com"

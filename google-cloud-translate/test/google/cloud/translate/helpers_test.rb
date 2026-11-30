@@ -67,16 +67,30 @@ class Google::Cloud::Translate::HelpersMinitest < Minitest::Test
     end
   end
 
-  def test_translation_v2_service_omits_universe_domain_when_unset_or_blank_env
-    ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"] = "   "
+  def test_translation_v2_service_omits_universe_domain_when_unset_blank_or_default_gdu
     captured_kwargs = nil
     stubbed_new = ->(**kwargs) {
       captured_kwargs = kwargs
       :fake_api
     }
+
+    ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"] = "   "
     Google::Cloud::Translate::V2.stub :new, stubbed_new do
       result = Google::Cloud::Translate.translation_v2_service project_id: "proj"
       assert_equal :fake_api, result
+    end
+    refute captured_kwargs.key?(:universe_domain)
+
+    ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"] = "googleapis.com"
+    Google::Cloud::Translate::V2.stub :new, stubbed_new do
+      Google::Cloud::Translate.translation_v2_service project_id: "proj"
+    end
+    refute captured_kwargs.key?(:universe_domain)
+
+    ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"] = "tpc-universe.com"
+    Google::Cloud::Translate.configure.universe_domain = "googleapis.com"
+    Google::Cloud::Translate::V2.stub :new, stubbed_new do
+      Google::Cloud::Translate.translation_v2_service project_id: "proj"
     end
     refute captured_kwargs.key?(:universe_domain)
   end
@@ -99,6 +113,14 @@ class Google::Cloud::Translate::HelpersMinitest < Minitest::Test
       universe_domain: "arg-universe.com"
     )
     assert_equal "arg-universe.com", client_arg.universe_domain
+
+    gdu_creds = dummy_credentials universe_domain: "googleapis.com"
+    client_gdu_override = Google::Cloud::Translate.translation_v2_service(
+      project_id: "proj",
+      credentials: gdu_creds,
+      universe_domain: "googleapis.com"
+    )
+    assert_equal "googleapis.com", client_gdu_override.universe_domain
   end
 
   def test_translation_v2_service_validates_universe_domain_mismatch_and_empty_string

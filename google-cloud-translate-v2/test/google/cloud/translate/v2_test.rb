@@ -161,10 +161,15 @@ describe Google::Cloud::Translate::V2 do
 
     it "computes enable_self_signed_jwt against the resolved universe default host" do
       ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"] = "myuniverse.com"
+      tpc_creds = OpenStruct.new empty: true, universe_domain: "myuniverse.com"
+      def tpc_creds.is_a? target
+        target == Google::Auth::Credentials
+      end
+
       Google::Cloud.stub :env, OpenStruct.new(project_id: "project-id") do
         stubbed_default_true = ->(options = {}) {
           _(options[:enable_self_signed_jwt]).must_equal true
-          default_credentials
+          tpc_creds
         }
         Google::Cloud::Translate::V2::Credentials.stub :default, stubbed_default_true do
           Google::Cloud::Translate::V2.new
@@ -173,7 +178,7 @@ describe Google::Cloud::Translate::V2 do
 
         stubbed_default_false = ->(options = {}) {
           _(options[:enable_self_signed_jwt]).must_equal false
-          default_credentials
+          tpc_creds
         }
         Google::Cloud::Translate::V2::Credentials.stub :default, stubbed_default_false do
           Google::Cloud::Translate::V2.new endpoint: "translate.googleapis.com"

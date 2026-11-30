@@ -109,14 +109,20 @@ module Google
         }
         # `Translate::V2.new` shares `Google::Cloud.configure.translate` (via
         # `V2.translation_config`) and `ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"]`.
-        # Resolve `universe_domain` here as well so we can omit the keyword when
-        # unset (keeping GDU callers compatible with `google-cloud-translate-v2 <= 1.2.1`)
-        # while forwarding configured universes so older V2 gems fail closed
-        # with `ArgumentError` instead of silently routing to `googleapis.com`.
-        env_universe = ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"]&.strip
-        universe_domain ||= configure.universe_domain
-        universe_domain ||= env_universe unless env_universe.nil? || env_universe.empty?
-        options[:universe_domain] = universe_domain unless universe_domain.nil?
+        # Forward explicit `universe_domain` arguments verbatim, and forward
+        # non-default configured/ENV universes so `google-cloud-translate-v2 <= 1.2.1`
+        # fails closed with `ArgumentError` instead of silently routing to
+        # `googleapis.com`, while keeping GDU callers (unset or `"googleapis.com"`)
+        # compatible with older V2 gems.
+        if universe_domain.nil?
+          configured_universe = configure.universe_domain
+          configured_universe = ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"]&.strip if configured_universe.nil?
+          if !configured_universe.nil? && !configured_universe.empty? && configured_universe != "googleapis.com"
+            options[:universe_domain] = configured_universe
+          end
+        else
+          options[:universe_domain] = universe_domain
+        end
 
         Google::Cloud::Translate::V2.new(**options)
       end
