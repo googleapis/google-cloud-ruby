@@ -2168,7 +2168,7 @@ module Google
           gapi = service.restore_file name,
                                       file_path,
                                       generation,
-                                      copy_source_acl: File::Acl.predefined_rule_for(copy_source_acl),
+                                      copy_source_acl: copy_source_acl,
                                       if_generation_match: if_generation_match,
                                       if_generation_not_match: if_generation_not_match,
                                       if_metageneration_match: if_metageneration_match,
