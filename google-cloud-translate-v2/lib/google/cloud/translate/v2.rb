@@ -100,7 +100,14 @@ module Google
         #   translation = translate.translate "Hello world!", to: "la"
         #   translation.text #=> "Salve mundi!"
         #
-        def self.new project_id: nil, credentials: nil, key: nil, scope: nil, retries: nil, timeout: nil, endpoint: nil, enable_self_signed_jwt: nil
+        def self.new project_id: nil,
+                     credentials: nil,
+                     key: nil,
+                     scope: nil,
+                     retries: nil,
+                     timeout: nil,
+                     endpoint: nil,
+                     enable_self_signed_jwt: nil
           project_id ||= default_project_id
 
           configuration = translation_config
@@ -129,7 +136,9 @@ module Google
           credentials ||= default_credentials scope: scope, enable_self_signed_jwt: enable_self_signed_jwt
 
           unless credentials.is_a? Google::Auth::Credentials
-            credentials = Google::Cloud::Translate::V2::Credentials.new credentials, { scope: scope, enable_self_signed_jwt: enable_self_signed_jwt }
+            credentials = Google::Cloud::Translate::V2::Credentials.new(
+              credentials, { scope: scope, enable_self_signed_jwt: enable_self_signed_jwt }
+            )
           end
 
           project_id = resolve_project_id project_id, credentials
@@ -159,7 +168,9 @@ module Google
               "TRANSLATE_CREDENTIALS", "TRANSLATE_CREDENTIALS_JSON", "TRANSLATE_KEYFILE", "TRANSLATE_KEYFILE_JSON"
             ) ||
             Google::Cloud.configure.credentials ||
-            Google::Cloud::Translate::V2::Credentials.default({ scope: scope, enable_self_signed_jwt: enable_self_signed_jwt })
+            Google::Cloud::Translate::V2::Credentials.default(
+              { scope: scope, enable_self_signed_jwt: enable_self_signed_jwt }
+            )
         end
 
         ##
