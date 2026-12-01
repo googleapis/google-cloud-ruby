@@ -47,6 +47,8 @@ module Google
       # @param [Integer] timeout Default timeout to use in requests. Optional.
       # @param [String] endpoint Override of the endpoint host name. Optional. If the param is nil, uses the default
       #   endpoint.
+      # @param [String] universe_domain Override of the universe domain. Optional. If the param is nil, uses the
+      #   configured `universe_domain`, `ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"]`, or `"googleapis.com"`.
       #
       # @return [Google::Cloud::Translate::V2::Api]
       #
@@ -93,15 +95,36 @@ module Google
                                       scope: nil,
                                       retries: nil,
                                       timeout: nil,
-                                      endpoint: nil
+                                      endpoint: nil,
+                                      universe_domain: nil
         require "google/cloud/translate/v2"
-        Google::Cloud::Translate::V2.new project_id:  project_id,
-                                         credentials: credentials,
-                                         key:         key,
-                                         scope:       scope,
-                                         retries:     retries,
-                                         timeout:     timeout,
-                                         endpoint:    endpoint
+        options = {
+          project_id:  project_id,
+          credentials: credentials,
+          key:         key,
+          scope:       scope,
+          retries:     retries,
+          timeout:     timeout,
+          endpoint:    endpoint
+        }
+        # `Translate::V2.new` shares `Google::Cloud.configure.translate` (via
+        # `V2.translation_config`) and `ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"]`.
+        # Forward explicit `universe_domain` arguments verbatim, and forward
+        # non-default configured/ENV universes so `google-cloud-translate-v2 <= 1.2.1`
+        # fails closed with `ArgumentError` instead of silently routing to
+        # `googleapis.com`, while keeping GDU callers (unset or `"googleapis.com"`)
+        # compatible with older V2 gems.
+        if universe_domain.nil?
+          configured_universe = configure.universe_domain
+          configured_universe = ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"]&.strip if configured_universe.nil?
+          if !configured_universe.nil? && !configured_universe.empty? && configured_universe != "googleapis.com"
+            options[:universe_domain] = configured_universe
+          end
+        else
+          options[:universe_domain] = universe_domain
+        end
+
+        Google::Cloud::Translate::V2.new(**options)
       end
 
       # Additional config keys used by V2

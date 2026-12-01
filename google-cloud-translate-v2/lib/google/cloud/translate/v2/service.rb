@@ -28,20 +28,36 @@ module Google
         # Represents the Translation API REST service, exposing the API calls.
         class Service # :nodoc:
           API_VERSION = "v2".freeze
+          DEFAULT_UNIVERSE_DOMAIN = "googleapis.com".freeze
           API_HOST = "translate.googleapis.com".freeze
 
           # @private
           attr_accessor :project_id, :credentials, :retries, :timeout, :key
 
+          # @private
+          # @return [String] The effective universe domain.
+          attr_reader :universe_domain
+
           ##
           # Creates a new Service instance.
-          def initialize project_id, credentials, retries: nil, timeout: nil, key: nil, host: nil
+          def initialize project_id, credentials, retries: nil, timeout: nil, key: nil, host: nil, universe_domain: nil
             @project_id = project_id
             @credentials = credentials
             @retries = retries
             @timeout = timeout
             @key = key
-            @url = "https://#{host || API_HOST}"
+
+            # Reuse `V2.resolve_universe_domain` so direct `Service.new` callers
+            # and `V2.new` share identical config/ENV precedence and validation,
+            # then verify that OAuth/JWT credentials match the resolved universe.
+            @universe_domain = V2.resolve_universe_domain universe_domain
+            verify_universe_domain! unless @key
+
+            # Default the REST endpoint to `translate.<universe_domain>` unless an
+            # explicit host override (either bare hostname or full URL) was given.
+            target_host = host || "translate.#{@universe_domain}"
+            @url = target_host.sub %r{/\z}, ""
+            @url = "https://#{@url}" unless @url.start_with? "http://", "https://"
           end
 
           ##
@@ -135,14 +151,42 @@ module Google
           end
 
           ##
-          # Sign Oauth2 API calls.
+          # Signs outgoing HTTP requests using `googleauth`'s `#apply!` contract
+          # instead of calling `fetch_access_token!` directly. Using `#apply!`
+          # allows self-signed JWT credentials to sign locally for the target
+          # universe without exchanging assertions at GDU token endpoints, while
+          # still refreshing OAuth2 bearer tokens when needed.
           def sign_http_request! request
-            client = credentials.client
-            return if client.nil?
+            client = credentials&.client
+            return request if client.nil?
 
-            client.fetch_access_token! if client.access_token.nil? || client.expires_within?(30)
-            client.generate_authenticated_request request: request
+            # Seed `:jwt_aud_uri` with the universe-scoped service audience so
+            # scope-less ServiceAccountCredentials can mint an audience-bound JWT,
+            # then strip the helper key so it is never sent as an HTTP header.
+            # `Faraday::Utils::Headers#merge!` normalizes `:authorization` to `"Authorization"`.
+            auth_headers = { jwt_aud_uri: "https://translate.#{@universe_domain}/" }
+            client.apply! auth_headers
+            auth_headers.delete :jwt_aud_uri
+            request.headers.merge! auth_headers
             request
+          end
+
+          ##
+          # Verifies that the credentials' universe domain matches the service's
+          # effective universe domain unless the credential explicitly opts out
+          # (e.g. GCE metadata credentials prior to universe domain discovery).
+          # Credentials with a `nil` universe domain are only accepted for the
+          # default universe (`googleapis.com`); non-default universes fail closed.
+          def verify_universe_domain!
+            return unless @credentials.is_a? Google::Auth::Credentials
+            return if @credentials.disable_universe_domain_check
+
+            creds_universe = @credentials.universe_domain
+            return if creds_universe == @universe_domain
+            return if creds_universe.nil? && @universe_domain == DEFAULT_UNIVERSE_DOMAIN
+
+            raise Google::Cloud::Error,
+                  "Universe domain is #{@universe_domain} but credentials are in #{creds_universe || 'nil'}"
           end
 
           ##
