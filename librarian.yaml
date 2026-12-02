@@ -3698,7 +3698,7 @@ libraries:
           ruby_cloud_opts:
             ruby-cloud-env-prefix: TRACE
   - name: google-cloud-translate
-    version: 3.10.0
+    version: 3.10.1
     apis:
       - path: google/cloud/translate/v3
         ruby:

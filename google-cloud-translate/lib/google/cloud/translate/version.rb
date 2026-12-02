@@ -20,7 +20,7 @@
 module Google
   module Cloud
     module Translate
-      VERSION = "3.10.0"
+      VERSION = "3.10.1"
     end
   end
 end
