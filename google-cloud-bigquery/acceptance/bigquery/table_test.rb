@@ -278,8 +278,9 @@ describe Google::Cloud::Bigquery::Table, :bigquery do
   end
 
   it "creates a table, loading the schema from a File" do
+    schema_table_id = "schema_kittens_#{SecureRandom.hex(4)}"
     begin
-      schema_kittens_table = dataset.create_table "schema_kittens" do |t|
+      schema_kittens_table = dataset.create_table schema_table_id do |t|
         t.schema.load File.open("acceptance/data/schema.json")
       end
 
@@ -306,14 +307,15 @@ describe Google::Cloud::Bigquery::Table, :bigquery do
         end
       end
     ensure
-      t2 = dataset.table "schema_kittens"
+      t2 = dataset.table schema_table_id
       t2.delete if t2
     end
   end
 
   it "creates a table, loading the schema from a JSON string" do
+    schema_table_id = "schema_kittens_#{SecureRandom.hex(4)}"
     begin
-      schema_kittens_table = dataset.create_table "schema_kittens" do |t|
+      schema_kittens_table = dataset.create_table schema_table_id do |t|
         json = File.read("acceptance/data/schema.json")
         t.schema.load json
       end
@@ -341,14 +343,15 @@ describe Google::Cloud::Bigquery::Table, :bigquery do
         end
       end
     ensure
-      t2 = dataset.table "schema_kittens"
+      t2 = dataset.table schema_table_id
       t2.delete if t2
     end
   end
 
   it "creates a table, loading the schema from an Array of Hashes" do
+    schema_table_id = "schema_kittens_#{SecureRandom.hex(4)}"
     begin
-      schema_kittens_table = dataset.create_table "schema_kittens" do |t|
+      schema_kittens_table = dataset.create_table schema_table_id do |t|
         json = JSON.parse(File.read("acceptance/data/schema.json"))
         t.schema.load json
       end
@@ -376,7 +379,7 @@ describe Google::Cloud::Bigquery::Table, :bigquery do
         end
       end
     ensure
-      t2 = dataset.table "schema_kittens"
+      t2 = dataset.table schema_table_id
       t2.delete if t2
     end
   end
@@ -450,8 +453,9 @@ describe Google::Cloud::Bigquery::Table, :bigquery do
   end
 
   it "updates its schema" do
+    schema_table_id = "table_schema_test_#{SecureRandom.hex(4)}"
     begin
-      t = dataset.create_table "table_schema_test"
+      t = dataset.create_table schema_table_id
       t.schema do |s|
         s.boolean "available", description: "available description", mode: :nullable
       end
@@ -464,14 +468,15 @@ describe Google::Cloud::Bigquery::Table, :bigquery do
       end
       _(t.headers).must_equal [:available, :countries_lived]
     ensure
-      t2 = dataset.table "table_schema_test"
+      t2 = dataset.table schema_table_id
       t2.delete if t2
     end
   end
 
   it "updates its schema, loading from a File" do
+    schema_table_id = "table_schema_test_#{SecureRandom.hex(4)}"
     begin
-      t = dataset.create_table "table_schema_test"
+      t = dataset.create_table schema_table_id
       t.schema do |s|
         s.integer "id", description: "id description", mode: :required
         s.string "breed", description: "breed description", mode: :required
@@ -489,14 +494,15 @@ describe Google::Cloud::Bigquery::Table, :bigquery do
       _(t.schema).wont_be :empty?
       _(t.headers).must_equal %i[id breed name features dob]
     ensure
-      t2 = dataset.table "table_schema_test"
+      t2 = dataset.table schema_table_id
       t2.delete if t2
     end
   end
 
   it "migrates the schema without dropping data when loading an updated schema from a file" do
+    schema_table_id = "table_schema_test_#{SecureRandom.hex(4)}"
     begin
-      t = dataset.create_table "table_schema_test"
+      t = dataset.create_table schema_table_id
       t.schema do |s|
         s.integer "id", description: "id description", mode: :required
         s.string "breed", description: "breed description", mode: :required
@@ -531,7 +537,7 @@ describe Google::Cloud::Bigquery::Table, :bigquery do
       _(data.first[:features].count).must_equal 1
       _(data.first[:features].first[:feature]).must_equal "Long Hair"
     ensure
-      t2 = dataset.table "table_schema_test"
+      t2 = dataset.table schema_table_id
       t2.delete if t2
     end
   end
