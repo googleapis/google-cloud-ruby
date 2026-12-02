@@ -70,7 +70,6 @@ describe Google::Cloud::Storage, :universe_domain do
       _(ud_file.public_url).must_equal expected_public_url
       _(ud_file.url).must_equal expected_public_url
       _(ud_file.public_url(protocol: :http)).must_equal "http://storage.#{TEST_UNIVERSE_DOMAIN}/#{ud_bucket_name}/#{ud_file_name}"
-
       # Read the file uploaded
       uploaded_ud_file = ud_bucket.file ud_file_name
       _(uploaded_ud_file.name).must_equal ud_file_name
