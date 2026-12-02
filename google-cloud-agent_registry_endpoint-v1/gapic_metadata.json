@@ -1,0 +1,43 @@
+{
+  "schema": "1.0",
+  "comment": "This file maps proto services/RPCs to the corresponding library clients/methods",
+  "language": "ruby",
+  "protoPackage": "google.cloud.agentregistryendpoint.v1",
+  "libraryPackage": "::Google::Cloud::AgentRegistryEndpoint::V1",
+  "services": {
+    "AgentRegistryEndpoint": {
+      "clients": {
+        "grpc": {
+          "libraryClient": "::Google::Cloud::AgentRegistryEndpoint::V1::AgentRegistryEndpoint::Client",
+          "rpcs": {
+            "GetAiApplicationMcpServer": {
+              "methods": [
+                "get_ai_application_mcp_server"
+              ]
+            },
+            "GetAiApplicationEndpoint": {
+              "methods": [
+                "get_ai_application_endpoint"
+              ]
+            },
+            "ListAiApplicationAgents": {
+              "methods": [
+                "list_ai_application_agents"
+              ]
+            },
+            "ListAiApplicationMcpServers": {
+              "methods": [
+                "list_ai_application_mcp_servers"
+              ]
+            },
+            "ListAiApplicationEndpoints": {
+              "methods": [
+                "list_ai_application_endpoints"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

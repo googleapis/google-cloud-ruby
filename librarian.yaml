@@ -184,6 +184,20 @@ libraries:
         ruby:
           ruby_cloud_opts:
             ruby-cloud-extra-dependencies: google-cloud-app_hub-v1=>0.0+<2.a
+  - name: google-cloud-agent_registry_endpoint
+    version: 0.0.1
+    apis:
+      - path: google/cloud/agentregistryendpoint/v1
+    ruby:
+      wrapper_of:
+        - v1:0.0
+  - name: google-cloud-agent_registry_endpoint-v1
+    version: 0.0.1
+    apis:
+      - path: google/cloud/agentregistryendpoint/v1
+        ruby:
+          ruby_cloud_opts:
+            ruby-cloud-extra-dependencies: google-cloud-agent_registry-v1=>0.0+<2.a
   - name: google-cloud-ai_platform
     version: 2.5.0
     apis:

@@ -1,0 +1,17 @@
+{
+    "api_id": "agentregistryendpoint.googleapis.com",
+    "api_shortname": "agentregistryendpoint",
+    "client_documentation": "https://cloud.google.com/ruby/docs/reference/google-cloud-agent_registry_endpoint-v1/latest",
+    "distribution_name": "google-cloud-agent_registry_endpoint-v1",
+    "is_cloud": true,
+    "language": "ruby",
+    "name": "agentregistryendpoint",
+    "name_pretty": "Agent Registry Endpoint V1 API",
+    "product_documentation": "https://docs.cloud.google.com/agent-registry/reference/agentregistryendpoint/rest",
+    "release_level": "unreleased",
+    "repo": "googleapis/google-cloud-ruby",
+    "requires_billing": true,
+    "ruby-cloud-description": "Agent Registry Endpoint is the localized dataplane API for Agent Registry. Note that google-cloud-agent_registry_endpoint-v1 is a version-specific client library. For most uses, we recommend installing the main client library google-cloud-agent_registry_endpoint instead. See the readme for more details.",
+    "ruby-cloud-product-url": "https://docs.cloud.google.com/agent-registry/reference/agentregistryendpoint/rest",
+    "library_type": "GAPIC_AUTO"
+}
