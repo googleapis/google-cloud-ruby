@@ -218,6 +218,98 @@ describe Google::Cloud::Storage::Project, :signed_url, :v4, :mock_storage do
     end
   end
 
+  describe "Supports custom endpoint" do
+    let(:custom_universe_domain) { "mydomain1.com" }
+    let(:custom_endpoint) { "https://storage.#{custom_universe_domain}/" }
+
+    it "returns signed_url with custom universe_domain" do
+      service = Google::Cloud::Storage::Service.new project, credentials, universe_domain: custom_universe_domain
+      custom_storage = Google::Cloud::Storage::Project.new service
+
+      Time.stub :now, Time.new(2012,1,1,0,0,0, "+00:00") do
+        signing_key_mock = Minitest::Mock.new
+        signing_key_mock.expect :is_a?, false, [Proc]
+        signing_key_mock.expect :sign, "native-signature", [
+          OpenSSL::Digest::SHA256,
+          expected_v4_string_to_sign(path: "/#{bucket_name}/#{file_path}", host: "storage.#{custom_universe_domain}")
+        ]
+
+        credentials.issuer = "native_client_email"
+        credentials.signing_key = signing_key_mock
+
+        signed_url = URI(custom_storage.signed_url(bucket_name, file_path, version: :v4))
+        _(signed_url.host).must_equal URI(custom_endpoint).host
+        signing_key_mock.verify
+      end
+    end
+
+    it "returns signed_url with custom endpoint" do
+      service = Google::Cloud::Storage::Service.new project, credentials, host: custom_endpoint
+      custom_storage = Google::Cloud::Storage::Project.new service
+
+      Time.stub :now, Time.new(2012,1,1,0,0,0, "+00:00") do
+        signing_key_mock = Minitest::Mock.new
+        signing_key_mock.expect :is_a?, false, [Proc]
+        signing_key_mock.expect :sign, "native-signature", [
+          OpenSSL::Digest::SHA256,
+          expected_v4_string_to_sign(path: "/#{bucket_name}/#{file_path}", host: "storage.#{custom_universe_domain}")
+        ]
+
+        signed_url = URI(custom_storage.signed_url(bucket_name, file_path,
+                                                   issuer: "native_client_email",
+                                                   signing_key: signing_key_mock,
+                                                   version: :v4))
+        _(signed_url.host).must_equal URI(custom_endpoint).host
+        signing_key_mock.verify
+      end
+    end
+
+    it "returns virtual-hosted-style signed_url with custom universe_domain" do
+      service = Google::Cloud::Storage::Service.new project, credentials, universe_domain: custom_universe_domain
+      custom_storage = Google::Cloud::Storage::Project.new service
+
+      Time.stub :now, Time.new(2012,1,1,0,0,0, "+00:00") do
+        signing_key_mock = Minitest::Mock.new
+        signing_key_mock.expect :is_a?, false, [Proc]
+        signing_key_mock.expect :sign, "native-signature", [
+          OpenSSL::Digest::SHA256,
+          expected_v4_string_to_sign(path: "/#{file_path}", host: "#{bucket_name}.storage.#{custom_universe_domain}")
+        ]
+
+        signed_url = URI(custom_storage.signed_url(bucket_name, file_path,
+                                                   issuer: "native_client_email",
+                                                   signing_key: signing_key_mock,
+                                                   virtual_hosted_style: true,
+                                                   version: :v4))
+        _(signed_url.host).must_equal "#{bucket_name}.storage.#{custom_universe_domain}"
+        signing_key_mock.verify
+      end
+    end
+
+    it "returns signed_url with custom HTTP endpoint and non-default port" do
+      service = Google::Cloud::Storage::Service.new project, credentials, host: "http://localhost:9000/"
+      custom_storage = Google::Cloud::Storage::Project.new service
+
+      Time.stub :now, Time.new(2012,1,1,0,0,0, "+00:00") do
+        signing_key_mock = Minitest::Mock.new
+        signing_key_mock.expect :is_a?, false, [Proc]
+        signing_key_mock.expect :sign, "native-signature", [
+          OpenSSL::Digest::SHA256,
+          expected_v4_string_to_sign(path: "/#{bucket_name}/#{file_path}", host: "localhost:9000")
+        ]
+
+        signed_url = URI(custom_storage.signed_url(bucket_name, file_path,
+                                                   issuer: "native_client_email",
+                                                   signing_key: signing_key_mock,
+                                                   version: :v4))
+        _(signed_url.scheme).must_equal "http"
+        _(signed_url.host).must_equal "localhost"
+        _(signed_url.port).must_equal 9000
+        signing_key_mock.verify
+      end
+    end
+  end
+
   class PoisonSigningKey
     def sign kind, sig
       raise "The wrong signing_key was used"

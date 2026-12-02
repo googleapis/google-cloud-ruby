@@ -16,6 +16,7 @@
 require "addressable/uri"
 require "cgi"
 require "openssl"
+require "uri"
 require "google/cloud/storage/errors"
 
 module Google
@@ -280,7 +281,10 @@ module Google
 
           def host_name virtual_hosted_style, bucket_bound_hostname
             return bucket_bound_hostname if bucket_bound_hostname
-            virtual_hosted_style ? "#{@bucket_name}.storage.googleapis.com" : "storage.googleapis.com"
+            uri = URI @service.root_url
+            base_host = uri.host
+            base_host = "#{base_host}:#{uri.port}" if uri.port && uri.port != uri.default_port
+            virtual_hosted_style ? "#{@bucket_name}.#{base_host}" : base_host
           end
 
           ##
@@ -338,7 +342,7 @@ module Google
           ##
           # The external url to the file.
           def post_object_ext_url scheme, virtual_hosted_style, bucket_bound_hostname
-            url = GOOGLEAPIS_URL.dup
+            url = @service.root_url.chomp "/"
             if virtual_hosted_style
               parts = url.split "//"
               parts[1] = "#{@bucket_name}.#{parts[1]}/"

@@ -117,7 +117,8 @@ module Google
             fields[:signature] = signature
             fields[:policy] = policy
 
-            Google::Cloud::Storage::PostObject.new GOOGLEAPIS_URL, fields
+            root_url = @service.root_url.chomp "/"
+            Google::Cloud::Storage::PostObject.new root_url, fields
           end
 
           def signed_url options

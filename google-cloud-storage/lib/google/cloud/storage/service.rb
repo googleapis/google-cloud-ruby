@@ -42,6 +42,12 @@ module Google
           service.universe_domain
         end
 
+        # @private
+        def root_url
+          return service.root_url if service.respond_to? :root_url
+          @service.root_url
+        end
+
         ##
         # Creates a new Service instance.
         # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity

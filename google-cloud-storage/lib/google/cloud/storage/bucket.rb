@@ -2296,6 +2296,7 @@ module Google
           if block_given?
             destination_gapi = API::Object.new
             updater = File::Updater.new destination_gapi
+            updater.service = service
             yield updater
             updater.check_for_changed_metadata!
           end

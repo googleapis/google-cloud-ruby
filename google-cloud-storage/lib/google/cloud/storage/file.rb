@@ -934,6 +934,7 @@ module Google
                    if_metageneration_not_match: nil,
                    override_unlocked_retention: nil
           updater = Updater.new gapi
+          updater.service = service
           yield updater
           updater.check_for_changed_metadata!
           return if updater.updates.empty?
@@ -1445,6 +1446,7 @@ module Google
           update_gapi = nil
           if block_given?
             updater = Updater.new gapi.dup
+            updater.service = service
             yield updater
             updater.check_for_changed_metadata!
             if updater.updates.any?
@@ -1695,8 +1697,11 @@ module Google
         # @see https://cloud.google.com/storage/docs/access-public-data
         #   Accessing Public Data
         #
-        # @param [String] protocol The protocol to use for the URL. Default is
-        #   `HTTPS`.
+        # @param [String, Symbol] protocol The protocol to use for the URL.
+        #   Optional. When omitted, the scheme of the configured endpoint is
+        #   used (`https` for the default endpoint and for `universe_domain`
+        #   endpoints). Pass `protocol: :https` to always force HTTPS, which
+        #   matches the previous default behavior.
         #
         # @return [String]
         #
@@ -1718,8 +1723,19 @@ module Google
         #   file = bucket.file "avatars/heidi/400x400.png"
         #   public_url = file.public_url protocol: "http"
         #
-        def public_url protocol: :https
-          "#{protocol}://storage.googleapis.com/#{bucket}/#{name}"
+        # @example Always force HTTPS (previous default behavior):
+        #   require "google/cloud/storage"
+        #
+        #   storage = Google::Cloud::Storage.new
+        #
+        #   bucket = storage.bucket "my-todo-app"
+        #   file = bucket.file "avatars/heidi/400x400.png"
+        #   public_url = file.public_url protocol: :https
+        #
+        def public_url protocol: nil
+          base_url = (service&.root_url || GOOGLEAPIS_URL).chomp "/"
+          base_url = base_url.sub %r{\Ahttps?(?=://)}i, protocol.to_s.downcase if protocol
+          "#{base_url}/#{bucket}/#{name}"
         end
         alias url public_url
 

@@ -129,6 +129,43 @@ describe Google::Cloud::Storage::Project, :mock_storage do
     _(service.service.root_url).must_equal "https://storage.mydomain5.com/"
   end
 
+  describe "Service#root_url" do
+    it "returns the default root_url" do
+      service = Google::Cloud::Storage::Service.new "my-project", default_credentials
+      _(service.root_url).must_equal "https://storage.googleapis.com/"
+    end
+
+    it "returns root_url derived from custom universe_domain" do
+      service = Google::Cloud::Storage::Service.new "my-project", default_credentials,
+                                                    universe_domain: "mydomain1.com"
+      _(service.root_url).must_equal "https://storage.mydomain1.com/"
+    end
+
+    it "returns custom host over universe_domain" do
+      service = Google::Cloud::Storage::Service.new "my-project", default_credentials,
+                                                    host: "https://storage.example.com/",
+                                                    universe_domain: "mydomain1.com"
+      _(service.root_url).must_equal "https://storage.example.com/"
+    end
+
+    it "falls back to @service.root_url when mocked_service does not respond to :root_url" do
+      service = Google::Cloud::Storage::Service.new "my-project", default_credentials,
+                                                    universe_domain: "mydomain1.com"
+      service.mocked_service = Minitest::Mock.new
+      _(service.root_url).must_equal "https://storage.mydomain1.com/"
+    end
+
+    it "returns stubbed root_url from mocked_service when registered" do
+      service = Google::Cloud::Storage::Service.new "my-project", default_credentials
+      mock = Minitest::Mock.new
+      mock.expect :root_url, "https://mocked.example.com/"
+      service.mocked_service = mock
+
+      _(service.root_url).must_equal "https://mocked.example.com/"
+      mock.verify
+    end
+  end
+
   it "adds custom headers to the request options" do
     headers = {
       "x-goog-1" => 1,
