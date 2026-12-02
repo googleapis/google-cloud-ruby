@@ -230,7 +230,7 @@ module Google
               #   @param options [::Gapic::CallOptions, ::Hash]
               #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
               #
-              # @overload provision_project(name: nil, accept_data_use_terms: nil, data_use_terms_version: nil, saas_params: nil)
+              # @overload provision_project(name: nil, accept_data_use_terms: nil, data_use_terms_version: nil, saas_params: nil, provision_intent: nil, idp_config: nil, pre_provision_mode: nil)
               #   Pass arguments to `provision_project` via keyword arguments. Note that at
               #   least one keyword argument is required. To specify no parameters, or to keep all
               #   the default parameter values, pass an empty Hash as a request object (see above).
@@ -251,6 +251,26 @@ module Google
               #     Acceptable version is `2022-11-23`, and this may change over time.
               #   @param saas_params [::Google::Cloud::DiscoveryEngine::V1::ProvisionProjectRequest::SaasParams, ::Hash]
               #     Optional. Parameters for Agentspace.
+              #   @param provision_intent [::Google::Cloud::DiscoveryEngine::V1::ProvisionProjectRequest::ProvisionIntent]
+              #     Optional. The caller states whether the provisioning is for the new or the
+              #     classic Gemini Enterprise experience.
+              #   @param idp_config [::Google::Cloud::DiscoveryEngine::V1::IdpConfig, ::Hash]
+              #     Optional. The identity provider for this location. When provided, the
+              #     location's {::Google::Cloud::DiscoveryEngine::V1::AclConfig AclConfig} is
+              #     set from it as part of provisioning.
+              #   @param pre_provision_mode [::Boolean]
+              #     Optional. Runs only the common project-level pre-provisioning steps
+              #     (service agents, agent identity pools, project-scoped extension bindings,
+              #     App Hub registry, Sobi agent default identity, and Sobi default Model Armor
+              #     template) without reading or writing the Customer, Collection, or UserStore
+              #     tables, CapabilityConfig, tenant project, default engine, or trial licenses
+              #     when `true`.
+              #
+              #     Assumes no customer exists yet. Customer-level or non-SOBI fields
+              #     (`accept_data_use_terms`, `data_use_terms_version`, `saas_params`,
+              #     `idp_config`, and `PROVISION_INTENT_LEGACY`) are rejected with
+              #     `INVALID_ARGUMENT`, and the returned completed `Operation` has an empty
+              #     response.
               # @yield [result, operation] Access the result along with the TransportOperation object
               # @yieldparam result [::Gapic::Operation]
               # @yieldparam operation [::Gapic::Rest::TransportOperation]

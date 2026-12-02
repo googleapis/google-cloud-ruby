@@ -413,6 +413,9 @@ module Google
           # @!attribute [rw] secret_scan_config
           #   @return [::Google::Cloud::SecureSourceManager::V1::Repository::ScanConfig::SecretScanConfig]
           #     Optional. Configuration for secret scanning.
+          # @!attribute [rw] vulnerability_scan_config
+          #   @return [::Google::Cloud::SecureSourceManager::V1::Repository::ScanConfig::VulnerabilityScanConfig]
+          #     Optional. Configuration for vulnerability scanning.
           class ScanConfig
             include ::Google::Protobuf::MessageExts
             extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -425,6 +428,15 @@ module Google
             #   @return [::String]
             #     Optional. The DLP inspect template to use for secret scanning.
             class SecretScanConfig
+              include ::Google::Protobuf::MessageExts
+              extend ::Google::Protobuf::MessageExts::ClassMethods
+            end
+
+            # Configuration for vulnerability scanning.
+            # @!attribute [rw] enabled
+            #   @return [::Boolean]
+            #     Optional. Enables vulnerability scanning for the repository.
+            class VulnerabilityScanConfig
               include ::Google::Protobuf::MessageExts
               extend ::Google::Protobuf::MessageExts::ClassMethods
             end
@@ -462,6 +474,10 @@ module Google
         # @!attribute [rw] sensitive_query_string
         #   @return [::String]
         #     Optional. The sensitive query string to be appended to the target URI.
+        # @!attribute [rw] service_account_auth
+        #   @return [::Boolean]
+        #     Optional. Determines if the hook uses the Repository Service Account to
+        #     generate an OIDC ID Token for webhook authentication.
         class Hook
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods

@@ -31,9 +31,9 @@ In order to use this library, you first need to go through the following steps:
 ```ruby
 require "google/cloud/ai_platform/v1"
 
-client = ::Google::Cloud::AIPlatform::V1::DataFoundryService::Client.new
-request = ::Google::Cloud::AIPlatform::V1::GenerateSyntheticDataRequest.new # (request fields as keyword arguments...)
-response = client.generate_synthetic_data request
+client = ::Google::Cloud::AIPlatform::V1::AgentAnomalyDetectionService::Client.new
+request = ::Google::Cloud::AIPlatform::V1::GetAgentAnomalyDetectionScopeRequest.new # (request fields as keyword arguments...)
+response = client.get_agent_anomaly_detection_scope request
 ```
 
 View the [Client Library Documentation](https://cloud.google.com/ruby/docs/reference/google-cloud-ai_platform-v1/latest)
@@ -74,7 +74,7 @@ constructing a client object. For example:
 require "google/cloud/ai_platform/v1"
 require "logger"
 
-client = ::Google::Cloud::AIPlatform::V1::DataFoundryService::Client.new do |config|
+client = ::Google::Cloud::AIPlatform::V1::AgentAnomalyDetectionService::Client.new do |config|
   config.logger = Logger.new "my-app.log"
 end
 ```

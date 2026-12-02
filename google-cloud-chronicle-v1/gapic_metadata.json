@@ -29,6 +29,80 @@
         }
       }
     },
+    "RuleService": {
+      "clients": {
+        "grpc": {
+          "libraryClient": "::Google::Cloud::Chronicle::V1::RuleService::Client",
+          "rpcs": {
+            "CreateRule": {
+              "methods": [
+                "create_rule"
+              ]
+            },
+            "GetRule": {
+              "methods": [
+                "get_rule"
+              ]
+            },
+            "ListRules": {
+              "methods": [
+                "list_rules"
+              ]
+            },
+            "UpdateRule": {
+              "methods": [
+                "update_rule"
+              ]
+            },
+            "DeleteRule": {
+              "methods": [
+                "delete_rule"
+              ]
+            },
+            "VerifyRuleText": {
+              "methods": [
+                "verify_rule_text"
+              ]
+            },
+            "ListRuleRevisions": {
+              "methods": [
+                "list_rule_revisions"
+              ]
+            },
+            "CreateRetrohunt": {
+              "methods": [
+                "create_retrohunt"
+              ]
+            },
+            "GetRetrohunt": {
+              "methods": [
+                "get_retrohunt"
+              ]
+            },
+            "ListRetrohunts": {
+              "methods": [
+                "list_retrohunts"
+              ]
+            },
+            "GetRuleDeployment": {
+              "methods": [
+                "get_rule_deployment"
+              ]
+            },
+            "ListRuleDeployments": {
+              "methods": [
+                "list_rule_deployments"
+              ]
+            },
+            "UpdateRuleDeployment": {
+              "methods": [
+                "update_rule_deployment"
+              ]
+            }
+          }
+        }
+      }
+    },
     "DashboardQueryService": {
       "clients": {
         "grpc": {
@@ -337,6 +411,20 @@
         }
       }
     },
+    "FeaturedContentRuleService": {
+      "clients": {
+        "grpc": {
+          "libraryClient": "::Google::Cloud::Chronicle::V1::FeaturedContentRuleService::Client",
+          "rpcs": {
+            "ListFeaturedContentRules": {
+              "methods": [
+                "list_featured_content_rules"
+              ]
+            }
+          }
+        }
+      }
+    },
     "FeedsService": {
       "clients": {
         "grpc": {
@@ -512,80 +600,6 @@
             "VerifyReferenceList": {
               "methods": [
                 "verify_reference_list"
-              ]
-            }
-          }
-        }
-      }
-    },
-    "RuleService": {
-      "clients": {
-        "grpc": {
-          "libraryClient": "::Google::Cloud::Chronicle::V1::RuleService::Client",
-          "rpcs": {
-            "CreateRule": {
-              "methods": [
-                "create_rule"
-              ]
-            },
-            "GetRule": {
-              "methods": [
-                "get_rule"
-              ]
-            },
-            "ListRules": {
-              "methods": [
-                "list_rules"
-              ]
-            },
-            "UpdateRule": {
-              "methods": [
-                "update_rule"
-              ]
-            },
-            "DeleteRule": {
-              "methods": [
-                "delete_rule"
-              ]
-            },
-            "VerifyRuleText": {
-              "methods": [
-                "verify_rule_text"
-              ]
-            },
-            "ListRuleRevisions": {
-              "methods": [
-                "list_rule_revisions"
-              ]
-            },
-            "CreateRetrohunt": {
-              "methods": [
-                "create_retrohunt"
-              ]
-            },
-            "GetRetrohunt": {
-              "methods": [
-                "get_retrohunt"
-              ]
-            },
-            "ListRetrohunts": {
-              "methods": [
-                "list_retrohunts"
-              ]
-            },
-            "GetRuleDeployment": {
-              "methods": [
-                "get_rule_deployment"
-              ]
-            },
-            "ListRuleDeployments": {
-              "methods": [
-                "list_rule_deployments"
-              ]
-            },
-            "UpdateRuleDeployment": {
-              "methods": [
-                "update_rule_deployment"
               ]
             }
           }

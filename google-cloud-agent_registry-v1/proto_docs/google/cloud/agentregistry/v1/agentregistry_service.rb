@@ -90,7 +90,7 @@ module Google
         #
         #     Examples:
         #
-        #     * `agentId="urn:agent:projects-123:projects:123:locations:us-central1:reasoningEngines:1234"`
+        #     * `agentId="urn:agent:projects-123:projects:123:locations:us-central1:aiplatform:reasoningEngines:1234"`
         #       to find the agent with the specified agent ID.
         #     * `name:important` to find agents whose name contains `important` as a
         #       word.
@@ -136,6 +136,47 @@ module Google
         #   @return [::String]
         #     Required. Name of the resource
         class GetAgentRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Message for getting an Agent under an AI Application.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. Name of the resource.
+        #     Format:
+        #     `projects/{project}/locations/{location}/aiApplications/{ai_application}/agents/{agent}`
+        class GetAiApplicationAgentRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Message for requesting list of Agents under an AI Application.
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent value (AI Application) for ListAiApplicationAgentsRequest.
+        #     Format:
+        #     `projects/{project}/locations/{location}/aiApplications/{ai_application}`
+        # @!attribute [rw] page_size
+        #   @return [::Integer]
+        #     Optional. Requested page size. Server may return fewer items than
+        #     requested. If unspecified, server will pick an appropriate default.
+        # @!attribute [rw] page_token
+        #   @return [::String]
+        #     Optional. A token identifying a page of results the server should return.
+        class ListAiApplicationAgentsRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Message for response to listing Agents under an AI Application.
+        # @!attribute [rw] agents
+        #   @return [::Array<::Google::Cloud::AgentRegistry::V1::Agent>]
+        #     The list of Agents.
+        # @!attribute [rw] next_page_token
+        #   @return [::String]
+        #     A token identifying a page of results the server should return.
+        class ListAiApplicationAgentsResponse
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
@@ -194,6 +235,48 @@ module Google
         #     Required. The name of the endpoint to retrieve.
         #     Format: `projects/{project}/locations/{location}/endpoints/{endpoint}`
         class GetEndpointRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Message for getting an Endpoint under an AI Application.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. Name of the resource.
+        #     Format:
+        #     `projects/{project}/locations/{location}/aiApplications/{ai_application}/endpoints/{endpoint}`
+        class GetAiApplicationEndpointRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Message for requesting list of Endpoints under an AI Application.
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent value (AI Application) for
+        #     ListAiApplicationEndpointsRequest.
+        #     Format:
+        #     `projects/{project}/locations/{location}/aiApplications/{ai_application}`
+        # @!attribute [rw] page_size
+        #   @return [::Integer]
+        #     Optional. Requested page size. Server may return fewer items than
+        #     requested. If unspecified, server will pick an appropriate default.
+        # @!attribute [rw] page_token
+        #   @return [::String]
+        #     Optional. A token identifying a page of results the server should return.
+        class ListAiApplicationEndpointsRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Message for response to listing Endpoints under an AI Application.
+        # @!attribute [rw] endpoints
+        #   @return [::Array<::Google::Cloud::AgentRegistry::V1::Endpoint>]
+        #     The list of Endpoints.
+        # @!attribute [rw] next_page_token
+        #   @return [::String]
+        #     A token identifying a page of results the server should return.
+        class ListAiApplicationEndpointsResponse
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
@@ -311,6 +394,48 @@ module Google
         #   @return [::String]
         #     Required. Name of the resource
         class GetMcpServerRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Message for getting an McpServer under an AI Application.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. Name of the resource.
+        #     Format:
+        #     `projects/{project}/locations/{location}/aiApplications/{ai_application}/mcpServers/{mcp_server}`
+        class GetAiApplicationMcpServerRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Message for requesting list of McpServers under an AI Application.
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent value (AI Application) for
+        #     ListAiApplicationMcpServersRequest.
+        #     Format:
+        #     `projects/{project}/locations/{location}/aiApplications/{ai_application}`
+        # @!attribute [rw] page_size
+        #   @return [::Integer]
+        #     Optional. Requested page size. Server may return fewer items than
+        #     requested. If unspecified, server will pick an appropriate default.
+        # @!attribute [rw] page_token
+        #   @return [::String]
+        #     Optional. A token identifying a page of results the server should return.
+        class ListAiApplicationMcpServersRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Message for response to listing McpServers under an AI Application.
+        # @!attribute [rw] mcp_servers
+        #   @return [::Array<::Google::Cloud::AgentRegistry::V1::McpServer>]
+        #     The list of McpServers.
+        # @!attribute [rw] next_page_token
+        #   @return [::String]
+        #     A token identifying a page of results the server should return.
+        class ListAiApplicationMcpServersResponse
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
@@ -684,6 +809,456 @@ module Google
         class DeleteBindingRequest
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # =========================================================================
+        # # Skills Messages
+        #
+        # Message requesting creation of a logical Skill container.
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. The project and location location to bootstrap.
+        # @!attribute [rw] skill_id
+        #   @return [::String]
+        #     Required. Custom, user-defined unique container identifier.
+        #     Must be unique within the parent project and location.
+        #     This value should be 4-64 characters, and valid characters
+        #     are `/[a-z][0-9]-/`.
+        # @!attribute [rw] skill
+        #   @return [::Google::Cloud::AgentRegistry::V1::Skill]
+        #     Required. Skill container body config.
+        # @!attribute [rw] request_id
+        #   @return [::String]
+        #     Optional. Signed UUID request idempotency token.
+        class CreateSkillRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Message requesting details of a Skill.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. Target resource container name.
+        class GetSkillRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Message requesting a metadata update of a Skill.
+        # @!attribute [rw] skill
+        #   @return [::Google::Cloud::AgentRegistry::V1::Skill]
+        #     Required. Mutable Skill container config fields to write.
+        # @!attribute [rw] update_mask
+        #   @return [::Google::Protobuf::FieldMask]
+        #     Optional. Standard update target mask mapping relative fields.
+        # @!attribute [rw] request_id
+        #   @return [::String]
+        #     Optional. Signed UUID request idempotency token.
+        class UpdateSkillRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Message requesting deletion of a Skill.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. Target Skill container name to remove.
+        # @!attribute [rw] request_id
+        #   @return [::String]
+        #     Optional. Signed UUID request idempotency token.
+        # @!attribute [rw] force
+        #   @return [::Boolean]
+        #     Optional. If set to true, any child SkillRevisions under this Skill will
+        #     also be deleted. Otherwise, the request will only succeed if the Skill has
+        #     no child SkillRevisions.
+        class DeleteSkillRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Requesting a list of Skills inside a location.
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent value for ListSkillsRequest
+        # @!attribute [rw] page_size
+        #   @return [::Integer]
+        #     Optional. Requested page size. Server may return fewer items than
+        #     requested. If unspecified, server will pick an appropriate default.
+        # @!attribute [rw] page_token
+        #   @return [::String]
+        #     Optional. A token identifying a page of results the server should return.
+        # @!attribute [rw] filter
+        #   @return [::String]
+        #     Optional. Use this field to specify filter criteria on list results.
+        #     Filter expressions can be used to restrict results based upon filterable
+        #     fields, where equality operators can be used. See
+        #     [instructions](https://docs.cloud.google.com/agent-registry/search-agents-and-tools)
+        #     for more details.
+        #
+        #     Allowed operators: `=`, `<`, `>`, `NOT`, `AND`, `OR`, and `()`.
+        #
+        #     | Field        | `=` | `<`, `>` |
+        #     |--------------|-----|----------|
+        #     | state        | Yes | No       |
+        #     | targetState  | Yes | No       |
+        #     | createTime   | Yes | Yes      |
+        #     | updateTime   | Yes | Yes      |
+        #
+        #     Examples:
+        #
+        #     * `state=ACTIVE` to restrict results to skills in the `ACTIVE` state.
+        # @!attribute [rw] order_by
+        #   @return [::String]
+        #     Optional. Hint for how to order the results
+        class ListSkillsRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Response structure listing logical Skills.
+        # @!attribute [rw] skills
+        #   @return [::Array<::Google::Cloud::AgentRegistry::V1::Skill>]
+        #     Returned container list.
+        # @!attribute [rw] next_page_token
+        #   @return [::String]
+        #     Page continuation continuation token.
+        # @!attribute [rw] unreachable
+        #   @return [::Array<::String>]
+        #     Unreachable locations or failures.
+        class ListSkillsResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Requesting a deep search of Skills.
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent value for SearchSkillsRequest. Format:
+        #     `projects/{project}/locations/{location}`.
+        # @!attribute [rw] search_type
+        #   @return [::Google::Cloud::AgentRegistry::V1::SearchType]
+        #     Optional. The type of search.
+        # @!attribute [rw] search_string
+        #   @return [::String]
+        #     Optional. Search criteria used to select the Skills to return. If no search
+        #     criteria is specified then all accessible Skills will be returned.
+        #
+        #     Search expressions can be used to restrict results based upon searchable
+        #     fields, where the operators can be used along with the suffix wildcard
+        #     symbol `*`. See
+        #     [instructions](https://docs.cloud.google.com/agent-registry/search-agents-and-tools)
+        #     for more details.
+        #
+        #     Allowed operators: `=`, `:`, `NOT`, `AND`, `OR`, and `()`.
+        #
+        #     Searchable fields:
+        #
+        #     | Field                     | `=` | `:` | `*` | Keyword Search |
+        #     |---------------------------|-----|-----|-----|----------------|
+        #     | skillId                   | Yes | Yes | Yes | Included       |
+        #     | name                      | No  | Yes | Yes | Included       |
+        #     | displayName               | No  | Yes | Yes | Included       |
+        #     | description               | No  | Yes | No  | Included       |
+        #     | frontmatter.name          | No  | Yes | No  | Included       |
+        #     | frontmatter.description   | No  | Yes | No  | Included       |
+        #     | frontmatter.compatibility | No  | Yes | No  | Included       |
+        #     | frontmatter.license       | No  | Yes | No  | Included       |
+        #
+        #     Examples:
+        #
+        #     * `skillId="urn:skill:projects-1234:locations:global:private-important-skill"`
+        #       to find the skill with the specified skill ID.
+        #     * `name:important` to find skills whose name contains `important` as a
+        #       word.
+        #     * `displayName:works*` to find skills whose display name contains words
+        #       that start with `works`.
+        # @!attribute [rw] filter
+        #   @return [::String]
+        #     Optional. Use this field to specify additional filter criteria on search
+        #     results. Filter expressions can be used to restrict results based upon
+        #     filterable fields, where equality operators can be used. See
+        #     [instructions](https://docs.cloud.google.com/agent-registry/search-agents-and-tools)
+        #     for more details.
+        #
+        #     Allowed operators: `=`, `<`, `>`, `NOT`, `AND`, `OR`, and `()`.
+        #
+        #     | Field        | `=` | `<`, `>` |
+        #     |--------------|-----|----------|
+        #     | state        | Yes | No       |
+        #     | targetState  | Yes | No       |
+        #     | createTime   | Yes | Yes      |
+        #     | updateTime   | Yes | Yes      |
+        #
+        #     Examples:
+        #
+        #     * `state=ACTIVE` to restrict results to skills in the `ACTIVE` state.
+        # @!attribute [rw] page_size
+        #   @return [::Integer]
+        #     Optional. The maximum number of search results to return per page. The page
+        #     size is capped at `100`, even if a larger value is specified. A negative
+        #     value will result in an `INVALID_ARGUMENT` error. If unspecified or set to
+        #     `0`, a default value of `20` will be used. The server may return fewer
+        #     results than requested.
+        # @!attribute [rw] page_token
+        #   @return [::String]
+        #     Optional. If present, retrieve the next batch of results from the preceding
+        #     call to this method. `page_token` must be the value of `next_page_token`
+        #     from the previous response. The values of all other method parameters, must
+        #     be identical to those in the previous call.
+        class SearchSkillsRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Response listing searched Skills.
+        # @!attribute [rw] skills
+        #   @return [::Array<::Google::Cloud::AgentRegistry::V1::Skill>]
+        #     Matched Skills list.
+        # @!attribute [rw] next_page_token
+        #   @return [::String]
+        #     Query page offset continuation token.
+        class SearchSkillsResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Requesting creation of a new SkillRevision snapshot.
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent logical container name.
+        # @!attribute [rw] skill_revision
+        #   @return [::Google::Cloud::AgentRegistry::V1::SkillRevision]
+        #     Required. Immutable SkillRevision snapshot definition schema.
+        # @!attribute [rw] skill_revision_id
+        #   @return [::String]
+        #     Optional. Custom, user-defined unique revision identifier.
+        #     Format: 4-63 characters, matching regex `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`
+        # @!attribute [rw] request_id
+        #   @return [::String]
+        #     Optional. Signed UUID request idempotency token.
+        class CreateSkillRevisionRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Requesting details of a Revision.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. Target revision name.
+        class GetSkillRevisionRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Requesting deletion of a specific Revision.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. Target revision name to remove.
+        # @!attribute [rw] request_id
+        #   @return [::String]
+        #     Optional. Signed UUID request idempotency token.
+        class DeleteSkillRevisionRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Requesting a list of Revisions under a Skill.
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent logical container name to query.
+        # @!attribute [rw] page_size
+        #   @return [::Integer]
+        #     Optional. Page limit size.
+        # @!attribute [rw] page_token
+        #   @return [::String]
+        #     Optional. Page offset token.
+        class ListSkillRevisionsRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Response listing Revisions.
+        # @!attribute [rw] skill_revisions
+        #   @return [::Array<::Google::Cloud::AgentRegistry::V1::SkillRevision>]
+        #     Returned version snapshot list.
+        # @!attribute [rw] next_page_token
+        #   @return [::String]
+        #     Page offset continuation token.
+        class ListSkillRevisionsResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Requesting details of a specific Publisher.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. Target publisher resource name.
+        #     Format: `projects/{project}/locations/{location}/publishers/{publisher}`
+        class GetPublisherRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Requesting a list of Publishers.
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent location to query.
+        #     Format: `projects/{project}/locations/{location}`
+        # @!attribute [rw] page_size
+        #   @return [::Integer]
+        #     Optional. Page limit size.
+        # @!attribute [rw] page_token
+        #   @return [::String]
+        #     Optional. Page offset token.
+        class ListPublishersRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Response listing Publishers.
+        # @!attribute [rw] publishers
+        #   @return [::Array<::Google::Cloud::AgentRegistry::V1::Publisher>]
+        #     The returned list of Publishers.
+        # @!attribute [rw] next_page_token
+        #   @return [::String]
+        #     Page offset continuation token.
+        class ListPublishersResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Message for getting an AI Application.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. Target AI Application resource name.
+        #     Format:
+        #     `projects/{project}/locations/{location}/aiApplications/{ai_application}`
+        class GetAiApplicationRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Message for requesting a list of AiApplications.
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent project and location to query.
+        #     Format: `projects/{project}/locations/{location}`
+        # @!attribute [rw] page_size
+        #   @return [::Integer]
+        #     Optional. Requested page size. Server may return fewer items than
+        #     requested. If unspecified, server will pick an appropriate default.
+        # @!attribute [rw] page_token
+        #   @return [::String]
+        #     Optional. A token identifying a page of results the server should return.
+        # @!attribute [rw] filter
+        #   @return [::String]
+        #     Optional. Filtering results.
+        # @!attribute [rw] order_by
+        #   @return [::String]
+        #     Optional. Hint for how to order the results.
+        class ListAiApplicationsRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Message for response to listing AiApplications.
+        # @!attribute [rw] ai_applications
+        #   @return [::Array<::Google::Cloud::AgentRegistry::V1::AiApplication>]
+        #     The list of AiApplications.
+        # @!attribute [rw] next_page_token
+        #   @return [::String]
+        #     A token identifying a page of results the server should return.
+        # @!attribute [rw] unreachable
+        #   @return [::Array<::String>]
+        #     Unordered list. Locations that could not be reached.
+        class ListAiApplicationsResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Message for requesting list of Findings.
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent value for ListFindingsRequest. Format:
+        #     `projects/{project}/locations/{location}`.
+        # @!attribute [rw] page_size
+        #   @return [::Integer]
+        #     Optional. Requested page size. Server may return fewer items than
+        #     requested. If unspecified, server will pick an appropriate default.
+        # @!attribute [rw] page_token
+        #   @return [::String]
+        #     Optional. A token identifying a page of results the server should return.
+        # @!attribute [rw] filter
+        #   @return [::String]
+        #     Optional. Filtering results
+        # @!attribute [rw] order_by
+        #   @return [::String]
+        #     Optional. Hint for how to order the results
+        class ListFindingsRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Message for response to listing Findings.
+        # @!attribute [rw] findings
+        #   @return [::Array<::Google::Cloud::AgentRegistry::V1::Finding>]
+        #     The list of Findings.
+        # @!attribute [rw] next_page_token
+        #   @return [::String]
+        #     A token identifying a page of results the server should return.
+        class ListFindingsResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Message for getting a Finding.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The name of the Finding to retrieve.
+        #     Format: `projects/{project}/locations/{location}/findings/{finding}`.
+        class GetFindingRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Message for requesting a SkillEncryptionSpec.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The name of the SkillEncryptionSpec to retrieve.
+        #     Format: `projects/{project}/locations/{location}/skillEncryptionSpec`.
+        class GetSkillEncryptionSpecRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Message for updating a SkillEncryptionSpec.
+        # @!attribute [rw] skill_encryption_spec
+        #   @return [::Google::Cloud::AgentRegistry::V1::SkillEncryptionSpec]
+        #     Required. The SkillEncryptionSpec to update.
+        # @!attribute [rw] update_mask
+        #   @return [::Google::Protobuf::FieldMask]
+        #     Optional. Field mask is used to specify the fields to be overwritten in the
+        #     SkillEncryptionSpec resource by the update.
+        #     The fields specified in the update_mask are relative to the resource, not
+        #     the full request. A field will be overwritten if it is in the mask. If the
+        #     user does not provide a mask then all fields present in the request will be
+        #     overwritten.
+        class UpdateSkillEncryptionSpecRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # The type of search to perform. Additional search types may be supported in
+        # the future.
+        module SearchType
+          # Invalid search type.
+          SEARCH_TYPE_UNSPECIFIED = 0
+
+          # Search for a keyword across all searchable fields.
+          KEYWORD = 1
+
+          # Search based on the meaning and intent of a natural language query.
+          SEMANTIC = 2
         end
       end
     end

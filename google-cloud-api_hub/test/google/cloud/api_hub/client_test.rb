@@ -40,6 +40,16 @@ class Google::Cloud::ApiHub::ClientConstructionMinitest < Minitest::Test
     end
   end
 
+  def test_api_hub_addon_rest
+    skip unless Google::Cloud::ApiHub.api_hub_addon_available?
+    Gapic::Rest::ClientStub.stub :new, DummyStub.new do
+      client = Google::Cloud::ApiHub.api_hub_addon do |config|
+        config.credentials = :dummy_credentials
+      end
+      assert_kind_of Google::Cloud::ApiHub::V1::ApiHubAddon::Rest::Client, client
+    end
+  end
+
   def test_api_hub_rest
     skip unless Google::Cloud::ApiHub.api_hub_available?
     Gapic::Rest::ClientStub.stub :new, DummyStub.new do

@@ -57,8 +57,8 @@ task :acceptance, :project, :keyfile do |t, args|
   if project.nil? || keyfile.nil?
     fail "You must provide a project and keyfile. e.g. rake acceptance[test123, /path/to/keyfile.json] or GOOGLE_CLOUD_TEST_PROJECT=test123 GOOGLE_CLOUD_TEST_KEYFILE=/path/to/keyfile.json rake acceptance"
   end
-  require "google/cloud/api_hub/v1/api_hub/credentials"
-  ::Google::Cloud::ApiHub::V1::ApiHub::Credentials.env_vars.each do |path|
+  require "google/cloud/api_hub/v1/api_hub_addon/credentials"
+  ::Google::Cloud::ApiHub::V1::ApiHubAddon::Credentials.env_vars.each do |path|
     ENV[path] = nil
   end
   ENV["GOOGLE_CLOUD_PROJECT"] = project

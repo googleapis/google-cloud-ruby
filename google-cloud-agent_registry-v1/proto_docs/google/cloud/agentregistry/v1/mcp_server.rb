@@ -71,6 +71,10 @@ module Google
           # @!attribute [r] annotations
           #   @return [::Google::Cloud::AgentRegistry::V1::McpServer::Tool::Annotations]
           #     Output only. Annotations associated with the tool.
+          # @!attribute [r] meta
+          #   @return [::Google::Protobuf::Struct]
+          #     Output only. Protocol-level tool metadata conforming to MCP _meta
+          #     specification. Output only.
           class Tool
             include ::Google::Protobuf::MessageExts
             extend ::Google::Protobuf::MessageExts::ClassMethods

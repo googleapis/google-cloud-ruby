@@ -113,6 +113,8 @@ module Google
             rpc :GetWorkspace, ::Google::Cloud::Dataform::V1beta1::GetWorkspaceRequest, ::Google::Cloud::Dataform::V1beta1::Workspace
             # Creates a new Workspace in a given Repository.
             rpc :CreateWorkspace, ::Google::Cloud::Dataform::V1beta1::CreateWorkspaceRequest, ::Google::Cloud::Dataform::V1beta1::Workspace
+            # Creates a new Workspace in a given Repository asynchronously.
+            rpc :CreateWorkspaceLongRunning, ::Google::Cloud::Dataform::V1beta1::CreateWorkspaceRequest, ::Google::Longrunning::Operation
             # Deletes a single Workspace.
             rpc :DeleteWorkspace, ::Google::Cloud::Dataform::V1beta1::DeleteWorkspaceRequest, ::Google::Protobuf::Empty
             # Installs dependency NPM packages (inside a Workspace).

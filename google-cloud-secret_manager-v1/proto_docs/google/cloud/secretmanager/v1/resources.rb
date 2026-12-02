@@ -148,6 +148,9 @@ module Google
         #     Output only. Defines the policy member for the secret.
         #     This will be used to check if the caller has the permission to perform
         #     certain operations on the typed secret.
+        # @!attribute [r] state
+        #   @return [::Google::Cloud::SecretManager::V1::Secret::State]
+        #     Output only. The current state of the Secret.
         class Secret
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -186,6 +189,19 @@ module Google
           class TagsEntry
             include ::Google::Protobuf::MessageExts
             extend ::Google::Protobuf::MessageExts::ClassMethods
+          end
+
+          # Represents the current state of the Secret.
+          module State
+            # Not specified.
+            STATE_UNSPECIFIED = 0
+
+            # Secret is in active state, usage is allowed.
+            STATE_ACTIVE = 1
+
+            # Secret is being restored from a backup. Operations on the secret and its
+            # versions are restricted.
+            STATE_RESTORING = 2
           end
 
           # This defines the various values of the type of secret can be.

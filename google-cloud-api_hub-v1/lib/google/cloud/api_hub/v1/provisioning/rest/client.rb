@@ -80,6 +80,8 @@ module Google
                     initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
                   }
 
+                  default_config.rpcs.update_api_hub_instance.timeout = 60.0
+
                   default_config.rpcs.lookup_api_hub_instance.timeout = 60.0
                   default_config.rpcs.lookup_api_hub_instance.retry_policy = {
                     initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
@@ -318,6 +320,8 @@ module Google
 
               ##
               # Deletes the API hub instance.
+              # Deleting the API hub instance will also result in the removal of all
+              # associated runtime project attachments and the host project registration.
               #
               # @overload delete_api_hub_instance(request, options = nil)
               #   Pass arguments to `delete_api_hub_instance` via a request object, either of type
@@ -486,8 +490,112 @@ module Google
               end
 
               ##
-              # Looks up an Api Hub instance in a given GCP project. There will always be
-              # only one Api Hub instance for a GCP project across all locations.
+              # Update an Api Hub instance. The following fields in the
+              # {::Google::Cloud::ApiHub::V1::ApiHubInstance ApiHubInstance} can be updated:
+              #
+              # * [disable_search][ApiHubInstance.config.disable_search]
+              # * [vertex_location][ApiHubInstance.config.vertex_location]
+              # * [agent_registry_sync_config][ApiHubInstance.config.agent_registry_sync_config]
+              #
+              # The
+              # {::Google::Cloud::ApiHub::V1::UpdateApiHubInstanceRequest#update_mask update_mask}
+              # should be used to specify the fields being updated.
+              #
+              # @overload update_api_hub_instance(request, options = nil)
+              #   Pass arguments to `update_api_hub_instance` via a request object, either of type
+              #   {::Google::Cloud::ApiHub::V1::UpdateApiHubInstanceRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::ApiHub::V1::UpdateApiHubInstanceRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload update_api_hub_instance(api_hub_instance: nil, update_mask: nil)
+              #   Pass arguments to `update_api_hub_instance` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param api_hub_instance [::Google::Cloud::ApiHub::V1::ApiHubInstance, ::Hash]
+              #     Required. The ApiHub instance to update.
+              #
+              #     The ApiHub instance's `name` field is used to identify the ApiHub instance
+              #     to update.
+              #     Format:
+              #     `projects/{project}/locations/{location}/apiHubInstances/{apiHubInstance}`.
+              #   @param update_mask [::Google::Protobuf::FieldMask, ::Hash]
+              #     Required. The list of fields to update.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Operation]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Operation]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/api_hub/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::ApiHub::V1::Provisioning::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::ApiHub::V1::UpdateApiHubInstanceRequest.new
+              #
+              #   # Call the update_api_hub_instance method.
+              #   result = client.update_api_hub_instance request
+              #
+              #   # The returned object is of type Gapic::Operation. You can use it to
+              #   # check the status of an operation, cancel it, or wait for results.
+              #   # Here is how to wait for a response.
+              #   result.wait_until_done! timeout: 60
+              #   if result.response?
+              #     p result.response
+              #   else
+              #     puts "No response received."
+              #   end
+              #
+              def update_api_hub_instance request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::ApiHub::V1::UpdateApiHubInstanceRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.update_api_hub_instance.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::ApiHub::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.update_api_hub_instance.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.update_api_hub_instance.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @provisioning_stub.update_api_hub_instance request, options do |result, operation|
+                  result = ::Gapic::Operation.new result, @operations_client, options: options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Looks up an Api Hub instance in a given Google Cloud project. There will
+              # always be only one Api Hub instance for a Google Cloud project across all
+              # locations.
               #
               # @overload lookup_api_hub_instance(request, options = nil)
               #   Pass arguments to `lookup_api_hub_instance` via a request object, either of type
@@ -505,10 +613,9 @@ module Google
               #   the default parameter values, pass an empty Hash as a request object (see above).
               #
               #   @param parent [::String]
-              #     Required. There will always be only one Api Hub instance for a GCP project
-              #     across all locations.
-              #     The parent resource for the Api Hub instance resource.
-              #     Format: `projects/{project}/locations/{location}`
+              #     Required. There will always be only one Api Hub instance for a Google Cloud
+              #     project across all locations. The parent resource for the Api Hub instance
+              #     resource. Format: `projects/{project}/locations/{location}`
               # @yield [result, operation] Access the result along with the TransportOperation object
               # @yieldparam result [::Google::Cloud::ApiHub::V1::LookupApiHubInstanceResponse]
               # @yieldparam operation [::Gapic::Rest::TransportOperation]
@@ -738,6 +845,11 @@ module Google
                   #
                   attr_reader :get_api_hub_instance
                   ##
+                  # RPC-specific configuration for `update_api_hub_instance`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :update_api_hub_instance
+                  ##
                   # RPC-specific configuration for `lookup_api_hub_instance`
                   # @return [::Gapic::Config::Method]
                   #
@@ -751,6 +863,8 @@ module Google
                     @delete_api_hub_instance = ::Gapic::Config::Method.new delete_api_hub_instance_config
                     get_api_hub_instance_config = parent_rpcs.get_api_hub_instance if parent_rpcs.respond_to? :get_api_hub_instance
                     @get_api_hub_instance = ::Gapic::Config::Method.new get_api_hub_instance_config
+                    update_api_hub_instance_config = parent_rpcs.update_api_hub_instance if parent_rpcs.respond_to? :update_api_hub_instance
+                    @update_api_hub_instance = ::Gapic::Config::Method.new update_api_hub_instance_config
                     lookup_api_hub_instance_config = parent_rpcs.lookup_api_hub_instance if parent_rpcs.respond_to? :lookup_api_hub_instance
                     @lookup_api_hub_instance = ::Gapic::Config::Method.new lookup_api_hub_instance_config
 

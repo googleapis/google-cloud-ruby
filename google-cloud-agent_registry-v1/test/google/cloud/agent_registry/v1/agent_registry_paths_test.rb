@@ -50,6 +50,21 @@ class ::Google::Cloud::AgentRegistry::V1::AgentRegistry::ClientPathsTest < Minit
 
       path = client.agent_path project: "value0", location: "value1", agent: "value2"
       assert_equal "projects/value0/locations/value1/agents/value2", path
+
+      path = client.agent_path project: "value0", location: "value1", ai_application: "value2", agent: "value3"
+      assert_equal "projects/value0/locations/value1/aiApplications/value2/agents/value3", path
+    end
+  end
+
+  def test_ai_application_path
+    grpc_channel = ::GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    ::Gapic::ServiceStub.stub :new, DummyStub.new do
+      client = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      path = client.ai_application_path project: "value0", location: "value1", ai_application: "value2"
+      assert_equal "projects/value0/locations/value1/aiApplications/value2", path
     end
   end
 
@@ -65,6 +80,18 @@ class ::Google::Cloud::AgentRegistry::V1::AgentRegistry::ClientPathsTest < Minit
     end
   end
 
+  def test_crypto_key_path
+    grpc_channel = ::GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    ::Gapic::ServiceStub.stub :new, DummyStub.new do
+      client = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      path = client.crypto_key_path project: "value0", location: "value1", key_ring: "value2", crypto_key: "value3"
+      assert_equal "projects/value0/locations/value1/keyRings/value2/cryptoKeys/value3", path
+    end
+  end
+
   def test_endpoint_path
     grpc_channel = ::GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
     ::Gapic::ServiceStub.stub :new, DummyStub.new do
@@ -74,6 +101,21 @@ class ::Google::Cloud::AgentRegistry::V1::AgentRegistry::ClientPathsTest < Minit
 
       path = client.endpoint_path project: "value0", location: "value1", endpoint: "value2"
       assert_equal "projects/value0/locations/value1/endpoints/value2", path
+
+      path = client.endpoint_path project: "value0", location: "value1", ai_application: "value2", endpoint: "value3"
+      assert_equal "projects/value0/locations/value1/aiApplications/value2/endpoints/value3", path
+    end
+  end
+
+  def test_finding_path
+    grpc_channel = ::GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    ::Gapic::ServiceStub.stub :new, DummyStub.new do
+      client = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      path = client.finding_path project: "value0", location: "value1", finding: "value2"
+      assert_equal "projects/value0/locations/value1/findings/value2", path
     end
   end
 
@@ -98,6 +140,21 @@ class ::Google::Cloud::AgentRegistry::V1::AgentRegistry::ClientPathsTest < Minit
 
       path = client.mcp_server_path project: "value0", location: "value1", mcp_server: "value2"
       assert_equal "projects/value0/locations/value1/mcpServers/value2", path
+
+      path = client.mcp_server_path project: "value0", location: "value1", ai_application: "value2", mcp_server: "value3"
+      assert_equal "projects/value0/locations/value1/aiApplications/value2/mcpServers/value3", path
+    end
+  end
+
+  def test_publisher_path
+    grpc_channel = ::GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    ::Gapic::ServiceStub.stub :new, DummyStub.new do
+      client = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      path = client.publisher_path project: "value0", location: "value1", publisher: "value2"
+      assert_equal "projects/value0/locations/value1/publishers/value2", path
     end
   end
 
@@ -110,6 +167,42 @@ class ::Google::Cloud::AgentRegistry::V1::AgentRegistry::ClientPathsTest < Minit
 
       path = client.service_path project: "value0", location: "value1", service: "value2"
       assert_equal "projects/value0/locations/value1/services/value2", path
+    end
+  end
+
+  def test_skill_path
+    grpc_channel = ::GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    ::Gapic::ServiceStub.stub :new, DummyStub.new do
+      client = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      path = client.skill_path project: "value0", location: "value1", skill: "value2"
+      assert_equal "projects/value0/locations/value1/skills/value2", path
+    end
+  end
+
+  def test_skill_encryption_spec_path
+    grpc_channel = ::GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    ::Gapic::ServiceStub.stub :new, DummyStub.new do
+      client = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      path = client.skill_encryption_spec_path project: "value0", location: "value1"
+      assert_equal "projects/value0/locations/value1/skillEncryptionSpec", path
+    end
+  end
+
+  def test_skill_revision_path
+    grpc_channel = ::GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    ::Gapic::ServiceStub.stub :new, DummyStub.new do
+      client = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      path = client.skill_revision_path project: "value0", location: "value1", skill: "value2", revision: "value3"
+      assert_equal "projects/value0/locations/value1/skills/value2/revisions/value3", path
     end
   end
 end

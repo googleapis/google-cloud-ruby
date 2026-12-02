@@ -37,9 +37,9 @@ In order to use this library, you first need to go through the following steps:
 ```ruby
 require "google/cloud/api_hub"
 
-client = Google::Cloud::ApiHub.api_hub
-request = ::Google::Cloud::ApiHub::V1::CreateApiRequest.new # (request fields as keyword arguments...)
-response = client.create_api request
+client = Google::Cloud::ApiHub.api_hub_addon
+request = ::Google::Cloud::ApiHub::V1::GetAddonRequest.new # (request fields as keyword arguments...)
+response = client.get_addon request
 ```
 
 ## Debug Logging

@@ -231,6 +231,11 @@ module Google
                   initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
                 }
 
+                default_config.rpcs.update_thread_read_state.timeout = 30.0
+                default_config.rpcs.update_thread_read_state.retry_policy = {
+                  initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                }
+
                 default_config.rpcs.get_thread_read_state.timeout = 30.0
                 default_config.rpcs.get_thread_read_state.retry_policy = {
                   initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
@@ -5385,6 +5390,127 @@ module Google
             end
 
             ##
+            # Updates a user's read state within a thread, used to identify read and
+            # unread messages. For an example, see [Update a user's thread read
+            # state](https://developers.google.com/workspace/chat/update-thread-read-state).
+            #
+            # Requires [user
+            # authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+            # with the [authorization
+            # scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+            #
+            #   - `https://www.googleapis.com/auth/chat.users.readstate`
+            #
+            # @overload update_thread_read_state(request, options = nil)
+            #   Pass arguments to `update_thread_read_state` via a request object, either of type
+            #   {::Google::Apps::Chat::V1::UpdateThreadReadStateRequest} or an equivalent Hash.
+            #
+            #   @param request [::Google::Apps::Chat::V1::UpdateThreadReadStateRequest, ::Hash]
+            #     A request object representing the call parameters. Required. To specify no
+            #     parameters, or to keep all the default parameter values, pass an empty Hash.
+            #   @param options [::Gapic::CallOptions, ::Hash]
+            #     Overrides the default settings for this call, e.g, timeout, retries, etc. Optional.
+            #
+            # @overload update_thread_read_state(thread_read_state: nil, update_mask: nil)
+            #   Pass arguments to `update_thread_read_state` via keyword arguments. Note that at
+            #   least one keyword argument is required. To specify no parameters, or to keep all
+            #   the default parameter values, pass an empty Hash as a request object (see above).
+            #
+            #   @param thread_read_state [::Google::Apps::Chat::V1::ThreadReadState, ::Hash]
+            #     Required. The thread read state and fields to update.
+            #
+            #     Only supports updating read state for the calling user.
+            #
+            #     To refer to the calling user, set one of the following:
+            #
+            #     - The `me` alias. For example,
+            #     `users/me/spaces/{space}/threads/{thread}/threadReadState`.
+            #
+            #     - Their Workspace email address. For example,
+            #     `users/user@example.com/spaces/{space}/threads/{thread}/threadReadState`.
+            #
+            #     - Their user id. For example,
+            #     `users/123456789/spaces/{space}/threads/{thread}/threadReadState`.
+            #
+            #     Format: `users/{user}/spaces/{space}/threads/{thread}/threadReadState`
+            #   @param update_mask [::Google::Protobuf::FieldMask, ::Hash]
+            #     Required. The field paths to update. Currently supported field paths:
+            #
+            #     - `last_read_time`
+            #
+            #     When `last_read_time` is before the latest message create time, the thread
+            #     appears as unread in the UI.
+            #
+            #     To mark the thread as read, set `last_read_time` to a timestamp equal to or
+            #     later than the latest message create time. Future timestamps are coerced to
+            #     the current request time. Setting a negative timestamp (before
+            #     `1970-01-01T00:00:00Z`) returns an `INVALID_ARGUMENT` error.
+            #
+            # @yield [response, operation] Access the result along with the RPC operation
+            # @yieldparam response [::Google::Apps::Chat::V1::ThreadReadState]
+            # @yieldparam operation [::GRPC::ActiveCall::Operation]
+            #
+            # @return [::Google::Apps::Chat::V1::ThreadReadState]
+            #
+            # @raise [::Google::Cloud::Error] if the RPC is aborted.
+            #
+            # @example Basic example
+            #   require "google/apps/chat/v1"
+            #
+            #   # Create a client object. The client can be reused for multiple calls.
+            #   client = Google::Apps::Chat::V1::ChatService::Client.new
+            #
+            #   # Create a request. To set request fields, pass in keyword arguments.
+            #   request = Google::Apps::Chat::V1::UpdateThreadReadStateRequest.new
+            #
+            #   # Call the update_thread_read_state method.
+            #   result = client.update_thread_read_state request
+            #
+            #   # The returned object is of type Google::Apps::Chat::V1::ThreadReadState.
+            #   p result
+            #
+            def update_thread_read_state request, options = nil
+              raise ::ArgumentError, "request must be provided" if request.nil?
+
+              request = ::Gapic::Protobuf.coerce request, to: ::Google::Apps::Chat::V1::UpdateThreadReadStateRequest
+
+              # Converts hash and nil to an options object
+              options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+              # Customize the options with defaults
+              metadata = @config.rpcs.update_thread_read_state.metadata.to_h
+
+              # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+              metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                lib_name: @config.lib_name, lib_version: @config.lib_version,
+                gapic_version: ::Google::Apps::Chat::V1::VERSION
+              metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+              metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+              header_params = {}
+              if request.thread_read_state&.name
+                header_params["thread_read_state.name"] = request.thread_read_state.name
+              end
+
+              request_params_header = header_params.map { |k, v| "#{k}=#{v}" }.join("&")
+              metadata[:"x-goog-request-params"] ||= request_params_header
+
+              options.apply_defaults timeout:      @config.rpcs.update_thread_read_state.timeout,
+                                     metadata:     metadata,
+                                     retry_policy: @config.rpcs.update_thread_read_state.retry_policy
+
+              options.apply_defaults timeout:      @config.timeout,
+                                     metadata:     @config.metadata,
+                                     retry_policy: @config.retry_policy
+
+              @chat_service_stub.call_rpc :update_thread_read_state, request, options: options do |response, operation|
+                yield response, operation if block_given?
+              end
+            rescue ::GRPC::BadStatus => e
+              raise ::Google::Cloud::Error.from_error(e)
+            end
+
+            ##
             # Returns details about a user's read state within a thread, used to identify
             # read and unread messages. For an example, see [Get details about a user's
             # thread read
@@ -7803,6 +7929,11 @@ module Google
                 #
                 attr_reader :update_space_read_state
                 ##
+                # RPC-specific configuration for `update_thread_read_state`
+                # @return [::Gapic::Config::Method]
+                #
+                attr_reader :update_thread_read_state
+                ##
                 # RPC-specific configuration for `get_thread_read_state`
                 # @return [::Gapic::Config::Method]
                 #
@@ -7965,6 +8096,8 @@ module Google
                   @get_space_read_state = ::Gapic::Config::Method.new get_space_read_state_config
                   update_space_read_state_config = parent_rpcs.update_space_read_state if parent_rpcs.respond_to? :update_space_read_state
                   @update_space_read_state = ::Gapic::Config::Method.new update_space_read_state_config
+                  update_thread_read_state_config = parent_rpcs.update_thread_read_state if parent_rpcs.respond_to? :update_thread_read_state
+                  @update_thread_read_state = ::Gapic::Config::Method.new update_thread_read_state_config
                   get_thread_read_state_config = parent_rpcs.get_thread_read_state if parent_rpcs.respond_to? :get_thread_read_state
                   @get_thread_read_state = ::Gapic::Config::Method.new get_thread_read_state_config
                   get_availability_config = parent_rpcs.get_availability if parent_rpcs.respond_to? :get_availability

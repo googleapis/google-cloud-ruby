@@ -2029,6 +2029,61 @@ class ::Google::Apps::Chat::V1::ChatService::Rest::ClientTest < Minitest::Test
     end
   end
 
+  def test_update_thread_read_state
+    # Create test objects.
+    client_result = ::Google::Apps::Chat::V1::ThreadReadState.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    thread_read_state = {}
+    update_mask = {}
+
+    update_thread_read_state_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Apps::Chat::V1::ChatService::Rest::ServiceStub.stub :transcode_update_thread_read_state_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, update_thread_read_state_client_stub do
+        # Create client
+        c = ::Google::Apps::Chat::V1::ChatService::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.update_thread_read_state({ thread_read_state: thread_read_state, update_mask: update_mask }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.update_thread_read_state thread_read_state: thread_read_state, update_mask: update_mask do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.update_thread_read_state ::Google::Apps::Chat::V1::UpdateThreadReadStateRequest.new(thread_read_state: thread_read_state, update_mask: update_mask) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.update_thread_read_state({ thread_read_state: thread_read_state, update_mask: update_mask }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.update_thread_read_state(::Google::Apps::Chat::V1::UpdateThreadReadStateRequest.new(thread_read_state: thread_read_state, update_mask: update_mask), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, update_thread_read_state_client_stub.call_count
+      end
+    end
+  end
+
   def test_get_thread_read_state
     # Create test objects.
     client_result = ::Google::Apps::Chat::V1::ThreadReadState.new
