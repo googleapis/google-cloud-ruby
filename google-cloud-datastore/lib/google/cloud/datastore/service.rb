@@ -33,23 +33,39 @@ module Google
 
         ##
         # Creates a new Service instance.
-        def initialize project, credentials, database, host: nil, timeout: nil
+        def initialize project, credentials, database, host: nil, timeout: nil, universe_domain: nil
           @project = project
           @credentials = credentials
           @host = host
           @timeout = timeout
           @database = database
+          @universe_domain = universe_domain
+        end
+
+        def universe_domain
+          client = mocked_service || @service
+          client_universe = client.universe_domain if client.respond_to? :universe_domain
+          client_universe ||
+            resolved_universe_domain ||
+            ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"] ||
+            "googleapis.com"
         end
 
         def service
           return mocked_service if mocked_service
-          @service ||= V1::Datastore::Client.new do |config|
-            config.credentials = credentials if credentials
-            config.timeout = timeout if timeout
-            config.endpoint = host if host
-            config.lib_name = "gccl"
-            config.lib_version = Google::Cloud::Datastore::VERSION
-            config.metadata = { "google-cloud-resource-prefix": "projects/#{@project}/databases/#{database}" }
+          @service ||= begin
+            endpoint = resolved_endpoint
+            universe = resolved_universe_domain
+
+            V1::Datastore::Client.new do |config|
+              config.credentials = credentials if credentials
+              config.timeout = timeout if timeout
+              config.endpoint = endpoint if endpoint
+              config.universe_domain = universe if universe
+              config.lib_name = "gccl"
+              config.lib_version = Google::Cloud::Datastore::VERSION
+              config.metadata = { "google-cloud-resource-prefix": "projects/#{@project}/databases/#{database}" }
+            end
           end
         end
 
@@ -210,6 +226,28 @@ module Google
             seconds: time.to_i,
             nanos: time.usec * 1000
           )
+        end
+
+        private
+
+        def resolved_endpoint
+          host ||
+            V1::Datastore::Client.configure.endpoint ||
+            configured_datastore_option(:endpoint)
+        end
+
+        def resolved_universe_domain
+          @universe_domain ||
+            V1::Datastore::Client.configure.universe_domain ||
+            configured_datastore_option(:universe_domain)
+        end
+
+        def configured_datastore_option key
+          return unless Google::Cloud.respond_to?(:configure) &&
+                        Google::Cloud.configure.subconfig?(:datastore)
+
+          config = Google::Cloud.configure.datastore
+          config[key] if config.respond_to? key
         end
       end
     end

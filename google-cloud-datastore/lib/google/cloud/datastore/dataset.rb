@@ -105,6 +105,15 @@ module Google
         end
 
         ##
+        # The universe domain the client is connected to.
+        #
+        # @return [String]
+        #
+        def universe_domain
+          service.universe_domain
+        end
+
+        ##
         # Generate IDs for a Key before creating an entity.
         #
         # @param [Key] incomplete_key A Key without `id` or `name` set.

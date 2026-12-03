@@ -76,6 +76,7 @@ describe Google::Cloud::Datastore::Dataset, :mock_datastore do
   end
 
   before do
+    Google::Cloud.configure.reset!
     dataset.service.mocked_service = Minitest::Mock.new
     secondary_dataset.service.mocked_service = Minitest::Mock.new
   end
@@ -83,6 +84,37 @@ describe Google::Cloud::Datastore::Dataset, :mock_datastore do
   after do
     dataset.service.mocked_service.verify
     secondary_dataset.service.mocked_service.verify
+    Google::Cloud.configure.reset!
+  end
+
+  it "returns the default universe domain without raising on mocked_service" do
+    ENV.stub :[], nil do
+      _(dataset.universe_domain).must_equal "googleapis.com"
+    end
+  end
+
+  it "returns a custom universe domain" do
+    ENV.stub :[], nil do
+      universe = "myuniverse.com"
+      service = Google::Cloud::Datastore::Service.new project, credentials, default_database, universe_domain: universe
+      custom_dataset = Google::Cloud::Datastore::Dataset.new service
+      _(custom_dataset.universe_domain).must_equal universe
+    end
+  end
+
+  it "returns universe_domain from mocked_service when it responds to universe_domain" do
+    ENV.stub :[], nil do
+      universe = "mocked.example.com"
+      dataset.service.mocked_service.expect :universe_domain, universe
+      _(dataset.universe_domain).must_equal universe
+    end
+  end
+
+  it "falls back when mocked_service returns nil for universe_domain" do
+    ENV.stub :[], nil do
+      dataset.service.mocked_service.expect :universe_domain, nil
+      _(dataset.universe_domain).must_equal "googleapis.com"
+    end
   end
 
   it "allocate_ids returns complete keys on secondary database" do

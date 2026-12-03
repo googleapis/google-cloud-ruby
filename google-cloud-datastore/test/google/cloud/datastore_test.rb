@@ -28,8 +28,16 @@ describe Google::Cloud do
       "https://www.googleapis.com/auth/datastore"
     ]
   end
-  let(:default_host) { "datastore.googleapis.com" }
+
   describe "#datastore" do
+    before do
+      Google::Cloud.configure.reset!
+    end
+
+    after do
+      Google::Cloud.configure.reset!
+    end
+
     it "calls out to Google::Cloud.datastore" do
       gcloud = Google::Cloud.new
       stubbed_datastore = ->(project, keyfile, scope: nil, timeout: nil, host: nil, database_id: nil) {
@@ -77,6 +85,25 @@ describe Google::Cloud do
         _(dataset).must_equal "datastore-dataset-object-scoped"
       end
     end
+
+    it "uses datastore config for endpoint and universe_domain" do
+      custom_universe = "myuniverse.com"
+      custom_endpoint = "custom.example.com"
+      creds = DatastoreTestHelpers.build_datastore_credentials project_id: "project-id",
+                                                               universe_domain: custom_universe
+
+      Google::Cloud::Datastore.configure do |config|
+        config.endpoint = custom_endpoint
+        config.universe_domain = custom_universe
+      end
+
+      ENV.stub :[], nil do
+        gcloud = Google::Cloud.new "project-id", creds
+        datastore = gcloud.datastore
+        _(datastore.universe_domain).must_equal custom_universe
+        _(datastore.service.host).must_equal custom_endpoint
+      end
+    end
   end
 
   describe ".datastore" do
@@ -89,6 +116,14 @@ describe Google::Cloud do
     end
     let(:found_credentials) { "{}" }
 
+    before do
+      Google::Cloud.configure.reset!
+    end
+
+    after do
+      Google::Cloud.configure.reset!
+    end
+
     it "gets defaults for project_id and keyfile" do
       # Clear all environment variables
       ENV.stub :[], nil do
@@ -99,6 +134,8 @@ describe Google::Cloud do
             _(datastore).must_be_kind_of Google::Cloud::Datastore::Dataset
             _(datastore.project).must_equal "project-id"
             _(datastore.service.credentials).must_equal default_credentials
+            _(datastore.service.host).must_be :nil?
+            _(datastore.universe_domain).must_equal "googleapis.com"
           end
         end
       end
@@ -110,11 +147,12 @@ describe Google::Cloud do
         _(scope).must_equal default_scope
         "datastore-credentials"
       }
-      stubbed_service = ->(project, credentials, default_database, timeout: nil, host: nil) {
+      stubbed_service = ->(project, credentials, default_database, timeout: nil, host: nil, universe_domain: nil) {
         _(project).must_equal "project-id"
         _(credentials).must_equal "datastore-credentials"
         _(timeout).must_be :nil?
-        _(host).must_equal default_host
+        _(host).must_be :nil?
+        _(universe_domain).must_be :nil?
         OpenStruct.new project: project
       }
 
@@ -134,6 +172,24 @@ describe Google::Cloud do
         end
       end
     end
+
+    it "uses datastore config for endpoint and universe_domain" do
+      custom_universe = "myuniverse.com"
+      custom_endpoint = "custom.example.com"
+      creds = DatastoreTestHelpers.build_datastore_credentials project_id: "project-id",
+                                                               universe_domain: custom_universe
+
+      Google::Cloud::Datastore.configure do |config|
+        config.endpoint = custom_endpoint
+        config.universe_domain = custom_universe
+      end
+
+      ENV.stub :[], nil do
+        datastore = Google::Cloud.datastore "project-id", creds
+        _(datastore.universe_domain).must_equal custom_universe
+        _(datastore.service.host).must_equal custom_endpoint
+      end
+    end
   end
 
   describe "Datastore.new" do
@@ -145,6 +201,10 @@ describe Google::Cloud do
       creds
     end
     let(:found_credentials) { "{}" }
+
+    before do
+      Google::Cloud.configure.reset!
+    end
 
     after do
       Google::Cloud.configure.reset!
@@ -160,6 +220,8 @@ describe Google::Cloud do
             _(datastore).must_be_kind_of Google::Cloud::Datastore::Dataset
             _(datastore.project).must_equal "project-id"
             _(datastore.service.credentials).must_equal default_credentials
+            _(datastore.service.host).must_be :nil?
+            _(datastore.universe_domain).must_equal "googleapis.com"
           end
         end
       end
@@ -171,11 +233,12 @@ describe Google::Cloud do
         _(scope).must_equal default_scope
         "datastore-credentials"
       }
-      stubbed_service = ->(project, credentials, default_database, timeout: nil, host: nil) {
+      stubbed_service = ->(project, credentials, default_database, timeout: nil, host: nil, universe_domain: nil) {
         _(project).must_equal "project-id"
         _(credentials).must_equal "datastore-credentials"
         _(timeout).must_be :nil?
-        _(host).must_equal default_host
+        _(host).must_be :nil?
+        _(universe_domain).must_be :nil?
         OpenStruct.new project: project
       }
 
@@ -202,11 +265,12 @@ describe Google::Cloud do
         _(scope).must_equal default_scope
         "datastore-credentials"
       }
-      stubbed_service = ->(project, credentials, default_database, timeout: nil, host: nil) {
+      stubbed_service = ->(project, credentials, default_database, timeout: nil, host: nil, universe_domain: nil) {
         _(project).must_equal "project-id"
         _(credentials).must_equal "datastore-credentials"
         _(timeout).must_be :nil?
-        _(host).must_equal default_host
+        _(host).must_be :nil?
+        _(universe_domain).must_be :nil?
         OpenStruct.new project: project
       }
 
@@ -229,11 +293,12 @@ describe Google::Cloud do
 
     it "uses provided endpoint" do
       endpoint = "datastore-endpoint2.example.com"
-      stubbed_service = ->(project, credentials, default_database, timeout: nil, host: nil) {
+      stubbed_service = ->(project, credentials, default_database, timeout: nil, host: nil, universe_domain: nil) {
         _(project).must_equal "project-id"
         _(credentials).must_equal default_credentials
         _(timeout).must_be :nil?
         _(host).must_equal endpoint
+        _(universe_domain).must_be :nil?
         OpenStruct.new project: project
       }
 
@@ -246,6 +311,59 @@ describe Google::Cloud do
           _(datastore.service).must_be_kind_of OpenStruct
         end
       end
+    end
+
+    it "uses provided universe_domain" do
+      custom_universe = "myuniverse.com"
+      stubbed_service = ->(project, credentials, default_database, timeout: nil, host: nil, universe_domain: nil) {
+        _(project).must_equal "project-id"
+        _(credentials).must_equal default_credentials
+        _(timeout).must_be :nil?
+        _(host).must_be :nil?
+        _(universe_domain).must_equal custom_universe
+        OpenStruct.new project: project, universe_domain: custom_universe
+      }
+
+      # Clear all environment variables
+      ENV.stub :[], nil do
+        Google::Cloud::Datastore::Service.stub :new, stubbed_service do
+          datastore = Google::Cloud::Datastore.new project: "project-id",
+                                                   credentials: default_credentials,
+                                                   universe_domain: custom_universe
+          _(datastore).must_be_kind_of Google::Cloud::Datastore::Dataset
+          _(datastore.project).must_equal "project-id"
+          _(datastore.universe_domain).must_equal custom_universe
+          _(datastore.service).must_be_kind_of OpenStruct
+        end
+      end
+    end
+
+    it "does not emit stderr warnings from Google::Cloud.configure during Datastore.new" do
+      default_creds = DatastoreTestHelpers.build_datastore_credentials project_id: "project-id",
+                                                                       universe_domain: "googleapis.com"
+      custom_universe = "myuniverse.com"
+      custom_creds = DatastoreTestHelpers.build_datastore_credentials project_id: "project-id",
+                                                                      universe_domain: custom_universe
+      original_stderr = $stderr
+      captured_stderr = StringIO.new
+      $stderr = captured_stderr
+
+      ENV.stub :[], nil do
+        default_ds = Google::Cloud::Datastore.new project_id: "project-id", credentials: default_creds
+        _(default_ds.universe_domain).must_equal "googleapis.com"
+        _(default_ds.service.universe_domain).must_equal "googleapis.com"
+        _(default_ds.service.service.universe_domain).must_equal "googleapis.com"
+
+        Google::Cloud::Datastore.configure.universe_domain = custom_universe
+        custom_ds = Google::Cloud::Datastore.new project_id: "project-id", credentials: custom_creds
+        _(custom_ds.universe_domain).must_equal custom_universe
+        _(custom_ds.service.universe_domain).must_equal custom_universe
+        _(custom_ds.service.service.universe_domain).must_equal custom_universe
+      end
+
+      _(captured_stderr.string).must_be_empty
+    ensure
+      $stderr = original_stderr
     end
 
     it "uses DATASTORE_EMULATOR_HOST environment variable" do
@@ -283,18 +401,35 @@ describe Google::Cloud do
       end
     end
 
+    it "forwards universe_domain when emulator_host is set" do
+      emulator_host = "localhost:4567"
+      custom_universe = "myuniverse.com"
+      ENV.stub :[], nil do
+        Google::Cloud.stub :env, OpenStruct.new(project_id: "project-id") do
+          datastore = Google::Cloud::Datastore.new emulator_host: emulator_host,
+                                                   universe_domain: custom_universe
+          _(datastore).must_be_kind_of Google::Cloud::Datastore::Dataset
+          _(datastore.project).must_equal "project-id"
+          _(datastore.service.credentials).must_equal :this_channel_is_insecure
+          _(datastore.service.host).must_equal emulator_host
+          _(datastore.universe_domain).must_equal custom_universe
+        end
+      end
+    end
+
     it "gets project_id from credentials" do
       stubbed_credentials = ->(keyfile, scope: nil) {
         _(keyfile).must_equal "path/to/keyfile.json"
         _(scope).must_equal default_scope
         OpenStruct.new project_id: "project-id"
       }
-      stubbed_service = ->(project, credentials, default_database, timeout: nil, host: nil) {
+      stubbed_service = ->(project, credentials, default_database, timeout: nil, host: nil, universe_domain: nil) {
         _(project).must_equal "project-id"
         _(credentials).must_be_kind_of OpenStruct
         _(credentials.project_id).must_equal "project-id"
         _(timeout).must_be :nil?
-        _(host).must_equal default_host
+        _(host).must_be :nil?
+        _(universe_domain).must_be :nil?
         OpenStruct.new project: project
       }
       empty_env = OpenStruct.new
@@ -322,8 +457,25 @@ describe Google::Cloud do
   describe "Datastore.configure" do
     let(:found_credentials) { "{}" }
 
+    before do
+      Google::Cloud.configure.reset!
+    end
+
     after do
       Google::Cloud.configure.reset!
+    end
+
+    it "defaults endpoint and universe_domain to nil without stderr warnings" do
+      original_stderr = $stderr
+      captured_stderr = StringIO.new
+      $stderr = captured_stderr
+
+      _(Google::Cloud::Datastore.configure.endpoint).must_be :nil?
+      _(Google::Cloud::Datastore.configure.universe_domain).must_be :nil?
+
+      _(captured_stderr.string).must_be_empty
+    ensure
+      $stderr = original_stderr
     end
 
     it "uses shared config for project and keyfile" do
@@ -332,11 +484,12 @@ describe Google::Cloud do
         _(scope).must_equal default_scope
         "datastore-credentials"
       }
-      stubbed_service = ->(project, credentials, default_database, timeout: nil, host: nil) {
+      stubbed_service = ->(project, credentials, default_database, timeout: nil, host: nil, universe_domain: nil) {
         _(project).must_equal "project-id"
         _(credentials).must_equal "datastore-credentials"
         _(timeout).must_be :nil?
-        _(host).must_equal default_host
+        _(host).must_be :nil?
+        _(universe_domain).must_be :nil?
         OpenStruct.new project: project
       }
 
@@ -369,11 +522,12 @@ describe Google::Cloud do
         _(scope).must_equal default_scope
         "datastore-credentials"
       }
-      stubbed_service = ->(project, credentials, default_database, timeout: nil, host: nil) {
+      stubbed_service = ->(project, credentials, default_database, timeout: nil, host: nil, universe_domain: nil) {
         _(project).must_equal "project-id"
         _(credentials).must_equal "datastore-credentials"
         _(timeout).must_be :nil?
-        _(host).must_equal default_host
+        _(host).must_be :nil?
+        _(universe_domain).must_be :nil?
         OpenStruct.new project: project
       }
 
@@ -406,11 +560,12 @@ describe Google::Cloud do
         _(scope).must_equal default_scope
         "datastore-credentials"
       }
-      stubbed_service = ->(project, credentials, default_database, timeout: nil, host: nil) {
+      stubbed_service = ->(project, credentials, default_database, timeout: nil, host: nil, universe_domain: nil) {
         _(project).must_equal "project-id"
         _(credentials).must_equal "datastore-credentials"
         _(timeout).must_equal 42
-        _(host).must_equal default_host
+        _(host).must_be :nil?
+        _(universe_domain).must_be :nil?
         OpenStruct.new project: project
       }
 
@@ -444,11 +599,12 @@ describe Google::Cloud do
         _(scope).must_equal default_scope
         "datastore-credentials"
       }
-      stubbed_service = ->(project, credentials, default_database, timeout: nil, host: nil) {
+      stubbed_service = ->(project, credentials, default_database, timeout: nil, host: nil, universe_domain: nil) {
         _(project).must_equal "project-id"
         _(credentials).must_equal "datastore-credentials"
         _(timeout).must_equal 42
-        _(host).must_equal default_host
+        _(host).must_be :nil?
+        _(universe_domain).must_be :nil?
         OpenStruct.new project: project
       }
 
@@ -482,11 +638,12 @@ describe Google::Cloud do
         _(scope).must_equal default_scope
         "datastore-credentials"
       }
-      stubbed_service = ->(project, credentials, default_database, timeout: nil, host: nil) {
+      stubbed_service = ->(project, credentials, default_database, timeout: nil, host: nil, universe_domain: nil) {
         _(project).must_equal "project-id"
         _(credentials).must_equal "datastore-credentials"
         _(timeout).must_be :nil?
         _(host).must_equal "datastore-endpoint2.example.com"
+        _(universe_domain).must_be :nil?
         OpenStruct.new project: project
       }
 
@@ -506,6 +663,47 @@ describe Google::Cloud do
                 datastore = Google::Cloud::Datastore.new
                 _(datastore).must_be_kind_of Google::Cloud::Datastore::Dataset
                 _(datastore.project).must_equal "project-id"
+                _(datastore.service).must_be_kind_of OpenStruct
+              end
+            end
+          end
+        end
+      end
+    end
+
+    it "uses datastore config for universe_domain" do
+      custom_universe = "myuniverse.com"
+      stubbed_credentials = ->(keyfile, scope: nil) {
+        _(keyfile).must_equal "path/to/keyfile.json"
+        _(scope).must_equal default_scope
+        "datastore-credentials"
+      }
+      stubbed_service = ->(project, credentials, default_database, timeout: nil, host: nil, universe_domain: nil) {
+        _(project).must_equal "project-id"
+        _(credentials).must_equal "datastore-credentials"
+        _(timeout).must_be :nil?
+        _(host).must_be :nil?
+        _(universe_domain).must_equal custom_universe
+        OpenStruct.new project: project, universe_domain: custom_universe
+      }
+
+      # Clear all environment variables
+      ENV.stub :[], nil do
+        # Set new configuration
+        Google::Cloud::Datastore.configure do |config|
+          config.project = "project-id"
+          config.keyfile = "path/to/keyfile.json"
+          config.universe_domain = custom_universe
+        end
+
+        File.stub :file?, true, ["path/to/keyfile.json"] do
+          File.stub :read, found_credentials, ["path/to/keyfile.json"] do
+            Google::Cloud::Datastore::Credentials.stub :new, stubbed_credentials do
+              Google::Cloud::Datastore::Service.stub :new, stubbed_service do
+                datastore = Google::Cloud::Datastore.new
+                _(datastore).must_be_kind_of Google::Cloud::Datastore::Dataset
+                _(datastore.project).must_equal "project-id"
+                _(datastore.universe_domain).must_equal custom_universe
                 _(datastore.service).must_be_kind_of OpenStruct
               end
             end
