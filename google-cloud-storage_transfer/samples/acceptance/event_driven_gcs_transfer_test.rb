@@ -66,7 +66,9 @@ describe "Storage Transfer Service Event Driven Gcs Transfer" do
 
   it "creates a transfer job" do
     out, _err = capture_io do
-      create_event_driven_gcs_transfer project_id: storage.project_id, description: description, gcs_source_bucket: source_bucket.name, gcs_sink_bucket: sink_bucket.name, pubsub_id: subscription.name
+      retry_resource_exhaustion do
+        create_event_driven_gcs_transfer project_id: storage.project_id, description: description, gcs_source_bucket: source_bucket.name, gcs_sink_bucket: sink_bucket.name, pubsub_id: subscription.name
+      end
     end
     assert_includes out, "transferJobs"
     job_name = out.scan(%r{(transferJobs/.*)}).flatten.first
