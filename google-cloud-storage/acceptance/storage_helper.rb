@@ -89,12 +89,12 @@ module Acceptance
       addl.include? :storage
     end
 
-    def try_with_backoff msg = nil, limit: 10
+    def try_with_backoff msg = nil, limit: 10, exceptions: [StandardError]
       count = 0
       loop do
         begin
           return yield
-        rescue => e
+        rescue *Array(exceptions) => e
           raise e if count >= limit
           count += 1
           puts "Retry (#{count}): #{msg}"
