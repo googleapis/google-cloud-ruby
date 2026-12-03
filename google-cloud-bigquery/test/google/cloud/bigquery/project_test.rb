@@ -771,6 +771,36 @@ describe Google::Cloud::Bigquery::Project, :mock_bigquery do
     projects.each { |ds| _(ds).must_be_kind_of Google::Cloud::Bigquery::Project }
   end
 
+  it "lists projects with the same credentials and connection settings" do
+    service = Google::Cloud::Bigquery::Service.new "my-project", default_credentials,
+                                                   retries: 3, timeout: 60,
+                                                   host: "https://bigquery.example.com/",
+                                                   quota_project: "my-quota-project",
+                                                   universe_domain: "mydomain1.com"
+
+    listed_service = listed_project_service service
+
+    _(listed_service.project).must_equal "project-id-12345"
+    _(listed_service.credentials).must_be_same_as default_credentials
+    _(listed_service.retries).must_equal 3
+    _(listed_service.timeout).must_equal 60
+    _(listed_service.host).must_equal "https://bigquery.example.com/"
+    _(listed_service.service.request_options.quota_project).must_equal "my-quota-project"
+    _(listed_service.universe_domain).must_equal "mydomain1.com"
+  end
+
+  it "lists projects on the emulator without credentials" do
+    service = Google::Cloud::Bigquery::Service.new "my-project", nil, host: "http://localhost:9050/"
+
+    listed_service = listed_project_service service
+
+    _(listed_service.project).must_equal "project-id-12345"
+    _(listed_service.credentials).must_be :nil?
+    _(listed_service.host).must_equal "http://localhost:9050/"
+    _(listed_service.service.root_url).must_equal "http://localhost:9050/"
+    _(listed_service.service.authorization).must_be :nil?
+  end
+
   it "creates a schema" do
     schema = bigquery.schema
     _(schema).must_be_kind_of Google::Cloud::Bigquery::Schema
@@ -810,5 +840,20 @@ describe Google::Cloud::Bigquery::Project, :mock_bigquery do
     hash["nextPageToken"] = token unless token.nil?
 
     Google::Apis::BigqueryV2::ProjectList.from_json hash.to_json
+  end
+
+  # Lists a single project with the given service, and returns the service of
+  # the listed project.
+  def listed_project_service service
+    mock = Minitest::Mock.new
+    mock.expect :list_projects, list_projects_gapi(1),
+      max_results: nil, page_token: nil
+    service.mocked_service = mock
+
+    projects = Google::Cloud::Bigquery::Project.new(service).projects
+
+    mock.verify
+
+    projects.first.service
   end
 end
