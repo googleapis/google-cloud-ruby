@@ -61,13 +61,16 @@ end
 
 def retry_action error, message = nil
   success = false
-  5.times do |count|
+  attempts = 7
+  attempts.times do |count|
     yield
     success = true
     break
   rescue error => e
+    break if count == attempts - 1
+
     puts "\n#{e} Gonna try again"
-    sleep (2 + (rand(1..3) / 2))**count
+    sleep [(2 + (rand(1..3) / 2))**count, 60].min
   rescue StandardError => e
     puts "\n#{e}"
     break
