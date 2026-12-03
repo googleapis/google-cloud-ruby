@@ -669,10 +669,20 @@ module Google
         # steps in [Service Account Authentication](
         # https://cloud.google.com/iam/docs/service-accounts).
         #
+        # @note Warning: For V2 Signed URLs, query parameters are not used to
+        #   compute the signature and can be added, removed, or altered after
+        #   the URL has been signed. V4 signing (`version: :v4`) is
+        #   recommended instead, as query parameters cannot be added, removed, or
+        #   otherwise altered after a V4 signature is generated.
+        #
         # @see https://cloud.google.com/storage/docs/access-control/signed-urls
         #   Signed URLs guide
         # @see https://cloud.google.com/storage/docs/access-control/signed-urls#signing-resumable
         #   Using signed URLs with resumable uploads
+        # @see https://cloud.google.com/storage/docs/authentication/canonical-requests
+        #   Canonical Requests
+        # @see https://cloud.google.com/storage/docs/access-control/signed-urls-v2
+        #   V2 Signing Process
         #
         # @param [String, nil] bucket Name of the bucket, or nil if URL for all
         #   buckets is desired.
@@ -712,7 +722,11 @@ module Google
         #   [Service Account Credentials signBlob](https://cloud.google.com/iam/docs/reference/credentials/rest/v1/projects.serviceAccounts/signBlob)
         #   method as shown in the example below.
         # @param [Hash] query Query string parameters to include in the signed
-        #   URL. The given parameters are not verified by the signature.
+        #   URL. For V2 Signed URLs, the given parameters are not used to
+        #   compute the signature and can be added, removed, or altered after
+        #   the URL has been signed. V4 signing (`version: :v4`) is
+        #   recommended instead, as query parameters cannot be added, removed, or
+        #   otherwise altered after a V4 signature is generated.
         #
         #   Parameters such as `response-content-disposition` and
         #   `response-content-type` can alter the behavior of the response when
@@ -734,7 +748,10 @@ module Google
         #   `my-load-balancer-domain.tld`.
         # @param [Symbol, String] version The version of the signed credential
         #   to create. Must be one of `:v2` or `:v4`. The default value is
-        #   `:v2`.
+        #   `:v2`. V4 signing (`:v4`) is recommended because V2 Signed URLs do
+        #   not include query parameters in the signature calculation, allowing
+        #   query parameters to be added, removed, or altered after the URL has
+        #   been signed.
         #
         # @return [String] The signed URL.
         #
