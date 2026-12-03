@@ -1765,6 +1765,14 @@
       "component": "google-cloud-translate-v3",
       "version_file": "lib/google/cloud/translate/v3/version.rb"
     },
+    "google-cloud-universal_ledger": {
+      "component": "google-cloud-universal_ledger",
+      "version_file": "lib/google/cloud/universal_ledger/version.rb"
+    },
+    "google-cloud-universal_ledger-v1": {
+      "component": "google-cloud-universal_ledger-v1",
+      "version_file": "lib/google/cloud/universal_ledger/v1/version.rb"
+    },
     "google-cloud-vector_search": {
       "component": "google-cloud-vector_search",
       "version_file": "lib/google/cloud/vector_search/version.rb"

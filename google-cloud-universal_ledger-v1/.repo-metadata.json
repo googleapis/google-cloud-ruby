@@ -1,0 +1,17 @@
+{
+    "api_id": "universalledger.googleapis.com",
+    "api_shortname": "universalledger",
+    "client_documentation": "https://cloud.google.com/ruby/docs/reference/google-cloud-universal_ledger-v1/latest",
+    "distribution_name": "google-cloud-universal_ledger-v1",
+    "is_cloud": true,
+    "language": "ruby",
+    "name": "universalledger",
+    "name_pretty": "Universal Ledger V1 API",
+    "product_documentation": "https://docs.cloud.google.com/universal-ledger/overview",
+    "release_level": "unreleased",
+    "repo": "googleapis/google-cloud-ruby",
+    "requires_billing": true,
+    "ruby-cloud-description": "Universal Ledger API. Note that google-cloud-universal_ledger-v1 is a version-specific client library. For most uses, we recommend installing the main client library google-cloud-universal_ledger instead. See the readme for more details.",
+    "ruby-cloud-product-url": "https://docs.cloud.google.com/universal-ledger/overview",
+    "library_type": "GAPIC_AUTO"
+}

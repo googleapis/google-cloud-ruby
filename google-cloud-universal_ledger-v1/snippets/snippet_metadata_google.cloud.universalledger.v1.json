@@ -1,0 +1,295 @@
+{
+  "client_library": {
+    "name": "google-cloud-universal_ledger-v1",
+    "version": "",
+    "language": "RUBY",
+    "apis": [
+      {
+        "id": "google.cloud.universalledger.v1",
+        "version": "v1"
+      }
+    ]
+  },
+  "snippets": [
+    {
+      "region_tag": "universalledger_v1_generated_UniversalLedger_SubmitTransaction_sync",
+      "title": "Snippet for the submit_transaction call in the UniversalLedger service",
+      "description": "This is an auto-generated example demonstrating basic usage of Google::Cloud::UniversalLedger::V1::UniversalLedger::Client#submit_transaction.",
+      "file": "universal_ledger/submit_transaction.rb",
+      "language": "RUBY",
+      "client_method": {
+        "short_name": "submit_transaction",
+        "full_name": "::Google::Cloud::UniversalLedger::V1::UniversalLedger::Client#submit_transaction",
+        "async": false,
+        "parameters": [
+          {
+            "type": "::Google::Cloud::UniversalLedger::V1::SubmitTransactionRequest",
+            "name": "request"
+          }
+        ],
+        "result_type": "::Google::Cloud::UniversalLedger::V1::SubmitTransactionResponse",
+        "client": {
+          "short_name": "UniversalLedger::Client",
+          "full_name": "::Google::Cloud::UniversalLedger::V1::UniversalLedger::Client"
+        },
+        "method": {
+          "short_name": "SubmitTransaction",
+          "full_name": "google.cloud.universalledger.v1.UniversalLedger.SubmitTransaction",
+          "service": {
+            "short_name": "UniversalLedger",
+            "full_name": "google.cloud.universalledger.v1.UniversalLedger"
+          }
+        }
+      },
+      "canonical": true,
+      "origin": "API_DEFINITION",
+      "segments": [
+        {
+          "start": 20,
+          "end": 46,
+          "type": "FULL"
+        }
+      ]
+    },
+    {
+      "region_tag": "universalledger_v1_generated_UniversalLedger_ListEndpoints_sync",
+      "title": "Snippet for the list_endpoints call in the UniversalLedger service",
+      "description": "This is an auto-generated example demonstrating basic usage of Google::Cloud::UniversalLedger::V1::UniversalLedger::Client#list_endpoints.",
+      "file": "universal_ledger/list_endpoints.rb",
+      "language": "RUBY",
+      "client_method": {
+        "short_name": "list_endpoints",
+        "full_name": "::Google::Cloud::UniversalLedger::V1::UniversalLedger::Client#list_endpoints",
+        "async": false,
+        "parameters": [
+          {
+            "type": "::Google::Cloud::UniversalLedger::V1::ListEndpointsRequest",
+            "name": "request"
+          }
+        ],
+        "result_type": "::Google::Cloud::UniversalLedger::V1::ListEndpointsResponse",
+        "client": {
+          "short_name": "UniversalLedger::Client",
+          "full_name": "::Google::Cloud::UniversalLedger::V1::UniversalLedger::Client"
+        },
+        "method": {
+          "short_name": "ListEndpoints",
+          "full_name": "google.cloud.universalledger.v1.UniversalLedger.ListEndpoints",
+          "service": {
+            "short_name": "UniversalLedger",
+            "full_name": "google.cloud.universalledger.v1.UniversalLedger"
+          }
+        }
+      },
+      "canonical": true,
+      "origin": "API_DEFINITION",
+      "segments": [
+        {
+          "start": 20,
+          "end": 50,
+          "type": "FULL"
+        }
+      ]
+    },
+    {
+      "region_tag": "universalledger_v1_generated_UniversalLedger_GetEndpoint_sync",
+      "title": "Snippet for the get_endpoint call in the UniversalLedger service",
+      "description": "This is an auto-generated example demonstrating basic usage of Google::Cloud::UniversalLedger::V1::UniversalLedger::Client#get_endpoint.",
+      "file": "universal_ledger/get_endpoint.rb",
+      "language": "RUBY",
+      "client_method": {
+        "short_name": "get_endpoint",
+        "full_name": "::Google::Cloud::UniversalLedger::V1::UniversalLedger::Client#get_endpoint",
+        "async": false,
+        "parameters": [
+          {
+            "type": "::Google::Cloud::UniversalLedger::V1::GetEndpointRequest",
+            "name": "request"
+          }
+        ],
+        "result_type": "::Google::Cloud::UniversalLedger::V1::Endpoint",
+        "client": {
+          "short_name": "UniversalLedger::Client",
+          "full_name": "::Google::Cloud::UniversalLedger::V1::UniversalLedger::Client"
+        },
+        "method": {
+          "short_name": "GetEndpoint",
+          "full_name": "google.cloud.universalledger.v1.UniversalLedger.GetEndpoint",
+          "service": {
+            "short_name": "UniversalLedger",
+            "full_name": "google.cloud.universalledger.v1.UniversalLedger"
+          }
+        }
+      },
+      "canonical": true,
+      "origin": "API_DEFINITION",
+      "segments": [
+        {
+          "start": 20,
+          "end": 46,
+          "type": "FULL"
+        }
+      ]
+    },
+    {
+      "region_tag": "universalledger_v1_generated_UniversalLedger_SubmitOperationalTransaction_sync",
+      "title": "Snippet for the submit_operational_transaction call in the UniversalLedger service",
+      "description": "This is an auto-generated example demonstrating basic usage of Google::Cloud::UniversalLedger::V1::UniversalLedger::Client#submit_operational_transaction.",
+      "file": "universal_ledger/submit_operational_transaction.rb",
+      "language": "RUBY",
+      "client_method": {
+        "short_name": "submit_operational_transaction",
+        "full_name": "::Google::Cloud::UniversalLedger::V1::UniversalLedger::Client#submit_operational_transaction",
+        "async": false,
+        "parameters": [
+          {
+            "type": "::Google::Cloud::UniversalLedger::V1::SubmitOperationalTransactionRequest",
+            "name": "request"
+          }
+        ],
+        "result_type": "::Google::Cloud::UniversalLedger::V1::SubmitOperationalTransactionResponse",
+        "client": {
+          "short_name": "UniversalLedger::Client",
+          "full_name": "::Google::Cloud::UniversalLedger::V1::UniversalLedger::Client"
+        },
+        "method": {
+          "short_name": "SubmitOperationalTransaction",
+          "full_name": "google.cloud.universalledger.v1.UniversalLedger.SubmitOperationalTransaction",
+          "service": {
+            "short_name": "UniversalLedger",
+            "full_name": "google.cloud.universalledger.v1.UniversalLedger"
+          }
+        }
+      },
+      "canonical": true,
+      "origin": "API_DEFINITION",
+      "segments": [
+        {
+          "start": 20,
+          "end": 46,
+          "type": "FULL"
+        }
+      ]
+    },
+    {
+      "region_tag": "universalledger_v1_generated_UniversalLedger_QueryTransactionState_sync",
+      "title": "Snippet for the query_transaction_state call in the UniversalLedger service",
+      "description": "This is an auto-generated example demonstrating basic usage of Google::Cloud::UniversalLedger::V1::UniversalLedger::Client#query_transaction_state.",
+      "file": "universal_ledger/query_transaction_state.rb",
+      "language": "RUBY",
+      "client_method": {
+        "short_name": "query_transaction_state",
+        "full_name": "::Google::Cloud::UniversalLedger::V1::UniversalLedger::Client#query_transaction_state",
+        "async": false,
+        "parameters": [
+          {
+            "type": "::Google::Cloud::UniversalLedger::V1::QueryTransactionStateRequest",
+            "name": "request"
+          }
+        ],
+        "result_type": "::Google::Cloud::UniversalLedger::V1::QueryTransactionStateResponse",
+        "client": {
+          "short_name": "UniversalLedger::Client",
+          "full_name": "::Google::Cloud::UniversalLedger::V1::UniversalLedger::Client"
+        },
+        "method": {
+          "short_name": "QueryTransactionState",
+          "full_name": "google.cloud.universalledger.v1.UniversalLedger.QueryTransactionState",
+          "service": {
+            "short_name": "UniversalLedger",
+            "full_name": "google.cloud.universalledger.v1.UniversalLedger"
+          }
+        }
+      },
+      "canonical": true,
+      "origin": "API_DEFINITION",
+      "segments": [
+        {
+          "start": 20,
+          "end": 46,
+          "type": "FULL"
+        }
+      ]
+    },
+    {
+      "region_tag": "universalledger_v1_generated_UniversalLedger_QueryAccount_sync",
+      "title": "Snippet for the query_account call in the UniversalLedger service",
+      "description": "This is an auto-generated example demonstrating basic usage of Google::Cloud::UniversalLedger::V1::UniversalLedger::Client#query_account.",
+      "file": "universal_ledger/query_account.rb",
+      "language": "RUBY",
+      "client_method": {
+        "short_name": "query_account",
+        "full_name": "::Google::Cloud::UniversalLedger::V1::UniversalLedger::Client#query_account",
+        "async": false,
+        "parameters": [
+          {
+            "type": "::Google::Cloud::UniversalLedger::V1::QueryAccountRequest",
+            "name": "request"
+          }
+        ],
+        "result_type": "::Google::Cloud::UniversalLedger::V1::QueryAccountResponse",
+        "client": {
+          "short_name": "UniversalLedger::Client",
+          "full_name": "::Google::Cloud::UniversalLedger::V1::UniversalLedger::Client"
+        },
+        "method": {
+          "short_name": "QueryAccount",
+          "full_name": "google.cloud.universalledger.v1.UniversalLedger.QueryAccount",
+          "service": {
+            "short_name": "UniversalLedger",
+            "full_name": "google.cloud.universalledger.v1.UniversalLedger"
+          }
+        }
+      },
+      "canonical": true,
+      "origin": "API_DEFINITION",
+      "segments": [
+        {
+          "start": 20,
+          "end": 46,
+          "type": "FULL"
+        }
+      ]
+    },
+    {
+      "region_tag": "universalledger_v1_generated_UniversalLedger_QueryData_sync",
+      "title": "Snippet for the query_data call in the UniversalLedger service",
+      "description": "This is an auto-generated example demonstrating basic usage of Google::Cloud::UniversalLedger::V1::UniversalLedger::Client#query_data.",
+      "file": "universal_ledger/query_data.rb",
+      "language": "RUBY",
+      "client_method": {
+        "short_name": "query_data",
+        "full_name": "::Google::Cloud::UniversalLedger::V1::UniversalLedger::Client#query_data",
+        "async": false,
+        "parameters": [
+          {
+            "type": "::Google::Cloud::UniversalLedger::V1::QueryDataRequest",
+            "name": "request"
+          }
+        ],
+        "result_type": "::Google::Cloud::UniversalLedger::V1::QueryDataResponse",
+        "client": {
+          "short_name": "UniversalLedger::Client",
+          "full_name": "::Google::Cloud::UniversalLedger::V1::UniversalLedger::Client"
+        },
+        "method": {
+          "short_name": "QueryData",
+          "full_name": "google.cloud.universalledger.v1.UniversalLedger.QueryData",
+          "service": {
+            "short_name": "UniversalLedger",
+            "full_name": "google.cloud.universalledger.v1.UniversalLedger"
+          }
+        }
+      },
+      "canonical": true,
+      "origin": "API_DEFINITION",
+      "segments": [
+        {
+          "start": 20,
+          "end": 46,
+          "type": "FULL"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "1.0",
+  "comment": "This file maps proto services/RPCs to the corresponding library clients/methods",
+  "language": "ruby",
+  "protoPackage": "google.cloud.universalledger.v1",
+  "libraryPackage": "::Google::Cloud::UniversalLedger::V1",
+  "services": {
+    "UniversalLedger": {
+      "clients": {
+        "grpc": {
+          "libraryClient": "::Google::Cloud::UniversalLedger::V1::UniversalLedger::Client",
+          "rpcs": {
+            "SubmitTransaction": {
+              "methods": [
+                "submit_transaction"
+              ]
+            },
+            "ListEndpoints": {
+              "methods": [
+                "list_endpoints"
+              ]
+            },
+            "GetEndpoint": {
+              "methods": [
+                "get_endpoint"
+              ]
+            },
+            "SubmitOperationalTransaction": {
+              "methods": [
+                "submit_operational_transaction"
+              ]
+            },
+            "QueryTransactionState": {
+              "methods": [
+                "query_transaction_state"
+              ]
+            },
+            "QueryAccount": {
+              "methods": [
+                "query_account"
+              ]
+            },
+            "QueryData": {
+              "methods": [
+                "query_data"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
