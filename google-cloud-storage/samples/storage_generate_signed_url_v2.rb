@@ -26,7 +26,10 @@ def generate_signed_url_v2 bucket_name:, file_name:
   bucket  = storage.bucket bucket_name
   file    = bucket.file file_name
 
-  url = file.signed_url
+  # Warning: V2 signed URLs do not include query parameters in the signature,
+  # so query parameters can be added, removed, or altered after signing.
+  # Use V4 signed URLs instead (see storage_generate_signed_url_v4.rb).
+  url = file.signed_url version: :v2
 
   puts "The signed url for #{file_name} is #{url}"
 end
