@@ -41,6 +41,18 @@ class ::Google::Cloud::NetworkConnectivity::V1::HubService::ClientPathsTest < Mi
     end
   end
 
+  def test_gateway_advertised_route_path
+    grpc_channel = ::GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    ::Gapic::ServiceStub.stub :new, DummyStub.new do
+      client = ::Google::Cloud::NetworkConnectivity::V1::HubService::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      path = client.gateway_advertised_route_path project: "value0", location: "value1", spoke: "value2", gateway_advertised_route: "value3"
+      assert_equal "projects/value0/locations/value1/spokes/value2/gatewayAdvertisedRoutes/value3", path
+    end
+  end
+
   def test_group_path
     grpc_channel = ::GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
     ::Gapic::ServiceStub.stub :new, DummyStub.new do
@@ -134,6 +146,18 @@ class ::Google::Cloud::NetworkConnectivity::V1::HubService::ClientPathsTest < Mi
 
       path = client.route_table_path project: "value0", hub: "value1", route_table: "value2"
       assert_equal "projects/value0/locations/global/hubs/value1/routeTables/value2", path
+    end
+  end
+
+  def test_sac_attachment_path
+    grpc_channel = ::GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    ::Gapic::ServiceStub.stub :new, DummyStub.new do
+      client = ::Google::Cloud::NetworkConnectivity::V1::HubService::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      path = client.sac_attachment_path project: "value0", location: "value1", sac_attachment: "value2"
+      assert_equal "projects/value0/locations/value1/sacAttachments/value2", path
     end
   end
 

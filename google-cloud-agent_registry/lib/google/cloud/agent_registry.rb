@@ -65,7 +65,7 @@ module Google
       #
       # ## About AgentRegistry
       #
-      # Service for managing Agents, Endpoints, McpServers, Services, and Bindings.
+      # Service for managing Agent Registry resources.
       #
       # @param version [::String, ::Symbol] The API version to connect to. Optional.
       #   Defaults to `:v1`.

@@ -431,6 +431,7 @@ class ::Google::Cloud::AuditManager::V1::AuditManager::Rest::ClientTest < Minite
     compliance_framework = "hello world"
     parameter_overrides = {}
     validate_only = true
+    report_export_formats = [:REPORT_EXPORT_FORMAT_UNSPECIFIED]
 
     generate_audit_report_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
       assert options.metadata.key? :"x-goog-api-client"
@@ -446,27 +447,27 @@ class ::Google::Cloud::AuditManager::V1::AuditManager::Rest::ClientTest < Minite
         end
 
         # Use hash object
-        c.generate_audit_report({ gcs_uri: gcs_uri, scope: scope, compliance_standard: compliance_standard, report_format: report_format, compliance_framework: compliance_framework, parameter_overrides: parameter_overrides, validate_only: validate_only }) do |_result, response|
+        c.generate_audit_report({ gcs_uri: gcs_uri, scope: scope, compliance_standard: compliance_standard, report_format: report_format, compliance_framework: compliance_framework, parameter_overrides: parameter_overrides, validate_only: validate_only, report_export_formats: report_export_formats }) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use named arguments
-        c.generate_audit_report gcs_uri: gcs_uri, scope: scope, compliance_standard: compliance_standard, report_format: report_format, compliance_framework: compliance_framework, parameter_overrides: parameter_overrides, validate_only: validate_only do |_result, response|
+        c.generate_audit_report gcs_uri: gcs_uri, scope: scope, compliance_standard: compliance_standard, report_format: report_format, compliance_framework: compliance_framework, parameter_overrides: parameter_overrides, validate_only: validate_only, report_export_formats: report_export_formats do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use protobuf object
-        c.generate_audit_report ::Google::Cloud::AuditManager::V1::GenerateAuditReportRequest.new(gcs_uri: gcs_uri, scope: scope, compliance_standard: compliance_standard, report_format: report_format, compliance_framework: compliance_framework, parameter_overrides: parameter_overrides, validate_only: validate_only) do |_result, response|
+        c.generate_audit_report ::Google::Cloud::AuditManager::V1::GenerateAuditReportRequest.new(gcs_uri: gcs_uri, scope: scope, compliance_standard: compliance_standard, report_format: report_format, compliance_framework: compliance_framework, parameter_overrides: parameter_overrides, validate_only: validate_only, report_export_formats: report_export_formats) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use hash object with options
-        c.generate_audit_report({ gcs_uri: gcs_uri, scope: scope, compliance_standard: compliance_standard, report_format: report_format, compliance_framework: compliance_framework, parameter_overrides: parameter_overrides, validate_only: validate_only }, call_options) do |_result, response|
+        c.generate_audit_report({ gcs_uri: gcs_uri, scope: scope, compliance_standard: compliance_standard, report_format: report_format, compliance_framework: compliance_framework, parameter_overrides: parameter_overrides, validate_only: validate_only, report_export_formats: report_export_formats }, call_options) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use protobuf object with options
-        c.generate_audit_report(::Google::Cloud::AuditManager::V1::GenerateAuditReportRequest.new(gcs_uri: gcs_uri, scope: scope, compliance_standard: compliance_standard, report_format: report_format, compliance_framework: compliance_framework, parameter_overrides: parameter_overrides, validate_only: validate_only), call_options) do |_result, response|
+        c.generate_audit_report(::Google::Cloud::AuditManager::V1::GenerateAuditReportRequest.new(gcs_uri: gcs_uri, scope: scope, compliance_standard: compliance_standard, report_format: report_format, compliance_framework: compliance_framework, parameter_overrides: parameter_overrides, validate_only: validate_only, report_export_formats: report_export_formats), call_options) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 

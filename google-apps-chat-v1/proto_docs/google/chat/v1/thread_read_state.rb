@@ -60,6 +60,43 @@ module Google
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
+
+        # Request message for UpdateThreadReadState API.
+        # @!attribute [rw] thread_read_state
+        #   @return [::Google::Apps::Chat::V1::ThreadReadState]
+        #     Required. The thread read state and fields to update.
+        #
+        #     Only supports updating read state for the calling user.
+        #
+        #     To refer to the calling user, set one of the following:
+        #
+        #     - The `me` alias. For example,
+        #     `users/me/spaces/{space}/threads/{thread}/threadReadState`.
+        #
+        #     - Their Workspace email address. For example,
+        #     `users/user@example.com/spaces/{space}/threads/{thread}/threadReadState`.
+        #
+        #     - Their user id. For example,
+        #     `users/123456789/spaces/{space}/threads/{thread}/threadReadState`.
+        #
+        #     Format: `users/{user}/spaces/{space}/threads/{thread}/threadReadState`
+        # @!attribute [rw] update_mask
+        #   @return [::Google::Protobuf::FieldMask]
+        #     Required. The field paths to update. Currently supported field paths:
+        #
+        #     - `last_read_time`
+        #
+        #     When `last_read_time` is before the latest message create time, the thread
+        #     appears as unread in the UI.
+        #
+        #     To mark the thread as read, set `last_read_time` to a timestamp equal to or
+        #     later than the latest message create time. Future timestamps are coerced to
+        #     the current request time. Setting a negative timestamp (before
+        #     `1970-01-01T00:00:00Z`) returns an `INVALID_ARGUMENT` error.
+        class UpdateThreadReadStateRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
       end
     end
   end

@@ -5,6 +5,30 @@
   "protoPackage": "google.cloud.apihub.v1",
   "libraryPackage": "::Google::Cloud::ApiHub::V1",
   "services": {
+    "ApiHubAddon": {
+      "clients": {
+        "grpc": {
+          "libraryClient": "::Google::Cloud::ApiHub::V1::ApiHubAddon::Client",
+          "rpcs": {
+            "GetAddon": {
+              "methods": [
+                "get_addon"
+              ]
+            },
+            "ManageAddonConfig": {
+              "methods": [
+                "manage_addon_config"
+              ]
+            },
+            "ListAddons": {
+              "methods": [
+                "list_addons"
+              ]
+            }
+          }
+        }
+      }
+    },
     "ApiHub": {
       "clients": {
         "grpc": {
@@ -73,6 +97,11 @@
             "GetSpecContents": {
               "methods": [
                 "get_spec_contents"
+              ]
+            },
+            "FetchAdditionalSpecContent": {
+              "methods": [
+                "fetch_additional_spec_content"
               ]
             },
             "ListSpecs": {
@@ -198,6 +227,16 @@
             "ListExternalApis": {
               "methods": [
                 "list_external_apis"
+              ]
+            },
+            "RetrieveApiViews": {
+              "methods": [
+                "retrieve_api_views"
+              ]
+            },
+            "ConfigureAndDeployServer": {
+              "methods": [
+                "configure_and_deploy_server"
               ]
             }
           }
@@ -442,6 +481,11 @@
               "methods": [
                 "delete_plugin_instance"
               ]
+            },
+            "ManagePluginInstanceSourceData": {
+              "methods": [
+                "manage_plugin_instance_source_data"
+              ]
             }
           }
         }
@@ -465,6 +509,11 @@
             "GetApiHubInstance": {
               "methods": [
                 "get_api_hub_instance"
+              ]
+            },
+            "UpdateApiHubInstance": {
+              "methods": [
+                "update_api_hub_instance"
               ]
             },
             "LookupApiHubInstance": {

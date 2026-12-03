@@ -28,7 +28,7 @@ module Google
         #     Format: `projects/{project}/locations/{location}/plugins/{plugin}`
         # @!attribute [rw] display_name
         #   @return [::String]
-        #     Required. The display name of the plugin. Max length is 50 characters
+        #     Required. The display name of the plugin. Max length is 500 characters
         #     (Unicode code points).
         # @!attribute [rw] type
         #   @return [::Google::Cloud::ApiHub::V1::AttributeValues]
@@ -43,7 +43,7 @@ module Google
         #     Note this field is not required for plugins developed via plugin framework.
         # @!attribute [rw] description
         #   @return [::String]
-        #     Optional. The plugin description. Max length is 2000 characters (Unicode
+        #     Optional. The plugin description. Max length is 500000 characters (Unicode
         #     code points).
         # @!attribute [r] state
         #   @return [::Google::Cloud::ApiHub::V1::Plugin::State]
@@ -287,12 +287,12 @@ module Google
         # @!attribute [rw] service_account
         #   @return [::String]
         #     Optional. The service account used to publish data. Note, the service
-        #     account will only be accepted for non GCP plugins like OPDK.
+        #     account will only be accepted for non-Google Cloud plugins like OPDK.
         # @!attribute [r] resource_config
         #   @return [::Google::Cloud::ApiHub::V1::PluginInstanceAction::ResourceConfig]
         #     Output only. The configuration of resources created for a given plugin
-        #     instance action. Note these will be returned only in case of Non-GCP
-        #     plugins like OPDK.
+        #     instance action. Note these will be returned only in case of non-Google
+        #     Cloud plugins like OPDK.
         class PluginInstanceAction
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -352,7 +352,7 @@ module Google
         #     `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}`
         # @!attribute [rw] display_name
         #   @return [::String]
-        #     Required. The display name for this plugin instance. Max length is 255
+        #     Required. The display name for this plugin instance. Max length is 500
         #     characters.
         # @!attribute [rw] auth_config
         #   @return [::Google::Cloud::ApiHub::V1::AuthConfig]
@@ -387,9 +387,14 @@ module Google
         # @!attribute [rw] source_project_id
         #   @return [::String]
         #     Optional. The source project id of the plugin instance. This will be the id
-        #     of runtime project in case of gcp based plugins and org id in case of non
-        #     gcp based plugins. This field will be a required field for Google provided
-        #     on-ramp plugins.
+        #     of runtime project in case of Google Cloud based plugins and org id in case
+        #     of non-Google Cloud based plugins. This field will be a required field for
+        #     Google provided on-ramp plugins.
+        # @!attribute [rw] source_environments_config
+        #   @return [::Google::Protobuf::Map{::String => ::Google::Cloud::ApiHub::V1::SourceEnvironment}]
+        #     Optional. The source environment's config present in the gateway instance
+        #     linked to the plugin instance. The key is the `source_environment` name
+        #     from the SourceEnvironment message.
         class PluginInstance
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -399,6 +404,15 @@ module Google
           # @!attribute [rw] value
           #   @return [::Google::Cloud::ApiHub::V1::ConfigVariable]
           class AdditionalConfigEntry
+            include ::Google::Protobuf::MessageExts
+            extend ::Google::Protobuf::MessageExts::ClassMethods
+          end
+
+          # @!attribute [rw] key
+          #   @return [::String]
+          # @!attribute [rw] value
+          #   @return [::Google::Cloud::ApiHub::V1::SourceEnvironment]
+          class SourceEnvironmentsConfigEntry
             include ::Google::Protobuf::MessageExts
             extend ::Google::Protobuf::MessageExts::ClassMethods
           end
@@ -441,6 +455,27 @@ module Google
             # action.
             DELETING = 6
           end
+        end
+
+        # Message representing the source environment details.
+        # @!attribute [rw] source_environment
+        #   @return [::String]
+        #     Required. The name of the environment at the source. This should map to
+        #     {::Google::Cloud::ApiHub::V1::SourceEnvironment#source_environment Deployment}.
+        # @!attribute [rw] source_environment_uri
+        #   @return [::String]
+        #     The location where additional information about source environments can be
+        #     found. The location should be relative path of the environment manifest
+        #     with respect to a plugin instance.
+        # @!attribute [rw] create_time
+        #   @return [::Google::Protobuf::Timestamp]
+        #     Optional. The time at which the environment was created at the source.
+        # @!attribute [rw] update_time
+        #   @return [::Google::Protobuf::Timestamp]
+        #     Optional. The time at which the environment was last updated at the source.
+        class SourceEnvironment
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
         end
 
         # The curation information for this plugin instance.
@@ -491,6 +526,11 @@ module Google
           # @!attribute [r] end_time
           #   @return [::Google::Protobuf::Timestamp]
           #     Output only. The last execution end time of the plugin instance.
+          # @!attribute [r] result_metadata
+          #   @return [::String]
+          #     Output only. The result metadata of the last execution of the plugin
+          #     instance. This will be a string representation of a JSON object and will
+          #     be available on successful execution.
           class LastExecution
             include ::Google::Protobuf::MessageExts
             extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -719,6 +759,8 @@ module Google
         #
         #       * `state` - The state of the Plugin Instance. Allowed
         #       comparison operators: `=`.
+        #       * `source_project_id` - The source project id of the Plugin Instance.
+        #       Allowed comparison operators: `=`.
         #
         #     A filter function is also supported in the filter string. The filter
         #     function is `id(name)`. The `id(name)` function returns the id of the
@@ -846,6 +888,69 @@ module Google
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
 
+        # The
+        # {::Google::Cloud::ApiHub::V1::ApiHubPlugin::Rest::Client#manage_plugin_instance_source_data ManagePluginInstanceSourceData}
+        # method's request.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The name of the plugin instance for which data needs to be
+        #     managed. Format:
+        #     `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}`
+        # @!attribute [rw] data_type
+        #   @return [::Google::Cloud::ApiHub::V1::ManagePluginInstanceSourceDataRequest::DataType]
+        #     Required. Type of data to be managed.
+        # @!attribute [rw] action
+        #   @return [::Google::Cloud::ApiHub::V1::ManagePluginInstanceSourceDataRequest::Action]
+        #     Required. Action to be performed.
+        # @!attribute [rw] relative_path
+        #   @return [::String]
+        #     Required. Relative path of data being managed for a given plugin instance.
+        # @!attribute [rw] data
+        #   @return [::String]
+        #     Required. Data to be managed.
+        class ManagePluginInstanceSourceDataRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+
+          # Type of data to be managed.
+          module DataType
+            # Default unspecified type.
+            DATA_TYPE_UNSPECIFIED = 0
+
+            # Proxy deployment manifest.
+            PROXY_DEPLOYMENT_MANIFEST = 1
+
+            # Environment manifest.
+            ENVIRONMENT_MANIFEST = 2
+
+            # Proxy bundle.
+            PROXY_BUNDLE = 3
+
+            # Shared flow bundle.
+            SHARED_FLOW_BUNDLE = 4
+          end
+
+          # Action to be performed.
+          module Action
+            # Default unspecified action.
+            ACTION_UNSPECIFIED = 0
+
+            # Upload or upsert data.
+            UPLOAD = 1
+
+            # Delete data.
+            DELETE = 2
+          end
+        end
+
+        # The
+        # {::Google::Cloud::ApiHub::V1::ApiHubPlugin::Rest::Client#manage_plugin_instance_source_data ManagePluginInstanceSourceData}
+        # method's response.
+        class ManagePluginInstanceSourceDataResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
         # Enum for the action type.
         module ActionType
           # Default unspecified action type.
@@ -883,6 +988,12 @@ module Google
 
           # The gateway type for any other types of gateways.
           OTHERS = 7
+
+          # The gateway type is AWS API Gateway.
+          AWS_API_GATEWAY = 8
+
+          # The gateway type is Azure API Management.
+          AZURE_API_MANAGEMENT = 9
         end
 
         # Enum for the curation type.

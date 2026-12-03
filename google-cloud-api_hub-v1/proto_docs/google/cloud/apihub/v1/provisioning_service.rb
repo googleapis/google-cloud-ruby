@@ -75,10 +75,9 @@ module Google
         # method's request.
         # @!attribute [rw] parent
         #   @return [::String]
-        #     Required. There will always be only one Api Hub instance for a GCP project
-        #     across all locations.
-        #     The parent resource for the Api Hub instance resource.
-        #     Format: `projects/{project}/locations/{location}`
+        #     Required. There will always be only one Api Hub instance for a Google Cloud
+        #     project across all locations. The parent resource for the Api Hub instance
+        #     resource. Format: `projects/{project}/locations/{location}`
         class LookupApiHubInstanceRequest
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -91,6 +90,25 @@ module Google
         #   @return [::Google::Cloud::ApiHub::V1::ApiHubInstance]
         #     API Hub instance for a project if it exists, empty otherwise.
         class LookupApiHubInstanceResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # The
+        # {::Google::Cloud::ApiHub::V1::Provisioning::Rest::Client#update_api_hub_instance UpdateApiHubInstance}
+        # method's request.
+        # @!attribute [rw] api_hub_instance
+        #   @return [::Google::Cloud::ApiHub::V1::ApiHubInstance]
+        #     Required. The ApiHub instance to update.
+        #
+        #     The ApiHub instance's `name` field is used to identify the ApiHub instance
+        #     to update.
+        #     Format:
+        #     `projects/{project}/locations/{location}/apiHubInstances/{apiHubInstance}`.
+        # @!attribute [rw] update_mask
+        #   @return [::Google::Protobuf::FieldMask]
+        #     Required. The list of fields to update.
+        class UpdateApiHubInstanceRequest
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end

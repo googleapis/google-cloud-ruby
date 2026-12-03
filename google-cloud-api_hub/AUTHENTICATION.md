@@ -56,7 +56,7 @@ To configure a credentials file for an individual client initialization:
 ```ruby
 require "google/cloud/api_hub"
 
-client = Google::Cloud::ApiHub.api_hub do |config|
+client = Google::Cloud::ApiHub.api_hub_addon do |config|
   config.credentials = "path/to/credentialfile.json"
 end
 ```
@@ -70,7 +70,7 @@ Google::Cloud::ApiHub.configure do |config|
   config.credentials = "path/to/credentialfile.json"
 end
 
-client = Google::Cloud::ApiHub.api_hub
+client = Google::Cloud::ApiHub.api_hub_addon
 ```
 
 ### Environment Variables
@@ -100,7 +100,7 @@ require "google/cloud/api_hub"
 
 ENV["GOOGLE_APPLICATION_CREDENTIALS"] = "path/to/credentialfile.json"
 
-client = Google::Cloud::ApiHub.api_hub
+client = Google::Cloud::ApiHub.api_hub_addon
 ```
 
 ### Local ADC file

@@ -767,6 +767,45 @@ module Google
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
 
+        # Represents the metadata of the `CreateWorkspaceLongRunning` operation.
+        # @!attribute [r] create_workspace_request
+        #   @return [::Google::Cloud::Dataform::V1beta1::CreateWorkspaceRequest]
+        #     Output only. The CreateWorkspace requested.
+        # @!attribute [r] id
+        #   @return [::String]
+        #     Output only. The ID of the LRO.
+        # @!attribute [r] target
+        #   @return [::String]
+        #     Output only. Server-defined resource path for the target of the operation.
+        # @!attribute [r] state
+        #   @return [::Google::Cloud::Dataform::V1beta1::CreateWorkspaceMetadata::State]
+        #     Output only. The state of the LRO.
+        class CreateWorkspaceMetadata
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+
+          # State of the LRO.
+          module State
+            # The state is unspecified.
+            STATE_UNSPECIFIED = 0
+
+            # The LRO has been created.
+            CREATED = 1
+
+            # The LRO is in progress.
+            RUNNING = 2
+
+            # The RPC call has finished.
+            FINISHED = 3
+
+            # The LRO has succeeded.
+            SUCCEEDED = 4
+
+            # The LRO has failed.
+            FAILED = 5
+          end
+        end
+
         # `DeleteWorkspace` request message.
         # @!attribute [rw] name
         #   @return [::String]
@@ -2046,37 +2085,42 @@ module Google
         #   @return [::Google::Cloud::Dataform::V1beta1::CompilationResultAction::Relation]
         #     The database relation created/updated by this action.
         #
-        #     Note: The following fields are mutually exclusive: `relation`, `operations`, `assertion`, `declaration`, `notebook`, `data_preparation`, `bigquery_unit_test`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        #     Note: The following fields are mutually exclusive: `relation`, `operations`, `assertion`, `declaration`, `notebook`, `data_preparation`, `bigquery_unit_test`, `property_graph`. If a field in that set is populated, all other fields in the set will automatically be cleared.
         # @!attribute [rw] operations
         #   @return [::Google::Cloud::Dataform::V1beta1::CompilationResultAction::Operations]
         #     The database operations executed by this action.
         #
-        #     Note: The following fields are mutually exclusive: `operations`, `relation`, `assertion`, `declaration`, `notebook`, `data_preparation`, `bigquery_unit_test`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        #     Note: The following fields are mutually exclusive: `operations`, `relation`, `assertion`, `declaration`, `notebook`, `data_preparation`, `bigquery_unit_test`, `property_graph`. If a field in that set is populated, all other fields in the set will automatically be cleared.
         # @!attribute [rw] assertion
         #   @return [::Google::Cloud::Dataform::V1beta1::CompilationResultAction::Assertion]
         #     The assertion executed by this action.
         #
-        #     Note: The following fields are mutually exclusive: `assertion`, `relation`, `operations`, `declaration`, `notebook`, `data_preparation`, `bigquery_unit_test`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        #     Note: The following fields are mutually exclusive: `assertion`, `relation`, `operations`, `declaration`, `notebook`, `data_preparation`, `bigquery_unit_test`, `property_graph`. If a field in that set is populated, all other fields in the set will automatically be cleared.
         # @!attribute [rw] declaration
         #   @return [::Google::Cloud::Dataform::V1beta1::CompilationResultAction::Declaration]
         #     The declaration declared by this action.
         #
-        #     Note: The following fields are mutually exclusive: `declaration`, `relation`, `operations`, `assertion`, `notebook`, `data_preparation`, `bigquery_unit_test`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        #     Note: The following fields are mutually exclusive: `declaration`, `relation`, `operations`, `assertion`, `notebook`, `data_preparation`, `bigquery_unit_test`, `property_graph`. If a field in that set is populated, all other fields in the set will automatically be cleared.
         # @!attribute [rw] notebook
         #   @return [::Google::Cloud::Dataform::V1beta1::CompilationResultAction::Notebook]
         #     The notebook executed by this action.
         #
-        #     Note: The following fields are mutually exclusive: `notebook`, `relation`, `operations`, `assertion`, `declaration`, `data_preparation`, `bigquery_unit_test`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        #     Note: The following fields are mutually exclusive: `notebook`, `relation`, `operations`, `assertion`, `declaration`, `data_preparation`, `bigquery_unit_test`, `property_graph`. If a field in that set is populated, all other fields in the set will automatically be cleared.
         # @!attribute [rw] data_preparation
         #   @return [::Google::Cloud::Dataform::V1beta1::CompilationResultAction::DataPreparation]
         #     The data preparation executed by this action.
         #
-        #     Note: The following fields are mutually exclusive: `data_preparation`, `relation`, `operations`, `assertion`, `declaration`, `notebook`, `bigquery_unit_test`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        #     Note: The following fields are mutually exclusive: `data_preparation`, `relation`, `operations`, `assertion`, `declaration`, `notebook`, `bigquery_unit_test`, `property_graph`. If a field in that set is populated, all other fields in the set will automatically be cleared.
         # @!attribute [rw] bigquery_unit_test
         #   @return [::Google::Cloud::Dataform::V1beta1::CompilationResultAction::BigQueryUnitTest]
         #     The unit test executed by this action.
         #
-        #     Note: The following fields are mutually exclusive: `bigquery_unit_test`, `relation`, `operations`, `assertion`, `declaration`, `notebook`, `data_preparation`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        #     Note: The following fields are mutually exclusive: `bigquery_unit_test`, `relation`, `operations`, `assertion`, `declaration`, `notebook`, `data_preparation`, `property_graph`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        # @!attribute [rw] property_graph
+        #   @return [::Google::Cloud::Dataform::V1beta1::CompilationResultAction::PropertyGraph]
+        #     The property graph created by this action.
+        #
+        #     Note: The following fields are mutually exclusive: `property_graph`, `relation`, `operations`, `assertion`, `declaration`, `notebook`, `data_preparation`, `bigquery_unit_test`. If a field in that set is populated, all other fields in the set will automatically be cleared.
         # @!attribute [rw] target
         #   @return [::Google::Cloud::Dataform::V1beta1::Target]
         #     This action's identifier. Unique within the compilation result.
@@ -2408,6 +2452,134 @@ module Google
             extend ::Google::Protobuf::MessageExts::ClassMethods
           end
 
+          # Represents a BigQuery property graph action. Defines a graph schema over
+          # one or more source tables (node tables) joined by relationship tables
+          # (edge tables), rendered as a CREATE PROPERTY GRAPH DDL statement.
+          # @!attribute [rw] dependency_targets
+          #   @return [::Array<::Google::Cloud::Dataform::V1beta1::Target>]
+          #     A list of actions that this action depends on.
+          # @!attribute [rw] description
+          #   @return [::String]
+          #     Human-readable description of the property graph.
+          # @!attribute [rw] nodes
+          #   @return [::Array<::Google::Cloud::Dataform::V1beta1::CompilationResultAction::PropertyGraph::GraphNodeTable>]
+          #     Node tables in the property graph.
+          # @!attribute [rw] edges
+          #   @return [::Array<::Google::Cloud::Dataform::V1beta1::CompilationResultAction::PropertyGraph::GraphEdgeTable>]
+          #     Edge tables in the property graph.
+          # @!attribute [rw] graph_body
+          #   @return [::String]
+          #     Rendered CREATE PROPERTY GRAPH DDL body.
+          # @!attribute [rw] disabled
+          #   @return [::Boolean]
+          #     Whether this action is disabled (i.e. should not be run).
+          class PropertyGraph
+            include ::Google::Protobuf::MessageExts
+            extend ::Google::Protobuf::MessageExts::ClassMethods
+
+            # A node table entry in the property graph schema.
+            # @!attribute [rw] node_name
+            #   @return [::String]
+            #     Node table name.
+            # @!attribute [rw] data_source
+            #   @return [::Google::Cloud::Dataform::V1beta1::Target]
+            #     Backing table.
+            # @!attribute [rw] keys
+            #   @return [::Array<::String>]
+            #     Key columns.
+            # @!attribute [rw] labels
+            #   @return [::Array<::Google::Cloud::Dataform::V1beta1::CompilationResultAction::PropertyGraph::GraphLabel>]
+            #     Attached labels.
+            class GraphNodeTable
+              include ::Google::Protobuf::MessageExts
+              extend ::Google::Protobuf::MessageExts::ClassMethods
+            end
+
+            # An edge table entry in the property graph schema.
+            # @!attribute [rw] edge_name
+            #   @return [::String]
+            #     Edge table name.
+            # @!attribute [rw] data_source
+            #   @return [::Google::Cloud::Dataform::V1beta1::Target]
+            #     Backing table.
+            # @!attribute [rw] keys
+            #   @return [::Array<::String>]
+            #     Key columns.
+            # @!attribute [rw] source
+            #   @return [::Google::Cloud::Dataform::V1beta1::CompilationResultAction::PropertyGraph::GraphEndpoint]
+            #     Source endpoint.
+            # @!attribute [rw] destination
+            #   @return [::Google::Cloud::Dataform::V1beta1::CompilationResultAction::PropertyGraph::GraphEndpoint]
+            #     Destination endpoint.
+            # @!attribute [rw] labels
+            #   @return [::Array<::Google::Cloud::Dataform::V1beta1::CompilationResultAction::PropertyGraph::GraphLabel>]
+            #     Attached labels.
+            class GraphEdgeTable
+              include ::Google::Protobuf::MessageExts
+              extend ::Google::Protobuf::MessageExts::ClassMethods
+            end
+
+            # A label attached to a node table or edge table.
+            # @!attribute [rw] label_name
+            #   @return [::String]
+            #     Label name.
+            # @!attribute [rw] description
+            #   @return [::String]
+            #     Human-readable description of the label.
+            # @!attribute [rw] synonyms
+            #   @return [::Array<::String>]
+            #     Alternative names for the label.
+            # @!attribute [rw] fields
+            #   @return [::Array<::Google::Cloud::Dataform::V1beta1::CompilationResultAction::PropertyGraph::GraphField>]
+            #     Fields exposed by this label.
+            # @!attribute [rw] all_columns
+            #   @return [::Boolean]
+            #     If true, expose all source columns as fields.
+            # @!attribute [rw] excluded_columns
+            #   @return [::Array<::String>]
+            #     Columns to exclude when all_columns is true.
+            # @!attribute [rw] is_default
+            #   @return [::Boolean]
+            #     Whether this is the default label for its container.
+            class GraphLabel
+              include ::Google::Protobuf::MessageExts
+              extend ::Google::Protobuf::MessageExts::ClassMethods
+            end
+
+            # A field exposed by a label.
+            # @!attribute [rw] field_name
+            #   @return [::String]
+            #     Field name.
+            # @!attribute [rw] expression
+            #   @return [::String]
+            #     Optional SQL expression. If empty, maps to a source column.
+            # @!attribute [rw] description
+            #   @return [::String]
+            #     Human-readable description of the field.
+            # @!attribute [rw] synonyms
+            #   @return [::Array<::String>]
+            #     Alternative names for the field.
+            class GraphField
+              include ::Google::Protobuf::MessageExts
+              extend ::Google::Protobuf::MessageExts::ClassMethods
+            end
+
+            # Join specification linking an edge table to a node table.
+            # @!attribute [rw] node
+            #   @return [::String]
+            #     Referenced node table name.
+            # @!attribute [rw] edge_columns
+            #   @return [::Array<::String>]
+            #     Join columns on the edge table.
+            # @!attribute [rw] node_columns
+            #   @return [::Array<::String>]
+            #     Join columns on the node table.
+            class GraphEndpoint
+              include ::Google::Protobuf::MessageExts
+              extend ::Google::Protobuf::MessageExts::ClassMethods
+            end
+          end
+
           # Simplified load configuration for actions
           # @!attribute [rw] replace
           #   @return [::Google::Cloud::Dataform::V1beta1::CompilationResultAction::SimpleLoadMode]
@@ -2600,6 +2772,15 @@ module Google
         # @!attribute [rw] concurrent_actions_limit
         #   @return [::Integer]
         #     Optional. Maximum number of actions that can be executed concurrently.
+        # @!attribute [rw] lineage_emission_mode
+        #   @return [::Google::Cloud::Dataform::V1beta1::InvocationConfig::LineageEmissionMode]
+        #     Optional. Override for OpenLineage emission (set on an invocation or a
+        #     WorkflowConfig).
+        # @!attribute [r] effective_lineage_emission_mode
+        #   @return [::Google::Cloud::Dataform::V1beta1::InvocationConfig::LineageEmissionMode]
+        #     Output only. Indicates whether OpenLineage events are emitted for actions
+        #     in this workflow invocation. Reflects the resolved emission state (from
+        #     `workflow_settings.yaml` and `lineage_emission_mode`).
         # @!attribute [rw] execution_mode
         #   @return [::Google::Cloud::Dataform::V1beta1::InvocationConfig::ExecutionMode]
         #     Optional. Specifies the execution mode for the workflow invocation.
@@ -2633,6 +2814,19 @@ module Google
             # More information can be found at
             # https://cloud.google.com/bigquery/docs/running-queries#batchqueries.
             BATCH = 2
+          end
+
+          # Override for OpenLineage emission. When unset,
+          # the `lineage.enabled` value from `workflow_settings.yaml` is used.
+          module LineageEmissionMode
+            # Default. Yaml value from `workflow_settings.yaml` is used.
+            LINEAGE_EMISSION_MODE_UNSPECIFIED = 0
+
+            # Emit OpenLineage events for this invocation.
+            ENABLED = 1
+
+            # Suppress OpenLineage events for this invocation.
+            DISABLED = 2
           end
 
           # Execution mode for the workflow invocation.

@@ -888,6 +888,17 @@ module Google
             #
             #   - `https://www.googleapis.com/auth/chat.users.readstate`
             rpc :UpdateSpaceReadState, ::Google::Apps::Chat::V1::UpdateSpaceReadStateRequest, ::Google::Apps::Chat::V1::SpaceReadState
+            # Updates a user's read state within a thread, used to identify read and
+            # unread messages. For an example, see [Update a user's thread read
+            # state](https://developers.google.com/workspace/chat/update-thread-read-state).
+            #
+            # Requires [user
+            # authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+            # with the [authorization
+            # scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+            #
+            #   - `https://www.googleapis.com/auth/chat.users.readstate`
+            rpc :UpdateThreadReadState, ::Google::Apps::Chat::V1::UpdateThreadReadStateRequest, ::Google::Apps::Chat::V1::ThreadReadState
             # Returns details about a user's read state within a thread, used to identify
             # read and unread messages. For an example, see [Get details about a user's
             # thread read

@@ -705,6 +705,45 @@ module Google
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
 
+        # Represents the metadata of the `CreateWorkspaceLongRunning` operation.
+        # @!attribute [r] create_workspace_request
+        #   @return [::Google::Cloud::Dataform::V1::CreateWorkspaceRequest]
+        #     Output only. The CreateWorkspace requested.
+        # @!attribute [r] id
+        #   @return [::String]
+        #     Output only. The ID of the LRO.
+        # @!attribute [r] target
+        #   @return [::String]
+        #     Output only. Server-defined resource path for the target of the operation.
+        # @!attribute [r] state
+        #   @return [::Google::Cloud::Dataform::V1::CreateWorkspaceMetadata::State]
+        #     Output only. The state of the LRO.
+        class CreateWorkspaceMetadata
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+
+          # State of the LRO.
+          module State
+            # The state is unspecified.
+            STATE_UNSPECIFIED = 0
+
+            # The LRO has been created.
+            CREATED = 1
+
+            # The LRO is in progress.
+            RUNNING = 2
+
+            # The RPC call has finished.
+            FINISHED = 3
+
+            # The LRO has succeeded.
+            SUCCEEDED = 4
+
+            # The LRO has failed.
+            FAILED = 5
+          end
+        end
+
         # `DeleteWorkspace` request message.
         # @!attribute [rw] name
         #   @return [::String]

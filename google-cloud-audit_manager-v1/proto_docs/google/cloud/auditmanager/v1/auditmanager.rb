@@ -189,6 +189,10 @@ module Google
         #     * **CI/CD & Automation**: Test your scripts, permissions, and parameters
         #       safely without triggering expensive Long-Running Operations (LROs) or
         #       consuming resource quotas.
+        # @!attribute [rw] report_export_formats
+        #   @return [::Array<::Google::Cloud::AuditManager::V1::ReportExportFormat>]
+        #     Optional. Formats in which to export the audit report, in addition to the
+        #     ODF report. Each format can be listed only once.
         class GenerateAuditReportRequest
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -557,6 +561,10 @@ module Google
         #   @return [::Google::Protobuf::Map{::String => ::Google::Cloud::AuditManager::V1::CloudControlParameterStates}]
         #     Output only. Parameter values provided by the user and values for
         #     tunable parameters, stored in the DB, keyed by control name.
+        # @!attribute [r] report_export_formats
+        #   @return [::Array<::Google::Cloud::AuditManager::V1::ReportExportFormat>]
+        #     Output only. Additional formats in which the audit report was requested to
+        #     be exported.
         class AuditReport
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -590,6 +598,11 @@ module Google
             # The process completed, but the report summary's status is unknown. This
             # state isn't used for new reports.
             SUMMARY_UNKNOWN = 4
+
+            # The process completed and the mandatory report was generated, but an
+            # optional additional report export (for example, PDF) failed. The
+            # operation state is `OPERATION_STATE_DONE`.
+            DONE_WITH_ERRORS = 5
           end
         end
 
@@ -760,11 +773,12 @@ module Google
         # {::Google::Cloud::AuditManager::V1::AuditManager::Client#create_audit_schedule CreateAuditSchedule}.
         # @!attribute [rw] parent
         #   @return [::String]
-        #     Required. Project or folder that this audit schedule is for, in one of the
-        #     following formats:
+        #     Required. Project, folder, or organization that this audit schedule is for,
+        #     in one of the following formats:
         #
         #     * `projects/{project}/locations/{location}`
         #     * `folders/{folder}/locations/{location}`
+        #     * `organizations/{organization}/locations/{location}`
         # @!attribute [rw] audit_schedule
         #   @return [::Google::Cloud::AuditManager::V1::AuditSchedule]
         #     Required. Audit schedule to create.
@@ -880,6 +894,7 @@ module Google
         #
         # * `projects/{project}/locations/{location}/auditSchedules/{audit_schedule}`
         # * `folders/{folder}/locations/{location}/auditSchedules/{audit_schedule}`
+        # * `organizations/{organization}/locations/{location}/auditSchedules/{audit_schedule}`
         # @!attribute [rw] name
         #   @return [::String]
         #     Identifier. Unique identifier for the audit schedule.
@@ -932,6 +947,10 @@ module Google
         #     at execution time. For example,
         #     `{"organizations/123/locations/global/cloudControls/control-1":
         #     {parameters: [...]}}`
+        # @!attribute [rw] report_export_formats
+        #   @return [::Array<::Google::Cloud::AuditManager::V1::ReportExportFormat>]
+        #     Optional. Formats in which to export each scheduled audit report, in
+        #     addition to the ODF report. Each format can be listed only once.
         class AuditSchedule
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -1075,6 +1094,15 @@ module Google
 
           # Schedule has been marked for deletion by the user.
           SCHEDULE_STATE_DELETED = 6
+        end
+
+        # Additional formats in which the audit report can be exported.
+        module ReportExportFormat
+          # Default value. This value is unused.
+          REPORT_EXPORT_FORMAT_UNSPECIFIED = 0
+
+          # Portable Document Format (PDF).
+          REPORT_EXPORT_FORMAT_PDF = 1
         end
       end
     end

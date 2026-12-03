@@ -120,6 +120,9 @@ module Google
 
             # Global type.
             GLOBAL = 2
+
+            # Multi-regional type.
+            MULTI_REGIONAL = 3
           end
         end
 

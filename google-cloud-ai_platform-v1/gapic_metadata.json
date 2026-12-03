@@ -5,6 +5,85 @@
   "protoPackage": "google.cloud.aiplatform.v1",
   "libraryPackage": "::Google::Cloud::AIPlatform::V1",
   "services": {
+    "AgentAnomalyDetectionService": {
+      "clients": {
+        "grpc": {
+          "libraryClient": "::Google::Cloud::AIPlatform::V1::AgentAnomalyDetectionService::Client",
+          "rpcs": {
+            "GetAgentAnomalyDetectionScope": {
+              "methods": [
+                "get_agent_anomaly_detection_scope"
+              ]
+            },
+            "GetMonitoredAgent": {
+              "methods": [
+                "get_monitored_agent"
+              ]
+            },
+            "ListMonitoredAgents": {
+              "methods": [
+                "list_monitored_agents"
+              ]
+            },
+            "EnableMonitoredAgent": {
+              "methods": [
+                "enable_monitored_agent"
+              ]
+            },
+            "DisableMonitoredAgent": {
+              "methods": [
+                "disable_monitored_agent"
+              ]
+            },
+            "DeleteAgentAnomalyDetectionScope": {
+              "methods": [
+                "delete_agent_anomaly_detection_scope"
+              ]
+            },
+            "CreateAgentAnomalyDetectionScope": {
+              "methods": [
+                "create_agent_anomaly_detection_scope"
+              ]
+            },
+            "ListAgentAnomalyDetectionScopes": {
+              "methods": [
+                "list_agent_anomaly_detection_scopes"
+              ]
+            },
+            "ListAnalyzedSessions": {
+              "methods": [
+                "list_analyzed_sessions"
+              ]
+            },
+            "GetAnalyzedSession": {
+              "methods": [
+                "get_analyzed_session"
+              ]
+            },
+            "ListAnalyzedInvocations": {
+              "methods": [
+                "list_analyzed_invocations"
+              ]
+            },
+            "GetAnalyzedInvocation": {
+              "methods": [
+                "get_analyzed_invocation"
+              ]
+            },
+            "AggregateAnalyzedSessions": {
+              "methods": [
+                "aggregate_analyzed_sessions"
+              ]
+            },
+            "ClearTrainingData": {
+              "methods": [
+                "clear_training_data"
+              ]
+            }
+          }
+        }
+      }
+    },
     "DataFoundryService": {
       "clients": {
         "grpc": {

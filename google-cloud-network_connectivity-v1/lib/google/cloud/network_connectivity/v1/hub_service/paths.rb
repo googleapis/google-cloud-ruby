@@ -25,6 +25,27 @@ module Google
           # Path helper methods for the HubService API.
           module Paths
             ##
+            # Create a fully-qualified GatewayAdvertisedRoute resource string.
+            #
+            # The resource will be in the following format:
+            #
+            # `projects/{project}/locations/{location}/spokes/{spoke}/gatewayAdvertisedRoutes/{gateway_advertised_route}`
+            #
+            # @param project [String]
+            # @param location [String]
+            # @param spoke [String]
+            # @param gateway_advertised_route [String]
+            #
+            # @return [::String]
+            def gateway_advertised_route_path project:, location:, spoke:, gateway_advertised_route:
+              raise ::ArgumentError, "project cannot contain /" if project.to_s.include? "/"
+              raise ::ArgumentError, "location cannot contain /" if location.to_s.include? "/"
+              raise ::ArgumentError, "spoke cannot contain /" if spoke.to_s.include? "/"
+
+              "projects/#{project}/locations/#{location}/spokes/#{spoke}/gatewayAdvertisedRoutes/#{gateway_advertised_route}"
+            end
+
+            ##
             # Create a fully-qualified Group resource string.
             #
             # The resource will be in the following format:
@@ -170,6 +191,25 @@ module Google
               raise ::ArgumentError, "hub cannot contain /" if hub.to_s.include? "/"
 
               "projects/#{project}/locations/global/hubs/#{hub}/routeTables/#{route_table}"
+            end
+
+            ##
+            # Create a fully-qualified SACAttachment resource string.
+            #
+            # The resource will be in the following format:
+            #
+            # `projects/{project}/locations/{location}/sacAttachments/{sac_attachment}`
+            #
+            # @param project [String]
+            # @param location [String]
+            # @param sac_attachment [String]
+            #
+            # @return [::String]
+            def sac_attachment_path project:, location:, sac_attachment:
+              raise ::ArgumentError, "project cannot contain /" if project.to_s.include? "/"
+              raise ::ArgumentError, "location cannot contain /" if location.to_s.include? "/"
+
+              "projects/#{project}/locations/#{location}/sacAttachments/#{sac_attachment}"
             end
 
             ##

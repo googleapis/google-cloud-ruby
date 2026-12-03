@@ -259,7 +259,8 @@ module Google
             # Service calls
 
             ##
-            # Creates a new audit schedule in a given project and location.
+            # Creates a new audit schedule in a given location for an organization,
+            # folder, or project.
             #
             # @overload create_audit_schedule(request, options = nil)
             #   Pass arguments to `create_audit_schedule` via a request object, either of type
@@ -277,11 +278,12 @@ module Google
             #   the default parameter values, pass an empty Hash as a request object (see above).
             #
             #   @param parent [::String]
-            #     Required. Project or folder that this audit schedule is for, in one of the
-            #     following formats:
+            #     Required. Project, folder, or organization that this audit schedule is for,
+            #     in one of the following formats:
             #
             #     * `projects/{project}/locations/{location}`
             #     * `folders/{folder}/locations/{location}`
+            #     * `organizations/{organization}/locations/{location}`
             #   @param audit_schedule [::Google::Cloud::AuditManager::V1::AuditSchedule, ::Hash]
             #     Required. Audit schedule to create.
             #   @param audit_schedule_id [::String]
@@ -557,7 +559,8 @@ module Google
             end
 
             ##
-            # Lists audit schedules in a given project and location.
+            # Lists audit schedules in a given location for an organization, folder, or
+            # project.
             #
             # @overload list_audit_schedules(request, options = nil)
             #   Pass arguments to `list_audit_schedules` via a request object, either of type
@@ -916,7 +919,7 @@ module Google
             #   @param options [::Gapic::CallOptions, ::Hash]
             #     Overrides the default settings for this call, e.g, timeout, retries, etc. Optional.
             #
-            # @overload generate_audit_report(gcs_uri: nil, scope: nil, compliance_standard: nil, report_format: nil, compliance_framework: nil, parameter_overrides: nil, validate_only: nil)
+            # @overload generate_audit_report(gcs_uri: nil, scope: nil, compliance_standard: nil, report_format: nil, compliance_framework: nil, parameter_overrides: nil, validate_only: nil, report_export_formats: nil)
             #   Pass arguments to `generate_audit_report` via keyword arguments. Note that at
             #   least one keyword argument is required. To specify no parameters, or to keep all
             #   the default parameter values, pass an empty Hash as a request object (see above).
@@ -960,6 +963,9 @@ module Google
             #     * **CI/CD & Automation**: Test your scripts, permissions, and parameters
             #       safely without triggering expensive Long-Running Operations (LROs) or
             #       consuming resource quotas.
+            #   @param report_export_formats [::Array<::Google::Cloud::AuditManager::V1::ReportExportFormat>]
+            #     Optional. Formats in which to export the audit report, in addition to the
+            #     ODF report. Each format can be listed only once.
             #
             # @yield [response, operation] Access the result along with the RPC operation
             # @yieldparam response [::Gapic::Operation]

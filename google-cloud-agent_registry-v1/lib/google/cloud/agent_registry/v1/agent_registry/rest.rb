@@ -33,7 +33,7 @@ module Google
     module AgentRegistry
       module V1
         ##
-        # Service for managing Agents, Endpoints, McpServers, Services, and Bindings.
+        # Service for managing Agent Registry resources.
         #
         # To load this service and instantiate a REST client:
         #

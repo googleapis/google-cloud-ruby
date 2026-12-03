@@ -355,6 +355,11 @@ module Google
         #     The tags identify valid sources or targets for network firewalls.
         #     Each tag must be 1-63 characters long, and comply with
         #     [RFC1035](https://www.ietf.org/rfc/rfc1035.txt).
+        # @!attribute [rw] instance_flexibility_policy
+        #   @return [::Google::Cloud::Batch::V1::AllocationPolicy::InstanceFlexibilityPolicy]
+        #     Optional. The instance flexibility policy for the job. This configuration
+        #     overrides the `instances` configuration. Only allowed in job level. Not
+        #     allowed in task group level.
         class AllocationPolicy
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -685,6 +690,54 @@ module Google
           #     max_distance makes that level of compactness a strict requirement.
           #     Not yet implemented
           class PlacementPolicy
+            include ::Google::Protobuf::MessageExts
+            extend ::Google::Protobuf::MessageExts::ClassMethods
+          end
+
+          # Allows creating VMs from multiple types of machines. Instance flexibility
+          # configuration overrides instances configuration.
+          # @!attribute [rw] instance_selections
+          #   @return [::Google::Protobuf::Map{::String => ::Google::Cloud::Batch::V1::AllocationPolicy::InstanceSelection}]
+          #     Required. Named instance selections configuring properties that the group
+          #     will use when creating new VMs. The map key is a user-specified name for
+          #     the instance selection. The key must be 1-63 characters long, and comply
+          #     with [RFC1035](https://www.ietf.org/rfc/rfc1035.txt). Specifically, the
+          #     key must consist of lowercase letters, numbers, and hyphens. The first
+          #     character must be a lowercase letter, and the last character must be a
+          #     lowercase letter or number.
+          #     The maximum number of instance selections is 50. Exceeding this limit
+          #     results in a validation error with code `INVALID_ARGUMENT`.
+          class InstanceFlexibilityPolicy
+            include ::Google::Protobuf::MessageExts
+            extend ::Google::Protobuf::MessageExts::ClassMethods
+
+            # @!attribute [rw] key
+            #   @return [::String]
+            # @!attribute [rw] value
+            #   @return [::Google::Cloud::Batch::V1::AllocationPolicy::InstanceSelection]
+            class InstanceSelectionsEntry
+              include ::Google::Protobuf::MessageExts
+              extend ::Google::Protobuf::MessageExts::ClassMethods
+            end
+          end
+
+          # Defines an instance selection for a given instance flexibility policy.
+          # @!attribute [rw] machine_types
+          #   @return [::Array<::String>]
+          #     Required. The Compute Engine machine type IDs.
+          #     Only the machine type ID is supported, such as `n1-standard-16`.
+          #     Full or partial URLs are not accepted.
+          #     The total maximum number of machine types across all instance selections
+          #     is 200. Exceeding this limit results in a validation error with code
+          #     `INVALID_ARGUMENT`.
+          # @!attribute [rw] rank
+          #   @return [::Integer]
+          #     Optional. Indicates the preference of this instance selection. Lower
+          #     number means higher preference. First try is to create a VM based on the
+          #     machine-type with lowest rank and fallback to next rank based on
+          #     availability. Machine types and instance selections with the same rank
+          #     have the same preference.
+          class InstanceSelection
             include ::Google::Protobuf::MessageExts
             extend ::Google::Protobuf::MessageExts::ClassMethods
           end

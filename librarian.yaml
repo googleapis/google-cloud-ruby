@@ -15,8 +15,8 @@ language: ruby
 version: v0.54.0
 sources:
   googleapis:
-    commit: d2a3aec6cfed5b5065e1db1c6983deca6529ab79
-    sha256: 97eccfda7600602541f2c752fe8750914e7a4f1d4d1a6f84b3ba2302557f0ee2
+    commit: ad02046fb8ecad59334ba319a12ea454e6907483
+    sha256: 8085c9c4a6f17000d349ca16a700d77673fa7bcf6a98a4d33a8f624db13e8359
 tools:
   gem:
     - name: gapic-generator-cloud
@@ -181,6 +181,9 @@ libraries:
     version: 0.4.0
     apis:
       - path: google/cloud/agentregistry/v1
+        ruby:
+          ruby_cloud_opts:
+            ruby-cloud-extra-dependencies: google-cloud-app_hub-v1=>0.0+<2.a
   - name: google-cloud-ai_platform
     version: 2.5.0
     apis:

@@ -2656,6 +2656,537 @@ module Google
             end
 
             ##
+            # Create a GatewayAdvertisedRoute
+            #
+            # @overload create_gateway_advertised_route(request, options = nil)
+            #   Pass arguments to `create_gateway_advertised_route` via a request object, either of type
+            #   {::Google::Cloud::NetworkConnectivity::V1::CreateGatewayAdvertisedRouteRequest} or an equivalent Hash.
+            #
+            #   @param request [::Google::Cloud::NetworkConnectivity::V1::CreateGatewayAdvertisedRouteRequest, ::Hash]
+            #     A request object representing the call parameters. Required. To specify no
+            #     parameters, or to keep all the default parameter values, pass an empty Hash.
+            #   @param options [::Gapic::CallOptions, ::Hash]
+            #     Overrides the default settings for this call, e.g, timeout, retries, etc. Optional.
+            #
+            # @overload create_gateway_advertised_route(parent: nil, gateway_advertised_route_id: nil, gateway_advertised_route: nil, request_id: nil)
+            #   Pass arguments to `create_gateway_advertised_route` via keyword arguments. Note that at
+            #   least one keyword argument is required. To specify no parameters, or to keep all
+            #   the default parameter values, pass an empty Hash as a request object (see above).
+            #
+            #   @param parent [::String]
+            #     Required. The parent resource.
+            #   @param gateway_advertised_route_id [::String]
+            #     Required. Unique id for the route to create.
+            #   @param gateway_advertised_route [::Google::Cloud::NetworkConnectivity::V1::GatewayAdvertisedRoute, ::Hash]
+            #     Required. Initial values for the new gateway advertised route.
+            #   @param request_id [::String]
+            #     Optional. A request ID to identify requests. Specify a unique request ID so
+            #     that if you must retry your request, the server knows to ignore the request
+            #     if it has already been completed. The server guarantees that a request
+            #     doesn't result in creation of duplicate commitments for at least 60
+            #     minutes.
+            #
+            #     For example, consider a situation where you make an initial request and
+            #     the request times out. If you make the request again with the same request
+            #     ID, the server can check to see whether the original operation
+            #     was received. If it was, the server ignores the second request. This
+            #     behavior prevents clients from mistakenly creating duplicate commitments.
+            #
+            #     The request ID must be a valid UUID, with the exception that zero UUID is
+            #     not supported (00000000-0000-0000-0000-000000000000).
+            #
+            # @yield [response, operation] Access the result along with the RPC operation
+            # @yieldparam response [::Gapic::Operation]
+            # @yieldparam operation [::GRPC::ActiveCall::Operation]
+            #
+            # @return [::Gapic::Operation]
+            #
+            # @raise [::Google::Cloud::Error] if the RPC is aborted.
+            #
+            # @example Basic example
+            #   require "google/cloud/network_connectivity/v1"
+            #
+            #   # Create a client object. The client can be reused for multiple calls.
+            #   client = Google::Cloud::NetworkConnectivity::V1::HubService::Client.new
+            #
+            #   # Create a request. To set request fields, pass in keyword arguments.
+            #   request = Google::Cloud::NetworkConnectivity::V1::CreateGatewayAdvertisedRouteRequest.new
+            #
+            #   # Call the create_gateway_advertised_route method.
+            #   result = client.create_gateway_advertised_route request
+            #
+            #   # The returned object is of type Gapic::Operation. You can use it to
+            #   # check the status of an operation, cancel it, or wait for results.
+            #   # Here is how to wait for a response.
+            #   result.wait_until_done! timeout: 60
+            #   if result.response?
+            #     p result.response
+            #   else
+            #     puts "No response received."
+            #   end
+            #
+            def create_gateway_advertised_route request, options = nil
+              raise ::ArgumentError, "request must be provided" if request.nil?
+
+              request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::NetworkConnectivity::V1::CreateGatewayAdvertisedRouteRequest
+
+              # Converts hash and nil to an options object
+              options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+              # Customize the options with defaults
+              metadata = @config.rpcs.create_gateway_advertised_route.metadata.to_h
+
+              # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+              metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                lib_name: @config.lib_name, lib_version: @config.lib_version,
+                gapic_version: ::Google::Cloud::NetworkConnectivity::V1::VERSION
+              metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+              metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+              header_params = {}
+              if request.parent
+                header_params["parent"] = request.parent
+              end
+
+              request_params_header = header_params.map { |k, v| "#{k}=#{v}" }.join("&")
+              metadata[:"x-goog-request-params"] ||= request_params_header
+
+              options.apply_defaults timeout:      @config.rpcs.create_gateway_advertised_route.timeout,
+                                     metadata:     metadata,
+                                     retry_policy: @config.rpcs.create_gateway_advertised_route.retry_policy
+
+              options.apply_defaults timeout:      @config.timeout,
+                                     metadata:     @config.metadata,
+                                     retry_policy: @config.retry_policy
+
+              @hub_service_stub.call_rpc :create_gateway_advertised_route, request, options: options do |response, operation|
+                response = ::Gapic::Operation.new response, @operations_client, options: options
+                yield response, operation if block_given?
+                throw :response, response
+              end
+            rescue ::GRPC::BadStatus => e
+              raise ::Google::Cloud::Error.from_error(e)
+            end
+
+            ##
+            # Get a GatewayAdvertisedRoute
+            #
+            # @overload get_gateway_advertised_route(request, options = nil)
+            #   Pass arguments to `get_gateway_advertised_route` via a request object, either of type
+            #   {::Google::Cloud::NetworkConnectivity::V1::GetGatewayAdvertisedRouteRequest} or an equivalent Hash.
+            #
+            #   @param request [::Google::Cloud::NetworkConnectivity::V1::GetGatewayAdvertisedRouteRequest, ::Hash]
+            #     A request object representing the call parameters. Required. To specify no
+            #     parameters, or to keep all the default parameter values, pass an empty Hash.
+            #   @param options [::Gapic::CallOptions, ::Hash]
+            #     Overrides the default settings for this call, e.g, timeout, retries, etc. Optional.
+            #
+            # @overload get_gateway_advertised_route(name: nil)
+            #   Pass arguments to `get_gateway_advertised_route` via keyword arguments. Note that at
+            #   least one keyword argument is required. To specify no parameters, or to keep all
+            #   the default parameter values, pass an empty Hash as a request object (see above).
+            #
+            #   @param name [::String]
+            #     Required. The name of the gateway advertised route to get.
+            #
+            # @yield [response, operation] Access the result along with the RPC operation
+            # @yieldparam response [::Google::Cloud::NetworkConnectivity::V1::GatewayAdvertisedRoute]
+            # @yieldparam operation [::GRPC::ActiveCall::Operation]
+            #
+            # @return [::Google::Cloud::NetworkConnectivity::V1::GatewayAdvertisedRoute]
+            #
+            # @raise [::Google::Cloud::Error] if the RPC is aborted.
+            #
+            # @example Basic example
+            #   require "google/cloud/network_connectivity/v1"
+            #
+            #   # Create a client object. The client can be reused for multiple calls.
+            #   client = Google::Cloud::NetworkConnectivity::V1::HubService::Client.new
+            #
+            #   # Create a request. To set request fields, pass in keyword arguments.
+            #   request = Google::Cloud::NetworkConnectivity::V1::GetGatewayAdvertisedRouteRequest.new
+            #
+            #   # Call the get_gateway_advertised_route method.
+            #   result = client.get_gateway_advertised_route request
+            #
+            #   # The returned object is of type Google::Cloud::NetworkConnectivity::V1::GatewayAdvertisedRoute.
+            #   p result
+            #
+            def get_gateway_advertised_route request, options = nil
+              raise ::ArgumentError, "request must be provided" if request.nil?
+
+              request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::NetworkConnectivity::V1::GetGatewayAdvertisedRouteRequest
+
+              # Converts hash and nil to an options object
+              options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+              # Customize the options with defaults
+              metadata = @config.rpcs.get_gateway_advertised_route.metadata.to_h
+
+              # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+              metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                lib_name: @config.lib_name, lib_version: @config.lib_version,
+                gapic_version: ::Google::Cloud::NetworkConnectivity::V1::VERSION
+              metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+              metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+              header_params = {}
+              if request.name
+                header_params["name"] = request.name
+              end
+
+              request_params_header = header_params.map { |k, v| "#{k}=#{v}" }.join("&")
+              metadata[:"x-goog-request-params"] ||= request_params_header
+
+              options.apply_defaults timeout:      @config.rpcs.get_gateway_advertised_route.timeout,
+                                     metadata:     metadata,
+                                     retry_policy: @config.rpcs.get_gateway_advertised_route.retry_policy
+
+              options.apply_defaults timeout:      @config.timeout,
+                                     metadata:     @config.metadata,
+                                     retry_policy: @config.retry_policy
+
+              @hub_service_stub.call_rpc :get_gateway_advertised_route, request, options: options do |response, operation|
+                yield response, operation if block_given?
+              end
+            rescue ::GRPC::BadStatus => e
+              raise ::Google::Cloud::Error.from_error(e)
+            end
+
+            ##
+            # List GatewayAdvertisedRoutes
+            #
+            # @overload list_gateway_advertised_routes(request, options = nil)
+            #   Pass arguments to `list_gateway_advertised_routes` via a request object, either of type
+            #   {::Google::Cloud::NetworkConnectivity::V1::ListGatewayAdvertisedRoutesRequest} or an equivalent Hash.
+            #
+            #   @param request [::Google::Cloud::NetworkConnectivity::V1::ListGatewayAdvertisedRoutesRequest, ::Hash]
+            #     A request object representing the call parameters. Required. To specify no
+            #     parameters, or to keep all the default parameter values, pass an empty Hash.
+            #   @param options [::Gapic::CallOptions, ::Hash]
+            #     Overrides the default settings for this call, e.g, timeout, retries, etc. Optional.
+            #
+            # @overload list_gateway_advertised_routes(parent: nil, page_size: nil, page_token: nil, filter: nil, order_by: nil)
+            #   Pass arguments to `list_gateway_advertised_routes` via keyword arguments. Note that at
+            #   least one keyword argument is required. To specify no parameters, or to keep all
+            #   the default parameter values, pass an empty Hash as a request object (see above).
+            #
+            #   @param parent [::String]
+            #     Required. The parent resource's name.
+            #   @param page_size [::Integer]
+            #     Optional. The maximum number of results per page that should be returned.
+            #   @param page_token [::String]
+            #     Optional. A page token, received from a previous
+            #     `ListGatewayAdvertisedRoutes` call. Provide this to retrieve the subsequent
+            #     page.
+            #
+            #     When paginating, all other parameters provided to
+            #     `ListGatewayAdvertisedRoutes` must match the call that provided the page
+            #     token.
+            #   @param filter [::String]
+            #     An expression that filters the list of results.
+            #   @param order_by [::String]
+            #     Sort the results by a certain order.
+            #
+            # @yield [response, operation] Access the result along with the RPC operation
+            # @yieldparam response [::Gapic::PagedEnumerable<::Google::Cloud::NetworkConnectivity::V1::GatewayAdvertisedRoute>]
+            # @yieldparam operation [::GRPC::ActiveCall::Operation]
+            #
+            # @return [::Gapic::PagedEnumerable<::Google::Cloud::NetworkConnectivity::V1::GatewayAdvertisedRoute>]
+            #
+            # @raise [::Google::Cloud::Error] if the RPC is aborted.
+            #
+            # @example Basic example
+            #   require "google/cloud/network_connectivity/v1"
+            #
+            #   # Create a client object. The client can be reused for multiple calls.
+            #   client = Google::Cloud::NetworkConnectivity::V1::HubService::Client.new
+            #
+            #   # Create a request. To set request fields, pass in keyword arguments.
+            #   request = Google::Cloud::NetworkConnectivity::V1::ListGatewayAdvertisedRoutesRequest.new
+            #
+            #   # Call the list_gateway_advertised_routes method.
+            #   result = client.list_gateway_advertised_routes request
+            #
+            #   # The returned object is of type Gapic::PagedEnumerable. You can iterate
+            #   # over elements, and API calls will be issued to fetch pages as needed.
+            #   result.each do |item|
+            #     # Each element is of type ::Google::Cloud::NetworkConnectivity::V1::GatewayAdvertisedRoute.
+            #     p item
+            #   end
+            #
+            def list_gateway_advertised_routes request, options = nil
+              raise ::ArgumentError, "request must be provided" if request.nil?
+
+              request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::NetworkConnectivity::V1::ListGatewayAdvertisedRoutesRequest
+
+              # Converts hash and nil to an options object
+              options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+              # Customize the options with defaults
+              metadata = @config.rpcs.list_gateway_advertised_routes.metadata.to_h
+
+              # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+              metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                lib_name: @config.lib_name, lib_version: @config.lib_version,
+                gapic_version: ::Google::Cloud::NetworkConnectivity::V1::VERSION
+              metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+              metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+              header_params = {}
+              if request.parent
+                header_params["parent"] = request.parent
+              end
+
+              request_params_header = header_params.map { |k, v| "#{k}=#{v}" }.join("&")
+              metadata[:"x-goog-request-params"] ||= request_params_header
+
+              options.apply_defaults timeout:      @config.rpcs.list_gateway_advertised_routes.timeout,
+                                     metadata:     metadata,
+                                     retry_policy: @config.rpcs.list_gateway_advertised_routes.retry_policy
+
+              options.apply_defaults timeout:      @config.timeout,
+                                     metadata:     @config.metadata,
+                                     retry_policy: @config.retry_policy
+
+              @hub_service_stub.call_rpc :list_gateway_advertised_routes, request, options: options do |response, operation|
+                response = ::Gapic::PagedEnumerable.new @hub_service_stub, :list_gateway_advertised_routes, request, response, operation, options
+                yield response, operation if block_given?
+                throw :response, response
+              end
+            rescue ::GRPC::BadStatus => e
+              raise ::Google::Cloud::Error.from_error(e)
+            end
+
+            ##
+            # Update a GatewayAdvertisedRoute
+            #
+            # @overload update_gateway_advertised_route(request, options = nil)
+            #   Pass arguments to `update_gateway_advertised_route` via a request object, either of type
+            #   {::Google::Cloud::NetworkConnectivity::V1::UpdateGatewayAdvertisedRouteRequest} or an equivalent Hash.
+            #
+            #   @param request [::Google::Cloud::NetworkConnectivity::V1::UpdateGatewayAdvertisedRouteRequest, ::Hash]
+            #     A request object representing the call parameters. Required. To specify no
+            #     parameters, or to keep all the default parameter values, pass an empty Hash.
+            #   @param options [::Gapic::CallOptions, ::Hash]
+            #     Overrides the default settings for this call, e.g, timeout, retries, etc. Optional.
+            #
+            # @overload update_gateway_advertised_route(update_mask: nil, gateway_advertised_route: nil, request_id: nil)
+            #   Pass arguments to `update_gateway_advertised_route` via keyword arguments. Note that at
+            #   least one keyword argument is required. To specify no parameters, or to keep all
+            #   the default parameter values, pass an empty Hash as a request object (see above).
+            #
+            #   @param update_mask [::Google::Protobuf::FieldMask, ::Hash]
+            #     Optional. In the case of an update to an existing group, field mask is used
+            #     to specify the fields to be overwritten. The fields specified in the
+            #     update_mask are relative to the resource, not the full request. A field is
+            #     overwritten if it is in the mask. If the user does not provide a mask, then
+            #     all fields are overwritten.
+            #   @param gateway_advertised_route [::Google::Cloud::NetworkConnectivity::V1::GatewayAdvertisedRoute, ::Hash]
+            #     Required. The gateway advertised route to update.
+            #
+            #     The gateway advertised route's `name` field is used to identify the gateway
+            #     advertised route to update. Format:
+            #     `projects/{project}/locations/{location}/spokes/{spoke}/gatewayAdvertisedRoutes/{gatewayAdvertisedRoute}`
+            #   @param request_id [::String]
+            #     Optional. A request ID to identify requests. Specify a unique request ID so
+            #     that if you must retry your request, the server knows to ignore the request
+            #     if it has already been completed. The server guarantees that a request
+            #     doesn't result in creation of duplicate commitments for at least 60
+            #     minutes.
+            #
+            #     For example, consider a situation where you make an initial request and
+            #     the request times out. If you make the request again with the same request
+            #     ID, the server can check to see whether the original operation
+            #     was received. If it was, the server ignores the second request. This
+            #     behavior prevents clients from mistakenly creating duplicate commitments.
+            #
+            #     The request ID must be a valid UUID, with the exception that zero UUID is
+            #     not supported (00000000-0000-0000-0000-000000000000).
+            #
+            # @yield [response, operation] Access the result along with the RPC operation
+            # @yieldparam response [::Gapic::Operation]
+            # @yieldparam operation [::GRPC::ActiveCall::Operation]
+            #
+            # @return [::Gapic::Operation]
+            #
+            # @raise [::Google::Cloud::Error] if the RPC is aborted.
+            #
+            # @example Basic example
+            #   require "google/cloud/network_connectivity/v1"
+            #
+            #   # Create a client object. The client can be reused for multiple calls.
+            #   client = Google::Cloud::NetworkConnectivity::V1::HubService::Client.new
+            #
+            #   # Create a request. To set request fields, pass in keyword arguments.
+            #   request = Google::Cloud::NetworkConnectivity::V1::UpdateGatewayAdvertisedRouteRequest.new
+            #
+            #   # Call the update_gateway_advertised_route method.
+            #   result = client.update_gateway_advertised_route request
+            #
+            #   # The returned object is of type Gapic::Operation. You can use it to
+            #   # check the status of an operation, cancel it, or wait for results.
+            #   # Here is how to wait for a response.
+            #   result.wait_until_done! timeout: 60
+            #   if result.response?
+            #     p result.response
+            #   else
+            #     puts "No response received."
+            #   end
+            #
+            def update_gateway_advertised_route request, options = nil
+              raise ::ArgumentError, "request must be provided" if request.nil?
+
+              request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::NetworkConnectivity::V1::UpdateGatewayAdvertisedRouteRequest
+
+              # Converts hash and nil to an options object
+              options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+              # Customize the options with defaults
+              metadata = @config.rpcs.update_gateway_advertised_route.metadata.to_h
+
+              # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+              metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                lib_name: @config.lib_name, lib_version: @config.lib_version,
+                gapic_version: ::Google::Cloud::NetworkConnectivity::V1::VERSION
+              metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+              metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+              header_params = {}
+              if request.gateway_advertised_route&.name
+                header_params["gateway_advertised_route.name"] = request.gateway_advertised_route.name
+              end
+
+              request_params_header = header_params.map { |k, v| "#{k}=#{v}" }.join("&")
+              metadata[:"x-goog-request-params"] ||= request_params_header
+
+              options.apply_defaults timeout:      @config.rpcs.update_gateway_advertised_route.timeout,
+                                     metadata:     metadata,
+                                     retry_policy: @config.rpcs.update_gateway_advertised_route.retry_policy
+
+              options.apply_defaults timeout:      @config.timeout,
+                                     metadata:     @config.metadata,
+                                     retry_policy: @config.retry_policy
+
+              @hub_service_stub.call_rpc :update_gateway_advertised_route, request, options: options do |response, operation|
+                response = ::Gapic::Operation.new response, @operations_client, options: options
+                yield response, operation if block_given?
+                throw :response, response
+              end
+            rescue ::GRPC::BadStatus => e
+              raise ::Google::Cloud::Error.from_error(e)
+            end
+
+            ##
+            # Delete a GatewayAdvertisedRoute
+            #
+            # @overload delete_gateway_advertised_route(request, options = nil)
+            #   Pass arguments to `delete_gateway_advertised_route` via a request object, either of type
+            #   {::Google::Cloud::NetworkConnectivity::V1::DeleteGatewayAdvertisedRouteRequest} or an equivalent Hash.
+            #
+            #   @param request [::Google::Cloud::NetworkConnectivity::V1::DeleteGatewayAdvertisedRouteRequest, ::Hash]
+            #     A request object representing the call parameters. Required. To specify no
+            #     parameters, or to keep all the default parameter values, pass an empty Hash.
+            #   @param options [::Gapic::CallOptions, ::Hash]
+            #     Overrides the default settings for this call, e.g, timeout, retries, etc. Optional.
+            #
+            # @overload delete_gateway_advertised_route(name: nil, request_id: nil)
+            #   Pass arguments to `delete_gateway_advertised_route` via keyword arguments. Note that at
+            #   least one keyword argument is required. To specify no parameters, or to keep all
+            #   the default parameter values, pass an empty Hash as a request object (see above).
+            #
+            #   @param name [::String]
+            #     Required. The name of the gateway advertised route to delete.
+            #   @param request_id [::String]
+            #     Optional. A request ID to identify requests. Specify a unique request ID so
+            #     that if you must retry your request, the server knows to ignore the request
+            #     if it has already been completed. The server guarantees that a request
+            #     doesn't result in creation of duplicate commitments for at least 60
+            #     minutes.
+            #
+            #     For example, consider a situation where you make an initial request and
+            #     the request times out. If you make the request again with the same request
+            #     ID, the server can check to see whether the original operation
+            #     was received. If it was, the server ignores the second request. This
+            #     behavior prevents clients from mistakenly creating duplicate commitments.
+            #
+            #     The request ID must be a valid UUID, with the exception that zero UUID is
+            #     not supported (00000000-0000-0000-0000-000000000000).
+            #
+            # @yield [response, operation] Access the result along with the RPC operation
+            # @yieldparam response [::Gapic::Operation]
+            # @yieldparam operation [::GRPC::ActiveCall::Operation]
+            #
+            # @return [::Gapic::Operation]
+            #
+            # @raise [::Google::Cloud::Error] if the RPC is aborted.
+            #
+            # @example Basic example
+            #   require "google/cloud/network_connectivity/v1"
+            #
+            #   # Create a client object. The client can be reused for multiple calls.
+            #   client = Google::Cloud::NetworkConnectivity::V1::HubService::Client.new
+            #
+            #   # Create a request. To set request fields, pass in keyword arguments.
+            #   request = Google::Cloud::NetworkConnectivity::V1::DeleteGatewayAdvertisedRouteRequest.new
+            #
+            #   # Call the delete_gateway_advertised_route method.
+            #   result = client.delete_gateway_advertised_route request
+            #
+            #   # The returned object is of type Gapic::Operation. You can use it to
+            #   # check the status of an operation, cancel it, or wait for results.
+            #   # Here is how to wait for a response.
+            #   result.wait_until_done! timeout: 60
+            #   if result.response?
+            #     p result.response
+            #   else
+            #     puts "No response received."
+            #   end
+            #
+            def delete_gateway_advertised_route request, options = nil
+              raise ::ArgumentError, "request must be provided" if request.nil?
+
+              request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::NetworkConnectivity::V1::DeleteGatewayAdvertisedRouteRequest
+
+              # Converts hash and nil to an options object
+              options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+              # Customize the options with defaults
+              metadata = @config.rpcs.delete_gateway_advertised_route.metadata.to_h
+
+              # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+              metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                lib_name: @config.lib_name, lib_version: @config.lib_version,
+                gapic_version: ::Google::Cloud::NetworkConnectivity::V1::VERSION
+              metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+              metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+              header_params = {}
+              if request.name
+                header_params["name"] = request.name
+              end
+
+              request_params_header = header_params.map { |k, v| "#{k}=#{v}" }.join("&")
+              metadata[:"x-goog-request-params"] ||= request_params_header
+
+              options.apply_defaults timeout:      @config.rpcs.delete_gateway_advertised_route.timeout,
+                                     metadata:     metadata,
+                                     retry_policy: @config.rpcs.delete_gateway_advertised_route.retry_policy
+
+              options.apply_defaults timeout:      @config.timeout,
+                                     metadata:     @config.metadata,
+                                     retry_policy: @config.retry_policy
+
+              @hub_service_stub.call_rpc :delete_gateway_advertised_route, request, options: options do |response, operation|
+                response = ::Gapic::Operation.new response, @operations_client, options: options
+                yield response, operation if block_given?
+                throw :response, response
+              end
+            rescue ::GRPC::BadStatus => e
+              raise ::Google::Cloud::Error.from_error(e)
+            end
+
+            ##
             # Configuration class for the HubService API.
             #
             # This class represents the configuration for HubService,
@@ -2955,6 +3486,31 @@ module Google
                 # @return [::Gapic::Config::Method]
                 #
                 attr_reader :update_group
+                ##
+                # RPC-specific configuration for `create_gateway_advertised_route`
+                # @return [::Gapic::Config::Method]
+                #
+                attr_reader :create_gateway_advertised_route
+                ##
+                # RPC-specific configuration for `get_gateway_advertised_route`
+                # @return [::Gapic::Config::Method]
+                #
+                attr_reader :get_gateway_advertised_route
+                ##
+                # RPC-specific configuration for `list_gateway_advertised_routes`
+                # @return [::Gapic::Config::Method]
+                #
+                attr_reader :list_gateway_advertised_routes
+                ##
+                # RPC-specific configuration for `update_gateway_advertised_route`
+                # @return [::Gapic::Config::Method]
+                #
+                attr_reader :update_gateway_advertised_route
+                ##
+                # RPC-specific configuration for `delete_gateway_advertised_route`
+                # @return [::Gapic::Config::Method]
+                #
+                attr_reader :delete_gateway_advertised_route
 
                 # @private
                 def initialize parent_rpcs = nil
@@ -3004,6 +3560,16 @@ module Google
                   @list_groups = ::Gapic::Config::Method.new list_groups_config
                   update_group_config = parent_rpcs.update_group if parent_rpcs.respond_to? :update_group
                   @update_group = ::Gapic::Config::Method.new update_group_config
+                  create_gateway_advertised_route_config = parent_rpcs.create_gateway_advertised_route if parent_rpcs.respond_to? :create_gateway_advertised_route
+                  @create_gateway_advertised_route = ::Gapic::Config::Method.new create_gateway_advertised_route_config
+                  get_gateway_advertised_route_config = parent_rpcs.get_gateway_advertised_route if parent_rpcs.respond_to? :get_gateway_advertised_route
+                  @get_gateway_advertised_route = ::Gapic::Config::Method.new get_gateway_advertised_route_config
+                  list_gateway_advertised_routes_config = parent_rpcs.list_gateway_advertised_routes if parent_rpcs.respond_to? :list_gateway_advertised_routes
+                  @list_gateway_advertised_routes = ::Gapic::Config::Method.new list_gateway_advertised_routes_config
+                  update_gateway_advertised_route_config = parent_rpcs.update_gateway_advertised_route if parent_rpcs.respond_to? :update_gateway_advertised_route
+                  @update_gateway_advertised_route = ::Gapic::Config::Method.new update_gateway_advertised_route_config
+                  delete_gateway_advertised_route_config = parent_rpcs.delete_gateway_advertised_route if parent_rpcs.respond_to? :delete_gateway_advertised_route
+                  @delete_gateway_advertised_route = ::Gapic::Config::Method.new delete_gateway_advertised_route_config
 
                   yield self if block_given?
                 end

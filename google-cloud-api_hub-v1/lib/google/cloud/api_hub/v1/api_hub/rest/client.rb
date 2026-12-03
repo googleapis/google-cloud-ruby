@@ -117,6 +117,11 @@ module Google
                     initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
                   }
 
+                  default_config.rpcs.fetch_additional_spec_content.timeout = 60.0
+                  default_config.rpcs.fetch_additional_spec_content.retry_policy = {
+                    initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                  }
+
                   default_config.rpcs.list_specs.timeout = 60.0
                   default_config.rpcs.list_specs.retry_policy = {
                     initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
@@ -194,6 +199,13 @@ module Google
                     initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
                   }
 
+                  default_config.rpcs.retrieve_api_views.timeout = 60.0
+                  default_config.rpcs.retrieve_api_views.retry_policy = {
+                    initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                  }
+
+                  default_config.rpcs.configure_and_deploy_server.timeout = 60.0
+
                   default_config
                 end
                 yield @configure if block_given?
@@ -268,6 +280,13 @@ module Google
                 @quota_project_id = @config.quota_project
                 @quota_project_id ||= credentials.quota_project_id if credentials.respond_to? :quota_project_id
 
+                @operations_client = ::Google::Cloud::ApiHub::V1::ApiHub::Rest::Operations.new do |config|
+                  config.credentials = credentials
+                  config.quota_project = @quota_project_id
+                  config.endpoint = @config.endpoint
+                  config.universe_domain = @config.universe_domain
+                end
+
                 @api_hub_stub = ::Google::Cloud::ApiHub::V1::ApiHub::Rest::ServiceStub.new(
                   endpoint: @config.endpoint,
                   endpoint_template: DEFAULT_ENDPOINT_TEMPLATE,
@@ -295,6 +314,13 @@ module Google
                   config.logger = @api_hub_stub.logger if config.respond_to? :logger=
                 end
               end
+
+              ##
+              # Get the associated client for long-running operations.
+              #
+              # @return [::Google::Cloud::ApiHub::V1::ApiHub::Rest::Operations]
+              #
+              attr_reader :operations_client
 
               ##
               # Get the associated client for mix-in of the Locations.
@@ -585,6 +611,12 @@ module Google
               #     provided the parent is
               #     `projects/test-project-id/locations/test-location-id`.
               #
+              #     Another supported filter function is `plugins(source_metadata)`. This
+              #     function filters for resources that are associated with a specific plugin.
+              #     For example, `plugins(source_metadata) :
+              #     "projects/test-project-id/locations/test-location-id/plugins/test-plugin-id"`
+              #     will return resources sourced from the given plugin.
+              #
               #     Expressions are combined with either `AND` logic operator or `OR` logical
               #     operator but not both of them together i.e. only one of the `AND` or `OR`
               #     operator can be used throughout the filter string and both the operators
@@ -708,6 +740,7 @@ module Google
               # * {::Google::Cloud::ApiHub::V1::Api#maturity_level maturity_level}
               # * {::Google::Cloud::ApiHub::V1::Api#api_style api_style}
               # * {::Google::Cloud::ApiHub::V1::Api#attributes attributes}
+              # * {::Google::Cloud::ApiHub::V1::Api#fingerprint fingerprint}
               #
               # The
               # {::Google::Cloud::ApiHub::V1::UpdateApiRequest#update_mask update_mask}
@@ -1704,6 +1737,88 @@ module Google
               end
 
               ##
+              # Fetch additional spec content.
+              #
+              # @overload fetch_additional_spec_content(request, options = nil)
+              #   Pass arguments to `fetch_additional_spec_content` via a request object, either of type
+              #   {::Google::Cloud::ApiHub::V1::FetchAdditionalSpecContentRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::ApiHub::V1::FetchAdditionalSpecContentRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload fetch_additional_spec_content(name: nil, spec_content_type: nil)
+              #   Pass arguments to `fetch_additional_spec_content` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. The name of the spec whose contents need to be retrieved.
+              #     Format:
+              #     `projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs/{spec}`
+              #   @param spec_content_type [::Google::Cloud::ApiHub::V1::SpecContentType]
+              #     Optional. The type of the spec contents to be retrieved.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::ApiHub::V1::FetchAdditionalSpecContentResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::ApiHub::V1::FetchAdditionalSpecContentResponse]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/api_hub/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::ApiHub::V1::ApiHub::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::ApiHub::V1::FetchAdditionalSpecContentRequest.new
+              #
+              #   # Call the fetch_additional_spec_content method.
+              #   result = client.fetch_additional_spec_content request
+              #
+              #   # The returned object is of type Google::Cloud::ApiHub::V1::FetchAdditionalSpecContentResponse.
+              #   p result
+              #
+              def fetch_additional_spec_content request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::ApiHub::V1::FetchAdditionalSpecContentRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.fetch_additional_spec_content.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::ApiHub::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.fetch_additional_spec_content.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.fetch_additional_spec_content.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @api_hub_stub.fetch_additional_spec_content request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
               # List specs corresponding to a particular API resource.
               #
               # @overload list_specs(request, options = nil)
@@ -1991,7 +2106,7 @@ module Google
               ##
               # Delete a spec.
               # Deleting a spec will also delete the associated operations from the
-              # version.
+              # version and remove any links between the spec and deployments.
               #
               # @overload delete_spec(request, options = nil)
               #   Pass arguments to `delete_spec` via a request object, either of type
@@ -2106,7 +2221,7 @@ module Google
               #     This value should be 4-500 characters, overall resource name which
               #     will be of format
               #     `projects/{project}/locations/{location}/apis/{api}/versions/{version}/operations/{operation}`,
-              #     its length is limited to 700 characters, and valid characters are
+              #     its length is limited to 1000 characters, and valid characters are
               #     /[a-z][A-Z][0-9]-_/.
               #   @param api_operation [::Google::Cloud::ApiHub::V1::ApiOperation, ::Hash]
               #     Required. The operation resource to create.
@@ -2426,6 +2541,18 @@ module Google
               # * [details.http_operation.method][ApiOperation.details.http_operation.method]
               # * [details.deprecated][ApiOperation.details.deprecated]
               # * {::Google::Cloud::ApiHub::V1::ApiOperation#attributes attributes}
+              # * [details.mcp_tool.title][ApiOperation.details.mcp_tool.title]
+              # * [details.mcp_tool.description][ApiOperation.details.mcp_tool.description]
+              # * [details.mcp_tool.input_schema][ApiOperation.details.mcp_tool.input_schema]
+              # * [details.mcp_tool.output_schema][ApiOperation.details.mcp_tool.output_schema]
+              # * [details.input_schema][ApiOperation.details.input_schema]
+              # * [details.output_schema][ApiOperation.details.output_schema]
+              # * [details.mcp_tool.annotations.title][ApiOperation.details.mcp_tool.annotations.title]
+              # * [details.mcp_tool.annotations.read_only_hint][ApiOperation.details.mcp_tool.annotations.read_only_hint]
+              # * [details.mcp_tool.annotations.destructive_hint][ApiOperation.details.mcp_tool.annotations.destructive_hint]
+              # * [details.mcp_tool.annotations.idempotent_hint][ApiOperation.details.mcp_tool.annotations.idempotent_hint]
+              # * [details.mcp_tool.annotations.open_world_hint][ApiOperation.details.mcp_tool.annotations.open_world_hint]
+              # * [details.mcp_tool.annotations.additional_hints][ApiOperation.details.mcp_tool.annotations.additional_hints]
               #
               # The
               # {::Google::Cloud::ApiHub::V1::UpdateApiOperationRequest#update_mask update_mask}
@@ -2522,6 +2649,8 @@ module Google
               # Delete an operation in an API version and we can delete only the
               # operations created via create API. If the operation was created by parsing
               # the spec, then it can be deleted by editing or deleting the spec.
+              # Deleting an operation will also remove any links between the operation and
+              # deployments.
               #
               # @overload delete_api_operation(request, options = nil)
               #   Pass arguments to `delete_api_operation` via a request object, either of type
@@ -3155,7 +3284,9 @@ module Google
               end
 
               ##
-              # Delete a deployment resource in the API hub.
+              # Deletes a deployment resource in the API hub. A deployment can only be
+              # deleted after its links to any versions, specs, and API operations have
+              # been removed.
               #
               # @overload delete_deployment(request, options = nil)
               #   Pass arguments to `delete_deployment` via a request object, either of type
@@ -4311,6 +4442,193 @@ module Google
               end
 
               ##
+              # Retrieve API views.
+              #
+              # @overload retrieve_api_views(request, options = nil)
+              #   Pass arguments to `retrieve_api_views` via a request object, either of type
+              #   {::Google::Cloud::ApiHub::V1::RetrieveApiViewsRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::ApiHub::V1::RetrieveApiViewsRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload retrieve_api_views(parent: nil, filter: nil, page_size: nil, page_token: nil, view: nil)
+              #   Pass arguments to `retrieve_api_views` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param parent [::String]
+              #     Required. The parent resource name.
+              #     Format: `projects/{project}/locations/{location}`.
+              #   @param filter [::String]
+              #     Optional. The filter expression.
+              #   @param page_size [::Integer]
+              #     Optional. The maximum number of results to return. Default to 100.
+              #   @param page_token [::String]
+              #     Optional. A page token, received from a previous `RetrieveApiViews`
+              #     call. Provide this to retrieve the subsequent page.
+              #   @param view [::Google::Cloud::ApiHub::V1::ApiViewType]
+              #     Required. The view type to return.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Rest::PagedEnumerable<::Google::Cloud::ApiHub::V1::ApiView>]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Rest::PagedEnumerable<::Google::Cloud::ApiHub::V1::ApiView>]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/api_hub/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::ApiHub::V1::ApiHub::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::ApiHub::V1::RetrieveApiViewsRequest.new
+              #
+              #   # Call the retrieve_api_views method.
+              #   result = client.retrieve_api_views request
+              #
+              #   # The returned object is of type Gapic::PagedEnumerable. You can iterate
+              #   # over elements, and API calls will be issued to fetch pages as needed.
+              #   result.each do |item|
+              #     # Each element is of type ::Google::Cloud::ApiHub::V1::ApiView.
+              #     p item
+              #   end
+              #
+              def retrieve_api_views request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::ApiHub::V1::RetrieveApiViewsRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.retrieve_api_views.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::ApiHub::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.retrieve_api_views.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.retrieve_api_views.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @api_hub_stub.retrieve_api_views request, options do |result, operation|
+                  result = ::Gapic::Rest::PagedEnumerable.new @api_hub_stub, :retrieve_api_views, "api_views", request, result, options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Configures and deploys a given server config for given target. Currently
+              # this API supports only deploying MCP server in Apigee X. For mcp server
+              # deployment in apigee X, if there is already a mcp proxy deployed, then this
+              # method will try to overwrite it by creating new revision i.e. all existing
+              # tools will be removed and new set of tools will be deployed.
+              #
+              # @overload configure_and_deploy_server(request, options = nil)
+              #   Pass arguments to `configure_and_deploy_server` via a request object, either of type
+              #   {::Google::Cloud::ApiHub::V1::ConfigureAndDeployServerRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::ApiHub::V1::ConfigureAndDeployServerRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload configure_and_deploy_server(mcp_server_config: nil, parent: nil)
+              #   Pass arguments to `configure_and_deploy_server` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param mcp_server_config [::Google::Cloud::ApiHub::V1::McpServerConfig, ::Hash]
+              #     MCP (Model Context Protocol) server configuration.
+              #   @param parent [::String]
+              #     Required. Format: `projects/{project}/locations/{location}`
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Operation]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Operation]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/api_hub/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::ApiHub::V1::ApiHub::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::ApiHub::V1::ConfigureAndDeployServerRequest.new
+              #
+              #   # Call the configure_and_deploy_server method.
+              #   result = client.configure_and_deploy_server request
+              #
+              #   # The returned object is of type Gapic::Operation. You can use it to
+              #   # check the status of an operation, cancel it, or wait for results.
+              #   # Here is how to wait for a response.
+              #   result.wait_until_done! timeout: 60
+              #   if result.response?
+              #     p result.response
+              #   else
+              #     puts "No response received."
+              #   end
+              #
+              def configure_and_deploy_server request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::ApiHub::V1::ConfigureAndDeployServerRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.configure_and_deploy_server.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::ApiHub::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.configure_and_deploy_server.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.configure_and_deploy_server.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @api_hub_stub.configure_and_deploy_server request, options do |result, operation|
+                  result = ::Gapic::Operation.new result, @operations_client, options: options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
               # Configuration class for the ApiHub REST API.
               #
               # This class represents the configuration for ApiHub REST,
@@ -4531,6 +4849,11 @@ module Google
                   #
                   attr_reader :get_spec_contents
                   ##
+                  # RPC-specific configuration for `fetch_additional_spec_content`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :fetch_additional_spec_content
+                  ##
                   # RPC-specific configuration for `list_specs`
                   # @return [::Gapic::Config::Method]
                   #
@@ -4655,6 +4978,16 @@ module Google
                   # @return [::Gapic::Config::Method]
                   #
                   attr_reader :list_external_apis
+                  ##
+                  # RPC-specific configuration for `retrieve_api_views`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :retrieve_api_views
+                  ##
+                  # RPC-specific configuration for `configure_and_deploy_server`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :configure_and_deploy_server
 
                   # @private
                   def initialize parent_rpcs = nil
@@ -4684,6 +5017,8 @@ module Google
                     @get_spec = ::Gapic::Config::Method.new get_spec_config
                     get_spec_contents_config = parent_rpcs.get_spec_contents if parent_rpcs.respond_to? :get_spec_contents
                     @get_spec_contents = ::Gapic::Config::Method.new get_spec_contents_config
+                    fetch_additional_spec_content_config = parent_rpcs.fetch_additional_spec_content if parent_rpcs.respond_to? :fetch_additional_spec_content
+                    @fetch_additional_spec_content = ::Gapic::Config::Method.new fetch_additional_spec_content_config
                     list_specs_config = parent_rpcs.list_specs if parent_rpcs.respond_to? :list_specs
                     @list_specs = ::Gapic::Config::Method.new list_specs_config
                     update_spec_config = parent_rpcs.update_spec if parent_rpcs.respond_to? :update_spec
@@ -4734,6 +5069,10 @@ module Google
                     @delete_external_api = ::Gapic::Config::Method.new delete_external_api_config
                     list_external_apis_config = parent_rpcs.list_external_apis if parent_rpcs.respond_to? :list_external_apis
                     @list_external_apis = ::Gapic::Config::Method.new list_external_apis_config
+                    retrieve_api_views_config = parent_rpcs.retrieve_api_views if parent_rpcs.respond_to? :retrieve_api_views
+                    @retrieve_api_views = ::Gapic::Config::Method.new retrieve_api_views_config
+                    configure_and_deploy_server_config = parent_rpcs.configure_and_deploy_server if parent_rpcs.respond_to? :configure_and_deploy_server
+                    @configure_and_deploy_server = ::Gapic::Config::Method.new configure_and_deploy_server_config
 
                     yield self if block_given?
                   end

@@ -160,6 +160,11 @@
                 "create_workspace"
               ]
             },
+            "CreateWorkspaceLongRunning": {
+              "methods": [
+                "create_workspace_long_running"
+              ]
+            },
             "DeleteWorkspace": {
               "methods": [
                 "delete_workspace"

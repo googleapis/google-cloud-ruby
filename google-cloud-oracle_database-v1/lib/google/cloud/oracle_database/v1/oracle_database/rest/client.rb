@@ -5344,6 +5344,113 @@ module Google
               end
 
               ##
+              # Updates the `labels` of a single ODB DNS Zone.
+              #
+              # @overload update_odb_dns_zone(request, options = nil)
+              #   Pass arguments to `update_odb_dns_zone` via a request object, either of type
+              #   {::Google::Cloud::OracleDatabase::V1::UpdateOdbDnsZoneRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::OracleDatabase::V1::UpdateOdbDnsZoneRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload update_odb_dns_zone(update_mask: nil, odb_dns_zone: nil, request_id: nil)
+              #   Pass arguments to `update_odb_dns_zone` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param update_mask [::Google::Protobuf::FieldMask, ::Hash]
+              #     Optional. A mask specifying which fields in the OdbDnsZone should be
+              #     updated. A field specified in the mask is updated. If a mask isn't
+              #     provided, the service treats this as an implied field mask equivalent to
+              #     all fields that are populated (have a non-empty value). To clear or unset a
+              #     field, the field must be explicitly specified in the `update_mask`.
+              #   @param odb_dns_zone [::Google::Cloud::OracleDatabase::V1::OdbDnsZone, ::Hash]
+              #     Required. The resource being updated. Note only labels can be updated.
+              #     The provided labels will completely replace the existing labels.
+              #     Any existing label keys that are not included in the update request will be
+              #     deleted. Not providing labels and update_mask will not update the labels.
+              #     To clear all labels, specify `labels` in the `update_mask` and omit or
+              #     leave the `labels` field empty in the update request.
+              #   @param request_id [::String]
+              #     Optional. An optional ID to identify the request. This value is used to
+              #     identify duplicate requests. If you make a request with the same request ID
+              #     and the original request is still in progress or completed, the server
+              #     ignores the second request. This prevents clients from
+              #     accidentally creating duplicate commitments.
+              #
+              #     The request ID must be a valid UUID with the exception that zero UUID is
+              #     not supported (00000000-0000-0000-0000-000000000000).
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Operation]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Operation]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/oracle_database/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::OracleDatabase::V1::OracleDatabase::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::OracleDatabase::V1::UpdateOdbDnsZoneRequest.new
+              #
+              #   # Call the update_odb_dns_zone method.
+              #   result = client.update_odb_dns_zone request
+              #
+              #   # The returned object is of type Gapic::Operation. You can use it to
+              #   # check the status of an operation, cancel it, or wait for results.
+              #   # Here is how to wait for a response.
+              #   result.wait_until_done! timeout: 60
+              #   if result.response?
+              #     p result.response
+              #   else
+              #     puts "No response received."
+              #   end
+              #
+              def update_odb_dns_zone request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::OracleDatabase::V1::UpdateOdbDnsZoneRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.update_odb_dns_zone.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::OracleDatabase::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.update_odb_dns_zone.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.update_odb_dns_zone.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @oracle_database_stub.update_odb_dns_zone request, options do |result, operation|
+                  result = ::Gapic::Operation.new result, @operations_client, options: options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
               # Deletes a single ODB DNS Zone.
               #
               # @overload delete_odb_dns_zone(request, options = nil)
@@ -10926,6 +11033,11 @@ module Google
                   #
                   attr_reader :create_odb_dns_zone
                   ##
+                  # RPC-specific configuration for `update_odb_dns_zone`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :update_odb_dns_zone
+                  ##
                   # RPC-specific configuration for `delete_odb_dns_zone`
                   # @return [::Gapic::Config::Method]
                   #
@@ -11302,6 +11414,8 @@ module Google
                     @get_odb_dns_zone = ::Gapic::Config::Method.new get_odb_dns_zone_config
                     create_odb_dns_zone_config = parent_rpcs.create_odb_dns_zone if parent_rpcs.respond_to? :create_odb_dns_zone
                     @create_odb_dns_zone = ::Gapic::Config::Method.new create_odb_dns_zone_config
+                    update_odb_dns_zone_config = parent_rpcs.update_odb_dns_zone if parent_rpcs.respond_to? :update_odb_dns_zone
+                    @update_odb_dns_zone = ::Gapic::Config::Method.new update_odb_dns_zone_config
                     delete_odb_dns_zone_config = parent_rpcs.delete_odb_dns_zone if parent_rpcs.respond_to? :delete_odb_dns_zone
                     @delete_odb_dns_zone = ::Gapic::Config::Method.new delete_odb_dns_zone_config
                     list_exadb_vm_clusters_config = parent_rpcs.list_exadb_vm_clusters if parent_rpcs.respond_to? :list_exadb_vm_clusters

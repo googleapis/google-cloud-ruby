@@ -185,6 +185,11 @@
                 "update_space_read_state"
               ]
             },
+            "UpdateThreadReadState": {
+              "methods": [
+                "update_thread_read_state"
+              ]
+            },
             "GetThreadReadState": {
               "methods": [
                 "get_thread_read_state"
