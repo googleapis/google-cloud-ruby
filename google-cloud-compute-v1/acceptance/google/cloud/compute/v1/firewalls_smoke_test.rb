@@ -21,20 +21,23 @@ class FirewallsSmokeTest < Minitest::Test
   end
 
   def test_create_fetch
-    # we want to test here a field like IPProtocol
+    # Use a disabled EGRESS rule so automated ingress firewall enforcement
+    # does not delete it before teardown, while still testing a field like IPProtocol.
     resource = {
       name: @name,
-      source_ranges: ["0.0.0.0/0"],
+      direction: "EGRESS",
+      destination_ranges: ["192.0.2.1/32"],
+      disabled: true,
       allowed: [
         {
           I_p_protocol: "tcp",
-          ports: ["80"],
-        },
-      ],
+          ports: ["80"]
+        }
+      ]
     }
     operation = @client.insert project: @default_project, firewall_resource: resource
-    @client_ops.wait operation: operation.operation.name, project: @default_project
     @firewalls.append @name
+    @client_ops.wait operation: operation.operation.name, project: @default_project
     fetched = @client.get project: @default_project, firewall: @name
     assert_equal "tcp", fetched.allowed[0].I_p_protocol
   end
