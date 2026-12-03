@@ -2335,10 +2335,21 @@ module Google
         # steps in [Service Account Authentication](
         # https://cloud.google.com/iam/docs/service-accounts).
         #
+        # @note Warning: The legacy V2 signing process isn't considered secure
+        #   and lacks the security protections of V4 signing. For stronger
+        #   security, use the
+        #   [V4 signing process](https://cloud.google.com/storage/docs/access-control/signed-urls)
+        #   (`version: :v4`) instead and migrate any existing V2 signed URL
+        #   workflows to V4.
+        #
         # @see https://cloud.google.com/storage/docs/access-control/signed-urls
         #   Signed URLs guide
         # @see https://cloud.google.com/storage/docs/access-control/signed-urls#signing-resumable
         #   Using signed URLs with resumable uploads
+        # @see https://cloud.google.com/storage/docs/authentication/canonical-requests
+        #   Canonical Requests
+        # @see https://cloud.google.com/storage/docs/access-control/signed-urls-v2
+        #   V2 Signing Process
         #
         # @param [String, nil] path Path to the file in Google Cloud Storage, or
         #   `nil` to generate a URL for listing all files in the bucket.
@@ -2377,7 +2388,10 @@ module Google
         #   [Service Account Credentials signBlob](https://cloud.google.com/iam/docs/reference/credentials/rest/v1/projects.serviceAccounts/signBlob)
         #   method as shown in the example below.
         # @param [Hash] query Query string parameters to include in the signed
-        #   URL. The given parameters are not verified by the signature.
+        #   URL. The legacy V2 signing process isn't considered secure and lacks
+        #   the security protections of V4 signing. For stronger security, use
+        #   the V4 signing process (`version: :v4`) instead and migrate any
+        #   existing V2 signed URL workflows to V4.
         #
         #   Parameters such as `response-content-disposition` and
         #   `response-content-type` can alter the behavior of the response when
@@ -2399,7 +2413,10 @@ module Google
         #   `my-load-balancer-domain.tld`.
         # @param [Symbol, String] version The version of the signed credential
         #   to create. Must be one of `:v2` or `:v4`. The default value is
-        #   `:v2`.
+        #   `:v2`. The legacy V2 signing process isn't considered secure and
+        #   lacks the security protections of V4 signing. For stronger security,
+        #   use V4 signing (`:v4`) instead and migrate any existing V2 signed
+        #   URL workflows to V4.
         #
         # @return [String] The signed URL.
         #
