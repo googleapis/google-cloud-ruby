@@ -331,6 +331,57 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :v4, :mock_storage do
         signing_key_mock.verify
       end
     end
+
+    [
+      ["custom universe_domain", { universe_domain: "mydomain1.com" }],
+      ["custom host", { host: "https://storage.mydomain1.com/" }]
+    ].each do |label, service_opts|
+      it "prefers bucket_bound_hostname over the #{label}" do
+        service = Google::Cloud::Storage::Service.new project, credentials, **service_opts
+        bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+
+        Time.stub :now, Time.new(2012,1,1,0,0,0, "+00:00") do
+          signing_key_mock = Minitest::Mock.new
+          signing_key_mock.expect :is_a?, false, [Proc]
+          signing_key_mock.expect :sign, "native-signature", [
+            OpenSSL::Digest::SHA256,
+            expected_v4_string_to_sign(path: "/#{file_path}", host: "cdn.example.com")
+          ]
+
+          signed_url = URI(bucket.signed_url(file_path,
+                                             issuer: "native_client_email",
+                                             signing_key: signing_key_mock,
+                                             bucket_bound_hostname: "cdn.example.com",
+                                             version: :v4))
+          _(signed_url.host).must_equal "cdn.example.com"
+          _(signed_url.path).must_equal "/#{file_path}"
+          signing_key_mock.verify
+        end
+      end
+    end
+
+    it "signs the computed host when a host header is also passed" do
+      service = Google::Cloud::Storage::Service.new project, credentials, universe_domain: custom_universe_domain
+      bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+
+      Time.stub :now, Time.new(2012,1,1,0,0,0, "+00:00") do
+        signing_key_mock = Minitest::Mock.new
+        signing_key_mock.expect :is_a?, false, [Proc]
+        signing_key_mock.expect :sign, "native-signature", [
+          OpenSSL::Digest::SHA256,
+          expected_v4_string_to_sign(path: "/#{bucket_name}/#{file_path}", host: "storage.#{custom_universe_domain}")
+        ]
+
+        signed_url = URI(bucket.signed_url(file_path,
+                                           issuer: "native_client_email",
+                                           signing_key: signing_key_mock,
+                                           headers: { "host" => "custom.example.com" },
+                                           version: :v4))
+        _(signed_url.host).must_equal "storage.#{custom_universe_domain}"
+        _(CGI.parse(signed_url.query)["X-Goog-SignedHeaders"]).must_equal ["host"]
+        signing_key_mock.verify
+      end
+    end
   end
 
   class PoisonSigningKey

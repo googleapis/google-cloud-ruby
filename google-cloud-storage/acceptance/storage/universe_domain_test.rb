@@ -189,7 +189,8 @@ describe Google::Cloud::Storage, :universe_domain do
 
     def signing_key_available? client
       creds = client.service.credentials
-      creds.respond_to?(:signing_key) && !creds.signing_key.nil?
+      auth_client = creds.respond_to?(:client) ? creds.client : creds
+      auth_client.respond_to?(:signing_key) && !auth_client.signing_key.nil?
     end
   end
 end

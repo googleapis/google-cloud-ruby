@@ -1688,6 +1688,24 @@ describe Google::Cloud::Storage::File, :mock_storage do
       _(yielded_url).must_equal "https://storage.#{custom_universe_domain}/#{custom_file.bucket}/#{custom_file.name}"
     end
 
+    it "uses the configured endpoint for public_url inside a file.rewrite block" do
+      service = Google::Cloud::Storage::Service.new project, credentials, universe_domain: custom_universe_domain
+      custom_file = build_file service
+
+      mock = Minitest::Mock.new
+      mock.expect :rewrite_object, done_rewrite(file_gapi),
+        [custom_file.bucket, custom_file.name, custom_file.bucket, "new-file.ext", nil], **rewrite_object_args(options: {retries: 0})
+      service.mocked_service = mock
+
+      yielded_url = nil
+      custom_file.rewrite "new-file.ext" do |f|
+        yielded_url = f.public_url
+      end
+
+      _(yielded_url).must_equal "https://storage.#{custom_universe_domain}/#{custom_file.bucket}/#{custom_file.name}"
+      mock.verify
+    end
+
     it "forces HTTPS when protocol: :https is passed on an HTTP endpoint" do
       service = Google::Cloud::Storage::Service.new project, credentials, host: "http://localhost:9000/"
       custom_file = build_file service
