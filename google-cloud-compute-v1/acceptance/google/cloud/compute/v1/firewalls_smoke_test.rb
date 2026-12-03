@@ -17,25 +17,23 @@ class FirewallsSmokeTest < Minitest::Test
   def teardown
     @firewalls.each do |firewall|
       @client.delete project: @default_project, firewall: firewall
-    rescue ::Google::Cloud::NotFoundError
-      # GCE Enforcer already removed the rule in the CI project.
-    rescue ::Google::Cloud::InvalidArgumentError => e
-      # GCE Enforcer's own delete of this rule is still running.
-      raise unless e.message.include? "is not ready"
     end
   end
 
   def test_create_fetch
-    # we want to test here a field like IPProtocol
+    # Use a disabled EGRESS rule so automated ingress firewall enforcement
+    # does not delete it before teardown, while still testing a field like IPProtocol.
     resource = {
       name: @name,
-      source_ranges: ["0.0.0.0/0"],
+      direction: "EGRESS",
+      destination_ranges: ["192.0.2.1/32"],
+      disabled: true,
       allowed: [
         {
           I_p_protocol: "tcp",
-          ports: ["80"],
-        },
-      ],
+          ports: ["80"]
+        }
+      ]
     }
     operation = @client.insert project: @default_project, firewall_resource: resource
     @firewalls.append @name
