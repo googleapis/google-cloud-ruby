@@ -1061,6 +1061,66 @@ describe Google::Cloud::Storage::Bucket, :mock_storage do
     end
   end
 
+  it "paginates files with next? and next and soft_deleted set" do
+    mock = Minitest::Mock.new
+    mock.expect :list_objects, list_files_gapi(3, "next_page_token"),
+      [bucket.name], delimiter: nil, max_results: nil, page_token: nil, prefix: nil, versions: nil, user_project: nil, match_glob: nil, include_folders_as_prefixes: nil, soft_deleted: true, filter: nil, options: {}
+    mock.expect :list_objects, list_files_gapi(2),
+      [bucket.name], delimiter: nil, max_results: nil, page_token: "next_page_token", prefix: nil, versions: nil, user_project: nil, match_glob: nil, include_folders_as_prefixes: nil, soft_deleted: true, filter: nil, options: {}
+
+    bucket.service.mocked_service = mock
+
+    first_files = bucket.files soft_deleted: true
+    second_files = first_files.next
+
+    mock.verify
+
+    _(first_files.count).must_equal 3
+    _(first_files.next?).must_equal true
+    _(second_files.count).must_equal 2
+    _(second_files.next?).must_equal false
+  end
+
+  it "paginates files with next? and next and include_folders_as_prefixes set" do
+    mock = Minitest::Mock.new
+    mock.expect :list_objects, list_files_gapi(3, "next_page_token"),
+      [bucket.name], delimiter: "/", max_results: nil, page_token: nil, prefix: nil, versions: nil, user_project: nil, match_glob: nil, include_folders_as_prefixes: true, soft_deleted: nil, filter: nil, options: {}
+    mock.expect :list_objects, list_files_gapi(2),
+      [bucket.name], delimiter: "/", max_results: nil, page_token: "next_page_token", prefix: nil, versions: nil, user_project: nil, match_glob: nil, include_folders_as_prefixes: true, soft_deleted: nil, filter: nil, options: {}
+
+    bucket.service.mocked_service = mock
+
+    first_files = bucket.files delimiter: "/", include_folders_as_prefixes: true
+    second_files = first_files.next
+
+    mock.verify
+
+    _(first_files.count).must_equal 3
+    _(first_files.next?).must_equal true
+    _(second_files.count).must_equal 2
+    _(second_files.next?).must_equal false
+  end
+
+  it "paginates files with next? and next and filter set" do
+    mock = Minitest::Mock.new
+    mock.expect :list_objects, list_files_gapi(3, "next_page_token"),
+      [bucket.name], delimiter: nil, max_results: nil, page_token: nil, prefix: nil, versions: nil, user_project: nil, match_glob: nil, include_folders_as_prefixes: nil, soft_deleted: nil, filter: "contexts.\"KEY\":*", options: {}
+    mock.expect :list_objects, list_files_gapi(2),
+      [bucket.name], delimiter: nil, max_results: nil, page_token: "next_page_token", prefix: nil, versions: nil, user_project: nil, match_glob: nil, include_folders_as_prefixes: nil, soft_deleted: nil, filter: "contexts.\"KEY\":*", options: {}
+
+    bucket.service.mocked_service = mock
+
+    first_files = bucket.files filter: "contexts.\"KEY\":*"
+    second_files = first_files.next
+
+    mock.verify
+
+    _(first_files.count).must_equal 3
+    _(first_files.next?).must_equal true
+    _(second_files.count).must_equal 2
+    _(second_files.next?).must_equal false
+  end
+
   it "paginates files with user_project set to true" do
     mock = Minitest::Mock.new
     mock.expect :list_objects, list_files_gapi(3, "next_page_token"),
