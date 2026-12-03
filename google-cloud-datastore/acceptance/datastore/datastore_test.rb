@@ -325,10 +325,13 @@ describe Google::Cloud::Datastore::Dataset, :datastore do
       post.key = Google::Cloud::Datastore::Key.new "Post", "#{prefix}_post4"
       dataset.save post
 
-      # sleep for one second to aid in the eventual consistency
-      sleep 1
+      # Poll until the newly written entity is visible to an eventually consistent lookup.
+      refresh = try_with_backoff "find with eventual consistency", limit: 7 do
+        entity = dataset.find post.key, consistency: :eventual
+        raise "entity not yet visible" if entity.nil?
+        entity
+      end
 
-      refresh = dataset.find post.key, consistency: :eventual
       _(refresh).wont_be :nil?
       _(refresh.key.kind).must_equal        post.key.kind
       _(refresh.key.id).must_be :nil?
