@@ -32,7 +32,9 @@ describe "Storage Transfer Service To Nearline Transfer" do
 
   it "creates a transfer job" do
     out, _err = capture_io do
-      create_daily_nearline_30_day_migration project_id: storage.project_id, description: description, gcs_source_bucket: source_bucket.name, gcs_sink_bucket: sink_bucket.name, start_date: Time.now
+      retry_resource_exhaustion do
+        create_daily_nearline_30_day_migration project_id: storage.project_id, description: description, gcs_source_bucket: source_bucket.name, gcs_sink_bucket: sink_bucket.name, start_date: Time.now
+      end
     end
     assert_includes out, "transferJobs"
     job_name = out.scan(%r{(transferJobs/.*)}).flatten.first
