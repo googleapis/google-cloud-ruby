@@ -63,6 +63,18 @@ module Google
           @universe_domain = universe_domain
         end
 
+        ##
+        # Creates a new Service instance for another project, with the same
+        # credentials and connection settings as this instance.
+        #
+        # @param [String] project The ID of the other project.
+        # @return [Google::Cloud::Bigquery::Service]
+        def for_project project
+          self.class.new project, @credentials,
+                         retries: @retries, timeout: @timeout, host: @host,
+                         quota_project: @quota_project, universe_domain: @universe_domain
+        end
+
         def service
           return mocked_service if mocked_service
           @service ||= begin
@@ -79,7 +91,9 @@ module Google
             service.request_options.query ||= {}
             service.request_options.query["prettyPrint"] = false
             service.request_options.quota_project = @quota_project if @quota_project
-            service.authorization = @credentials.client
+            # Credentials are nil for the emulator. Assign nil explicitly so the
+            # default authorization of Google::Apis is not used in their place.
+            service.authorization = @credentials&.client
             service.universe_domain = @universe_domain
             service.root_url = host if host
             begin
