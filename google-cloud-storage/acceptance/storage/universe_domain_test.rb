@@ -41,10 +41,14 @@ describe Google::Cloud::Storage, :universe_domain do
     let(:ud_bucket_name) { "ud-test-ruby-bucket-#{t}-#{SecureRandom.hex(4)}".downcase }
 
     after do
-      ud_bucket = ud_storage.bucket ud_bucket_name
-      if ud_bucket
-        ud_bucket.files.all &:delete
-        safe_gcs_execute { ud_bucket.delete }
+      begin
+        ud_bucket = ud_storage.bucket ud_bucket_name
+        if ud_bucket
+          ud_bucket.files.all(&:delete)
+          safe_gcs_execute { ud_bucket.delete }
+        end
+      rescue StandardError => e
+        puts "Failed to clean up bucket #{ud_bucket_name}: #{e.message}"
       end
     end
 
@@ -163,11 +167,11 @@ describe Google::Cloud::Storage, :universe_domain do
 
         File.open tmpfile.path, "rb" do |io|
           form_data = [
-            ["file", io],
             ["key", post_object.fields[:key]],
             ["GoogleAccessId", post_object.fields[:GoogleAccessId]],
             ["policy", post_object.fields[:policy]],
-            ["signature", post_object.fields[:signature]]
+            ["signature", post_object.fields[:signature]],
+            ["file", io]
           ]
 
           http = Net::HTTP.new uri.host, uri.port
