@@ -1,5 +1,11 @@
 # Release History
 
+### 2.14.2 (2026-12-03)
+
+#### Bug Fixes
+
+* apply timeout to every RPC config ([#36733](https://github.com/googleapis/google-cloud-ruby/issues/36733)) 
+
 ### 2.14.1 (2026-11-11)
 
 #### Documentation
