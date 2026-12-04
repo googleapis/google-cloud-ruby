@@ -27,6 +27,9 @@ describe Google::Cloud::Bigquery::Project, :mock_bigquery do
     end
     creds
   end
+  # Credentials that hold a token and report no universe domain, like a raw
+  # OAuth client. Their universe domain cannot be verified.
+  let(:token_credentials) { OpenStruct.new client: Signet::OAuth2::Client.new(access_token: "my-token") }
 
   it "gets the universe domain" do
     service = Google::Cloud::Bigquery::Service.new "my-project", default_credentials
@@ -799,6 +802,28 @@ describe Google::Cloud::Bigquery::Project, :mock_bigquery do
     _(listed_service.host).must_equal "http://localhost:9050/"
     _(listed_service.service.root_url).must_equal "http://localhost:9050/"
     _(listed_service.service.authorization).must_be :nil?
+  end
+
+  it "lists projects in the same universe domain with credentials that report no universe domain" do
+    service = Google::Cloud::Bigquery::Service.new "my-project", token_credentials, universe_domain: "mydomain1.com"
+
+    listed_service = listed_project_service service
+
+    _(listed_service.universe_domain).must_equal "mydomain1.com"
+    _(listed_service.service.root_url).must_equal "https://bigquery.mydomain1.com/"
+    _(listed_service.service.authorization).must_be_same_as token_credentials.client
+  end
+
+  it "lists projects in the same universe domain with credentials in that universe domain" do
+    credentials = OpenStruct.new client: OpenStruct.new(universe_domain: "mydomain1.com")
+    service = Google::Cloud::Bigquery::Service.new "my-project", credentials, universe_domain: "mydomain1.com"
+
+    listed_service = listed_project_service service
+
+    # The service of the listed project raises a universe domain mismatch
+    # unless it keeps the universe domain of the credentials.
+    _(listed_service.universe_domain).must_equal "mydomain1.com"
+    _(listed_service.service.root_url).must_equal "https://bigquery.mydomain1.com/"
   end
 
   it "creates a schema" do
