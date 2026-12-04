@@ -94,13 +94,19 @@ describe "Site key lifecycle" do
 
   it "get metrics for site key" do
     site_key = create_test_site_key
+    site_key_id = site_key.name.split("/").last
 
+    # Metrics for a new key take a moment to become available.
+    attempts = 0
     out, _err = capture_io do
-      get_metrics_site_key project_id: project_id,
-                           site_key: site_key.name.split("/").last
+      get_metrics_site_key project_id: project_id, site_key: site_key_id
+    rescue Google::Cloud::NotFoundError
+      raise if (attempts += 1) >= 6
+      sleep 3
+      retry
     end
 
-    assert_match "Retrieved the bucket count for score based key: #{site_key.name.split('/').last}\n", out
+    assert_match "Retrieved the bucket count for score based key: #{site_key_id}\n", out
   end
 
   it "deletes site key" do
