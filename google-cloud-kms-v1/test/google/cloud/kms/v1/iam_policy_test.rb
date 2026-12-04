@@ -19,6 +19,11 @@
 
 require "helper"
 
+require "googleauth"
+require "json"
+require "openssl"
+require "stringio"
+
 require "gapic/grpc/service_stub"
 
 require "google/iam/v1/iam_policy_pb"
@@ -246,5 +251,143 @@ class ::Google::Cloud::Kms::V1::IAMPolicy::ClientTest < Minitest::Test
 
     assert_same block_config, config
     assert_kind_of ::Google::Cloud::Kms::V1::IAMPolicy::Client::Configuration, config
+  end
+
+  TPC_UNIVERSE = "tpc.example.com"
+
+  def test_endpoint_defaults_to_googleapis_universe
+    with_universe_domain_env nil do
+      client = new_client service_account_creds
+      assert_nil client.configure.endpoint
+      assert_equal "googleapis.com", client.iam_policy_stub.universe_domain
+      assert_equal "cloudkms.googleapis.com", client.iam_policy_stub.endpoint
+    end
+  end
+
+  def test_endpoint_follows_universe_domain_env
+    with_universe_domain_env TPC_UNIVERSE do
+      client = new_client service_account_creds(universe_domain: TPC_UNIVERSE)
+      assert_equal TPC_UNIVERSE, client.iam_policy_stub.universe_domain
+      assert_equal "cloudkms.#{TPC_UNIVERSE}", client.iam_policy_stub.endpoint
+      assert_equal "cloudkms.#{TPC_UNIVERSE}", client.iam_policy_stub.grpc_stub.instance_variable_get(:@host)
+    end
+  end
+
+  def test_endpoint_follows_configured_universe_domain
+    with_universe_domain_env nil do
+      client = new_client service_account_creds(universe_domain: TPC_UNIVERSE) do |config|
+        config.universe_domain = TPC_UNIVERSE
+      end
+      assert_equal TPC_UNIVERSE, client.iam_policy_stub.universe_domain
+      assert_equal "cloudkms.#{TPC_UNIVERSE}", client.iam_policy_stub.endpoint
+    end
+  end
+
+  def test_configured_universe_domain_takes_precedence_over_env
+    with_universe_domain_env "env.example.com" do
+      client = new_client service_account_creds(universe_domain: TPC_UNIVERSE) do |config|
+        config.universe_domain = TPC_UNIVERSE
+      end
+      assert_equal TPC_UNIVERSE, client.iam_policy_stub.universe_domain
+      assert_equal "cloudkms.#{TPC_UNIVERSE}", client.iam_policy_stub.endpoint
+    end
+  end
+
+  def test_explicit_endpoint_overrides_template
+    with_universe_domain_env TPC_UNIVERSE do
+      client = new_client service_account_creds(universe_domain: TPC_UNIVERSE) do |config|
+        config.endpoint = "kms.custom.example.com"
+      end
+      assert_equal "kms.custom.example.com", client.iam_policy_stub.endpoint
+      assert_equal TPC_UNIVERSE, client.iam_policy_stub.universe_domain
+    end
+  end
+
+  def test_universe_domain_mismatch_fails_closed
+    with_universe_domain_env TPC_UNIVERSE do
+      assert_raises(::Gapic::UniverseDomainMismatch) { new_client service_account_creds }
+    end
+    with_universe_domain_env nil do
+      assert_raises ::Gapic::UniverseDomainMismatch do
+        new_client service_account_creds(universe_domain: TPC_UNIVERSE)
+      end
+      assert_raises ::Gapic::UniverseDomainMismatch do
+        new_client service_account_creds(universe_domain: TPC_UNIVERSE) do |config|
+          config.universe_domain = "other.example.com"
+        end
+      end
+    end
+  end
+
+  def test_nil_endpoint_inherited_from_parent_config_does_not_raise
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    parent = Struct.new(:endpoint).new nil
+    class_config = ::Google::Cloud::Kms::V1::IAMPolicy::Client::Configuration.new parent
+    ::Google::Cloud::Kms::V1::IAMPolicy::Client.stub :configure, class_config do
+      Gapic::ServiceStub.stub :new, nil do
+        client = new_client grpc_channel
+        assert_nil client.configure.endpoint
+      end
+    end
+  end
+
+  def test_self_signed_jwt_enabled_only_for_default_endpoint
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    expectations = { nil => true, "cloudkms.googleapis.com" => true, "kms.custom.example.com" => false }
+    expectations.each do |endpoint, expected|
+      captured = nil
+      default_creds = lambda do |enable_self_signed_jwt: false, **_kwargs|
+        captured = enable_self_signed_jwt
+        grpc_channel
+      end
+      ::Google::Cloud::Kms::V1::IAMPolicy::Credentials.stub :default, default_creds do
+        Gapic::ServiceStub.stub :new, nil do
+          ::Google::Cloud::Kms::V1::IAMPolicy::Client.new do |config|
+            config.endpoint = endpoint if endpoint
+          end
+        end
+      end
+      assert_equal expected, captured, "endpoint: #{endpoint.inspect}"
+    end
+  end
+
+  # Generates the RSA key once, since key generation is slow.
+  def self.rsa_key
+    @rsa_key ||= OpenSSL::PKey::RSA.new 2048
+  end
+
+  private
+
+  # Builds a client with the given credentials, yielding the config for
+  # further customization.
+  def new_client credentials
+    ::Google::Cloud::Kms::V1::IAMPolicy::Client.new do |config|
+      config.credentials = credentials
+      yield config if block_given?
+    end
+  end
+
+  # Builds in-memory service account credentials reporting the given
+  # universe domain. Performs no network access. The project_id is set so
+  # that googleauth does not shell out to gcloud to discover one.
+  def service_account_creds universe_domain: nil
+    cred_json = {
+      "type" => "service_account",
+      "project_id" => "test-project",
+      "private_key" => self.class.rsa_key.to_pem,
+      "client_email" => "app@developer.gserviceaccount.com"
+    }
+    cred_json["universe_domain"] = universe_domain if universe_domain
+    Google::Auth::ServiceAccountCredentials.make_creds json_key_io: StringIO.new(cred_json.to_json)
+  end
+
+  # Runs the block with GOOGLE_CLOUD_UNIVERSE_DOMAIN set to the given value
+  # (unset when nil), then restores the previous value.
+  def with_universe_domain_env value
+    old_value = ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"]
+    ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"] = value
+    yield
+  ensure
+    ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"] = old_value
   end
 end
