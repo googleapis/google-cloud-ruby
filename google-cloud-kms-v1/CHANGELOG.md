@@ -1,5 +1,11 @@
 # Release History
 
+### 1.19.1 (2026-12-04)
+
+#### Bug Fixes
+
+* fix universe_domain and endpoint handling in legacy IAMPolicy client ([#36793](https://github.com/googleapis/google-cloud-ruby/issues/36793)) 
+
 ### 1.19.0 (2026-11-10)
 
 #### Features

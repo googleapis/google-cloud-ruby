@@ -1991,7 +1991,7 @@ libraries:
           ruby_cloud_opts:
             ruby-cloud-extra-dependencies: google-cloud-kms-v1=>0.0+<2.a
   - name: google-cloud-kms-v1
-    version: 1.19.0
+    version: 1.19.1
     apis:
       - path: google/cloud/kms/v1
         ruby:
