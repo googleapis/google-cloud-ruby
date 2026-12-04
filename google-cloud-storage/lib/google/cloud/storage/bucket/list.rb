@@ -82,9 +82,11 @@ module Google
             gapi = @service.list_buckets prefix: @prefix, token: @token,
                                          max: @max, user_project: @user_project,
                                          soft_deleted: @soft_deleted,
+                                         return_partial_success: @return_partial_success,
                                          projection: @projection
             Bucket::List.from_gapi gapi, @service, @prefix, @max,
                                    user_project: @user_project, soft_deleted: @soft_deleted,
+                                   return_partial_success: @return_partial_success,
                                    projection: @projection
           end
 
@@ -168,6 +170,7 @@ module Google
             buckets.instance_variable_set :@user_project, user_project
             buckets.instance_variable_set :@soft_deleted, soft_deleted
             buckets.instance_variable_set :@projection, projection
+            buckets.instance_variable_set :@return_partial_success, return_partial_success
             buckets.instance_variable_set :@unreachable, Array(gapi_list.unreachable) if return_partial_success
             buckets
           end
