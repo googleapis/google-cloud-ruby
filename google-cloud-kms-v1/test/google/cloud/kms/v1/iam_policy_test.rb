@@ -19,7 +19,9 @@
 
 require "helper"
 
+require "openssl"
 require "gapic/grpc/service_stub"
+require "gapic/universe_domain_concerns"
 
 require "google/iam/v1/iam_policy_pb"
 require "google/iam/v1/iam_policy_services_pb"
@@ -246,5 +248,104 @@ class ::Google::Cloud::Kms::V1::IAMPolicy::ClientTest < Minitest::Test
 
     assert_same block_config, config
     assert_kind_of ::Google::Cloud::Kms::V1::IAMPolicy::Client::Configuration, config
+  end
+
+  def test_universe_domain_default
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    original_universe_domain = ENV.fetch "GOOGLE_CLOUD_UNIVERSE_DOMAIN", nil
+    ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"] = nil
+
+    client = ::Google::Cloud::Kms::V1::IAMPolicy::Client.new do |config|
+      config.credentials = grpc_channel
+    end
+
+    assert_equal "googleapis.com", client.iam_policy_stub.universe_domain
+    assert_equal "cloudkms.googleapis.com", client.iam_policy_stub.endpoint
+  ensure
+    ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"] = original_universe_domain
+  end
+
+  def test_universe_domain_from_env
+    creds = build_service_account_credentials universe_domain: "mydomain.com"
+    original_universe_domain = ENV.fetch "GOOGLE_CLOUD_UNIVERSE_DOMAIN", nil
+    ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"] = "mydomain.com"
+
+    client = ::Google::Cloud::Kms::V1::IAMPolicy::Client.new do |config|
+      config.credentials = creds
+    end
+
+    assert_equal "mydomain.com", client.iam_policy_stub.universe_domain
+    assert_equal "cloudkms.mydomain.com", client.iam_policy_stub.endpoint
+  ensure
+    ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"] = original_universe_domain
+  end
+
+  def test_universe_domain_from_config_overrides_env
+    creds = build_service_account_credentials universe_domain: "mydomain.com"
+    original_universe_domain = ENV.fetch "GOOGLE_CLOUD_UNIVERSE_DOMAIN", nil
+    ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"] = "env.example.com"
+
+    client = ::Google::Cloud::Kms::V1::IAMPolicy::Client.new do |config|
+      config.credentials = creds
+      config.universe_domain = "mydomain.com"
+    end
+
+    assert_equal "mydomain.com", client.iam_policy_stub.universe_domain
+    assert_equal "cloudkms.mydomain.com", client.iam_policy_stub.endpoint
+  ensure
+    ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"] = original_universe_domain
+  end
+
+  def test_endpoint_overrides_universe_domain_template
+    creds = build_service_account_credentials universe_domain: "mydomain.com"
+    original_universe_domain = ENV.fetch "GOOGLE_CLOUD_UNIVERSE_DOMAIN", nil
+    ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"] = "env.example.com"
+
+    client = ::Google::Cloud::Kms::V1::IAMPolicy::Client.new do |config|
+      config.credentials = creds
+      config.universe_domain = "mydomain.com"
+      config.endpoint = "custom.example.com"
+    end
+
+    assert_equal "mydomain.com", client.iam_policy_stub.universe_domain
+    assert_equal "custom.example.com", client.iam_policy_stub.endpoint
+  ensure
+    ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"] = original_universe_domain
+  end
+
+  def test_universe_domain_mismatch
+    creds = build_service_account_credentials universe_domain: "other.example.com"
+    original_universe_domain = ENV.fetch "GOOGLE_CLOUD_UNIVERSE_DOMAIN", nil
+    ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"] = nil
+
+    assert_raises ::Gapic::UniverseDomainMismatch do
+      ::Google::Cloud::Kms::V1::IAMPolicy::Client.new do |config|
+        config.credentials = creds
+      end
+    end
+
+    assert_raises ::Gapic::UniverseDomainMismatch do
+      ::Google::Cloud::Kms::V1::IAMPolicy::Client.new do |config|
+        config.credentials = creds
+        config.universe_domain = "mydomain.com"
+      end
+    end
+  ensure
+    ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"] = original_universe_domain
+  end
+
+  private
+
+  def build_service_account_credentials universe_domain:
+    key = OpenSSL::PKey::RSA.new 2048
+    cred_json = {
+      "private_key" => key.to_pem,
+      "client_email" => "app@example.com",
+      "type" => "service_account",
+      "universe_domain" => universe_domain
+    }
+    ::Google::Auth::ServiceAccountCredentials.make_creds(
+      json_key_io: StringIO.new(cred_json.to_json)
+    )
   end
 end
