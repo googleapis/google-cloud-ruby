@@ -35,22 +35,34 @@ module Google
 
         ##
         # Creates a new Service instance.
-        def initialize project, credentials, host: nil, timeout: nil, database: nil, transport: :grpc
+        def initialize project, credentials, host: nil, timeout: nil, database: nil,
+                       transport: :grpc, universe_domain: nil
           @project = project
           @credentials = credentials
           @host = host
           @timeout = timeout
           @database = database
           @transport = transport
+          @universe_domain = universe_domain
+        end
+
+        def universe_domain
+          client_universe = @firestore.universe_domain if @firestore.respond_to? :universe_domain
+          client_universe ||
+            resolved_universe_domain ||
+            ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"] ||
+            "googleapis.com"
         end
 
         def firestore
           @firestore ||= begin
-            client_class = @transport == :rest ? V1::Firestore::Rest::Client : V1::Firestore::Client
-            client_class.new do |config|
+            endpoint = resolved_endpoint
+            universe = resolved_universe_domain
+            firestore_client_class.new do |config|
               config.credentials = credentials if credentials
               config.timeout = timeout if timeout
-              config.endpoint = host if host
+              config.endpoint = endpoint if endpoint
+              config.universe_domain = universe if universe
               config.lib_name = "gccl"
               config.lib_version = Google::Cloud::Firestore::VERSION
               routing_val = CGI.escapeURIComponent "projects/#{@project}/databases/#{@database}"
@@ -262,6 +274,32 @@ module Google
           return nil if mask.empty?
 
           Google::Cloud::Firestore::V1::DocumentMask.new field_paths: mask
+        end
+
+        private
+
+        def firestore_client_class
+          @transport == :rest ? V1::Firestore::Rest::Client : V1::Firestore::Client
+        end
+
+        def resolved_endpoint
+          host ||
+            firestore_client_class.configure.endpoint ||
+            configured_firestore_option(:endpoint)
+        end
+
+        def resolved_universe_domain
+          @universe_domain ||
+            firestore_client_class.configure.universe_domain ||
+            configured_firestore_option(:universe_domain)
+        end
+
+        def configured_firestore_option key
+          return unless Google::Cloud.respond_to?(:configure) &&
+                        Google::Cloud.configure.subconfig?(:firestore)
+
+          config = Google::Cloud.configure.firestore
+          config[key] if config.respond_to? key
         end
       end
     end

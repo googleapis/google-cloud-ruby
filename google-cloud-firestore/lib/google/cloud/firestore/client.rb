@@ -75,6 +75,14 @@ module Google
         end
 
         ##
+        # The universe domain the client is connected to.
+        #
+        # @return [String] universe domain.
+        def universe_domain
+          service.universe_domain
+        end
+
+        ##
         # @private The full Database path for the Cloud Firestore database.
         #
         # @return [String] database resource path.

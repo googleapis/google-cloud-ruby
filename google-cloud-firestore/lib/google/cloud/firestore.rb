@@ -32,7 +32,7 @@ module Google
     # See {file:OVERVIEW.md Firestore Overview}.
     #
     module Firestore
-      # rubocop:disable Metrics/AbcSize
+      # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
 
       ##
       # Creates a new object for connecting to the Firestore service.
@@ -75,6 +75,9 @@ module Google
       # @param [Integer] timeout Default timeout to use in requests. Optional.
       # @param [String] endpoint Override of the endpoint host name. Optional.
       #   If the param is nil, uses the default endpoint.
+      # @param [String] universe_domain Override of the universe domain. Optional.
+      #   If the param is nil, uses the configured `universe_domain`,
+      #   `ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"]`, or `"googleapis.com"`.
       # @param [String] emulator_host Firestore emulator host. Optional.
       #   If the param is nil, uses the value of the `emulator_host` config.
       # @param [String] database_id Identifier for a Firestore database. If not
@@ -97,6 +100,7 @@ module Google
                    scope: nil,
                    timeout: nil,
                    endpoint: nil,
+                   universe_domain: nil,
                    emulator_host: nil,
                    database_id: nil,
                    transport: nil,
@@ -106,6 +110,7 @@ module Google
         scope ||= configure.scope
         timeout ||= configure.timeout
         endpoint ||= configure.endpoint
+        universe_domain ||= configure.universe_domain
         emulator_host ||= configure.emulator_host
         database_id ||= configure.database_id
         transport ||= configure.transport
@@ -114,8 +119,9 @@ module Google
           project_id = project_id.to_s
           raise ArgumentError, "project_id is missing" if project_id.empty?
 
-          service = Firestore::Service.new project_id, :this_channel_is_insecure, host: emulator_host,
-                                           timeout: timeout, database: database_id, transport: transport
+          service = Firestore::Service.new project_id, :this_channel_is_insecure,
+                                           host: emulator_host, timeout: timeout, database: database_id,
+                                           transport: transport, universe_domain: universe_domain
           return Firestore::Client.new service
         end
 
@@ -130,12 +136,13 @@ module Google
         project_id = project_id.to_s
         raise ArgumentError, "project_id is missing" if project_id.empty?
 
-        service = Firestore::Service.new project_id, credentials, host: endpoint,
-                                         timeout: timeout, database: database_id, transport: transport
+        service = Firestore::Service.new project_id, credentials,
+                                         host: endpoint, timeout: timeout, database: database_id,
+                                         transport: transport, universe_domain: universe_domain
         Firestore::Client.new service
       end
 
-      # rubocop:enable Metrics/AbcSize
+      # rubocop:enable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
 
       ##
       # Configure the Google Cloud Firestore library.
@@ -155,6 +162,9 @@ module Google
       # * `timeout` - (Integer) Default timeout to use in requests.
       # * `endpoint` - (String) Override of the endpoint host name, or `nil`
       #   to use the default endpoint.
+      # * `universe_domain` - (String) Override of the universe domain, or `nil`
+      #   to use `ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"]` or the default universe
+      #   domain (`"googleapis.com"`).
       # * `emulator_host` - (String) Host name of the emulator. Defaults to
       #   `ENV["FIRESTORE_EMULATOR_HOST"]`
       #
