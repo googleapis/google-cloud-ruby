@@ -934,7 +934,6 @@ module Google
                    if_metageneration_not_match: nil,
                    override_unlocked_retention: nil
           updater = Updater.new gapi
-          updater.service = service
           yield updater
           updater.check_for_changed_metadata!
           return if updater.updates.empty?
@@ -1446,7 +1445,6 @@ module Google
           update_gapi = nil
           if block_given?
             updater = Updater.new gapi.dup
-            updater.service = service
             yield updater
             updater.check_for_changed_metadata!
             if updater.updates.any?
@@ -1694,6 +1692,11 @@ module Google
         # {Bucket::DefaultAcl#public!}) To share a file that is not public see
         # {#signed_url}.
         #
+        # The host is taken from the client's configured `endpoint`, or from
+        # its `universe_domain` when no endpoint is set. Clients configured
+        # with a private, Private Service Connect, or emulator endpoint
+        # therefore get URLs on that host.
+        #
         # @see https://cloud.google.com/storage/docs/access-public-data
         #   Accessing Public Data
         #
@@ -1733,7 +1736,7 @@ module Google
         #   public_url = file.public_url protocol: :https
         #
         def public_url protocol: nil
-          base_url = (service&.root_url || GOOGLEAPIS_URL).chomp "/"
+          base_url = (service&.root_url || GOOGLEAPIS_URL).to_s.chomp "/"
           base_url = base_url.sub %r{\Ahttps?(?=://)}i, protocol.to_s.downcase if protocol
           "#{base_url}/#{bucket}/#{name}"
         end
@@ -1809,9 +1812,10 @@ module Google
         #   hostname, which adds the bucket into the host portion of the URI rather
         #   than the path, e.g. `https://mybucket.storage.googleapis.com/...`.
         #   For V4 signing, this also sets the `host` header in the canonicalized
-        #   extension headers to the virtual hosted-style host, unless that header is
-        #   supplied via the `headers` param. The default value of `false` uses the
-        #   form of `https://storage.googleapis.com/mybucket`.
+        #   extension headers to the virtual hosted-style host. The signed `host`
+        #   header is always derived from the endpoint (or `bucket_bound_hostname`);
+        #   a `host` entry in the `headers` param is replaced. The default value of
+        #   `false` uses the form of `https://storage.googleapis.com/mybucket`.
         # @param [String] bucket_bound_hostname Use a bucket-bound hostname, which
         #   replaces the `storage.googleapis.com` host with the name of a `CNAME`
         #   bucket, e.g. a bucket named `gcs-subdomain.my.domain.tld`, or a Google

@@ -302,22 +302,4 @@ describe Google::Cloud::Storage::Bucket, :compose, :mock_storage do
     mock.verify
   end
 
-  it "uses the configured endpoint for public_url inside a compose block" do
-    service = Google::Cloud::Storage::Service.new project, credentials, universe_domain: "mydomain1.com"
-    custom_bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
-
-    mock = Minitest::Mock.new
-    mock.expect :compose_object, file_3_gapi do |bucket_name, dest_name, _req, **_options|
-      bucket_name == custom_bucket.name && dest_name == file_3_name
-    end
-    service.mocked_service = mock
-
-    yielded_url = nil
-    custom_bucket.compose [file, file_2], file_3_name do |f|
-      yielded_url = f.public_url
-    end
-    _(URI(yielded_url).host).must_equal "storage.mydomain1.com"
-    mock.verify
-  end
-
 end

@@ -43,9 +43,11 @@ module Google
         end
 
         # @private
+        # The configured endpoint as a String. google-apis-core may store it as
+        # an Addressable::URI.
         def root_url
-          return service.root_url if service.respond_to? :root_url
-          @service.root_url
+          url = service.respond_to?(:root_url) ? service.root_url : @service.root_url
+          url.to_s
         end
 
         ##

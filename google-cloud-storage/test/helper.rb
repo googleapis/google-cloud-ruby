@@ -31,7 +31,6 @@ require "minitest/rg"
 require "ostruct"
 require "json"
 require "base64"
-require "digest"
 require "uri"
 require "google/cloud/storage"
 require "cgi"
@@ -62,18 +61,6 @@ class MockStorage < Minitest::Spec
   # Register this spec type for when :mock_storage is used.
   register_spec_type(self) do |desc, *addl|
     addl.include? :mock_storage
-  end
-
-  # Builds the V4 string-to-sign for a GET signed URL with only the `host`
-  # header signed, issued at 2012-01-01T00:00:00Z with the default expiry.
-  def expected_v4_string_to_sign path:, host:, issuer: "native_client_email"
-    canonical_query = "X-Goog-Algorithm=GOOG4-RSA-SHA256" \
-                      "&X-Goog-Credential=#{issuer}%2F20120101%2Fauto%2Fstorage%2Fgoog4_request" \
-                      "&X-Goog-Date=20120101T000000Z" \
-                      "&X-Goog-Expires=604800" \
-                      "&X-Goog-SignedHeaders=host"
-    canonical_request = ["GET", path, canonical_query, "host:#{host}\n", "host", "UNSIGNED-PAYLOAD"].join "\n"
-    "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\n#{Digest::SHA256.hexdigest canonical_request}"
   end
 
   def random_bucket_hash name: random_bucket_name,

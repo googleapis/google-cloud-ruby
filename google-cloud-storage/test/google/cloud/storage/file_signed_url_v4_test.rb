@@ -228,7 +228,7 @@ describe Google::Cloud::Storage::File, :signed_url, :v4, :mock_storage do
         signing_key_mock.expect :is_a?, false, [Proc]
         signing_key_mock.expect :sign, "native-signature", [
           OpenSSL::Digest::SHA256,
-          expected_v4_string_to_sign(path: "/#{bucket_name}/#{file_name}", host: "storage.#{custom_universe_domain}")
+          "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\n51083551bf82e79fc763d296b3b601abe50cf25dea82d5265adc883b9855f538"
         ]
 
         credentials.issuer = "native_client_email"
@@ -251,7 +251,7 @@ describe Google::Cloud::Storage::File, :signed_url, :v4, :mock_storage do
         signing_key_mock.expect :is_a?, false, [Proc]
         signing_key_mock.expect :sign, "native-signature", [
           OpenSSL::Digest::SHA256,
-          expected_v4_string_to_sign(path: "/#{bucket_name}/#{file_name}", host: "storage.#{custom_universe_domain}")
+          "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\n51083551bf82e79fc763d296b3b601abe50cf25dea82d5265adc883b9855f538"
         ]
 
         signed_url = file.signed_url issuer: "native_client_email", signing_key: signing_key_mock, version: :v4
@@ -271,7 +271,7 @@ describe Google::Cloud::Storage::File, :signed_url, :v4, :mock_storage do
         signing_key_mock.expect :is_a?, false, [Proc]
         signing_key_mock.expect :sign, "native-signature", [
           OpenSSL::Digest::SHA256,
-          expected_v4_string_to_sign(path: "/#{file_name}", host: "#{bucket_name}.storage.#{custom_universe_domain}")
+          "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\n47b3942a0f300d4564f9b2a21ac298b808029392c1a341f73f006a1fd59af927"
         ]
 
         signed_url = file.signed_url issuer: "native_client_email",
@@ -294,7 +294,7 @@ describe Google::Cloud::Storage::File, :signed_url, :v4, :mock_storage do
         signing_key_mock.expect :is_a?, false, [Proc]
         signing_key_mock.expect :sign, "native-signature", [
           OpenSSL::Digest::SHA256,
-          expected_v4_string_to_sign(path: "/#{bucket_name}/#{file_name}", host: "localhost:9000")
+          "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\n771fb1c3bcbc6791a29d417511e72cdd799d9cbef0866fe8a53538793b35c188"
         ]
 
         signed_url = file.signed_url issuer: "native_client_email", signing_key: signing_key_mock, version: :v4

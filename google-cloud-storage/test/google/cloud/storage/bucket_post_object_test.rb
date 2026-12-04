@@ -167,5 +167,17 @@ describe Google::Cloud::Storage::Bucket, :post_object, :mock_storage do
       signed_post = custom_bucket.post_object file_path, issuer: "native_client_email", signer: signer
       _(signed_post.url).must_equal "https://storage.#{custom_universe_domain}"
     end
+
+    ["storage.example.com/", "localhost:9000"].each do |bad_endpoint|
+      it "raises ArgumentError for an endpoint without a scheme (#{bad_endpoint})" do
+        service = Google::Cloud::Storage::Service.new project, credentials, host: bad_endpoint
+        custom_bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+
+        error = expect do
+          custom_bucket.post_object file_path, issuer: "native_client_email", signer: signer
+        end.must_raise ArgumentError
+        _(error.message).must_include bad_endpoint.inspect
+      end
+    end
   end
 end

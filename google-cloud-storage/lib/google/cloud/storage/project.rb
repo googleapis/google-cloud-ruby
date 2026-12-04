@@ -724,9 +724,10 @@ module Google
         #   hostname, which adds the bucket into the host portion of the URI rather
         #   than the path, e.g. `https://mybucket.storage.googleapis.com/...`.
         #   For V4 signing, this also sets the `host` header in the canonicalized
-        #   extension headers to the virtual hosted-style host, unless that header is
-        #   supplied via the `headers` param. The default value of `false` uses the
-        #   form of `https://storage.googleapis.com/mybucket`.
+        #   extension headers to the virtual hosted-style host. The signed `host`
+        #   header is always derived from the endpoint (or `bucket_bound_hostname`);
+        #   a `host` entry in the `headers` param is replaced. The default value of
+        #   `false` uses the form of `https://storage.googleapis.com/mybucket`.
         # @param [String] bucket_bound_hostname Use a bucket-bound hostname, which
         #   replaces the `storage.googleapis.com` host with the name of a `CNAME`
         #   bucket, e.g. a bucket named `gcs-subdomain.my.domain.tld`, or a Google

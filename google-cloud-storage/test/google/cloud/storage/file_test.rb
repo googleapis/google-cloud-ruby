@@ -1678,17 +1678,18 @@ describe Google::Cloud::Storage::File, :mock_storage do
       _(updater.public_url(protocol: :http)).must_equal "http://storage.googleapis.com/#{updater.bucket}/#{updater.name}"
     end
 
-    it "uses the configured endpoint for public_url inside a file.update block" do
+    it "keeps service-backed calls disabled inside update block" do
       service = Google::Cloud::Storage::Service.new project, credentials, universe_domain: custom_universe_domain
       custom_file = build_file service
 
-      yielded_url = nil
-      custom_file.update { |f| yielded_url = f.public_url }
-
-      _(yielded_url).must_equal "https://storage.#{custom_universe_domain}/#{custom_file.bucket}/#{custom_file.name}"
+      custom_file.update do |f|
+        _(f.service).must_be :nil?
+        _(expect { f.delete }.must_raise(RuntimeError).message).must_equal "Must have active connection"
+        _(expect { f.reload! }.must_raise(RuntimeError).message).must_equal "Must have active connection"
+      end
     end
 
-    it "uses the configured endpoint for public_url inside a file.rewrite block" do
+    it "keeps service-backed calls disabled inside rewrite block" do
       service = Google::Cloud::Storage::Service.new project, credentials, universe_domain: custom_universe_domain
       custom_file = build_file service
 
@@ -1697,12 +1698,12 @@ describe Google::Cloud::Storage::File, :mock_storage do
         [custom_file.bucket, custom_file.name, custom_file.bucket, "new-file.ext", nil], **rewrite_object_args(options: {retries: 0})
       service.mocked_service = mock
 
-      yielded_url = nil
       custom_file.rewrite "new-file.ext" do |f|
-        yielded_url = f.public_url
+        _(f.service).must_be :nil?
+        _(expect { f.delete }.must_raise(RuntimeError).message).must_equal "Must have active connection"
+        _(expect { f.reload! }.must_raise(RuntimeError).message).must_equal "Must have active connection"
       end
 
-      _(yielded_url).must_equal "https://storage.#{custom_universe_domain}/#{custom_file.bucket}/#{custom_file.name}"
       mock.verify
     end
 
