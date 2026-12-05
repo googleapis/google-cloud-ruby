@@ -71,7 +71,7 @@ describe Google::Cloud::Bigquery::Model, :reference, :update, :mock_bigquery do
     mock = Minitest::Mock.new
     bigquery.service.mocked_service = mock
     model_hash = random_model_full_hash dataset, model_id, name: model_name, description: description
-    model_hash["labels"] = new_labels
+    model_hash[:labels] = new_labels
     patched_model_full_gapi = Google::Apis::BigqueryV2::Model.new model_reference: model.model_ref, labels: new_labels
     mock.expect :get_model, random_model_full_hash(dataset, model_id).to_json, [project, dataset, model_id], options: { skip_deserialization: true }
     mock.expect :patch_model, model_hash.to_json,
@@ -92,7 +92,7 @@ describe Google::Cloud::Bigquery::Model, :reference, :update, :mock_bigquery do
     mock = Minitest::Mock.new
     bigquery.service.mocked_service = mock
     model_hash = random_model_full_hash dataset, model_id, name: model_name, description: description
-    model_hash["expirationTime"] = Google::Cloud::Bigquery::Convert.time_to_millis(one_hour_from_now)
+    model_hash[:expirationTime] = Google::Cloud::Bigquery::Convert.time_to_millis(one_hour_from_now)
     patched_model_full_gapi = Google::Apis::BigqueryV2::Model.new model_reference: model.model_ref, expiration_time: Google::Cloud::Bigquery::Convert.time_to_millis(one_hour_from_now)
     mock.expect :get_model, random_model_full_hash(dataset, model_id).to_json, [project, dataset, model_id], options: { skip_deserialization: true }
     mock.expect :patch_model, model_hash.to_json,
@@ -111,7 +111,7 @@ describe Google::Cloud::Bigquery::Model, :reference, :update, :mock_bigquery do
     mock = Minitest::Mock.new
     bigquery.service.mocked_service = mock
     model_hash = random_model_full_hash dataset, model_id, name: model_name, description: description
-    model_hash["expirationTime"] = nil
+    model_hash[:expirationTime] = nil
     patched_model_full_gapi = Google::Apis::BigqueryV2::Model.new model_reference: model.model_ref, expiration_time: nil
     mock.expect :get_model, random_model_full_hash(dataset, model_id).to_json, [project, dataset, model_id], options: { skip_deserialization: true }
     mock.expect :patch_model, model_hash.to_json,
@@ -132,7 +132,7 @@ describe Google::Cloud::Bigquery::Model, :reference, :update, :mock_bigquery do
     mock = Minitest::Mock.new
     bigquery.service.mocked_service = mock
     model_hash = random_model_full_hash dataset, model_id, name: model_name, description: description
-    model_hash["encryptionConfiguration"] = { kmsKeyName: kms_key }
+    model_hash[:encryptionConfiguration] = { kmsKeyName: kms_key }
     patched_model_gapi = Google::Apis::BigqueryV2::Model.new model_reference: model.model_ref, encryption_configuration: Google::Apis::BigqueryV2::EncryptionConfiguration.new(kms_key_name: kms_key)
     mock.expect :get_model, random_model_full_hash(dataset, model_id).to_json, [project, dataset, model_id], options: { skip_deserialization: true }
     mock.expect :patch_model, model_hash.to_json,
