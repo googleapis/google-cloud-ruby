@@ -1,19 +1,19 @@
 PATH
   remote: ../google-cloud-core
   specs:
-    google-cloud-core (1.9.0)
+    google-cloud-core (1.9.1)
       google-cloud-env (>= 1.0, < 3.a)
       google-cloud-errors (~> 1.0)
 
 PATH
   remote: ../google-cloud-errors
   specs:
-    google-cloud-errors (1.7.0)
+    google-cloud-errors (1.7.1)
 
 PATH
   remote: .
   specs:
-    google-cloud-dns (1.2.0)
+    google-cloud-dns (1.2.1)
       google-apis-dns_v1 (~> 0.1)
       google-cloud-core (~> 1.6)
       googleauth (~> 1.0)
@@ -22,7 +22,7 @@ PATH
 GEM
   remote: https://rubygems.org/
   specs:
-    addressable (2.9.0)
+    addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
     ansi (1.6.0)
     ast (2.4.3)
@@ -193,7 +193,7 @@ DEPENDENCIES
   yard-doctest (~> 0.1.13)
 
 CHECKSUMS
-  addressable (2.9.0) sha256=7fdf6ac3660f7f4e867a0838be3f6cf722ace541dd97767fa42bc6cfa980c7af
+  addressable (2.10.0) sha256=5e13b9c001adf01dd65ad6e0d2a91d2bc07885c0ff2b83f48cbcd95e08d9de62
   ansi (1.6.0) sha256=ac9ea0c0ea8d32fb4e271348e609963ac78882f34b73836c2a02b3622e666658
   ast (2.4.3) sha256=954615157c1d6a382bc27d690d973195e79db7f55e9765ac7c481c60bdb4d383
   autotest-suffix (1.1.0) sha256=9bb29331b7b66a9659b01ef10839bd61fc1a6e95477c8ea710bd01e10c380977
@@ -209,10 +209,10 @@ CHECKSUMS
   faraday-net_http (3.4.4) sha256=0e78af151747ed1b00f33e25973b4bc220d7f16c00c39676817c8b12331eb588
   google-apis-core (1.2.5) sha256=e21562b5627a0fc6a0c3165e429c3afed0f6a628eaa514e83f7204dda1adff69
   google-apis-dns_v1 (0.55.0) sha256=ed5103cfdf62fca2e457cba40fcc30ac491bc05db95992fae4f6812537822b1c
-  google-cloud-core (1.9.0)
-  google-cloud-dns (1.2.0)
+  google-cloud-core (1.9.1)
+  google-cloud-dns (1.2.1)
   google-cloud-env (2.4.0) sha256=01cb35ecee5d1c4d1cd4deaed8bb5bddc838e296bcc2a35c5d1ddd07ce40d28d
-  google-cloud-errors (1.7.0)
+  google-cloud-errors (1.7.1)
   google-logging-utils (0.2.0) sha256=675462b4ea5affa825a3442694ca2d75d0069455a1d0956127207498fca3df7b
   google-style (1.32.0) sha256=3b13068979e5b8caa067ecce9bf818b6cf0e5eb706ead41c5b905f237d9bfb01
   googleauth (1.17.3) sha256=9a655455885c0c17a8b70537acd2a992a7c7842c43c06c6612dfb0d93e755d58
