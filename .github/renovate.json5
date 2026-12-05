@@ -12,10 +12,10 @@
     "bundler"
   ],
   "timezone": "UTC",
-  // Top-level fallback window covering all staggered lockfile shard windows (Days 4-15 UTC).
-  // Valid 5-field croner syntax requires "*" in the minutes field.
+  // Top-level fallback window covering all staggered 12-hour overnight UTC lockfile shard windows
+  // (00:00-11:59 UTC on Days 4, 6, 8, 10, 12, and 14). Valid 5-field croner syntax requires "*" in minutes.
   "schedule": [
-    "* * 4-15 * *"
+    "* 0-11 4-15 * *"
   ],
   // Target minimum supported Ruby version across the repository
   "constraints": {
@@ -49,15 +49,17 @@
   ],
   // Lockfile maintenance across all gems in the monorepo without proactive version bumps.
   // Do NOT set groupName here; shard groupNames and commitMessageSuffixes are assigned per shard in packageRules.
-  // updateNotScheduled: false stops off-window rebases/updates of still-open PRs from earlier windows,
-  // while staggering into 2-day windows limits in-window post-merge no-work re-locks to at most 2 shards.
+  // updateNotScheduled: false stops off-window rebases/updates of still-open PRs from earlier windows.
+  // 12-hour overnight UTC windows (00:00-11:59 UTC on Days 4, 6, 8, 10, 12, 14) let Mend open PRs overnight
+  // so business-hours merges happen out-of-window (preventing Forking Renovate phantom PRs from surviving fork branches),
+  // while rebaseWhen: "behind-base-branch" ensures stale fork branches rebase onto fresh main next month.
   "lockFileMaintenance": {
     "enabled": true,
     "automerge": false,
     "updateNotScheduled": false,
-    "rebaseWhen": "conflicted",
+    "rebaseWhen": "behind-base-branch",
     "schedule": [
-      "* * 4-5 * *"
+      "* 0-11 4 * *"
     ]
   },
   "packageRules": [
@@ -82,11 +84,11 @@
       "groupName": "other-lockfiles",
       "commitMessageSuffix": "(other-lockfiles)",
       "schedule": [
-        "* * 4-5 * *"
+        "* 0-11 4 * *"
       ]
     },
 
-    // Staggered 2-day UTC windows (2 shards / 70-117 lockfiles per window) to stay well under Mend's 30-min job timeout.
+    // Staggered 12-hour overnight UTC windows (00:00-11:59 UTC on Days 4, 6, 8, 10, 12, 14; 2 shards / 70-117 lockfiles per window) to stay well under Mend's 30-min job timeout.
     {
       "matchUpdateTypes": [
         "lockFileMaintenance"
@@ -97,7 +99,7 @@
       "groupName": "google-shopping",
       "commitMessageSuffix": "(google-shopping)",
       "schedule": [
-        "* * 4-5 * *"
+        "* 0-11 4 * *"
       ]
     },
     {
@@ -110,7 +112,7 @@
       "groupName": "google-cloud-a",
       "commitMessageSuffix": "(google-cloud-a)",
       "schedule": [
-        "* * 6-7 * *"
+        "* 0-11 6 * *"
       ]
     },
     {
@@ -123,7 +125,7 @@
       "groupName": "google-cloud-b",
       "commitMessageSuffix": "(google-cloud-b)",
       "schedule": [
-        "* * 6-7 * *"
+        "* 0-11 6 * *"
       ]
     },
     {
@@ -136,7 +138,7 @@
       "groupName": "google-cloud-c",
       "commitMessageSuffix": "(google-cloud-c)",
       "schedule": [
-        "* * 8-9 * *"
+        "* 0-11 8 * *"
       ]
     },
     {
@@ -149,7 +151,7 @@
       "groupName": "google-cloud-d",
       "commitMessageSuffix": "(google-cloud-d)",
       "schedule": [
-        "* * 8-9 * *"
+        "* 0-11 8 * *"
       ]
     },
     {
@@ -162,7 +164,7 @@
       "groupName": "google-cloud-e-k",
       "commitMessageSuffix": "(google-cloud-e-k)",
       "schedule": [
-        "* * 10-11 * *"
+        "* 0-11 10 * *"
       ]
     },
     {
@@ -175,7 +177,7 @@
       "groupName": "google-cloud-l-m",
       "commitMessageSuffix": "(google-cloud-l-m)",
       "schedule": [
-        "* * 10-11 * *"
+        "* 0-11 10 * *"
       ]
     },
     {
@@ -188,7 +190,7 @@
       "groupName": "google-cloud-n-p",
       "commitMessageSuffix": "(google-cloud-n-p)",
       "schedule": [
-        "* * 12-13 * *"
+        "* 0-11 12 * *"
       ]
     },
     {
@@ -201,7 +203,7 @@
       "groupName": "google-cloud-q-se",
       "commitMessageSuffix": "(google-cloud-q-se)",
       "schedule": [
-        "* * 12-13 * *"
+        "* 0-11 12 * *"
       ]
     },
     {
@@ -214,7 +216,7 @@
       "groupName": "google-cloud-sf-t",
       "commitMessageSuffix": "(google-cloud-sf-t)",
       "schedule": [
-        "* * 14-15 * *"
+        "* 0-11 14 * *"
       ]
     },
     {
@@ -227,7 +229,7 @@
       "groupName": "google-cloud-u-z",
       "commitMessageSuffix": "(google-cloud-u-z)",
       "schedule": [
-        "* * 14-15 * *"
+        "* 0-11 14 * *"
       ]
     },
 
