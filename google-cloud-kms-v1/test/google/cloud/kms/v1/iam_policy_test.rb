@@ -23,6 +23,7 @@ require "googleauth"
 require "json"
 require "openssl"
 require "stringio"
+require "uri"
 
 require "gapic/grpc/service_stub"
 
@@ -235,6 +236,17 @@ class ::Google::Cloud::Kms::V1::IAMPolicy::ClientTest < Minitest::Test
     end
   end
 
+  def test_request_params_header_for_resource_name
+    assert_request_params_header "projects/my-project/locations/us-east1/keyRings/my-ring",
+                                 "resource=projects%2Fmy-project%2Flocations%2Fus-east1%2FkeyRings%2Fmy-ring"
+  end
+
+  def test_request_params_header_encodes_reserved_and_non_ascii_characters
+    assert_request_params_header "key ring&other=value", "resource=key+ring%26other%3Dvalue"
+    assert_request_params_header "caf\u00E9/100%", "resource=caf%C3%A9%2F100%25"
+    assert_request_params_header "", "resource="
+  end
+
   def test_configure
     grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
 
@@ -364,6 +376,32 @@ class ::Google::Cloud::Kms::V1::IAMPolicy::ClientTest < Minitest::Test
     ::Google::Cloud::Kms::V1::IAMPolicy::Client.new do |config|
       config.credentials = credentials
       yield config if block_given?
+    end
+  end
+
+  # Calls the given RPC with the given resource on a client whose service stub
+  # is replaced by a ClientStub, and returns the x-goog-request-params header
+  # passed to that stub.
+  def request_params_header rpc_name, resource
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    header = nil
+    client_stub = ClientStub.new nil, nil do |_name, _request, options:|
+      header = options.metadata[:"x-goog-request-params"]
+    end
+    Gapic::ServiceStub.stub :new, client_stub do
+      new_client(grpc_channel).public_send rpc_name, { resource: resource }
+    end
+    header
+  end
+
+  # Asserts that every RPC sends the expected x-goog-request-params header for
+  # the given resource, and that the header decodes back to that resource only.
+  def assert_request_params_header resource, expected
+    [:set_iam_policy, :get_iam_policy, :test_iam_permissions].each do |rpc_name|
+      header = request_params_header rpc_name, resource
+      assert_equal expected, header, "#{rpc_name} header for resource #{resource.inspect}"
+      assert_equal [["resource", resource]], URI.decode_www_form(header),
+                   "#{rpc_name} decoded header for resource #{resource.inspect}"
     end
   end
 
