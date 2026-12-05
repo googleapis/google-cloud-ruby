@@ -67,6 +67,15 @@ module Google
             end
 
             ##
+            # The effective universe domain
+            #
+            # @return [String]
+            #
+            def universe_domain
+              @iam_policy_stub.universe_domain
+            end
+
+            ##
             # @deprecated
             #
             def initialize
