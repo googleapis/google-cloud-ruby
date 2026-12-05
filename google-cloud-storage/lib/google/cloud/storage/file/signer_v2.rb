@@ -64,6 +64,23 @@ module Google
             "#{root_url}#{ext_path}"
           end
 
+          ##
+          # The configured endpoint without a trailing slash. Raises
+          # ArgumentError if the endpoint has no scheme or host.
+          def validated_base_url
+            root_url = @service.root_url
+            uri = begin
+              URI root_url
+            rescue URI::InvalidURIError
+              nil
+            end
+            if uri.nil? || uri.scheme.nil? || uri.host.nil? || uri.host.empty?
+              raise ArgumentError, "Invalid endpoint #{root_url.inspect}: a full URL with a scheme and host, " \
+                                   "such as \"https://storage.example.com/\", is required"
+            end
+            root_url.chomp "/"
+          end
+
           def apply_option_defaults options
             adjusted_expires = (Time.now.utc + (options[:expires] || 300)).to_i
             options[:expires] = adjusted_expires
@@ -117,7 +134,7 @@ module Google
             fields[:signature] = signature
             fields[:policy] = policy
 
-            Google::Cloud::Storage::PostObject.new GOOGLEAPIS_URL, fields
+            Google::Cloud::Storage::PostObject.new validated_base_url, fields
           end
 
           def signed_url options
