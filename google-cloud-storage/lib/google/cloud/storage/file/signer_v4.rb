@@ -67,11 +67,11 @@ module Google
             policy_str = escape_characters p.to_json
 
             policy = Base64.strict_encode64(policy_str).force_encoding "utf-8"
+            url = post_object_ext_url scheme, virtual_hosted_style, bucket_bound_hostname
             signature = generate_signature s, policy
 
             post_fields["x-goog-signature"] = signature
             post_fields["policy"] = policy
-            url = post_object_ext_url scheme, virtual_hosted_style, bucket_bound_hostname
             hostname = "#{url}#{bucket_path path_style?(virtual_hosted_style, bucket_bound_hostname)}"
             Google::Cloud::Storage::PostObject.new hostname, post_fields
           end
@@ -281,29 +281,8 @@ module Google
 
           def host_name virtual_hosted_style, bucket_bound_hostname
             return bucket_bound_hostname if bucket_bound_hostname
-            _, base_host = validated_endpoint
+            _, base_host = @service.validated_endpoint
             virtual_hosted_style ? "#{@bucket_name}.#{base_host}" : base_host
-          end
-
-          ##
-          # Parses the configured endpoint. Returns the endpoint without a
-          # trailing slash and its host (with the port when it isn't the
-          # scheme's default). Raises ArgumentError if the endpoint has no
-          # scheme or host.
-          def validated_endpoint
-            root_url = @service.root_url
-            uri = begin
-              URI root_url
-            rescue URI::InvalidURIError
-              nil
-            end
-            if uri.nil? || uri.scheme.nil? || uri.host.nil? || uri.host.empty?
-              raise ArgumentError, "Invalid endpoint #{root_url.inspect}: a full URL with a scheme and host, " \
-                                   "such as \"https://storage.example.com/\", is required"
-            end
-            host = uri.host
-            host = "#{host}:#{uri.port}" if uri.port && uri.port != uri.default_port
-            [root_url.chomp("/"), host]
           end
 
           ##
@@ -324,16 +303,15 @@ module Google
           ##
           # The external url to the file.
           def ext_url scheme, virtual_hosted_style, bucket_bound_hostname
-            url = @service.service.root_url.chomp "/"
             if virtual_hosted_style
-              parts = url.split "//"
+              parts = @service.validated_endpoint.first.split "//"
               parts[1] = "#{@bucket_name}.#{parts[1]}"
               parts.join "//"
             elsif bucket_bound_hostname
               raise ArgumentError, "scheme is required" unless scheme
               URI "#{scheme.to_s.downcase}://#{bucket_bound_hostname}"
             else
-              url
+              @service.validated_endpoint.first
             end
           end
 
@@ -362,14 +340,14 @@ module Google
           # The external url to the file.
           def post_object_ext_url scheme, virtual_hosted_style, bucket_bound_hostname
             if virtual_hosted_style
-              parts = validated_endpoint.first.split "//"
+              parts = @service.validated_endpoint.first.split "//"
               parts[1] = "#{@bucket_name}.#{parts[1]}/"
               parts.join "//"
             elsif bucket_bound_hostname
               raise ArgumentError, "scheme is required" unless scheme
               URI "#{scheme.to_s.downcase}://#{bucket_bound_hostname}/"
             else
-              validated_endpoint.first
+              @service.validated_endpoint.first
             end
           end
 

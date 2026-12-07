@@ -426,12 +426,18 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :v4, :mock_storage do
       end
     end
 
-    ["storage.example.com/", "localhost:9000"].each do |bad_endpoint|
-      it "raises ArgumentError for an endpoint without a scheme (#{bad_endpoint})" do
+    ["storage.example.com/", "localhost:9000", "", "ftp://example.com/"].each do |bad_endpoint|
+      it "raises ArgumentError for an invalid endpoint (#{bad_endpoint.inspect})" do
         bucket = build_bucket host: bad_endpoint
+        signer_called = false
+        signer = lambda do |_s|
+          signer_called = true
+          "sig"
+        end
         error = expect do
-          bucket.signed_url file_path, issuer: "native_client_email", signer: ->(_s) { "sig" }, version: :v4
+          bucket.signed_url file_path, issuer: "native_client_email", signer: signer, version: :v4
         end.must_raise ArgumentError
+        _(signer_called).must_equal false
         _(error.message).must_include bad_endpoint.inspect
         _(error.message).must_include "https://storage.example.com/"
       end
@@ -451,6 +457,38 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :v4, :mock_storage do
           signing_key_mock.verify
         end
       end
+    end
+
+    it "ignores mocked_service without :root_url expectation" do
+      service = Google::Cloud::Storage::Service.new project, credentials, universe_domain: custom_universe_domain
+      service.mocked_service = Minitest::Mock.new
+      bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+
+      signed_url = bucket.signed_url file_path, issuer: "native_client_email", signer: ->(_s) { "sig" }, version: :v4
+      _(URI(signed_url).host).must_equal "storage.#{custom_universe_domain}"
+    end
+
+    it "ignores mocked_service without :root_url expectation and skips endpoint validation with bucket_bound_hostname" do
+      service = Google::Cloud::Storage::Service.new project, credentials, host: "localhost:9000"
+      service.mocked_service = Minitest::Mock.new
+      bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+
+      signed_url = bucket.signed_url file_path,
+                                     issuer: "native_client_email",
+                                     signer: ->(_s) { "sig" },
+                                     bucket_bound_hostname: "cdn.example.com",
+                                     scheme: "http",
+                                     version: :v4
+      _(signed_url).must_match %r{\Ahttp://cdn\.example\.com/file\.ext\?}
+    end
+
+    it "handles Addressable::URI endpoint" do
+      service = Google::Cloud::Storage::Service.new project, credentials
+      service.service.root_url = Addressable::URI.parse "https://storage.example.com/"
+      bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+
+      signed_url = bucket.signed_url file_path, issuer: "native_client_email", signer: ->(_s) { "sig" }, version: :v4
+      _(URI(signed_url).host).must_equal "storage.example.com"
     end
   end
 

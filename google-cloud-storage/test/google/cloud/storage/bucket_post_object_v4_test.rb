@@ -111,15 +111,22 @@ describe Google::Cloud::Storage::Bucket, :generate_signed_post_policy_v4, :mock_
     _(post.url).must_equal "https://storage.#{custom_universe_domain}/#{bucket_name}/"
   end
 
-  ["storage.example.com/", "localhost:9000"].each do |bad_endpoint|
-    it "raises ArgumentError for an endpoint without a scheme (#{bad_endpoint})" do
+  ["storage.example.com/", "localhost:9000", "", "ftp://example.com/"].each do |bad_endpoint|
+    it "raises ArgumentError without calling signer for an invalid endpoint (#{bad_endpoint.inspect})" do
       service = Google::Cloud::Storage::Service.new project, credentials, host: bad_endpoint
       bucket = build_bucket service
+      signer_called = false
+      failing_signer = lambda do |_s|
+        signer_called = true
+        "sig"
+      end
 
       error = expect do
-        bucket.generate_signed_post_policy_v4 file_path, issuer: "native_client_email", signer: signer
+        bucket.generate_signed_post_policy_v4 file_path, issuer: "native_client_email", signer: failing_signer
       end.must_raise ArgumentError
+      _(signer_called).must_equal false
       _(error.message).must_include bad_endpoint.inspect
+      _(error.message).must_include "https://storage.example.com/"
     end
   end
 end

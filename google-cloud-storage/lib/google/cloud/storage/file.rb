@@ -1708,6 +1708,9 @@ module Google
         #
         # @return [String]
         #
+        # @raise [ArgumentError] If the configured endpoint is not a valid
+        #   HTTP/HTTPS URL with a host.
+        #
         # @example
         #   require "google/cloud/storage"
         #
@@ -1736,7 +1739,7 @@ module Google
         #   public_url = file.public_url protocol: :https
         #
         def public_url protocol: nil
-          base_url = (service&.root_url || GOOGLEAPIS_URL).to_s.chomp "/"
+          base_url = service ? service.validated_endpoint.first : GOOGLEAPIS_URL
           base_url = base_url.sub %r{\Ahttps?(?=://)}i, protocol.to_s.downcase if protocol
           "#{base_url}/#{bucket}/#{name}"
         end

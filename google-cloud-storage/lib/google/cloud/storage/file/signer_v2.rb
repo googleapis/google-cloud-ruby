@@ -60,25 +60,8 @@ module Google
           ##
           # The external url to the file.
           def ext_url
-            root_url = @service.service.root_url.chomp "/"
+            root_url = @service.validated_endpoint.first
             "#{root_url}#{ext_path}"
-          end
-
-          ##
-          # The configured endpoint without a trailing slash. Raises
-          # ArgumentError if the endpoint has no scheme or host.
-          def validated_base_url
-            root_url = @service.root_url
-            uri = begin
-              URI root_url
-            rescue URI::InvalidURIError
-              nil
-            end
-            if uri.nil? || uri.scheme.nil? || uri.host.nil? || uri.host.empty?
-              raise ArgumentError, "Invalid endpoint #{root_url.inspect}: a full URL with a scheme and host, " \
-                                   "such as \"https://storage.example.com/\", is required"
-            end
-            root_url.chomp "/"
           end
 
           def apply_option_defaults options
@@ -128,13 +111,14 @@ module Google
             policy_str = p.to_json
             policy = Base64.strict_encode64(policy_str).delete "\n"
 
+            url = @service.validated_endpoint.first
             signature = generate_signature s, policy
 
             fields[:GoogleAccessId] = i
             fields[:signature] = signature
             fields[:policy] = policy
 
-            Google::Cloud::Storage::PostObject.new validated_base_url, fields
+            Google::Cloud::Storage::PostObject.new url, fields
           end
 
           def signed_url options
@@ -142,9 +126,10 @@ module Google
 
             i = determine_issuer options
             s = determine_signing_key options
+            url = ext_url
 
             sig = generate_signature s, signature_str(options)
-            generate_signed_url i, sig, options[:expires], options[:query]
+            generate_signed_url i, sig, options[:expires], options[:query], base_url: url
           end
 
           def generate_signature signing_key, secret
@@ -160,8 +145,8 @@ module Google
             Base64.strict_encode64(unencoded_signature).delete "\n"
           end
 
-          def generate_signed_url issuer, signed_string, expires, query
-            url = "#{ext_url}?GoogleAccessId=#{url_escape issuer}" \
+          def generate_signed_url issuer, signed_string, expires, query, base_url: ext_url
+            url = "#{base_url}?GoogleAccessId=#{url_escape issuer}" \
                   "&Expires=#{expires}" \
                   "&Signature=#{url_escape signed_string}"
 

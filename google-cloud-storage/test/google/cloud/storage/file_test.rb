@@ -1713,6 +1713,17 @@ describe Google::Cloud::Storage::File, :mock_storage do
 
       _(custom_file.public_url(protocol: :https)).must_equal "https://localhost:9000/#{custom_file.bucket}/#{custom_file.name}"
     end
+
+    ["", "localhost:9000", "ftp://example.com/"].each do |bad_endpoint|
+      it "raises ArgumentError for an invalid endpoint (#{bad_endpoint.inspect})" do
+        service = Google::Cloud::Storage::Service.new project, credentials, host: bad_endpoint
+        custom_file = build_file service
+
+        error = expect { custom_file.public_url }.must_raise ArgumentError
+        _(error.message).must_include bad_endpoint.inspect
+        _(error.message).must_include "https://storage.example.com/"
+      end
+    end
   end
 
   def gzip_data data

@@ -19,6 +19,7 @@ require "google/cloud/config"
 require "digest"
 require "mini_mime"
 require "pathname"
+require "uri"
 
 module Google
   module Cloud
@@ -48,6 +49,27 @@ module Google
         def root_url
           url = service.respond_to?(:root_url) ? service.root_url : @service.root_url
           url.to_s
+        end
+
+        # @private
+        # Parses the configured endpoint. Returns the endpoint without a
+        # trailing slash and its host (with the port when it isn't the
+        # scheme's default). Raises ArgumentError if the endpoint is not an
+        # HTTP/HTTPS URL with a host.
+        def validated_endpoint
+          url = root_url
+          uri = begin
+            URI url
+          rescue URI::InvalidURIError
+            nil
+          end
+          unless uri.is_a?(URI::HTTP) && !uri.host.nil? && !uri.host.empty?
+            raise ArgumentError, "Invalid endpoint #{url.inspect}: a full URL with an http/https scheme " \
+                                 "and host, such as \"https://storage.example.com/\", is required"
+          end
+          host = uri.host
+          host = "#{host}:#{uri.port}" if uri.port && uri.port != uri.default_port
+          [url.chomp("/"), host]
         end
 
         ##
