@@ -13,6 +13,8 @@
 # limitations under the License.
 
 require "storage_helper"
+require "net/http"
+require "uri"
 
 describe Google::Cloud::Storage, :universe_domain do
   if ENV["KOKORO_GFILE_DIR"]
@@ -38,10 +40,14 @@ describe Google::Cloud::Storage, :universe_domain do
     let(:ud_bucket_name) { "ud-test-ruby-bucket-#{t}-#{SecureRandom.hex(4)}".downcase }
 
     after do
-      ud_bucket = ud_storage.bucket ud_bucket_name
-      if ud_bucket
-        ud_bucket.files.all &:delete
-        safe_gcs_execute { ud_bucket.delete }
+      begin
+        ud_bucket = ud_storage.bucket ud_bucket_name
+        if ud_bucket
+          ud_bucket.files.all(&:delete)
+          safe_gcs_execute { ud_bucket.delete }
+        end
+      rescue StandardError => e
+        puts "Failed to clean up bucket #{ud_bucket_name}: #{e.message}"
       end
     end
 
@@ -75,7 +81,32 @@ describe Google::Cloud::Storage, :universe_domain do
       ud_bucket.delete
       bucket= ud_storage.bucket ud_bucket_name
       assert_nil bucket, "Bucket #{ud_bucket_name} should not exist"
+    end
 
+    it "generates and downloads from a V4 signed URL with universe_domain" do
+      skip "Requires service account signing key" unless signing_key_available? ud_storage
+
+      ud_bucket = ud_storage.create_bucket ud_bucket_name, location: TEST_UNIVERSE_LOCATION
+      ud_file_name = "ud-signed-url-v4-file"
+      ud_file = ud_bucket.create_file StringIO.new("Hello world!"), ud_file_name
+
+      url = ud_file.signed_url method: "GET", expires: 300, version: :v4
+      uri = URI url
+      _(uri.host).must_equal "storage.#{TEST_UNIVERSE_DOMAIN}"
+
+      http = Net::HTTP.new uri.host, uri.port
+      http.use_ssl = uri.scheme == "https"
+      http.ca_file ||= ENV["SSL_CERT_FILE"] if ENV["SSL_CERT_FILE"]
+
+      resp = http.get uri.request_uri
+      _(resp.code).must_equal "200"
+      _(resp.body).must_equal "Hello world!"
+    end
+
+    def signing_key_available? client
+      creds = client.service.credentials
+      auth_client = creds.respond_to?(:client) ? creds.client : creds
+      auth_client.respond_to?(:signing_key) && !auth_client.signing_key.nil?
     end
   end
 end

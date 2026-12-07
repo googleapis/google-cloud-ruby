@@ -16,6 +16,7 @@
 require "addressable/uri"
 require "cgi"
 require "openssl"
+require "uri"
 require "google/cloud/storage/errors"
 
 module Google
@@ -280,7 +281,8 @@ module Google
 
           def host_name virtual_hosted_style, bucket_bound_hostname
             return bucket_bound_hostname if bucket_bound_hostname
-            virtual_hosted_style ? "#{@bucket_name}.storage.googleapis.com" : "storage.googleapis.com"
+            _, base_host = @service.validated_endpoint
+            virtual_hosted_style ? "#{@bucket_name}.#{base_host}" : base_host
           end
 
           ##
@@ -301,16 +303,15 @@ module Google
           ##
           # The external url to the file.
           def ext_url scheme, virtual_hosted_style, bucket_bound_hostname
-            url = @service.service.root_url.chomp "/"
             if virtual_hosted_style
-              parts = url.split "//"
+              parts = @service.validated_endpoint.first.split "//"
               parts[1] = "#{@bucket_name}.#{parts[1]}"
               parts.join "//"
             elsif bucket_bound_hostname
               raise ArgumentError, "scheme is required" unless scheme
               URI "#{scheme.to_s.downcase}://#{bucket_bound_hostname}"
             else
-              url
+              @service.validated_endpoint.first
             end
           end
 
