@@ -70,6 +70,10 @@ module Google
       # @param [Integer] timeout Default timeout to use in requests. Optional.
       # @param [String] endpoint Override of the endpoint host name. Optional.
       #   If the param is nil, uses the default endpoint.
+      # @param [String] emulator_host BigQuery emulator host, such as
+      #   `http://localhost:9050/`. Optional. If the param is nil or empty, uses
+      #   the value of the `emulator_host` config. When set, the emulator host
+      #   is used as the endpoint and requests are sent without credentials.
       # @param [String] project Alias for the `project_id` argument. Deprecated.
       # @param [String] keyfile Alias for the `credentials` argument.
       #   Deprecated.
@@ -84,16 +88,24 @@ module Google
       #   table = dataset.table "my_table"
       #
       def self.new project_id: nil, credentials: nil, scope: nil, retries: nil, timeout: nil, endpoint: nil,
-                   project: nil, keyfile: nil, universe_domain: nil
+                   project: nil, keyfile: nil, universe_domain: nil, emulator_host: nil
         scope       ||= configure.scope
         retries     ||= configure.retries
         timeout     ||= configure.timeout
         endpoint    ||= configure.endpoint
-        credentials ||= keyfile || default_credentials(scope: scope)
         universe_domain ||= configure.universe_domain
+        emulator_host = resolve_emulator_host emulator_host
 
-        unless credentials.is_a? Google::Auth::Credentials
-          credentials = Bigquery::Credentials.new credentials, scope: scope
+        if emulator_host
+          # The emulator is unauthenticated, so credentials are neither loaded
+          # nor sent to it.
+          endpoint = emulator_host
+          credentials = nil
+        else
+          credentials ||= keyfile || default_credentials(scope: scope)
+          unless credentials.is_a? Google::Auth::Credentials
+            credentials = Bigquery::Credentials.new credentials, scope: scope
+          end
         end
 
         project_id = resolve_project_id(project_id || project, credentials)
@@ -125,6 +137,8 @@ module Google
       # * `retries` - (Integer) Number of times to retry requests on server
       #   error.
       # * `timeout` - (Integer) Default timeout to use in requests.
+      # * `emulator_host` - (String) BigQuery emulator host, such as
+      #   `http://localhost:9050/`. Defaults to `ENV["BIGQUERY_EMULATOR_HOST"]`
       #
       # @return [Google::Cloud::Config] The configuration object the
       #   Google::Cloud::Bigquery library uses.
@@ -133,6 +147,13 @@ module Google
         yield Google::Cloud.configure.bigquery if block_given?
 
         Google::Cloud.configure.bigquery
+      end
+
+      ##
+      # @private Resolve the emulator host. An empty value is treated as not
+      # set, in the argument as well as in the configuration.
+      def self.resolve_emulator_host given_host
+        [given_host, configure.emulator_host].find { |host| !host.to_s.empty? }
       end
 
       ##

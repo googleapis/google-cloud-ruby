@@ -2323,12 +2323,9 @@ dataset_view: dataset_view
 
         ##
         # @private New Project from a Google API Client object, using the
-        # same Credentials as this project.
+        # same credentials and connection settings as this project.
         def self.from_gapi gapi, service
-          project_service = Service.new gapi.project_reference.project_id,
-                                        service.credentials,
-                                        retries: service.retries,
-                                        timeout: service.timeout
+          project_service = service.for_project gapi.project_reference.project_id
           new(project_service).tap do |p|
             p.instance_variable_set :@name, gapi.friendly_name
 
