@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 language: ruby
-version: v0.54.0
+version: v0.55.0
 sources:
   googleapis:
     commit: ad02046fb8ecad59334ba319a12ea454e6907483
