@@ -16,7 +16,7 @@
 module Google
   module Cloud
     module Bigquery
-      VERSION = "1.64.2".freeze
+      VERSION = "1.64.3".freeze
     end
   end
 end

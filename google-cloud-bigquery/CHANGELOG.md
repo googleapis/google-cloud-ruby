@@ -1,5 +1,11 @@
 # Release History
 
+### 1.64.3 (2026-12-08)
+
+#### Bug Fixes
+
+* connect to the emulator host without credentials ([#36786](https://github.com/googleapis/google-cloud-ruby/issues/36786)) 
+
 ### 1.64.2 (2026-10-29)
 
 #### Bug Fixes
