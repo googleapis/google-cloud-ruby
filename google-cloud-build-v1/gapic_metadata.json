@@ -70,9 +70,89 @@
                 "run_build_trigger"
               ]
             },
+            "ReceiveGitHubDotComWebhook": {
+              "methods": [
+                "receive_git_hub_dot_com_webhook"
+              ]
+            },
+            "ReceiveRegionalWebhook": {
+              "methods": [
+                "receive_regional_webhook"
+              ]
+            },
+            "ReceiveWebhook": {
+              "methods": [
+                "receive_webhook"
+              ]
+            },
             "ReceiveTriggerWebhook": {
               "methods": [
                 "receive_trigger_webhook"
+              ]
+            },
+            "CreateBitbucketServerConfig": {
+              "methods": [
+                "create_bitbucket_server_config"
+              ]
+            },
+            "UpdateBitbucketServerConfig": {
+              "methods": [
+                "update_bitbucket_server_config"
+              ]
+            },
+            "GetBitbucketServerConfig": {
+              "methods": [
+                "get_bitbucket_server_config"
+              ]
+            },
+            "ListBitbucketServerConfigs": {
+              "methods": [
+                "list_bitbucket_server_configs"
+              ]
+            },
+            "DeleteBitbucketServerConfig": {
+              "methods": [
+                "delete_bitbucket_server_config"
+              ]
+            },
+            "ListBitbucketServerRepositories": {
+              "methods": [
+                "list_bitbucket_server_repositories"
+              ]
+            },
+            "RemoveBitbucketServerConnectedRepository": {
+              "methods": [
+                "remove_bitbucket_server_connected_repository"
+              ]
+            },
+            "BatchCreateBitbucketServerConnectedRepositories": {
+              "methods": [
+                "batch_create_bitbucket_server_connected_repositories"
+              ]
+            },
+            "CreateGitHubEnterpriseConfig": {
+              "methods": [
+                "create_git_hub_enterprise_config"
+              ]
+            },
+            "UpdateGitHubEnterpriseConfig": {
+              "methods": [
+                "update_git_hub_enterprise_config"
+              ]
+            },
+            "GetGitHubEnterpriseConfig": {
+              "methods": [
+                "get_git_hub_enterprise_config"
+              ]
+            },
+            "ListGitHubEnterpriseConfigs": {
+              "methods": [
+                "list_git_hub_enterprise_configs"
+              ]
+            },
+            "DeleteGitHubEnterpriseConfig": {
+              "methods": [
+                "delete_git_hub_enterprise_config"
               ]
             },
             "CreateWorkerPool": {

@@ -301,6 +301,1257 @@ class ::Google::Cloud::Dataproc::V1::BatchController::Rest::ClientTest < Minites
     end
   end
 
+  def test_search_spark_applications
+    # Create test objects.
+    client_result = ::Google::Cloud::Dataproc::V1::SearchSparkApplicationsResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    parent = "hello world"
+    page_size = 42
+    page_token = "hello world"
+
+    search_spark_applications_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Dataproc::V1::BatchController::Rest::ServiceStub.stub :transcode_search_spark_applications_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, search_spark_applications_client_stub do
+        # Create client
+        c = ::Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.search_spark_applications({ parent: parent, page_size: page_size, page_token: page_token }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.search_spark_applications parent: parent, page_size: page_size, page_token: page_token do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.search_spark_applications ::Google::Cloud::Dataproc::V1::SearchSparkApplicationsRequest.new(parent: parent, page_size: page_size, page_token: page_token) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.search_spark_applications({ parent: parent, page_size: page_size, page_token: page_token }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.search_spark_applications(::Google::Cloud::Dataproc::V1::SearchSparkApplicationsRequest.new(parent: parent, page_size: page_size, page_token: page_token), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, search_spark_applications_client_stub.call_count
+      end
+    end
+  end
+
+  def test_access_spark_application
+    # Create test objects.
+    client_result = ::Google::Cloud::Dataproc::V1::AccessSparkApplicationResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+
+    access_spark_application_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Dataproc::V1::BatchController::Rest::ServiceStub.stub :transcode_access_spark_application_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, access_spark_application_client_stub do
+        # Create client
+        c = ::Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.access_spark_application({ name: name, parent: parent }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.access_spark_application name: name, parent: parent do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.access_spark_application ::Google::Cloud::Dataproc::V1::AccessSparkApplicationRequest.new(name: name, parent: parent) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.access_spark_application({ name: name, parent: parent }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.access_spark_application(::Google::Cloud::Dataproc::V1::AccessSparkApplicationRequest.new(name: name, parent: parent), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, access_spark_application_client_stub.call_count
+      end
+    end
+  end
+
+  def test_search_spark_application_jobs
+    # Create test objects.
+    client_result = ::Google::Cloud::Dataproc::V1::SearchSparkApplicationJobsResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    job_status = :JOB_EXECUTION_STATUS_UNSPECIFIED
+    page_size = 42
+    page_token = "hello world"
+
+    search_spark_application_jobs_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Dataproc::V1::BatchController::Rest::ServiceStub.stub :transcode_search_spark_application_jobs_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, search_spark_application_jobs_client_stub do
+        # Create client
+        c = ::Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.search_spark_application_jobs({ name: name, parent: parent, job_status: job_status, page_size: page_size, page_token: page_token }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.search_spark_application_jobs name: name, parent: parent, job_status: job_status, page_size: page_size, page_token: page_token do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.search_spark_application_jobs ::Google::Cloud::Dataproc::V1::SearchSparkApplicationJobsRequest.new(name: name, parent: parent, job_status: job_status, page_size: page_size, page_token: page_token) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.search_spark_application_jobs({ name: name, parent: parent, job_status: job_status, page_size: page_size, page_token: page_token }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.search_spark_application_jobs(::Google::Cloud::Dataproc::V1::SearchSparkApplicationJobsRequest.new(name: name, parent: parent, job_status: job_status, page_size: page_size, page_token: page_token), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, search_spark_application_jobs_client_stub.call_count
+      end
+    end
+  end
+
+  def test_access_spark_application_job
+    # Create test objects.
+    client_result = ::Google::Cloud::Dataproc::V1::AccessSparkApplicationJobResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    job_id = 42
+
+    access_spark_application_job_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Dataproc::V1::BatchController::Rest::ServiceStub.stub :transcode_access_spark_application_job_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, access_spark_application_job_client_stub do
+        # Create client
+        c = ::Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.access_spark_application_job({ name: name, parent: parent, job_id: job_id }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.access_spark_application_job name: name, parent: parent, job_id: job_id do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.access_spark_application_job ::Google::Cloud::Dataproc::V1::AccessSparkApplicationJobRequest.new(name: name, parent: parent, job_id: job_id) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.access_spark_application_job({ name: name, parent: parent, job_id: job_id }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.access_spark_application_job(::Google::Cloud::Dataproc::V1::AccessSparkApplicationJobRequest.new(name: name, parent: parent, job_id: job_id), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, access_spark_application_job_client_stub.call_count
+      end
+    end
+  end
+
+  def test_search_spark_application_stages
+    # Create test objects.
+    client_result = ::Google::Cloud::Dataproc::V1::SearchSparkApplicationStagesResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    stage_status = :STAGE_STATUS_UNSPECIFIED
+    page_size = 42
+    page_token = "hello world"
+    summary_metrics_mask = {}
+
+    search_spark_application_stages_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Dataproc::V1::BatchController::Rest::ServiceStub.stub :transcode_search_spark_application_stages_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, search_spark_application_stages_client_stub do
+        # Create client
+        c = ::Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.search_spark_application_stages({ name: name, parent: parent, stage_status: stage_status, page_size: page_size, page_token: page_token, summary_metrics_mask: summary_metrics_mask }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.search_spark_application_stages name: name, parent: parent, stage_status: stage_status, page_size: page_size, page_token: page_token, summary_metrics_mask: summary_metrics_mask do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.search_spark_application_stages ::Google::Cloud::Dataproc::V1::SearchSparkApplicationStagesRequest.new(name: name, parent: parent, stage_status: stage_status, page_size: page_size, page_token: page_token, summary_metrics_mask: summary_metrics_mask) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.search_spark_application_stages({ name: name, parent: parent, stage_status: stage_status, page_size: page_size, page_token: page_token, summary_metrics_mask: summary_metrics_mask }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.search_spark_application_stages(::Google::Cloud::Dataproc::V1::SearchSparkApplicationStagesRequest.new(name: name, parent: parent, stage_status: stage_status, page_size: page_size, page_token: page_token, summary_metrics_mask: summary_metrics_mask), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, search_spark_application_stages_client_stub.call_count
+      end
+    end
+  end
+
+  def test_search_spark_application_stage_attempts
+    # Create test objects.
+    client_result = ::Google::Cloud::Dataproc::V1::SearchSparkApplicationStageAttemptsResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    stage_id = 42
+    page_size = 42
+    page_token = "hello world"
+    summary_metrics_mask = {}
+
+    search_spark_application_stage_attempts_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Dataproc::V1::BatchController::Rest::ServiceStub.stub :transcode_search_spark_application_stage_attempts_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, search_spark_application_stage_attempts_client_stub do
+        # Create client
+        c = ::Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.search_spark_application_stage_attempts({ name: name, parent: parent, stage_id: stage_id, page_size: page_size, page_token: page_token, summary_metrics_mask: summary_metrics_mask }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.search_spark_application_stage_attempts name: name, parent: parent, stage_id: stage_id, page_size: page_size, page_token: page_token, summary_metrics_mask: summary_metrics_mask do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.search_spark_application_stage_attempts ::Google::Cloud::Dataproc::V1::SearchSparkApplicationStageAttemptsRequest.new(name: name, parent: parent, stage_id: stage_id, page_size: page_size, page_token: page_token, summary_metrics_mask: summary_metrics_mask) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.search_spark_application_stage_attempts({ name: name, parent: parent, stage_id: stage_id, page_size: page_size, page_token: page_token, summary_metrics_mask: summary_metrics_mask }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.search_spark_application_stage_attempts(::Google::Cloud::Dataproc::V1::SearchSparkApplicationStageAttemptsRequest.new(name: name, parent: parent, stage_id: stage_id, page_size: page_size, page_token: page_token, summary_metrics_mask: summary_metrics_mask), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, search_spark_application_stage_attempts_client_stub.call_count
+      end
+    end
+  end
+
+  def test_access_spark_application_stage_attempt
+    # Create test objects.
+    client_result = ::Google::Cloud::Dataproc::V1::AccessSparkApplicationStageAttemptResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    stage_id = 42
+    stage_attempt_id = 42
+    summary_metrics_mask = {}
+
+    access_spark_application_stage_attempt_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Dataproc::V1::BatchController::Rest::ServiceStub.stub :transcode_access_spark_application_stage_attempt_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, access_spark_application_stage_attempt_client_stub do
+        # Create client
+        c = ::Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.access_spark_application_stage_attempt({ name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, summary_metrics_mask: summary_metrics_mask }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.access_spark_application_stage_attempt name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, summary_metrics_mask: summary_metrics_mask do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.access_spark_application_stage_attempt ::Google::Cloud::Dataproc::V1::AccessSparkApplicationStageAttemptRequest.new(name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, summary_metrics_mask: summary_metrics_mask) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.access_spark_application_stage_attempt({ name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, summary_metrics_mask: summary_metrics_mask }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.access_spark_application_stage_attempt(::Google::Cloud::Dataproc::V1::AccessSparkApplicationStageAttemptRequest.new(name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, summary_metrics_mask: summary_metrics_mask), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, access_spark_application_stage_attempt_client_stub.call_count
+      end
+    end
+  end
+
+  def test_search_spark_application_stage_attempt_tasks
+    # Create test objects.
+    client_result = ::Google::Cloud::Dataproc::V1::SearchSparkApplicationStageAttemptTasksResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    stage_id = 42
+    stage_attempt_id = 42
+    page_size = 42
+    page_token = "hello world"
+
+    search_spark_application_stage_attempt_tasks_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Dataproc::V1::BatchController::Rest::ServiceStub.stub :transcode_search_spark_application_stage_attempt_tasks_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, search_spark_application_stage_attempt_tasks_client_stub do
+        # Create client
+        c = ::Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.search_spark_application_stage_attempt_tasks({ name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, page_size: page_size, page_token: page_token }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.search_spark_application_stage_attempt_tasks name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, page_size: page_size, page_token: page_token do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.search_spark_application_stage_attempt_tasks ::Google::Cloud::Dataproc::V1::SearchSparkApplicationStageAttemptTasksRequest.new(name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, page_size: page_size, page_token: page_token) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.search_spark_application_stage_attempt_tasks({ name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, page_size: page_size, page_token: page_token }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.search_spark_application_stage_attempt_tasks(::Google::Cloud::Dataproc::V1::SearchSparkApplicationStageAttemptTasksRequest.new(name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, page_size: page_size, page_token: page_token), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, search_spark_application_stage_attempt_tasks_client_stub.call_count
+      end
+    end
+  end
+
+  def test_search_spark_application_executors
+    # Create test objects.
+    client_result = ::Google::Cloud::Dataproc::V1::SearchSparkApplicationExecutorsResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    executor_status = :EXECUTOR_STATUS_UNSPECIFIED
+    page_size = 42
+    page_token = "hello world"
+
+    search_spark_application_executors_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Dataproc::V1::BatchController::Rest::ServiceStub.stub :transcode_search_spark_application_executors_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, search_spark_application_executors_client_stub do
+        # Create client
+        c = ::Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.search_spark_application_executors({ name: name, parent: parent, executor_status: executor_status, page_size: page_size, page_token: page_token }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.search_spark_application_executors name: name, parent: parent, executor_status: executor_status, page_size: page_size, page_token: page_token do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.search_spark_application_executors ::Google::Cloud::Dataproc::V1::SearchSparkApplicationExecutorsRequest.new(name: name, parent: parent, executor_status: executor_status, page_size: page_size, page_token: page_token) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.search_spark_application_executors({ name: name, parent: parent, executor_status: executor_status, page_size: page_size, page_token: page_token }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.search_spark_application_executors(::Google::Cloud::Dataproc::V1::SearchSparkApplicationExecutorsRequest.new(name: name, parent: parent, executor_status: executor_status, page_size: page_size, page_token: page_token), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, search_spark_application_executors_client_stub.call_count
+      end
+    end
+  end
+
+  def test_search_spark_application_executor_stage_summary
+    # Create test objects.
+    client_result = ::Google::Cloud::Dataproc::V1::SearchSparkApplicationExecutorStageSummaryResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    stage_id = 42
+    stage_attempt_id = 42
+    page_size = 42
+    page_token = "hello world"
+
+    search_spark_application_executor_stage_summary_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Dataproc::V1::BatchController::Rest::ServiceStub.stub :transcode_search_spark_application_executor_stage_summary_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, search_spark_application_executor_stage_summary_client_stub do
+        # Create client
+        c = ::Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.search_spark_application_executor_stage_summary({ name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, page_size: page_size, page_token: page_token }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.search_spark_application_executor_stage_summary name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, page_size: page_size, page_token: page_token do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.search_spark_application_executor_stage_summary ::Google::Cloud::Dataproc::V1::SearchSparkApplicationExecutorStageSummaryRequest.new(name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, page_size: page_size, page_token: page_token) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.search_spark_application_executor_stage_summary({ name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, page_size: page_size, page_token: page_token }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.search_spark_application_executor_stage_summary(::Google::Cloud::Dataproc::V1::SearchSparkApplicationExecutorStageSummaryRequest.new(name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, page_size: page_size, page_token: page_token), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, search_spark_application_executor_stage_summary_client_stub.call_count
+      end
+    end
+  end
+
+  def test_search_spark_application_sql_queries
+    # Create test objects.
+    client_result = ::Google::Cloud::Dataproc::V1::SearchSparkApplicationSqlQueriesResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    details = true
+    plan_description = true
+    page_size = 42
+    page_token = "hello world"
+
+    search_spark_application_sql_queries_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Dataproc::V1::BatchController::Rest::ServiceStub.stub :transcode_search_spark_application_sql_queries_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, search_spark_application_sql_queries_client_stub do
+        # Create client
+        c = ::Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.search_spark_application_sql_queries({ name: name, parent: parent, details: details, plan_description: plan_description, page_size: page_size, page_token: page_token }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.search_spark_application_sql_queries name: name, parent: parent, details: details, plan_description: plan_description, page_size: page_size, page_token: page_token do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.search_spark_application_sql_queries ::Google::Cloud::Dataproc::V1::SearchSparkApplicationSqlQueriesRequest.new(name: name, parent: parent, details: details, plan_description: plan_description, page_size: page_size, page_token: page_token) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.search_spark_application_sql_queries({ name: name, parent: parent, details: details, plan_description: plan_description, page_size: page_size, page_token: page_token }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.search_spark_application_sql_queries(::Google::Cloud::Dataproc::V1::SearchSparkApplicationSqlQueriesRequest.new(name: name, parent: parent, details: details, plan_description: plan_description, page_size: page_size, page_token: page_token), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, search_spark_application_sql_queries_client_stub.call_count
+      end
+    end
+  end
+
+  def test_access_spark_application_sql_query
+    # Create test objects.
+    client_result = ::Google::Cloud::Dataproc::V1::AccessSparkApplicationSqlQueryResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    execution_id = 42
+    details = true
+    plan_description = true
+
+    access_spark_application_sql_query_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Dataproc::V1::BatchController::Rest::ServiceStub.stub :transcode_access_spark_application_sql_query_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, access_spark_application_sql_query_client_stub do
+        # Create client
+        c = ::Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.access_spark_application_sql_query({ name: name, parent: parent, execution_id: execution_id, details: details, plan_description: plan_description }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.access_spark_application_sql_query name: name, parent: parent, execution_id: execution_id, details: details, plan_description: plan_description do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.access_spark_application_sql_query ::Google::Cloud::Dataproc::V1::AccessSparkApplicationSqlQueryRequest.new(name: name, parent: parent, execution_id: execution_id, details: details, plan_description: plan_description) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.access_spark_application_sql_query({ name: name, parent: parent, execution_id: execution_id, details: details, plan_description: plan_description }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.access_spark_application_sql_query(::Google::Cloud::Dataproc::V1::AccessSparkApplicationSqlQueryRequest.new(name: name, parent: parent, execution_id: execution_id, details: details, plan_description: plan_description), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, access_spark_application_sql_query_client_stub.call_count
+      end
+    end
+  end
+
+  def test_access_spark_application_sql_spark_plan_graph
+    # Create test objects.
+    client_result = ::Google::Cloud::Dataproc::V1::AccessSparkApplicationSqlSparkPlanGraphResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    execution_id = 42
+
+    access_spark_application_sql_spark_plan_graph_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Dataproc::V1::BatchController::Rest::ServiceStub.stub :transcode_access_spark_application_sql_spark_plan_graph_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, access_spark_application_sql_spark_plan_graph_client_stub do
+        # Create client
+        c = ::Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.access_spark_application_sql_spark_plan_graph({ name: name, parent: parent, execution_id: execution_id }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.access_spark_application_sql_spark_plan_graph name: name, parent: parent, execution_id: execution_id do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.access_spark_application_sql_spark_plan_graph ::Google::Cloud::Dataproc::V1::AccessSparkApplicationSqlSparkPlanGraphRequest.new(name: name, parent: parent, execution_id: execution_id) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.access_spark_application_sql_spark_plan_graph({ name: name, parent: parent, execution_id: execution_id }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.access_spark_application_sql_spark_plan_graph(::Google::Cloud::Dataproc::V1::AccessSparkApplicationSqlSparkPlanGraphRequest.new(name: name, parent: parent, execution_id: execution_id), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, access_spark_application_sql_spark_plan_graph_client_stub.call_count
+      end
+    end
+  end
+
+  def test_access_spark_application_stage_rdd_operation_graph
+    # Create test objects.
+    client_result = ::Google::Cloud::Dataproc::V1::AccessSparkApplicationStageRddOperationGraphResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    stage_id = 42
+
+    access_spark_application_stage_rdd_operation_graph_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Dataproc::V1::BatchController::Rest::ServiceStub.stub :transcode_access_spark_application_stage_rdd_operation_graph_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, access_spark_application_stage_rdd_operation_graph_client_stub do
+        # Create client
+        c = ::Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.access_spark_application_stage_rdd_operation_graph({ name: name, parent: parent, stage_id: stage_id }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.access_spark_application_stage_rdd_operation_graph name: name, parent: parent, stage_id: stage_id do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.access_spark_application_stage_rdd_operation_graph ::Google::Cloud::Dataproc::V1::AccessSparkApplicationStageRddOperationGraphRequest.new(name: name, parent: parent, stage_id: stage_id) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.access_spark_application_stage_rdd_operation_graph({ name: name, parent: parent, stage_id: stage_id }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.access_spark_application_stage_rdd_operation_graph(::Google::Cloud::Dataproc::V1::AccessSparkApplicationStageRddOperationGraphRequest.new(name: name, parent: parent, stage_id: stage_id), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, access_spark_application_stage_rdd_operation_graph_client_stub.call_count
+      end
+    end
+  end
+
+  def test_access_spark_application_environment_info
+    # Create test objects.
+    client_result = ::Google::Cloud::Dataproc::V1::AccessSparkApplicationEnvironmentInfoResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+
+    access_spark_application_environment_info_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Dataproc::V1::BatchController::Rest::ServiceStub.stub :transcode_access_spark_application_environment_info_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, access_spark_application_environment_info_client_stub do
+        # Create client
+        c = ::Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.access_spark_application_environment_info({ name: name, parent: parent }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.access_spark_application_environment_info name: name, parent: parent do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.access_spark_application_environment_info ::Google::Cloud::Dataproc::V1::AccessSparkApplicationEnvironmentInfoRequest.new(name: name, parent: parent) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.access_spark_application_environment_info({ name: name, parent: parent }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.access_spark_application_environment_info(::Google::Cloud::Dataproc::V1::AccessSparkApplicationEnvironmentInfoRequest.new(name: name, parent: parent), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, access_spark_application_environment_info_client_stub.call_count
+      end
+    end
+  end
+
+  def test_summarize_spark_application_jobs
+    # Create test objects.
+    client_result = ::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationJobsResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+
+    summarize_spark_application_jobs_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Dataproc::V1::BatchController::Rest::ServiceStub.stub :transcode_summarize_spark_application_jobs_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, summarize_spark_application_jobs_client_stub do
+        # Create client
+        c = ::Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.summarize_spark_application_jobs({ name: name, parent: parent }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.summarize_spark_application_jobs name: name, parent: parent do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.summarize_spark_application_jobs ::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationJobsRequest.new(name: name, parent: parent) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.summarize_spark_application_jobs({ name: name, parent: parent }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.summarize_spark_application_jobs(::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationJobsRequest.new(name: name, parent: parent), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, summarize_spark_application_jobs_client_stub.call_count
+      end
+    end
+  end
+
+  def test_summarize_spark_application_stages
+    # Create test objects.
+    client_result = ::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationStagesResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+
+    summarize_spark_application_stages_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Dataproc::V1::BatchController::Rest::ServiceStub.stub :transcode_summarize_spark_application_stages_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, summarize_spark_application_stages_client_stub do
+        # Create client
+        c = ::Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.summarize_spark_application_stages({ name: name, parent: parent }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.summarize_spark_application_stages name: name, parent: parent do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.summarize_spark_application_stages ::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationStagesRequest.new(name: name, parent: parent) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.summarize_spark_application_stages({ name: name, parent: parent }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.summarize_spark_application_stages(::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationStagesRequest.new(name: name, parent: parent), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, summarize_spark_application_stages_client_stub.call_count
+      end
+    end
+  end
+
+  def test_summarize_spark_application_stage_attempt_tasks
+    # Create test objects.
+    client_result = ::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationStageAttemptTasksResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    stage_id = 42
+    stage_attempt_id = 42
+
+    summarize_spark_application_stage_attempt_tasks_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Dataproc::V1::BatchController::Rest::ServiceStub.stub :transcode_summarize_spark_application_stage_attempt_tasks_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, summarize_spark_application_stage_attempt_tasks_client_stub do
+        # Create client
+        c = ::Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.summarize_spark_application_stage_attempt_tasks({ name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.summarize_spark_application_stage_attempt_tasks name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.summarize_spark_application_stage_attempt_tasks ::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationStageAttemptTasksRequest.new(name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.summarize_spark_application_stage_attempt_tasks({ name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.summarize_spark_application_stage_attempt_tasks(::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationStageAttemptTasksRequest.new(name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, summarize_spark_application_stage_attempt_tasks_client_stub.call_count
+      end
+    end
+  end
+
+  def test_summarize_spark_application_executors
+    # Create test objects.
+    client_result = ::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationExecutorsResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+
+    summarize_spark_application_executors_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Dataproc::V1::BatchController::Rest::ServiceStub.stub :transcode_summarize_spark_application_executors_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, summarize_spark_application_executors_client_stub do
+        # Create client
+        c = ::Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.summarize_spark_application_executors({ name: name, parent: parent }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.summarize_spark_application_executors name: name, parent: parent do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.summarize_spark_application_executors ::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationExecutorsRequest.new(name: name, parent: parent) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.summarize_spark_application_executors({ name: name, parent: parent }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.summarize_spark_application_executors(::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationExecutorsRequest.new(name: name, parent: parent), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, summarize_spark_application_executors_client_stub.call_count
+      end
+    end
+  end
+
+  def test_search_spark_application_native_sql_queries
+    # Create test objects.
+    client_result = ::Google::Cloud::Dataproc::V1::SearchSparkApplicationNativeSqlQueriesResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    page_size = 42
+    page_token = "hello world"
+
+    search_spark_application_native_sql_queries_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Dataproc::V1::BatchController::Rest::ServiceStub.stub :transcode_search_spark_application_native_sql_queries_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, search_spark_application_native_sql_queries_client_stub do
+        # Create client
+        c = ::Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.search_spark_application_native_sql_queries({ name: name, parent: parent, page_size: page_size, page_token: page_token }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.search_spark_application_native_sql_queries name: name, parent: parent, page_size: page_size, page_token: page_token do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.search_spark_application_native_sql_queries ::Google::Cloud::Dataproc::V1::SearchSparkApplicationNativeSqlQueriesRequest.new(name: name, parent: parent, page_size: page_size, page_token: page_token) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.search_spark_application_native_sql_queries({ name: name, parent: parent, page_size: page_size, page_token: page_token }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.search_spark_application_native_sql_queries(::Google::Cloud::Dataproc::V1::SearchSparkApplicationNativeSqlQueriesRequest.new(name: name, parent: parent, page_size: page_size, page_token: page_token), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, search_spark_application_native_sql_queries_client_stub.call_count
+      end
+    end
+  end
+
+  def test_access_spark_application_native_sql_query
+    # Create test objects.
+    client_result = ::Google::Cloud::Dataproc::V1::AccessSparkApplicationNativeSqlQueryResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    execution_id = 42
+
+    access_spark_application_native_sql_query_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Dataproc::V1::BatchController::Rest::ServiceStub.stub :transcode_access_spark_application_native_sql_query_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, access_spark_application_native_sql_query_client_stub do
+        # Create client
+        c = ::Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.access_spark_application_native_sql_query({ name: name, parent: parent, execution_id: execution_id }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.access_spark_application_native_sql_query name: name, parent: parent, execution_id: execution_id do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.access_spark_application_native_sql_query ::Google::Cloud::Dataproc::V1::AccessSparkApplicationNativeSqlQueryRequest.new(name: name, parent: parent, execution_id: execution_id) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.access_spark_application_native_sql_query({ name: name, parent: parent, execution_id: execution_id }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.access_spark_application_native_sql_query(::Google::Cloud::Dataproc::V1::AccessSparkApplicationNativeSqlQueryRequest.new(name: name, parent: parent, execution_id: execution_id), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, access_spark_application_native_sql_query_client_stub.call_count
+      end
+    end
+  end
+
+  def test_access_spark_application_native_build_info
+    # Create test objects.
+    client_result = ::Google::Cloud::Dataproc::V1::AccessSparkApplicationNativeBuildInfoResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+
+    access_spark_application_native_build_info_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Dataproc::V1::BatchController::Rest::ServiceStub.stub :transcode_access_spark_application_native_build_info_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, access_spark_application_native_build_info_client_stub do
+        # Create client
+        c = ::Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.access_spark_application_native_build_info({ name: name, parent: parent }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.access_spark_application_native_build_info name: name, parent: parent do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.access_spark_application_native_build_info ::Google::Cloud::Dataproc::V1::AccessSparkApplicationNativeBuildInfoRequest.new(name: name, parent: parent) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.access_spark_application_native_build_info({ name: name, parent: parent }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.access_spark_application_native_build_info(::Google::Cloud::Dataproc::V1::AccessSparkApplicationNativeBuildInfoRequest.new(name: name, parent: parent), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, access_spark_application_native_build_info_client_stub.call_count
+      end
+    end
+  end
+
   def test_configure
     credentials_token = :dummy_value
 

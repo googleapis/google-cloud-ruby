@@ -187,7 +187,8 @@ module Google
         #     performance.
         # @!attribute [rw] valid_duration
         #   @return [::Google::Protobuf::Duration]
-        #     Optional. If set, it will contain the cert valid duration.
+        #     Optional. The valid duration of the certificate. The maximum duration is 25
+        #     hours.
         class GenerateEphemeralCertRequest
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods

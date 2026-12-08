@@ -142,12 +142,16 @@ module Google
             rpc :GetSharedTemplateRevision, ::Google::Cloud::DesignCenter::V1::GetSharedTemplateRevisionRequest, ::Google::Cloud::DesignCenter::V1::SharedTemplateRevision
             # Lists shared template revisions in a given space.
             rpc :ListSharedTemplateRevisions, ::Google::Cloud::DesignCenter::V1::ListSharedTemplateRevisionsRequest, ::Google::Cloud::DesignCenter::V1::ListSharedTemplateRevisionsResponse
+            # Fetches the assessment report of a shared template revision if present.
+            rpc :FetchSharedTemplateRevisionAssessmentReport, ::Google::Cloud::DesignCenter::V1::FetchSharedTemplateRevisionAssessmentReportRequest, ::Google::Cloud::DesignCenter::V1::FetchSharedTemplateRevisionAssessmentReportResponse
             # Creates a template revision.
             rpc :CreateCatalogTemplateRevision, ::Google::Cloud::DesignCenter::V1::CreateCatalogTemplateRevisionRequest, ::Google::Longrunning::Operation
             # Gets details about a template revision.
             rpc :GetCatalogTemplateRevision, ::Google::Cloud::DesignCenter::V1::GetCatalogTemplateRevisionRequest, ::Google::Cloud::DesignCenter::V1::CatalogTemplateRevision
             # Lists template revisions.
             rpc :ListCatalogTemplateRevisions, ::Google::Cloud::DesignCenter::V1::ListCatalogTemplateRevisionsRequest, ::Google::Cloud::DesignCenter::V1::ListCatalogTemplateRevisionsResponse
+            # Fetches the assessment report of a catalog template revision if present.
+            rpc :FetchCatalogTemplateRevisionAssessmentReport, ::Google::Cloud::DesignCenter::V1::FetchCatalogTemplateRevisionAssessmentReportRequest, ::Google::Cloud::DesignCenter::V1::FetchCatalogTemplateRevisionAssessmentReportResponse
             # Deletes a template revision.
             rpc :DeleteCatalogTemplateRevision, ::Google::Cloud::DesignCenter::V1::DeleteCatalogTemplateRevisionRequest, ::Google::Longrunning::Operation
             # Creates an application.

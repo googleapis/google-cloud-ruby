@@ -845,6 +845,188 @@ class ::Google::Cloud::Build::V1::CloudBuild::ClientTest < Minitest::Test
     end
   end
 
+  def test_receive_git_hub_dot_com_webhook
+    # Create GRPC objects.
+    grpc_response = ::Google::Protobuf::Empty.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    body = {}
+    webhook_key = "hello world"
+
+    receive_git_hub_dot_com_webhook_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :receive_git_hub_dot_com_webhook, name
+      assert_kind_of ::Google::Cloud::Build::V1::WebhookRequest, request
+      assert_equal Gapic::Protobuf.coerce({}, to: ::Google::Api::HttpBody), request["body"]
+      assert_equal "hello world", request["webhook_key"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, receive_git_hub_dot_com_webhook_client_stub do
+      # Create client
+      c = ::Google::Cloud::Build::V1::CloudBuild::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.receive_git_hub_dot_com_webhook({ body: body, webhook_key: webhook_key }) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.receive_git_hub_dot_com_webhook body: body, webhook_key: webhook_key do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.receive_git_hub_dot_com_webhook ::Google::Cloud::Build::V1::WebhookRequest.new(body: body, webhook_key: webhook_key) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.receive_git_hub_dot_com_webhook({ body: body, webhook_key: webhook_key }, grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.receive_git_hub_dot_com_webhook(::Google::Cloud::Build::V1::WebhookRequest.new(body: body, webhook_key: webhook_key), grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, receive_git_hub_dot_com_webhook_client_stub.call_rpc_count
+    end
+  end
+
+  def test_receive_regional_webhook
+    # Create GRPC objects.
+    grpc_response = ::Google::Protobuf::Empty.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    location = "hello world"
+    body = {}
+    webhook_key = "hello world"
+
+    receive_regional_webhook_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :receive_regional_webhook, name
+      assert_kind_of ::Google::Cloud::Build::V1::RegionalWebhookRequest, request
+      assert_equal "hello world", request["location"]
+      assert_equal Gapic::Protobuf.coerce({}, to: ::Google::Api::HttpBody), request["body"]
+      assert_equal "hello world", request["webhook_key"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, receive_regional_webhook_client_stub do
+      # Create client
+      c = ::Google::Cloud::Build::V1::CloudBuild::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.receive_regional_webhook({ location: location, body: body, webhook_key: webhook_key }) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.receive_regional_webhook location: location, body: body, webhook_key: webhook_key do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.receive_regional_webhook ::Google::Cloud::Build::V1::RegionalWebhookRequest.new(location: location, body: body, webhook_key: webhook_key) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.receive_regional_webhook({ location: location, body: body, webhook_key: webhook_key }, grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.receive_regional_webhook(::Google::Cloud::Build::V1::RegionalWebhookRequest.new(location: location, body: body, webhook_key: webhook_key), grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, receive_regional_webhook_client_stub.call_rpc_count
+    end
+  end
+
+  def test_receive_webhook
+    # Create GRPC objects.
+    grpc_response = ::Google::Protobuf::Empty.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    body = {}
+    webhook_key = "hello world"
+
+    receive_webhook_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :receive_webhook, name
+      assert_kind_of ::Google::Cloud::Build::V1::WebhookRequest, request
+      assert_equal Gapic::Protobuf.coerce({}, to: ::Google::Api::HttpBody), request["body"]
+      assert_equal "hello world", request["webhook_key"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, receive_webhook_client_stub do
+      # Create client
+      c = ::Google::Cloud::Build::V1::CloudBuild::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.receive_webhook({ body: body, webhook_key: webhook_key }) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.receive_webhook body: body, webhook_key: webhook_key do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.receive_webhook ::Google::Cloud::Build::V1::WebhookRequest.new(body: body, webhook_key: webhook_key) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.receive_webhook({ body: body, webhook_key: webhook_key }, grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.receive_webhook(::Google::Cloud::Build::V1::WebhookRequest.new(body: body, webhook_key: webhook_key), grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, receive_webhook_client_stub.call_rpc_count
+    end
+  end
+
   def test_receive_trigger_webhook
     # Create GRPC objects.
     grpc_response = ::Google::Cloud::Build::V1::ReceiveTriggerWebhookResponse.new
@@ -908,6 +1090,841 @@ class ::Google::Cloud::Build::V1::CloudBuild::ClientTest < Minitest::Test
 
       # Verify method calls
       assert_equal 5, receive_trigger_webhook_client_stub.call_rpc_count
+    end
+  end
+
+  def test_create_bitbucket_server_config
+    # Create GRPC objects.
+    grpc_response = ::Google::Longrunning::Operation.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    parent = "hello world"
+    bitbucket_server_config = {}
+    bitbucket_server_config_id = "hello world"
+
+    create_bitbucket_server_config_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :create_bitbucket_server_config, name
+      assert_kind_of ::Google::Cloud::Build::V1::CreateBitbucketServerConfigRequest, request
+      assert_equal "hello world", request["parent"]
+      assert_equal Gapic::Protobuf.coerce({}, to: ::Google::Cloud::Build::V1::BitbucketServerConfig), request["bitbucket_server_config"]
+      assert_equal "hello world", request["bitbucket_server_config_id"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, create_bitbucket_server_config_client_stub do
+      # Create client
+      c = ::Google::Cloud::Build::V1::CloudBuild::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.create_bitbucket_server_config({ parent: parent, bitbucket_server_config: bitbucket_server_config, bitbucket_server_config_id: bitbucket_server_config_id }) do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.create_bitbucket_server_config parent: parent, bitbucket_server_config: bitbucket_server_config, bitbucket_server_config_id: bitbucket_server_config_id do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.create_bitbucket_server_config ::Google::Cloud::Build::V1::CreateBitbucketServerConfigRequest.new(parent: parent, bitbucket_server_config: bitbucket_server_config, bitbucket_server_config_id: bitbucket_server_config_id) do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.create_bitbucket_server_config({ parent: parent, bitbucket_server_config: bitbucket_server_config, bitbucket_server_config_id: bitbucket_server_config_id }, grpc_options) do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.create_bitbucket_server_config(::Google::Cloud::Build::V1::CreateBitbucketServerConfigRequest.new(parent: parent, bitbucket_server_config: bitbucket_server_config, bitbucket_server_config_id: bitbucket_server_config_id), grpc_options) do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, create_bitbucket_server_config_client_stub.call_rpc_count
+    end
+  end
+
+  def test_update_bitbucket_server_config
+    # Create GRPC objects.
+    grpc_response = ::Google::Longrunning::Operation.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    bitbucket_server_config = {}
+    update_mask = {}
+
+    update_bitbucket_server_config_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :update_bitbucket_server_config, name
+      assert_kind_of ::Google::Cloud::Build::V1::UpdateBitbucketServerConfigRequest, request
+      assert_equal Gapic::Protobuf.coerce({}, to: ::Google::Cloud::Build::V1::BitbucketServerConfig), request["bitbucket_server_config"]
+      assert_equal Gapic::Protobuf.coerce({}, to: ::Google::Protobuf::FieldMask), request["update_mask"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, update_bitbucket_server_config_client_stub do
+      # Create client
+      c = ::Google::Cloud::Build::V1::CloudBuild::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.update_bitbucket_server_config({ bitbucket_server_config: bitbucket_server_config, update_mask: update_mask }) do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.update_bitbucket_server_config bitbucket_server_config: bitbucket_server_config, update_mask: update_mask do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.update_bitbucket_server_config ::Google::Cloud::Build::V1::UpdateBitbucketServerConfigRequest.new(bitbucket_server_config: bitbucket_server_config, update_mask: update_mask) do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.update_bitbucket_server_config({ bitbucket_server_config: bitbucket_server_config, update_mask: update_mask }, grpc_options) do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.update_bitbucket_server_config(::Google::Cloud::Build::V1::UpdateBitbucketServerConfigRequest.new(bitbucket_server_config: bitbucket_server_config, update_mask: update_mask), grpc_options) do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, update_bitbucket_server_config_client_stub.call_rpc_count
+    end
+  end
+
+  def test_get_bitbucket_server_config
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::Build::V1::BitbucketServerConfig.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+
+    get_bitbucket_server_config_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :get_bitbucket_server_config, name
+      assert_kind_of ::Google::Cloud::Build::V1::GetBitbucketServerConfigRequest, request
+      assert_equal "hello world", request["name"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, get_bitbucket_server_config_client_stub do
+      # Create client
+      c = ::Google::Cloud::Build::V1::CloudBuild::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.get_bitbucket_server_config({ name: name }) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.get_bitbucket_server_config name: name do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.get_bitbucket_server_config ::Google::Cloud::Build::V1::GetBitbucketServerConfigRequest.new(name: name) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.get_bitbucket_server_config({ name: name }, grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.get_bitbucket_server_config(::Google::Cloud::Build::V1::GetBitbucketServerConfigRequest.new(name: name), grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, get_bitbucket_server_config_client_stub.call_rpc_count
+    end
+  end
+
+  def test_list_bitbucket_server_configs
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::Build::V1::ListBitbucketServerConfigsResponse.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    parent = "hello world"
+    page_size = 42
+    page_token = "hello world"
+
+    list_bitbucket_server_configs_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :list_bitbucket_server_configs, name
+      assert_kind_of ::Google::Cloud::Build::V1::ListBitbucketServerConfigsRequest, request
+      assert_equal "hello world", request["parent"]
+      assert_equal 42, request["page_size"]
+      assert_equal "hello world", request["page_token"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, list_bitbucket_server_configs_client_stub do
+      # Create client
+      c = ::Google::Cloud::Build::V1::CloudBuild::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.list_bitbucket_server_configs({ parent: parent, page_size: page_size, page_token: page_token }) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.list_bitbucket_server_configs parent: parent, page_size: page_size, page_token: page_token do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.list_bitbucket_server_configs ::Google::Cloud::Build::V1::ListBitbucketServerConfigsRequest.new(parent: parent, page_size: page_size, page_token: page_token) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.list_bitbucket_server_configs({ parent: parent, page_size: page_size, page_token: page_token }, grpc_options) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.list_bitbucket_server_configs(::Google::Cloud::Build::V1::ListBitbucketServerConfigsRequest.new(parent: parent, page_size: page_size, page_token: page_token), grpc_options) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, list_bitbucket_server_configs_client_stub.call_rpc_count
+    end
+  end
+
+  def test_delete_bitbucket_server_config
+    # Create GRPC objects.
+    grpc_response = ::Google::Longrunning::Operation.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+
+    delete_bitbucket_server_config_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :delete_bitbucket_server_config, name
+      assert_kind_of ::Google::Cloud::Build::V1::DeleteBitbucketServerConfigRequest, request
+      assert_equal "hello world", request["name"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, delete_bitbucket_server_config_client_stub do
+      # Create client
+      c = ::Google::Cloud::Build::V1::CloudBuild::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.delete_bitbucket_server_config({ name: name }) do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.delete_bitbucket_server_config name: name do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.delete_bitbucket_server_config ::Google::Cloud::Build::V1::DeleteBitbucketServerConfigRequest.new(name: name) do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.delete_bitbucket_server_config({ name: name }, grpc_options) do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.delete_bitbucket_server_config(::Google::Cloud::Build::V1::DeleteBitbucketServerConfigRequest.new(name: name), grpc_options) do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, delete_bitbucket_server_config_client_stub.call_rpc_count
+    end
+  end
+
+  def test_list_bitbucket_server_repositories
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::Build::V1::ListBitbucketServerRepositoriesResponse.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    parent = "hello world"
+    page_size = 42
+    page_token = "hello world"
+
+    list_bitbucket_server_repositories_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :list_bitbucket_server_repositories, name
+      assert_kind_of ::Google::Cloud::Build::V1::ListBitbucketServerRepositoriesRequest, request
+      assert_equal "hello world", request["parent"]
+      assert_equal 42, request["page_size"]
+      assert_equal "hello world", request["page_token"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, list_bitbucket_server_repositories_client_stub do
+      # Create client
+      c = ::Google::Cloud::Build::V1::CloudBuild::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.list_bitbucket_server_repositories({ parent: parent, page_size: page_size, page_token: page_token }) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.list_bitbucket_server_repositories parent: parent, page_size: page_size, page_token: page_token do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.list_bitbucket_server_repositories ::Google::Cloud::Build::V1::ListBitbucketServerRepositoriesRequest.new(parent: parent, page_size: page_size, page_token: page_token) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.list_bitbucket_server_repositories({ parent: parent, page_size: page_size, page_token: page_token }, grpc_options) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.list_bitbucket_server_repositories(::Google::Cloud::Build::V1::ListBitbucketServerRepositoriesRequest.new(parent: parent, page_size: page_size, page_token: page_token), grpc_options) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, list_bitbucket_server_repositories_client_stub.call_rpc_count
+    end
+  end
+
+  def test_remove_bitbucket_server_connected_repository
+    # Create GRPC objects.
+    grpc_response = ::Google::Protobuf::Empty.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    config = "hello world"
+    connected_repository = {}
+
+    remove_bitbucket_server_connected_repository_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :remove_bitbucket_server_connected_repository, name
+      assert_kind_of ::Google::Cloud::Build::V1::RemoveBitbucketServerConnectedRepositoryRequest, request
+      assert_equal "hello world", request["config"]
+      assert_equal Gapic::Protobuf.coerce({}, to: ::Google::Cloud::Build::V1::BitbucketServerRepositoryId), request["connected_repository"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, remove_bitbucket_server_connected_repository_client_stub do
+      # Create client
+      c = ::Google::Cloud::Build::V1::CloudBuild::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.remove_bitbucket_server_connected_repository({ config: config, connected_repository: connected_repository }) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.remove_bitbucket_server_connected_repository config: config, connected_repository: connected_repository do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.remove_bitbucket_server_connected_repository ::Google::Cloud::Build::V1::RemoveBitbucketServerConnectedRepositoryRequest.new(config: config, connected_repository: connected_repository) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.remove_bitbucket_server_connected_repository({ config: config, connected_repository: connected_repository }, grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.remove_bitbucket_server_connected_repository(::Google::Cloud::Build::V1::RemoveBitbucketServerConnectedRepositoryRequest.new(config: config, connected_repository: connected_repository), grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, remove_bitbucket_server_connected_repository_client_stub.call_rpc_count
+    end
+  end
+
+  def test_batch_create_bitbucket_server_connected_repositories
+    # Create GRPC objects.
+    grpc_response = ::Google::Longrunning::Operation.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    parent = "hello world"
+    requests = [{}]
+
+    batch_create_bitbucket_server_connected_repositories_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :batch_create_bitbucket_server_connected_repositories, name
+      assert_kind_of ::Google::Cloud::Build::V1::BatchCreateBitbucketServerConnectedRepositoriesRequest, request
+      assert_equal "hello world", request["parent"]
+      assert_kind_of ::Google::Cloud::Build::V1::CreateBitbucketServerConnectedRepositoryRequest, request["requests"].first
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, batch_create_bitbucket_server_connected_repositories_client_stub do
+      # Create client
+      c = ::Google::Cloud::Build::V1::CloudBuild::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.batch_create_bitbucket_server_connected_repositories({ parent: parent, requests: requests }) do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.batch_create_bitbucket_server_connected_repositories parent: parent, requests: requests do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.batch_create_bitbucket_server_connected_repositories ::Google::Cloud::Build::V1::BatchCreateBitbucketServerConnectedRepositoriesRequest.new(parent: parent, requests: requests) do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.batch_create_bitbucket_server_connected_repositories({ parent: parent, requests: requests }, grpc_options) do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.batch_create_bitbucket_server_connected_repositories(::Google::Cloud::Build::V1::BatchCreateBitbucketServerConnectedRepositoriesRequest.new(parent: parent, requests: requests), grpc_options) do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, batch_create_bitbucket_server_connected_repositories_client_stub.call_rpc_count
+    end
+  end
+
+  def test_create_git_hub_enterprise_config
+    # Create GRPC objects.
+    grpc_response = ::Google::Longrunning::Operation.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    project_id = "hello world"
+    parent = "hello world"
+    config = {}
+    ghe_config_id = "hello world"
+
+    create_git_hub_enterprise_config_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :create_git_hub_enterprise_config, name
+      assert_kind_of ::Google::Cloud::Build::V1::CreateGitHubEnterpriseConfigRequest, request
+      assert_equal "hello world", request["project_id"]
+      assert_equal "hello world", request["parent"]
+      assert_equal Gapic::Protobuf.coerce({}, to: ::Google::Cloud::Build::V1::GitHubEnterpriseConfig), request["config"]
+      assert_equal "hello world", request["ghe_config_id"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, create_git_hub_enterprise_config_client_stub do
+      # Create client
+      c = ::Google::Cloud::Build::V1::CloudBuild::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.create_git_hub_enterprise_config({ project_id: project_id, parent: parent, config: config, ghe_config_id: ghe_config_id }) do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.create_git_hub_enterprise_config project_id: project_id, parent: parent, config: config, ghe_config_id: ghe_config_id do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.create_git_hub_enterprise_config ::Google::Cloud::Build::V1::CreateGitHubEnterpriseConfigRequest.new(project_id: project_id, parent: parent, config: config, ghe_config_id: ghe_config_id) do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.create_git_hub_enterprise_config({ project_id: project_id, parent: parent, config: config, ghe_config_id: ghe_config_id }, grpc_options) do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.create_git_hub_enterprise_config(::Google::Cloud::Build::V1::CreateGitHubEnterpriseConfigRequest.new(project_id: project_id, parent: parent, config: config, ghe_config_id: ghe_config_id), grpc_options) do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, create_git_hub_enterprise_config_client_stub.call_rpc_count
+    end
+  end
+
+  def test_update_git_hub_enterprise_config
+    # Create GRPC objects.
+    grpc_response = ::Google::Longrunning::Operation.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    github_enterprise_config = {}
+    update_mask = {}
+
+    update_git_hub_enterprise_config_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :update_git_hub_enterprise_config, name
+      assert_kind_of ::Google::Cloud::Build::V1::UpdateGitHubEnterpriseConfigRequest, request
+      assert_equal Gapic::Protobuf.coerce({}, to: ::Google::Cloud::Build::V1::GitHubEnterpriseConfig), request["github_enterprise_config"]
+      assert_equal Gapic::Protobuf.coerce({}, to: ::Google::Protobuf::FieldMask), request["update_mask"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, update_git_hub_enterprise_config_client_stub do
+      # Create client
+      c = ::Google::Cloud::Build::V1::CloudBuild::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.update_git_hub_enterprise_config({ github_enterprise_config: github_enterprise_config, update_mask: update_mask }) do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.update_git_hub_enterprise_config github_enterprise_config: github_enterprise_config, update_mask: update_mask do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.update_git_hub_enterprise_config ::Google::Cloud::Build::V1::UpdateGitHubEnterpriseConfigRequest.new(github_enterprise_config: github_enterprise_config, update_mask: update_mask) do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.update_git_hub_enterprise_config({ github_enterprise_config: github_enterprise_config, update_mask: update_mask }, grpc_options) do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.update_git_hub_enterprise_config(::Google::Cloud::Build::V1::UpdateGitHubEnterpriseConfigRequest.new(github_enterprise_config: github_enterprise_config, update_mask: update_mask), grpc_options) do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, update_git_hub_enterprise_config_client_stub.call_rpc_count
+    end
+  end
+
+  def test_get_git_hub_enterprise_config
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::Build::V1::GitHubEnterpriseConfig.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    project_id = "hello world"
+    config_id = "hello world"
+    name = "hello world"
+
+    get_git_hub_enterprise_config_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :get_git_hub_enterprise_config, name
+      assert_kind_of ::Google::Cloud::Build::V1::GetGitHubEnterpriseConfigRequest, request
+      assert_equal "hello world", request["project_id"]
+      assert_equal "hello world", request["config_id"]
+      assert_equal "hello world", request["name"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, get_git_hub_enterprise_config_client_stub do
+      # Create client
+      c = ::Google::Cloud::Build::V1::CloudBuild::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.get_git_hub_enterprise_config({ project_id: project_id, config_id: config_id, name: name }) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.get_git_hub_enterprise_config project_id: project_id, config_id: config_id, name: name do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.get_git_hub_enterprise_config ::Google::Cloud::Build::V1::GetGitHubEnterpriseConfigRequest.new(project_id: project_id, config_id: config_id, name: name) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.get_git_hub_enterprise_config({ project_id: project_id, config_id: config_id, name: name }, grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.get_git_hub_enterprise_config(::Google::Cloud::Build::V1::GetGitHubEnterpriseConfigRequest.new(project_id: project_id, config_id: config_id, name: name), grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, get_git_hub_enterprise_config_client_stub.call_rpc_count
+    end
+  end
+
+  def test_list_git_hub_enterprise_configs
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::Build::V1::ListGithubEnterpriseConfigsResponse.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    project_id = "hello world"
+    parent = "hello world"
+
+    list_git_hub_enterprise_configs_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :list_git_hub_enterprise_configs, name
+      assert_kind_of ::Google::Cloud::Build::V1::ListGithubEnterpriseConfigsRequest, request
+      assert_equal "hello world", request["project_id"]
+      assert_equal "hello world", request["parent"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, list_git_hub_enterprise_configs_client_stub do
+      # Create client
+      c = ::Google::Cloud::Build::V1::CloudBuild::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.list_git_hub_enterprise_configs({ project_id: project_id, parent: parent }) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.list_git_hub_enterprise_configs project_id: project_id, parent: parent do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.list_git_hub_enterprise_configs ::Google::Cloud::Build::V1::ListGithubEnterpriseConfigsRequest.new(project_id: project_id, parent: parent) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.list_git_hub_enterprise_configs({ project_id: project_id, parent: parent }, grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.list_git_hub_enterprise_configs(::Google::Cloud::Build::V1::ListGithubEnterpriseConfigsRequest.new(project_id: project_id, parent: parent), grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, list_git_hub_enterprise_configs_client_stub.call_rpc_count
+    end
+  end
+
+  def test_delete_git_hub_enterprise_config
+    # Create GRPC objects.
+    grpc_response = ::Google::Longrunning::Operation.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    project_id = "hello world"
+    config_id = "hello world"
+    name = "hello world"
+
+    delete_git_hub_enterprise_config_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :delete_git_hub_enterprise_config, name
+      assert_kind_of ::Google::Cloud::Build::V1::DeleteGitHubEnterpriseConfigRequest, request
+      assert_equal "hello world", request["project_id"]
+      assert_equal "hello world", request["config_id"]
+      assert_equal "hello world", request["name"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, delete_git_hub_enterprise_config_client_stub do
+      # Create client
+      c = ::Google::Cloud::Build::V1::CloudBuild::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.delete_git_hub_enterprise_config({ project_id: project_id, config_id: config_id, name: name }) do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.delete_git_hub_enterprise_config project_id: project_id, config_id: config_id, name: name do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.delete_git_hub_enterprise_config ::Google::Cloud::Build::V1::DeleteGitHubEnterpriseConfigRequest.new(project_id: project_id, config_id: config_id, name: name) do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.delete_git_hub_enterprise_config({ project_id: project_id, config_id: config_id, name: name }, grpc_options) do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.delete_git_hub_enterprise_config(::Google::Cloud::Build::V1::DeleteGitHubEnterpriseConfigRequest.new(project_id: project_id, config_id: config_id, name: name), grpc_options) do |response, operation|
+        assert_kind_of Gapic::Operation, response
+        assert_equal grpc_response, response.grpc_op
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, delete_git_hub_enterprise_config_client_stub.call_rpc_count
     end
   end
 

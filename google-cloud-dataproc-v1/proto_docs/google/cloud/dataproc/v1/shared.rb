@@ -622,6 +622,22 @@ module Google
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
 
+        # A summary of Spark Application
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Identifier. Name of the Spark application. Note: `SearchSparkApplications`
+        #     and `SearchSessionSparkApplications` populate this field with the
+        #     human-readable Spark application display name; construct the full resource
+        #     name for per-application RPCs as
+        #     `{parent}/sparkApplications/{application.application_id}`.
+        # @!attribute [r] application
+        #   @return [::Google::Cloud::Dataproc::V1::ApplicationInfo]
+        #     Output only. High level information corresponding to an application.
+        class SparkApplication
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
         # Cluster components that can be activated.
         module Component
           # Unspecified component. Specifying this will cause Cluster creation to fail.
