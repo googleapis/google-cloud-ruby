@@ -90,6 +90,10 @@ module Google
         #   @return [::String]
         #     Output only. The ID of the default token manager for accounts created by
         #     this account manager.
+        # @!attribute [r] currency_operator_id
+        #   @return [::String]
+        #     Output only. The ID of the active currency operator for this account
+        #     manager's currency.
         class AccountManagerDetails
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -103,6 +107,13 @@ module Google
         #   @return [::Google::Cloud::UniversalLedger::V1::CurrencyValue]
         #     Output only. The amount of tokens minted by this token manager.
         #     This number will increase when minting and decrease when burning.
+        # @!attribute [r] currency_operator_id
+        #   @return [::String]
+        #     Output only. The ID of the active currency operator for this token
+        #     manager's currency.
+        # @!attribute [r] clearinghouse_id
+        #   @return [::String]
+        #     Output only. The ID of the clearinghouse for this token manager's currency.
         class TokenManagerDetails
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -226,6 +237,10 @@ module Google
         # @!attribute [r] settlement_mode
         #   @return [::Google::Cloud::UniversalLedger::V1::SettlementMode]
         #     Output only. The settlement mode of this clearinghouse.
+        # @!attribute [r] currency_operator_id
+        #   @return [::String]
+        #     Output only. The ID of the active currency operator for this
+        #     clearinghouse's currency.
         class ClearingHouseDetails
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods

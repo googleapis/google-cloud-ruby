@@ -255,6 +255,11 @@
                 "list_shared_template_revisions"
               ]
             },
+            "FetchSharedTemplateRevisionAssessmentReport": {
+              "methods": [
+                "fetch_shared_template_revision_assessment_report"
+              ]
+            },
             "CreateCatalogTemplateRevision": {
               "methods": [
                 "create_catalog_template_revision"
@@ -268,6 +273,11 @@
             "ListCatalogTemplateRevisions": {
               "methods": [
                 "list_catalog_template_revisions"
+              ]
+            },
+            "FetchCatalogTemplateRevisionAssessmentReport": {
+              "methods": [
+                "fetch_catalog_template_revision_assessment_report"
               ]
             },
             "DeleteCatalogTemplateRevision": {

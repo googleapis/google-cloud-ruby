@@ -319,6 +319,1454 @@ class ::Google::Cloud::Dataproc::V1::BatchController::ClientTest < Minitest::Tes
     end
   end
 
+  def test_search_spark_applications
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::Dataproc::V1::SearchSparkApplicationsResponse.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    parent = "hello world"
+    page_size = 42
+    page_token = "hello world"
+
+    search_spark_applications_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :search_spark_applications, name
+      assert_kind_of ::Google::Cloud::Dataproc::V1::SearchSparkApplicationsRequest, request
+      assert_equal "hello world", request["parent"]
+      assert_equal 42, request["page_size"]
+      assert_equal "hello world", request["page_token"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, search_spark_applications_client_stub do
+      # Create client
+      c = ::Google::Cloud::Dataproc::V1::BatchController::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.search_spark_applications({ parent: parent, page_size: page_size, page_token: page_token }) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.search_spark_applications parent: parent, page_size: page_size, page_token: page_token do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.search_spark_applications ::Google::Cloud::Dataproc::V1::SearchSparkApplicationsRequest.new(parent: parent, page_size: page_size, page_token: page_token) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.search_spark_applications({ parent: parent, page_size: page_size, page_token: page_token }, grpc_options) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.search_spark_applications(::Google::Cloud::Dataproc::V1::SearchSparkApplicationsRequest.new(parent: parent, page_size: page_size, page_token: page_token), grpc_options) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, search_spark_applications_client_stub.call_rpc_count
+    end
+  end
+
+  def test_access_spark_application
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::Dataproc::V1::AccessSparkApplicationResponse.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+
+    access_spark_application_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :access_spark_application, name
+      assert_kind_of ::Google::Cloud::Dataproc::V1::AccessSparkApplicationRequest, request
+      assert_equal "hello world", request["name"]
+      assert_equal "hello world", request["parent"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, access_spark_application_client_stub do
+      # Create client
+      c = ::Google::Cloud::Dataproc::V1::BatchController::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.access_spark_application({ name: name, parent: parent }) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.access_spark_application name: name, parent: parent do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.access_spark_application ::Google::Cloud::Dataproc::V1::AccessSparkApplicationRequest.new(name: name, parent: parent) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.access_spark_application({ name: name, parent: parent }, grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.access_spark_application(::Google::Cloud::Dataproc::V1::AccessSparkApplicationRequest.new(name: name, parent: parent), grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, access_spark_application_client_stub.call_rpc_count
+    end
+  end
+
+  def test_search_spark_application_jobs
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::Dataproc::V1::SearchSparkApplicationJobsResponse.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    job_status = :JOB_EXECUTION_STATUS_UNSPECIFIED
+    page_size = 42
+    page_token = "hello world"
+
+    search_spark_application_jobs_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :search_spark_application_jobs, name
+      assert_kind_of ::Google::Cloud::Dataproc::V1::SearchSparkApplicationJobsRequest, request
+      assert_equal "hello world", request["name"]
+      assert_equal "hello world", request["parent"]
+      assert_equal :JOB_EXECUTION_STATUS_UNSPECIFIED, request["job_status"]
+      assert request.has_job_status?
+      assert_equal 42, request["page_size"]
+      assert_equal "hello world", request["page_token"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, search_spark_application_jobs_client_stub do
+      # Create client
+      c = ::Google::Cloud::Dataproc::V1::BatchController::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.search_spark_application_jobs({ name: name, parent: parent, job_status: job_status, page_size: page_size, page_token: page_token }) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.search_spark_application_jobs name: name, parent: parent, job_status: job_status, page_size: page_size, page_token: page_token do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.search_spark_application_jobs ::Google::Cloud::Dataproc::V1::SearchSparkApplicationJobsRequest.new(name: name, parent: parent, job_status: job_status, page_size: page_size, page_token: page_token) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.search_spark_application_jobs({ name: name, parent: parent, job_status: job_status, page_size: page_size, page_token: page_token }, grpc_options) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.search_spark_application_jobs(::Google::Cloud::Dataproc::V1::SearchSparkApplicationJobsRequest.new(name: name, parent: parent, job_status: job_status, page_size: page_size, page_token: page_token), grpc_options) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, search_spark_application_jobs_client_stub.call_rpc_count
+    end
+  end
+
+  def test_access_spark_application_job
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::Dataproc::V1::AccessSparkApplicationJobResponse.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    job_id = 42
+
+    access_spark_application_job_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :access_spark_application_job, name
+      assert_kind_of ::Google::Cloud::Dataproc::V1::AccessSparkApplicationJobRequest, request
+      assert_equal "hello world", request["name"]
+      assert_equal "hello world", request["parent"]
+      assert_equal 42, request["job_id"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, access_spark_application_job_client_stub do
+      # Create client
+      c = ::Google::Cloud::Dataproc::V1::BatchController::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.access_spark_application_job({ name: name, parent: parent, job_id: job_id }) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.access_spark_application_job name: name, parent: parent, job_id: job_id do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.access_spark_application_job ::Google::Cloud::Dataproc::V1::AccessSparkApplicationJobRequest.new(name: name, parent: parent, job_id: job_id) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.access_spark_application_job({ name: name, parent: parent, job_id: job_id }, grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.access_spark_application_job(::Google::Cloud::Dataproc::V1::AccessSparkApplicationJobRequest.new(name: name, parent: parent, job_id: job_id), grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, access_spark_application_job_client_stub.call_rpc_count
+    end
+  end
+
+  def test_search_spark_application_stages
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::Dataproc::V1::SearchSparkApplicationStagesResponse.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    stage_status = :STAGE_STATUS_UNSPECIFIED
+    page_size = 42
+    page_token = "hello world"
+    summary_metrics_mask = {}
+
+    search_spark_application_stages_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :search_spark_application_stages, name
+      assert_kind_of ::Google::Cloud::Dataproc::V1::SearchSparkApplicationStagesRequest, request
+      assert_equal "hello world", request["name"]
+      assert_equal "hello world", request["parent"]
+      assert_equal :STAGE_STATUS_UNSPECIFIED, request["stage_status"]
+      assert_equal 42, request["page_size"]
+      assert_equal "hello world", request["page_token"]
+      assert_equal Gapic::Protobuf.coerce({}, to: ::Google::Protobuf::FieldMask), request["summary_metrics_mask"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, search_spark_application_stages_client_stub do
+      # Create client
+      c = ::Google::Cloud::Dataproc::V1::BatchController::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.search_spark_application_stages({ name: name, parent: parent, stage_status: stage_status, page_size: page_size, page_token: page_token, summary_metrics_mask: summary_metrics_mask }) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.search_spark_application_stages name: name, parent: parent, stage_status: stage_status, page_size: page_size, page_token: page_token, summary_metrics_mask: summary_metrics_mask do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.search_spark_application_stages ::Google::Cloud::Dataproc::V1::SearchSparkApplicationStagesRequest.new(name: name, parent: parent, stage_status: stage_status, page_size: page_size, page_token: page_token, summary_metrics_mask: summary_metrics_mask) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.search_spark_application_stages({ name: name, parent: parent, stage_status: stage_status, page_size: page_size, page_token: page_token, summary_metrics_mask: summary_metrics_mask }, grpc_options) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.search_spark_application_stages(::Google::Cloud::Dataproc::V1::SearchSparkApplicationStagesRequest.new(name: name, parent: parent, stage_status: stage_status, page_size: page_size, page_token: page_token, summary_metrics_mask: summary_metrics_mask), grpc_options) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, search_spark_application_stages_client_stub.call_rpc_count
+    end
+  end
+
+  def test_search_spark_application_stage_attempts
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::Dataproc::V1::SearchSparkApplicationStageAttemptsResponse.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    stage_id = 42
+    page_size = 42
+    page_token = "hello world"
+    summary_metrics_mask = {}
+
+    search_spark_application_stage_attempts_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :search_spark_application_stage_attempts, name
+      assert_kind_of ::Google::Cloud::Dataproc::V1::SearchSparkApplicationStageAttemptsRequest, request
+      assert_equal "hello world", request["name"]
+      assert_equal "hello world", request["parent"]
+      assert_equal 42, request["stage_id"]
+      assert_equal 42, request["page_size"]
+      assert_equal "hello world", request["page_token"]
+      assert_equal Gapic::Protobuf.coerce({}, to: ::Google::Protobuf::FieldMask), request["summary_metrics_mask"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, search_spark_application_stage_attempts_client_stub do
+      # Create client
+      c = ::Google::Cloud::Dataproc::V1::BatchController::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.search_spark_application_stage_attempts({ name: name, parent: parent, stage_id: stage_id, page_size: page_size, page_token: page_token, summary_metrics_mask: summary_metrics_mask }) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.search_spark_application_stage_attempts name: name, parent: parent, stage_id: stage_id, page_size: page_size, page_token: page_token, summary_metrics_mask: summary_metrics_mask do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.search_spark_application_stage_attempts ::Google::Cloud::Dataproc::V1::SearchSparkApplicationStageAttemptsRequest.new(name: name, parent: parent, stage_id: stage_id, page_size: page_size, page_token: page_token, summary_metrics_mask: summary_metrics_mask) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.search_spark_application_stage_attempts({ name: name, parent: parent, stage_id: stage_id, page_size: page_size, page_token: page_token, summary_metrics_mask: summary_metrics_mask }, grpc_options) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.search_spark_application_stage_attempts(::Google::Cloud::Dataproc::V1::SearchSparkApplicationStageAttemptsRequest.new(name: name, parent: parent, stage_id: stage_id, page_size: page_size, page_token: page_token, summary_metrics_mask: summary_metrics_mask), grpc_options) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, search_spark_application_stage_attempts_client_stub.call_rpc_count
+    end
+  end
+
+  def test_access_spark_application_stage_attempt
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::Dataproc::V1::AccessSparkApplicationStageAttemptResponse.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    stage_id = 42
+    stage_attempt_id = 42
+    summary_metrics_mask = {}
+
+    access_spark_application_stage_attempt_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :access_spark_application_stage_attempt, name
+      assert_kind_of ::Google::Cloud::Dataproc::V1::AccessSparkApplicationStageAttemptRequest, request
+      assert_equal "hello world", request["name"]
+      assert_equal "hello world", request["parent"]
+      assert_equal 42, request["stage_id"]
+      assert_equal 42, request["stage_attempt_id"]
+      assert_equal Gapic::Protobuf.coerce({}, to: ::Google::Protobuf::FieldMask), request["summary_metrics_mask"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, access_spark_application_stage_attempt_client_stub do
+      # Create client
+      c = ::Google::Cloud::Dataproc::V1::BatchController::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.access_spark_application_stage_attempt({ name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, summary_metrics_mask: summary_metrics_mask }) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.access_spark_application_stage_attempt name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, summary_metrics_mask: summary_metrics_mask do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.access_spark_application_stage_attempt ::Google::Cloud::Dataproc::V1::AccessSparkApplicationStageAttemptRequest.new(name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, summary_metrics_mask: summary_metrics_mask) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.access_spark_application_stage_attempt({ name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, summary_metrics_mask: summary_metrics_mask }, grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.access_spark_application_stage_attempt(::Google::Cloud::Dataproc::V1::AccessSparkApplicationStageAttemptRequest.new(name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, summary_metrics_mask: summary_metrics_mask), grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, access_spark_application_stage_attempt_client_stub.call_rpc_count
+    end
+  end
+
+  def test_search_spark_application_stage_attempt_tasks
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::Dataproc::V1::SearchSparkApplicationStageAttemptTasksResponse.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    stage_id = 42
+    stage_attempt_id = 42
+    page_size = 42
+    page_token = "hello world"
+
+    search_spark_application_stage_attempt_tasks_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :search_spark_application_stage_attempt_tasks, name
+      assert_kind_of ::Google::Cloud::Dataproc::V1::SearchSparkApplicationStageAttemptTasksRequest, request
+      assert_equal "hello world", request["name"]
+      assert_equal "hello world", request["parent"]
+      assert_equal 42, request["stage_id"]
+      assert_equal 42, request["stage_attempt_id"]
+      assert_equal 42, request["page_size"]
+      assert_equal "hello world", request["page_token"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, search_spark_application_stage_attempt_tasks_client_stub do
+      # Create client
+      c = ::Google::Cloud::Dataproc::V1::BatchController::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.search_spark_application_stage_attempt_tasks({ name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, page_size: page_size, page_token: page_token }) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.search_spark_application_stage_attempt_tasks name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, page_size: page_size, page_token: page_token do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.search_spark_application_stage_attempt_tasks ::Google::Cloud::Dataproc::V1::SearchSparkApplicationStageAttemptTasksRequest.new(name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, page_size: page_size, page_token: page_token) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.search_spark_application_stage_attempt_tasks({ name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, page_size: page_size, page_token: page_token }, grpc_options) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.search_spark_application_stage_attempt_tasks(::Google::Cloud::Dataproc::V1::SearchSparkApplicationStageAttemptTasksRequest.new(name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, page_size: page_size, page_token: page_token), grpc_options) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, search_spark_application_stage_attempt_tasks_client_stub.call_rpc_count
+    end
+  end
+
+  def test_search_spark_application_executors
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::Dataproc::V1::SearchSparkApplicationExecutorsResponse.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    executor_status = :EXECUTOR_STATUS_UNSPECIFIED
+    page_size = 42
+    page_token = "hello world"
+
+    search_spark_application_executors_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :search_spark_application_executors, name
+      assert_kind_of ::Google::Cloud::Dataproc::V1::SearchSparkApplicationExecutorsRequest, request
+      assert_equal "hello world", request["name"]
+      assert_equal "hello world", request["parent"]
+      assert_equal :EXECUTOR_STATUS_UNSPECIFIED, request["executor_status"]
+      assert_equal 42, request["page_size"]
+      assert_equal "hello world", request["page_token"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, search_spark_application_executors_client_stub do
+      # Create client
+      c = ::Google::Cloud::Dataproc::V1::BatchController::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.search_spark_application_executors({ name: name, parent: parent, executor_status: executor_status, page_size: page_size, page_token: page_token }) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.search_spark_application_executors name: name, parent: parent, executor_status: executor_status, page_size: page_size, page_token: page_token do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.search_spark_application_executors ::Google::Cloud::Dataproc::V1::SearchSparkApplicationExecutorsRequest.new(name: name, parent: parent, executor_status: executor_status, page_size: page_size, page_token: page_token) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.search_spark_application_executors({ name: name, parent: parent, executor_status: executor_status, page_size: page_size, page_token: page_token }, grpc_options) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.search_spark_application_executors(::Google::Cloud::Dataproc::V1::SearchSparkApplicationExecutorsRequest.new(name: name, parent: parent, executor_status: executor_status, page_size: page_size, page_token: page_token), grpc_options) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, search_spark_application_executors_client_stub.call_rpc_count
+    end
+  end
+
+  def test_search_spark_application_executor_stage_summary
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::Dataproc::V1::SearchSparkApplicationExecutorStageSummaryResponse.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    stage_id = 42
+    stage_attempt_id = 42
+    page_size = 42
+    page_token = "hello world"
+
+    search_spark_application_executor_stage_summary_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :search_spark_application_executor_stage_summary, name
+      assert_kind_of ::Google::Cloud::Dataproc::V1::SearchSparkApplicationExecutorStageSummaryRequest, request
+      assert_equal "hello world", request["name"]
+      assert_equal "hello world", request["parent"]
+      assert_equal 42, request["stage_id"]
+      assert_equal 42, request["stage_attempt_id"]
+      assert_equal 42, request["page_size"]
+      assert_equal "hello world", request["page_token"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, search_spark_application_executor_stage_summary_client_stub do
+      # Create client
+      c = ::Google::Cloud::Dataproc::V1::BatchController::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.search_spark_application_executor_stage_summary({ name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, page_size: page_size, page_token: page_token }) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.search_spark_application_executor_stage_summary name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, page_size: page_size, page_token: page_token do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.search_spark_application_executor_stage_summary ::Google::Cloud::Dataproc::V1::SearchSparkApplicationExecutorStageSummaryRequest.new(name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, page_size: page_size, page_token: page_token) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.search_spark_application_executor_stage_summary({ name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, page_size: page_size, page_token: page_token }, grpc_options) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.search_spark_application_executor_stage_summary(::Google::Cloud::Dataproc::V1::SearchSparkApplicationExecutorStageSummaryRequest.new(name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id, page_size: page_size, page_token: page_token), grpc_options) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, search_spark_application_executor_stage_summary_client_stub.call_rpc_count
+    end
+  end
+
+  def test_search_spark_application_sql_queries
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::Dataproc::V1::SearchSparkApplicationSqlQueriesResponse.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    details = true
+    plan_description = true
+    page_size = 42
+    page_token = "hello world"
+
+    search_spark_application_sql_queries_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :search_spark_application_sql_queries, name
+      assert_kind_of ::Google::Cloud::Dataproc::V1::SearchSparkApplicationSqlQueriesRequest, request
+      assert_equal "hello world", request["name"]
+      assert_equal "hello world", request["parent"]
+      assert_equal true, request["details"]
+      assert_equal true, request["plan_description"]
+      assert_equal 42, request["page_size"]
+      assert_equal "hello world", request["page_token"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, search_spark_application_sql_queries_client_stub do
+      # Create client
+      c = ::Google::Cloud::Dataproc::V1::BatchController::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.search_spark_application_sql_queries({ name: name, parent: parent, details: details, plan_description: plan_description, page_size: page_size, page_token: page_token }) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.search_spark_application_sql_queries name: name, parent: parent, details: details, plan_description: plan_description, page_size: page_size, page_token: page_token do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.search_spark_application_sql_queries ::Google::Cloud::Dataproc::V1::SearchSparkApplicationSqlQueriesRequest.new(name: name, parent: parent, details: details, plan_description: plan_description, page_size: page_size, page_token: page_token) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.search_spark_application_sql_queries({ name: name, parent: parent, details: details, plan_description: plan_description, page_size: page_size, page_token: page_token }, grpc_options) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.search_spark_application_sql_queries(::Google::Cloud::Dataproc::V1::SearchSparkApplicationSqlQueriesRequest.new(name: name, parent: parent, details: details, plan_description: plan_description, page_size: page_size, page_token: page_token), grpc_options) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, search_spark_application_sql_queries_client_stub.call_rpc_count
+    end
+  end
+
+  def test_access_spark_application_sql_query
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::Dataproc::V1::AccessSparkApplicationSqlQueryResponse.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    execution_id = 42
+    details = true
+    plan_description = true
+
+    access_spark_application_sql_query_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :access_spark_application_sql_query, name
+      assert_kind_of ::Google::Cloud::Dataproc::V1::AccessSparkApplicationSqlQueryRequest, request
+      assert_equal "hello world", request["name"]
+      assert_equal "hello world", request["parent"]
+      assert_equal 42, request["execution_id"]
+      assert_equal true, request["details"]
+      assert_equal true, request["plan_description"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, access_spark_application_sql_query_client_stub do
+      # Create client
+      c = ::Google::Cloud::Dataproc::V1::BatchController::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.access_spark_application_sql_query({ name: name, parent: parent, execution_id: execution_id, details: details, plan_description: plan_description }) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.access_spark_application_sql_query name: name, parent: parent, execution_id: execution_id, details: details, plan_description: plan_description do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.access_spark_application_sql_query ::Google::Cloud::Dataproc::V1::AccessSparkApplicationSqlQueryRequest.new(name: name, parent: parent, execution_id: execution_id, details: details, plan_description: plan_description) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.access_spark_application_sql_query({ name: name, parent: parent, execution_id: execution_id, details: details, plan_description: plan_description }, grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.access_spark_application_sql_query(::Google::Cloud::Dataproc::V1::AccessSparkApplicationSqlQueryRequest.new(name: name, parent: parent, execution_id: execution_id, details: details, plan_description: plan_description), grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, access_spark_application_sql_query_client_stub.call_rpc_count
+    end
+  end
+
+  def test_access_spark_application_sql_spark_plan_graph
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::Dataproc::V1::AccessSparkApplicationSqlSparkPlanGraphResponse.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    execution_id = 42
+
+    access_spark_application_sql_spark_plan_graph_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :access_spark_application_sql_spark_plan_graph, name
+      assert_kind_of ::Google::Cloud::Dataproc::V1::AccessSparkApplicationSqlSparkPlanGraphRequest, request
+      assert_equal "hello world", request["name"]
+      assert_equal "hello world", request["parent"]
+      assert_equal 42, request["execution_id"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, access_spark_application_sql_spark_plan_graph_client_stub do
+      # Create client
+      c = ::Google::Cloud::Dataproc::V1::BatchController::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.access_spark_application_sql_spark_plan_graph({ name: name, parent: parent, execution_id: execution_id }) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.access_spark_application_sql_spark_plan_graph name: name, parent: parent, execution_id: execution_id do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.access_spark_application_sql_spark_plan_graph ::Google::Cloud::Dataproc::V1::AccessSparkApplicationSqlSparkPlanGraphRequest.new(name: name, parent: parent, execution_id: execution_id) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.access_spark_application_sql_spark_plan_graph({ name: name, parent: parent, execution_id: execution_id }, grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.access_spark_application_sql_spark_plan_graph(::Google::Cloud::Dataproc::V1::AccessSparkApplicationSqlSparkPlanGraphRequest.new(name: name, parent: parent, execution_id: execution_id), grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, access_spark_application_sql_spark_plan_graph_client_stub.call_rpc_count
+    end
+  end
+
+  def test_access_spark_application_stage_rdd_operation_graph
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::Dataproc::V1::AccessSparkApplicationStageRddOperationGraphResponse.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    stage_id = 42
+
+    access_spark_application_stage_rdd_operation_graph_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :access_spark_application_stage_rdd_operation_graph, name
+      assert_kind_of ::Google::Cloud::Dataproc::V1::AccessSparkApplicationStageRddOperationGraphRequest, request
+      assert_equal "hello world", request["name"]
+      assert_equal "hello world", request["parent"]
+      assert_equal 42, request["stage_id"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, access_spark_application_stage_rdd_operation_graph_client_stub do
+      # Create client
+      c = ::Google::Cloud::Dataproc::V1::BatchController::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.access_spark_application_stage_rdd_operation_graph({ name: name, parent: parent, stage_id: stage_id }) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.access_spark_application_stage_rdd_operation_graph name: name, parent: parent, stage_id: stage_id do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.access_spark_application_stage_rdd_operation_graph ::Google::Cloud::Dataproc::V1::AccessSparkApplicationStageRddOperationGraphRequest.new(name: name, parent: parent, stage_id: stage_id) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.access_spark_application_stage_rdd_operation_graph({ name: name, parent: parent, stage_id: stage_id }, grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.access_spark_application_stage_rdd_operation_graph(::Google::Cloud::Dataproc::V1::AccessSparkApplicationStageRddOperationGraphRequest.new(name: name, parent: parent, stage_id: stage_id), grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, access_spark_application_stage_rdd_operation_graph_client_stub.call_rpc_count
+    end
+  end
+
+  def test_access_spark_application_environment_info
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::Dataproc::V1::AccessSparkApplicationEnvironmentInfoResponse.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+
+    access_spark_application_environment_info_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :access_spark_application_environment_info, name
+      assert_kind_of ::Google::Cloud::Dataproc::V1::AccessSparkApplicationEnvironmentInfoRequest, request
+      assert_equal "hello world", request["name"]
+      assert_equal "hello world", request["parent"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, access_spark_application_environment_info_client_stub do
+      # Create client
+      c = ::Google::Cloud::Dataproc::V1::BatchController::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.access_spark_application_environment_info({ name: name, parent: parent }) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.access_spark_application_environment_info name: name, parent: parent do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.access_spark_application_environment_info ::Google::Cloud::Dataproc::V1::AccessSparkApplicationEnvironmentInfoRequest.new(name: name, parent: parent) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.access_spark_application_environment_info({ name: name, parent: parent }, grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.access_spark_application_environment_info(::Google::Cloud::Dataproc::V1::AccessSparkApplicationEnvironmentInfoRequest.new(name: name, parent: parent), grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, access_spark_application_environment_info_client_stub.call_rpc_count
+    end
+  end
+
+  def test_summarize_spark_application_jobs
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationJobsResponse.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+
+    summarize_spark_application_jobs_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :summarize_spark_application_jobs, name
+      assert_kind_of ::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationJobsRequest, request
+      assert_equal "hello world", request["name"]
+      assert_equal "hello world", request["parent"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, summarize_spark_application_jobs_client_stub do
+      # Create client
+      c = ::Google::Cloud::Dataproc::V1::BatchController::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.summarize_spark_application_jobs({ name: name, parent: parent }) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.summarize_spark_application_jobs name: name, parent: parent do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.summarize_spark_application_jobs ::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationJobsRequest.new(name: name, parent: parent) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.summarize_spark_application_jobs({ name: name, parent: parent }, grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.summarize_spark_application_jobs(::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationJobsRequest.new(name: name, parent: parent), grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, summarize_spark_application_jobs_client_stub.call_rpc_count
+    end
+  end
+
+  def test_summarize_spark_application_stages
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationStagesResponse.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+
+    summarize_spark_application_stages_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :summarize_spark_application_stages, name
+      assert_kind_of ::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationStagesRequest, request
+      assert_equal "hello world", request["name"]
+      assert_equal "hello world", request["parent"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, summarize_spark_application_stages_client_stub do
+      # Create client
+      c = ::Google::Cloud::Dataproc::V1::BatchController::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.summarize_spark_application_stages({ name: name, parent: parent }) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.summarize_spark_application_stages name: name, parent: parent do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.summarize_spark_application_stages ::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationStagesRequest.new(name: name, parent: parent) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.summarize_spark_application_stages({ name: name, parent: parent }, grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.summarize_spark_application_stages(::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationStagesRequest.new(name: name, parent: parent), grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, summarize_spark_application_stages_client_stub.call_rpc_count
+    end
+  end
+
+  def test_summarize_spark_application_stage_attempt_tasks
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationStageAttemptTasksResponse.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    stage_id = 42
+    stage_attempt_id = 42
+
+    summarize_spark_application_stage_attempt_tasks_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :summarize_spark_application_stage_attempt_tasks, name
+      assert_kind_of ::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationStageAttemptTasksRequest, request
+      assert_equal "hello world", request["name"]
+      assert_equal "hello world", request["parent"]
+      assert_equal 42, request["stage_id"]
+      assert_equal 42, request["stage_attempt_id"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, summarize_spark_application_stage_attempt_tasks_client_stub do
+      # Create client
+      c = ::Google::Cloud::Dataproc::V1::BatchController::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.summarize_spark_application_stage_attempt_tasks({ name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id }) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.summarize_spark_application_stage_attempt_tasks name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.summarize_spark_application_stage_attempt_tasks ::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationStageAttemptTasksRequest.new(name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.summarize_spark_application_stage_attempt_tasks({ name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id }, grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.summarize_spark_application_stage_attempt_tasks(::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationStageAttemptTasksRequest.new(name: name, parent: parent, stage_id: stage_id, stage_attempt_id: stage_attempt_id), grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, summarize_spark_application_stage_attempt_tasks_client_stub.call_rpc_count
+    end
+  end
+
+  def test_summarize_spark_application_executors
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationExecutorsResponse.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+
+    summarize_spark_application_executors_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :summarize_spark_application_executors, name
+      assert_kind_of ::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationExecutorsRequest, request
+      assert_equal "hello world", request["name"]
+      assert_equal "hello world", request["parent"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, summarize_spark_application_executors_client_stub do
+      # Create client
+      c = ::Google::Cloud::Dataproc::V1::BatchController::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.summarize_spark_application_executors({ name: name, parent: parent }) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.summarize_spark_application_executors name: name, parent: parent do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.summarize_spark_application_executors ::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationExecutorsRequest.new(name: name, parent: parent) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.summarize_spark_application_executors({ name: name, parent: parent }, grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.summarize_spark_application_executors(::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationExecutorsRequest.new(name: name, parent: parent), grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, summarize_spark_application_executors_client_stub.call_rpc_count
+    end
+  end
+
+  def test_search_spark_application_native_sql_queries
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::Dataproc::V1::SearchSparkApplicationNativeSqlQueriesResponse.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    page_size = 42
+    page_token = "hello world"
+
+    search_spark_application_native_sql_queries_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :search_spark_application_native_sql_queries, name
+      assert_kind_of ::Google::Cloud::Dataproc::V1::SearchSparkApplicationNativeSqlQueriesRequest, request
+      assert_equal "hello world", request["name"]
+      assert_equal "hello world", request["parent"]
+      assert_equal 42, request["page_size"]
+      assert_equal "hello world", request["page_token"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, search_spark_application_native_sql_queries_client_stub do
+      # Create client
+      c = ::Google::Cloud::Dataproc::V1::BatchController::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.search_spark_application_native_sql_queries({ name: name, parent: parent, page_size: page_size, page_token: page_token }) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.search_spark_application_native_sql_queries name: name, parent: parent, page_size: page_size, page_token: page_token do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.search_spark_application_native_sql_queries ::Google::Cloud::Dataproc::V1::SearchSparkApplicationNativeSqlQueriesRequest.new(name: name, parent: parent, page_size: page_size, page_token: page_token) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.search_spark_application_native_sql_queries({ name: name, parent: parent, page_size: page_size, page_token: page_token }, grpc_options) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.search_spark_application_native_sql_queries(::Google::Cloud::Dataproc::V1::SearchSparkApplicationNativeSqlQueriesRequest.new(name: name, parent: parent, page_size: page_size, page_token: page_token), grpc_options) do |response, operation|
+        assert_kind_of Gapic::PagedEnumerable, response
+        assert_equal grpc_response, response.response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, search_spark_application_native_sql_queries_client_stub.call_rpc_count
+    end
+  end
+
+  def test_access_spark_application_native_sql_query
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::Dataproc::V1::AccessSparkApplicationNativeSqlQueryResponse.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+    execution_id = 42
+
+    access_spark_application_native_sql_query_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :access_spark_application_native_sql_query, name
+      assert_kind_of ::Google::Cloud::Dataproc::V1::AccessSparkApplicationNativeSqlQueryRequest, request
+      assert_equal "hello world", request["name"]
+      assert_equal "hello world", request["parent"]
+      assert_equal 42, request["execution_id"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, access_spark_application_native_sql_query_client_stub do
+      # Create client
+      c = ::Google::Cloud::Dataproc::V1::BatchController::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.access_spark_application_native_sql_query({ name: name, parent: parent, execution_id: execution_id }) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.access_spark_application_native_sql_query name: name, parent: parent, execution_id: execution_id do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.access_spark_application_native_sql_query ::Google::Cloud::Dataproc::V1::AccessSparkApplicationNativeSqlQueryRequest.new(name: name, parent: parent, execution_id: execution_id) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.access_spark_application_native_sql_query({ name: name, parent: parent, execution_id: execution_id }, grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.access_spark_application_native_sql_query(::Google::Cloud::Dataproc::V1::AccessSparkApplicationNativeSqlQueryRequest.new(name: name, parent: parent, execution_id: execution_id), grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, access_spark_application_native_sql_query_client_stub.call_rpc_count
+    end
+  end
+
+  def test_access_spark_application_native_build_info
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::Dataproc::V1::AccessSparkApplicationNativeBuildInfoResponse.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    parent = "hello world"
+
+    access_spark_application_native_build_info_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :access_spark_application_native_build_info, name
+      assert_kind_of ::Google::Cloud::Dataproc::V1::AccessSparkApplicationNativeBuildInfoRequest, request
+      assert_equal "hello world", request["name"]
+      assert_equal "hello world", request["parent"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, access_spark_application_native_build_info_client_stub do
+      # Create client
+      c = ::Google::Cloud::Dataproc::V1::BatchController::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.access_spark_application_native_build_info({ name: name, parent: parent }) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.access_spark_application_native_build_info name: name, parent: parent do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.access_spark_application_native_build_info ::Google::Cloud::Dataproc::V1::AccessSparkApplicationNativeBuildInfoRequest.new(name: name, parent: parent) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.access_spark_application_native_build_info({ name: name, parent: parent }, grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.access_spark_application_native_build_info(::Google::Cloud::Dataproc::V1::AccessSparkApplicationNativeBuildInfoRequest.new(name: name, parent: parent), grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, access_spark_application_native_build_info_client_stub.call_rpc_count
+    end
+  end
+
   def test_configure
     grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
 

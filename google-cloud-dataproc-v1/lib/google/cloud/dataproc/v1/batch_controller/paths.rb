@@ -100,6 +100,53 @@ module Google
               "projects/#{project}/locations/#{location}/services/#{service}"
             end
 
+            ##
+            # Create a fully-qualified SparkApplication resource string.
+            #
+            # @overload spark_application_path(project:, location:, batch:, application:)
+            #   The resource will be in the following format:
+            #
+            #   `projects/{project}/locations/{location}/batches/{batch}/sparkApplications/{application}`
+            #
+            #   @param project [String]
+            #   @param location [String]
+            #   @param batch [String]
+            #   @param application [String]
+            #
+            # @overload spark_application_path(project:, location:, session:, application:)
+            #   The resource will be in the following format:
+            #
+            #   `projects/{project}/locations/{location}/sessions/{session}/sparkApplications/{application}`
+            #
+            #   @param project [String]
+            #   @param location [String]
+            #   @param session [String]
+            #   @param application [String]
+            #
+            # @return [::String]
+            def spark_application_path **args
+              resources = {
+                "application:batch:location:project" => (proc do |project:, location:, batch:, application:|
+                  raise ::ArgumentError, "project cannot contain /" if project.to_s.include? "/"
+                  raise ::ArgumentError, "location cannot contain /" if location.to_s.include? "/"
+                  raise ::ArgumentError, "batch cannot contain /" if batch.to_s.include? "/"
+
+                  "projects/#{project}/locations/#{location}/batches/#{batch}/sparkApplications/#{application}"
+                end),
+                "application:location:project:session" => (proc do |project:, location:, session:, application:|
+                  raise ::ArgumentError, "project cannot contain /" if project.to_s.include? "/"
+                  raise ::ArgumentError, "location cannot contain /" if location.to_s.include? "/"
+                  raise ::ArgumentError, "session cannot contain /" if session.to_s.include? "/"
+
+                  "projects/#{project}/locations/#{location}/sessions/#{session}/sparkApplications/#{application}"
+                end)
+              }
+
+              resource = resources[args.keys.sort.join(":")]
+              raise ::ArgumentError, "no resource found for values #{args.keys}" if resource.nil?
+              resource.call(**args)
+            end
+
             extend self
           end
         end

@@ -300,7 +300,34 @@ module Google
         # @!attribute [rw] server_roles
         #   @return [::Array<::String>]
         #     Indicates the server roles for this user.
+        # @!attribute [rw] password_policy
+        #   @return [::Google::Cloud::Sql::V1beta4::SqlServerUserPasswordPolicy]
+        #     Optional. Lists the password policy boolean flags for this user. This
+        #     includes flags to enable or disable password policy and password expiration
+        #     rules configured on the Cloud SQL for SQL Server instance.
         class SqlServerUserDetails
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Represents password policy boolean flags for a SQL Server login that control
+        # whether instance-level password policy and expiration rules apply to this
+        # user.
+        # @!attribute [rw] check_policy
+        #   @return [::Boolean]
+        #     Optional. Indicates whether the SQL Server `CHECK_POLICY` policy is
+        #     enforced for this login. If set to `true`, the login follows the custom
+        #     password policy configured on the instance (or the default policy if no
+        #     custom policy is configured). If set to `false`, password policy rules are
+        #     ignored for this login.
+        # @!attribute [rw] check_expiry
+        #   @return [::Boolean]
+        #     Optional. Indicates whether the SQL Server `CHECK_EXPIRATION` policy is
+        #     enforced for this login. If set to `true`, the login follows the password
+        #     expiration rules configured on the instance, and the password periodically
+        #     expires, requiring the user to change it to maintain access. If set to
+        #     `false`, expiration rules are ignored for this login.
+        class SqlServerUserPasswordPolicy
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end

@@ -2141,9 +2141,9 @@ module Google
         #     Target instance name.
         # @!attribute [rw] private_network
         #   @return [::String]
-        #     Optional. The resource link for the VPC network from which the Cloud SQL
-        #     instance is accessible for private IP. For example,
-        #     `/projects/myProject/global/networks/default`.
+        #     Optional. The resource name for the VPC network that your Cloud SQL
+        #     instance uses for private IP connectivity. For example:
+        #     `projects/myProject/global/networks/default`.
         # @!attribute [rw] allocated_ip_range
         #   @return [::String]
         #     Optional. The name of the allocated IP range for the internal IP Cloud SQL
@@ -2511,10 +2511,10 @@ module Google
         #     Whether the instance is assigned a public IP address or not.
         # @!attribute [rw] private_network
         #   @return [::String]
-        #     The resource link for the VPC network from which the Cloud SQL instance is
-        #     accessible for private IP. For example,
-        #     `/projects/myProject/global/networks/default`. This setting can
-        #     be updated, but it cannot be removed after it is set.
+        #     The resource name for the VPC network that your Cloud SQL instance uses
+        #     for private IP connectivity. For example:
+        #     `projects/myProject/global/networks/default`. After you set this field,
+        #     you can update it, but you can't remove it.
         # @!attribute [rw] require_ssl
         #   @return [::Google::Protobuf::BoolValue]
         #     Use `ssl_mode` instead.
@@ -3020,9 +3020,36 @@ module Google
         #     Optional. Whether to enforce CMEK log encryption at source. When enforced,
         #     transaction logs are encrypted prior to being uploaded to Cloud Storage. If
         #     not enforced, then CMEK logs are encrypted by the Cloud Storage service.
+        # @!attribute [rw] auto_reencrypt_config
+        #   @return [::Google::Cloud::Sql::V1beta4::AutoReencryptConfig]
+        #     Optional. Automatic CMEK re-encryption configuration. If not set on
+        #     create, the server applies the default (`[INSTANCE]` for CMEK instances).
+        #     If not set on update, the current value is kept. Set it with an empty
+        #     `resources` list to opt out.
         class DiskEncryptionConfiguration
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Configuration for automatic CMEK re-encryption when the primary version of
+        # the instance's Cloud KMS key rotates.
+        # @!attribute [rw] resources
+        #   @return [::Array<::Google::Cloud::Sql::V1beta4::AutoReencryptConfig::Resource>]
+        #     Optional. The resources to re-encrypt automatically when the key rotates.
+        #     An empty list disables automatic re-encryption. Duplicates are rejected.
+        #     Order is not significant.
+        class AutoReencryptConfig
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+
+          # A resource type that can be automatically re-encrypted.
+          module Resource
+            # Must not be used. Requests that include this value are rejected.
+            RESOURCE_UNSPECIFIED = 0
+
+            # The instance's disks and replication-log storage.
+            INSTANCE = 1
+          end
         end
 
         # Disk encryption status for an instance.
@@ -3445,6 +3472,60 @@ module Google
           end
         end
 
+        # Represents instance-level password validation policy configurations for SQL
+        # Server local logins.
+        # @!attribute [rw] enable_password_policy
+        #   @return [::Google::Protobuf::BoolValue]
+        #     Optional. Enables password policy enforcement for SQL Server logins created
+        #     via Cloud SQL APIs.
+        #
+        #     When set to `true`, Cloud SQL enforces default password policy rules when
+        #     creating or altering logins via the Control Plane:
+        #     - Minimum length of 8 characters (can be overridden by
+        #     `password_minimum_length`).
+        #     - Character complexity (password must contain characters from at least 3 of
+        #     4 categories:
+        #       uppercase, lowercase, numbers, and special characters).
+        #     - Password must not contain the SQL Server login name.
+        #
+        #     Setting this flag to `true` also allows configuring custom password policy
+        #     rules on the instance (such as history length, minimum age, and maximum
+        #     age).
+        #
+        #     Note: Password policies are already enforced by default for logins created
+        #     directly within SQL Server T-SQL. Setting this flag to `true` will also
+        #     enable password policy enforcement for logins created via Cloud SQL APIs.
+        # @!attribute [rw] password_minimum_length
+        #   @return [::Google::Protobuf::Int32Value]
+        #     Optional. Specifies the minimum number of characters required for passwords
+        #     on local logins. Allowed values range from 8 to 14 for SQL Server 2022, and
+        #     8 to 128 for SQL Server 2025. If unspecified, defaults to 8. Requires
+        #     `enable_password_policy` to be `true`.
+        # @!attribute [rw] password_history_length
+        #   @return [::Google::Protobuf::Int32Value]
+        #     Optional. Specifies the number of previously used passwords that cannot be
+        #     reused when creating or updating a password for a local login. Allowed
+        #     values range from 1 to 24. If set to `null`, password history validation is
+        #     disabled for the instance. Requires `enable_password_policy` to be `true`.
+        # @!attribute [rw] password_minimum_age
+        #   @return [::Google::Protobuf::Duration]
+        #     Optional. Specifies the minimum duration that must pass before a password
+        #     can be changed for a local login. Allowed values range from 1 to 999 days
+        #     (must be a whole number of days; sub-day values are not supported). If set
+        #     to `null`, minimum age validation is disabled for the instance. Requires
+        #     `enable_password_policy` to be `true`.
+        # @!attribute [rw] password_maximum_age
+        #   @return [::Google::Protobuf::Duration]
+        #     Optional. Specifies the maximum duration that a password remains valid
+        #     before it expires for a local login. Allowed values range from 1 to 999
+        #     days (must be a whole number of days; sub-day values are not supported). If
+        #     set to `null`, password expiration validation is disabled for the instance.
+        #     Requires `enable_password_policy` to be `true`.
+        class SqlServerPasswordValidationPolicy
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
         # Operations list response.
         # @!attribute [rw] kind
         #   @return [::String]
@@ -3685,16 +3766,18 @@ module Google
         #     Insights configuration, for now relevant only for Postgres.
         # @!attribute [rw] msdtc_enabled
         #   @return [::Boolean]
-        #     Optional. Enables Microsoft Distributed Transaction Coordinator (MSDTC) for
-        #     SQL Server.
+        #     Optional. Whether Microsoft Distributed Transaction Coordinator (MSDTC) is
+        #     enabled for the instance. MSDTC is supported only for Cloud SQL for SQL
+        #     Server instances that use private services access, with public IP and
+        #     Private Service Connect disabled.
         # @!attribute [rw] msdtc_rpc_auth_mode
         #   @return [::Google::Cloud::Sql::V1beta4::Settings::MsdtcRpcAuthMode]
-        #     Optional. RPC authentication mode for Microsoft Distributed Transaction
-        #     Coordinator (MSDTC).
+        #     Optional. The RPC authentication mode for Microsoft Distributed Transaction
+        #     Coordinator (MSDTC). Takes effect only when `msdtc_enabled` is `true`.
         # @!attribute [rw] password_validation_policy
         #   @return [::Google::Cloud::Sql::V1beta4::PasswordValidationPolicy]
         #     The local user password validation policy of the instance for PostgreSQL
-        #     and MySQL.
+        #     and MySQL. For SQL Server, see `sql_server_password_validation_policy`.
         # @!attribute [rw] sql_server_audit_config
         #   @return [::Google::Cloud::Sql::V1beta4::SqlServerAuditConfig]
         #     SQL Server specific audit configuration.
@@ -3788,6 +3871,16 @@ module Google
         #   @return [::Google::Cloud::Sql::V1beta4::InitialUsersConfig]
         #     Optional. Input only. Users to be created on the instance during instance
         #     creation.
+        # @!attribute [rw] sql_server_password_validation_policy
+        #   @return [::Google::Cloud::Sql::V1beta4::SqlServerPasswordValidationPolicy]
+        #     Optional. Instance-level password validation policy configuration for SQL
+        #     Server local logins.
+        # @!attribute [rw] connect_tunnel_access
+        #   @return [::Google::Cloud::Sql::V1beta4::Settings::ConnectTunnelAccess]
+        #     Optional. Controls whether to allow connecting to the instance using the
+        #     managed connect tunnel. When `ENABLED`, authorized users can connect to the
+        #     instance through the managed connect tunnel. When `DISABLED` (the default),
+        #     connections through the managed connect tunnel are rejected.
         class Settings
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -3822,21 +3915,24 @@ module Google
             # Unspecified RPC authentication mode.
             MSDTC_RPC_AUTH_MODE_UNSPECIFIED = 0
 
-            # Allow only secure RPC calls. Both servers (caller and receiver) must
-            # successfully verify each other's identities, typically using Active
-            # Directory machine accounts and Kerberos Service Principal Names (SPNs).
-            # This is equivalent to Mutual Authentication in Microsoft SQL Server on
+            # Allows only mutually authenticated RPC calls. The caller and the receiver
+            # each verify the other's identity, typically with Active Directory
+            # machine accounts and Kerberos service principal names (SPNs). This is
+            # equivalent to the Mutual Authentication Required setting for MSDTC on
             # Windows.
             ALLOW_ONLY_SECURE_RPC_CALLS = 1
 
-            # Similar to Incoming authentication mode in Microsoft SQL Server on
-            # Windows, the caller authenticates to the receiver.
-            # The receiver verifies the caller's identity, but the Receiver does not
-            # authenticate itself back to the caller.
+            # Authenticates the caller to the receiver, but the receiver doesn't
+            # authenticate itself back to the caller. This is equivalent to the
+            # Incoming Caller Authentication Required setting for MSDTC on Windows.
             FALLBACK_TO_UNSECURE_RPC_IF_NECESSARY = 2
 
-            # No authentication. Highly insecure and thus should only be used on
-            # already secure networks and never over public IP.
+            # Turns off RPC authentication. MSDTC accepts RPC calls without verifying
+            # the identity of the caller, so any client that can reach the instance
+            # can send MSDTC RPC calls to it. Use this mode only on a trusted network,
+            # and use VPC firewall rules to limit which clients can reach TCP ports 135
+            # and 51999 on the instance. This is equivalent to the No Authentication
+            # Required setting for MSDTC on Windows.
             TURN_OFF_RPC_SECURITY = 3
           end
 
@@ -3881,6 +3977,21 @@ module Google
             # instances, this allows authorized users to access the instance from
             # the public internet using ExecuteSql API.
             ALLOW_DATA_API = 2
+          end
+
+          # Managed connect tunnel's access to the instance.
+          module ConnectTunnelAccess
+            # Unspecified, effectively the same as `DISABLED`.
+            CONNECT_TUNNEL_ACCESS_UNSPECIFIED = 0
+
+            # Disallow connecting to the instance using the managed connect tunnel.
+            DISABLED = 1
+
+            # Allow connecting to the instance using the managed connect tunnel. This
+            # allows authorized users to connect to the instance through the
+            # managed connect tunnel without configuring network peering or authorized
+            # networks.
+            ENABLED = 2
           end
         end
 

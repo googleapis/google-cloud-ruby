@@ -387,7 +387,8 @@ module Google
               #     Optional. Optional snapshot read timestamp to trade freshness for
               #     performance.
               #   @param valid_duration [::Google::Protobuf::Duration, ::Hash]
-              #     Optional. If set, it will contain the cert valid duration.
+              #     Optional. The valid duration of the certificate. The maximum duration is 25
+              #     hours.
               # @yield [result, operation] Access the result along with the TransportOperation object
               # @yieldparam result [::Google::Cloud::Sql::V1beta4::GenerateEphemeralCertResponse]
               # @yieldparam operation [::Gapic::Rest::TransportOperation]

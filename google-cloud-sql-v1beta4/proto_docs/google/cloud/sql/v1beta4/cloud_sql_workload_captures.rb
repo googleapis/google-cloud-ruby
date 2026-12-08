@@ -138,6 +138,9 @@ module Google
         # @!attribute [r] backup_id
         #   @return [::String]
         #     Output only. The base backup ID associated with the workload capture.
+        # @!attribute [r] max_capture_duration
+        #   @return [::Google::Protobuf::Duration]
+        #     Output only. The maximum duration for this workload capture.
         # @!attribute [r] capture_mode
         #   @return [::Google::Cloud::Sql::V1beta4::WorkloadCapture::WorkloadCaptureMode]
         #     Output only. The capture mode of the workload capture.

@@ -44,6 +44,58 @@ module Google
             # Deletes the interactive session resource. If the session is not in terminal
             # state, it is terminated, and then deleted.
             rpc :DeleteSession, ::Google::Cloud::Dataproc::V1::DeleteSessionRequest, ::Google::Longrunning::Operation
+            # Obtain high level information and list of Spark Applications corresponding
+            # to a session
+            rpc :SearchSessionSparkApplications, ::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationsRequest, ::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationsResponse
+            # Obtain high level information corresponding to a single Spark Application.
+            rpc :AccessSessionSparkApplication, ::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationRequest, ::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationResponse
+            # Obtain list of spark jobs corresponding to a Spark Application.
+            rpc :SearchSessionSparkApplicationJobs, ::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationJobsRequest, ::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationJobsResponse
+            # Obtain data corresponding to a spark job for a Spark Application.
+            rpc :AccessSessionSparkApplicationJob, ::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationJobRequest, ::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationJobResponse
+            # Obtain data corresponding to stages for a Spark Application.
+            rpc :SearchSessionSparkApplicationStages, ::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationStagesRequest, ::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationStagesResponse
+            # Obtain data corresponding to a spark stage attempts for a Spark
+            # Application.
+            rpc :SearchSessionSparkApplicationStageAttempts, ::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationStageAttemptsRequest, ::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationStageAttemptsResponse
+            # Obtain data corresponding to a spark stage attempt for a Spark Application.
+            rpc :AccessSessionSparkApplicationStageAttempt, ::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationStageAttemptRequest, ::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationStageAttemptResponse
+            # Obtain data corresponding to tasks for a spark stage attempt for a Spark
+            # Application.
+            rpc :SearchSessionSparkApplicationStageAttemptTasks, ::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationStageAttemptTasksRequest, ::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationStageAttemptTasksResponse
+            # Obtain data corresponding to executors for a Spark Application.
+            rpc :SearchSessionSparkApplicationExecutors, ::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationExecutorsRequest, ::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationExecutorsResponse
+            # Obtain executor summary with respect to a spark stage attempt.
+            rpc :SearchSessionSparkApplicationExecutorStageSummary, ::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationExecutorStageSummaryRequest, ::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationExecutorStageSummaryResponse
+            # Obtain data corresponding to SQL Queries for a Spark Application.
+            rpc :SearchSessionSparkApplicationSqlQueries, ::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationSqlQueriesRequest, ::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationSqlQueriesResponse
+            # Obtain data corresponding to a particular SQL Query for a Spark
+            # Application.
+            rpc :AccessSessionSparkApplicationSqlQuery, ::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationSqlQueryRequest, ::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationSqlQueryResponse
+            # Obtain Spark Plan Graph for a Spark Application SQL execution. Limits
+            # the number of clusters returned as part of the graph to 10000.
+            rpc :AccessSessionSparkApplicationSqlSparkPlanGraph, ::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationSqlSparkPlanGraphRequest, ::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationSqlSparkPlanGraphResponse
+            # Obtain RDD operation graph for a Spark Application Stage. Limits
+            # the number of clusters returned as part of the graph to 10000.
+            rpc :AccessSessionSparkApplicationStageRddOperationGraph, ::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationStageRddOperationGraphRequest, ::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationStageRddOperationGraphResponse
+            # Obtain environment details for a Spark Application
+            rpc :AccessSessionSparkApplicationEnvironmentInfo, ::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationEnvironmentInfoRequest, ::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationEnvironmentInfoResponse
+            # Obtain summary of Jobs for a Spark Application
+            rpc :SummarizeSessionSparkApplicationJobs, ::Google::Cloud::Dataproc::V1::SummarizeSessionSparkApplicationJobsRequest, ::Google::Cloud::Dataproc::V1::SummarizeSessionSparkApplicationJobsResponse
+            # Obtain summary of Stages for a Spark Application
+            rpc :SummarizeSessionSparkApplicationStages, ::Google::Cloud::Dataproc::V1::SummarizeSessionSparkApplicationStagesRequest, ::Google::Cloud::Dataproc::V1::SummarizeSessionSparkApplicationStagesResponse
+            # Obtain summary of Tasks for a Spark Application Stage Attempt
+            rpc :SummarizeSessionSparkApplicationStageAttemptTasks, ::Google::Cloud::Dataproc::V1::SummarizeSessionSparkApplicationStageAttemptTasksRequest, ::Google::Cloud::Dataproc::V1::SummarizeSessionSparkApplicationStageAttemptTasksResponse
+            # Obtain summary of Executor Summary for a Spark Application
+            rpc :SummarizeSessionSparkApplicationExecutors, ::Google::Cloud::Dataproc::V1::SummarizeSessionSparkApplicationExecutorsRequest, ::Google::Cloud::Dataproc::V1::SummarizeSessionSparkApplicationExecutorsResponse
+            # Obtain data corresponding to Native SQL Queries for a Spark Application.
+            rpc :SearchSessionSparkApplicationNativeSqlQueries, ::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationNativeSqlQueriesRequest, ::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationNativeSqlQueriesResponse
+            # Obtain data corresponding to a particular Native SQL Query for a Spark
+            # Application.
+            rpc :AccessSessionSparkApplicationNativeSqlQuery, ::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationNativeSqlQueryRequest, ::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationNativeSqlQueryResponse
+            # Obtain data corresponding to Native Build Information for a Spark
+            # Application.
+            rpc :AccessSessionSparkApplicationNativeBuildInfo, ::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationNativeBuildInfoRequest, ::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationNativeBuildInfoResponse
           end
 
           Stub = Service.rpc_stub_class

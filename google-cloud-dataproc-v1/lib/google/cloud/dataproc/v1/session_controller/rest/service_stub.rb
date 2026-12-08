@@ -274,6 +274,886 @@ module Google
               end
 
               ##
+              # Baseline implementation for the search_session_spark_applications REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationsRequest]
+              #   A request object representing the call parameters. Required.
+              # @param options [::Gapic::CallOptions]
+              #   Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationsResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationsResponse]
+              #   A result object deserialized from the server's reply
+              def search_session_spark_applications request_pb, options = nil
+                raise ::ArgumentError, "request must be provided" if request_pb.nil?
+
+                verb, uri, query_string_params, body = ServiceStub.transcode_search_session_spark_applications_request request_pb
+                query_string_params = if query_string_params.any?
+                                        query_string_params.to_h { |p| p.split "=", 2 }
+                                      else
+                                        {}
+                                      end
+
+                response = @client_stub.make_http_request(
+                  verb,
+                  uri: uri,
+                  body: body || "",
+                  params: query_string_params,
+                  method_name: "search_session_spark_applications",
+                  options: options
+                )
+                operation = ::Gapic::Rest::TransportOperation.new response
+                result = ::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationsResponse.decode_json response.body, ignore_unknown_fields: true
+                catch :response do
+                  yield result, operation if block_given?
+                  result
+                end
+              end
+
+              ##
+              # Baseline implementation for the access_session_spark_application REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationRequest]
+              #   A request object representing the call parameters. Required.
+              # @param options [::Gapic::CallOptions]
+              #   Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationResponse]
+              #   A result object deserialized from the server's reply
+              def access_session_spark_application request_pb, options = nil
+                raise ::ArgumentError, "request must be provided" if request_pb.nil?
+
+                verb, uri, query_string_params, body = ServiceStub.transcode_access_session_spark_application_request request_pb
+                query_string_params = if query_string_params.any?
+                                        query_string_params.to_h { |p| p.split "=", 2 }
+                                      else
+                                        {}
+                                      end
+
+                response = @client_stub.make_http_request(
+                  verb,
+                  uri: uri,
+                  body: body || "",
+                  params: query_string_params,
+                  method_name: "access_session_spark_application",
+                  options: options
+                )
+                operation = ::Gapic::Rest::TransportOperation.new response
+                result = ::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationResponse.decode_json response.body, ignore_unknown_fields: true
+                catch :response do
+                  yield result, operation if block_given?
+                  result
+                end
+              end
+
+              ##
+              # Baseline implementation for the search_session_spark_application_jobs REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationJobsRequest]
+              #   A request object representing the call parameters. Required.
+              # @param options [::Gapic::CallOptions]
+              #   Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationJobsResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationJobsResponse]
+              #   A result object deserialized from the server's reply
+              def search_session_spark_application_jobs request_pb, options = nil
+                raise ::ArgumentError, "request must be provided" if request_pb.nil?
+
+                verb, uri, query_string_params, body = ServiceStub.transcode_search_session_spark_application_jobs_request request_pb
+                query_string_params = if query_string_params.any?
+                                        query_string_params.to_h { |p| p.split "=", 2 }
+                                      else
+                                        {}
+                                      end
+
+                response = @client_stub.make_http_request(
+                  verb,
+                  uri: uri,
+                  body: body || "",
+                  params: query_string_params,
+                  method_name: "search_session_spark_application_jobs",
+                  options: options
+                )
+                operation = ::Gapic::Rest::TransportOperation.new response
+                result = ::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationJobsResponse.decode_json response.body, ignore_unknown_fields: true
+                catch :response do
+                  yield result, operation if block_given?
+                  result
+                end
+              end
+
+              ##
+              # Baseline implementation for the access_session_spark_application_job REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationJobRequest]
+              #   A request object representing the call parameters. Required.
+              # @param options [::Gapic::CallOptions]
+              #   Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationJobResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationJobResponse]
+              #   A result object deserialized from the server's reply
+              def access_session_spark_application_job request_pb, options = nil
+                raise ::ArgumentError, "request must be provided" if request_pb.nil?
+
+                verb, uri, query_string_params, body = ServiceStub.transcode_access_session_spark_application_job_request request_pb
+                query_string_params = if query_string_params.any?
+                                        query_string_params.to_h { |p| p.split "=", 2 }
+                                      else
+                                        {}
+                                      end
+
+                response = @client_stub.make_http_request(
+                  verb,
+                  uri: uri,
+                  body: body || "",
+                  params: query_string_params,
+                  method_name: "access_session_spark_application_job",
+                  options: options
+                )
+                operation = ::Gapic::Rest::TransportOperation.new response
+                result = ::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationJobResponse.decode_json response.body, ignore_unknown_fields: true
+                catch :response do
+                  yield result, operation if block_given?
+                  result
+                end
+              end
+
+              ##
+              # Baseline implementation for the search_session_spark_application_stages REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationStagesRequest]
+              #   A request object representing the call parameters. Required.
+              # @param options [::Gapic::CallOptions]
+              #   Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationStagesResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationStagesResponse]
+              #   A result object deserialized from the server's reply
+              def search_session_spark_application_stages request_pb, options = nil
+                raise ::ArgumentError, "request must be provided" if request_pb.nil?
+
+                verb, uri, query_string_params, body = ServiceStub.transcode_search_session_spark_application_stages_request request_pb
+                query_string_params = if query_string_params.any?
+                                        query_string_params.to_h { |p| p.split "=", 2 }
+                                      else
+                                        {}
+                                      end
+
+                response = @client_stub.make_http_request(
+                  verb,
+                  uri: uri,
+                  body: body || "",
+                  params: query_string_params,
+                  method_name: "search_session_spark_application_stages",
+                  options: options
+                )
+                operation = ::Gapic::Rest::TransportOperation.new response
+                result = ::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationStagesResponse.decode_json response.body, ignore_unknown_fields: true
+                catch :response do
+                  yield result, operation if block_given?
+                  result
+                end
+              end
+
+              ##
+              # Baseline implementation for the search_session_spark_application_stage_attempts REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationStageAttemptsRequest]
+              #   A request object representing the call parameters. Required.
+              # @param options [::Gapic::CallOptions]
+              #   Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationStageAttemptsResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationStageAttemptsResponse]
+              #   A result object deserialized from the server's reply
+              def search_session_spark_application_stage_attempts request_pb, options = nil
+                raise ::ArgumentError, "request must be provided" if request_pb.nil?
+
+                verb, uri, query_string_params, body = ServiceStub.transcode_search_session_spark_application_stage_attempts_request request_pb
+                query_string_params = if query_string_params.any?
+                                        query_string_params.to_h { |p| p.split "=", 2 }
+                                      else
+                                        {}
+                                      end
+
+                response = @client_stub.make_http_request(
+                  verb,
+                  uri: uri,
+                  body: body || "",
+                  params: query_string_params,
+                  method_name: "search_session_spark_application_stage_attempts",
+                  options: options
+                )
+                operation = ::Gapic::Rest::TransportOperation.new response
+                result = ::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationStageAttemptsResponse.decode_json response.body, ignore_unknown_fields: true
+                catch :response do
+                  yield result, operation if block_given?
+                  result
+                end
+              end
+
+              ##
+              # Baseline implementation for the access_session_spark_application_stage_attempt REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationStageAttemptRequest]
+              #   A request object representing the call parameters. Required.
+              # @param options [::Gapic::CallOptions]
+              #   Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationStageAttemptResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationStageAttemptResponse]
+              #   A result object deserialized from the server's reply
+              def access_session_spark_application_stage_attempt request_pb, options = nil
+                raise ::ArgumentError, "request must be provided" if request_pb.nil?
+
+                verb, uri, query_string_params, body = ServiceStub.transcode_access_session_spark_application_stage_attempt_request request_pb
+                query_string_params = if query_string_params.any?
+                                        query_string_params.to_h { |p| p.split "=", 2 }
+                                      else
+                                        {}
+                                      end
+
+                response = @client_stub.make_http_request(
+                  verb,
+                  uri: uri,
+                  body: body || "",
+                  params: query_string_params,
+                  method_name: "access_session_spark_application_stage_attempt",
+                  options: options
+                )
+                operation = ::Gapic::Rest::TransportOperation.new response
+                result = ::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationStageAttemptResponse.decode_json response.body, ignore_unknown_fields: true
+                catch :response do
+                  yield result, operation if block_given?
+                  result
+                end
+              end
+
+              ##
+              # Baseline implementation for the search_session_spark_application_stage_attempt_tasks REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationStageAttemptTasksRequest]
+              #   A request object representing the call parameters. Required.
+              # @param options [::Gapic::CallOptions]
+              #   Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationStageAttemptTasksResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationStageAttemptTasksResponse]
+              #   A result object deserialized from the server's reply
+              def search_session_spark_application_stage_attempt_tasks request_pb, options = nil
+                raise ::ArgumentError, "request must be provided" if request_pb.nil?
+
+                verb, uri, query_string_params, body = ServiceStub.transcode_search_session_spark_application_stage_attempt_tasks_request request_pb
+                query_string_params = if query_string_params.any?
+                                        query_string_params.to_h { |p| p.split "=", 2 }
+                                      else
+                                        {}
+                                      end
+
+                response = @client_stub.make_http_request(
+                  verb,
+                  uri: uri,
+                  body: body || "",
+                  params: query_string_params,
+                  method_name: "search_session_spark_application_stage_attempt_tasks",
+                  options: options
+                )
+                operation = ::Gapic::Rest::TransportOperation.new response
+                result = ::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationStageAttemptTasksResponse.decode_json response.body, ignore_unknown_fields: true
+                catch :response do
+                  yield result, operation if block_given?
+                  result
+                end
+              end
+
+              ##
+              # Baseline implementation for the search_session_spark_application_executors REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationExecutorsRequest]
+              #   A request object representing the call parameters. Required.
+              # @param options [::Gapic::CallOptions]
+              #   Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationExecutorsResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationExecutorsResponse]
+              #   A result object deserialized from the server's reply
+              def search_session_spark_application_executors request_pb, options = nil
+                raise ::ArgumentError, "request must be provided" if request_pb.nil?
+
+                verb, uri, query_string_params, body = ServiceStub.transcode_search_session_spark_application_executors_request request_pb
+                query_string_params = if query_string_params.any?
+                                        query_string_params.to_h { |p| p.split "=", 2 }
+                                      else
+                                        {}
+                                      end
+
+                response = @client_stub.make_http_request(
+                  verb,
+                  uri: uri,
+                  body: body || "",
+                  params: query_string_params,
+                  method_name: "search_session_spark_application_executors",
+                  options: options
+                )
+                operation = ::Gapic::Rest::TransportOperation.new response
+                result = ::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationExecutorsResponse.decode_json response.body, ignore_unknown_fields: true
+                catch :response do
+                  yield result, operation if block_given?
+                  result
+                end
+              end
+
+              ##
+              # Baseline implementation for the search_session_spark_application_executor_stage_summary REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationExecutorStageSummaryRequest]
+              #   A request object representing the call parameters. Required.
+              # @param options [::Gapic::CallOptions]
+              #   Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationExecutorStageSummaryResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationExecutorStageSummaryResponse]
+              #   A result object deserialized from the server's reply
+              def search_session_spark_application_executor_stage_summary request_pb, options = nil
+                raise ::ArgumentError, "request must be provided" if request_pb.nil?
+
+                verb, uri, query_string_params, body = ServiceStub.transcode_search_session_spark_application_executor_stage_summary_request request_pb
+                query_string_params = if query_string_params.any?
+                                        query_string_params.to_h { |p| p.split "=", 2 }
+                                      else
+                                        {}
+                                      end
+
+                response = @client_stub.make_http_request(
+                  verb,
+                  uri: uri,
+                  body: body || "",
+                  params: query_string_params,
+                  method_name: "search_session_spark_application_executor_stage_summary",
+                  options: options
+                )
+                operation = ::Gapic::Rest::TransportOperation.new response
+                result = ::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationExecutorStageSummaryResponse.decode_json response.body, ignore_unknown_fields: true
+                catch :response do
+                  yield result, operation if block_given?
+                  result
+                end
+              end
+
+              ##
+              # Baseline implementation for the search_session_spark_application_sql_queries REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationSqlQueriesRequest]
+              #   A request object representing the call parameters. Required.
+              # @param options [::Gapic::CallOptions]
+              #   Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationSqlQueriesResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationSqlQueriesResponse]
+              #   A result object deserialized from the server's reply
+              def search_session_spark_application_sql_queries request_pb, options = nil
+                raise ::ArgumentError, "request must be provided" if request_pb.nil?
+
+                verb, uri, query_string_params, body = ServiceStub.transcode_search_session_spark_application_sql_queries_request request_pb
+                query_string_params = if query_string_params.any?
+                                        query_string_params.to_h { |p| p.split "=", 2 }
+                                      else
+                                        {}
+                                      end
+
+                response = @client_stub.make_http_request(
+                  verb,
+                  uri: uri,
+                  body: body || "",
+                  params: query_string_params,
+                  method_name: "search_session_spark_application_sql_queries",
+                  options: options
+                )
+                operation = ::Gapic::Rest::TransportOperation.new response
+                result = ::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationSqlQueriesResponse.decode_json response.body, ignore_unknown_fields: true
+                catch :response do
+                  yield result, operation if block_given?
+                  result
+                end
+              end
+
+              ##
+              # Baseline implementation for the access_session_spark_application_sql_query REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationSqlQueryRequest]
+              #   A request object representing the call parameters. Required.
+              # @param options [::Gapic::CallOptions]
+              #   Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationSqlQueryResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationSqlQueryResponse]
+              #   A result object deserialized from the server's reply
+              def access_session_spark_application_sql_query request_pb, options = nil
+                raise ::ArgumentError, "request must be provided" if request_pb.nil?
+
+                verb, uri, query_string_params, body = ServiceStub.transcode_access_session_spark_application_sql_query_request request_pb
+                query_string_params = if query_string_params.any?
+                                        query_string_params.to_h { |p| p.split "=", 2 }
+                                      else
+                                        {}
+                                      end
+
+                response = @client_stub.make_http_request(
+                  verb,
+                  uri: uri,
+                  body: body || "",
+                  params: query_string_params,
+                  method_name: "access_session_spark_application_sql_query",
+                  options: options
+                )
+                operation = ::Gapic::Rest::TransportOperation.new response
+                result = ::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationSqlQueryResponse.decode_json response.body, ignore_unknown_fields: true
+                catch :response do
+                  yield result, operation if block_given?
+                  result
+                end
+              end
+
+              ##
+              # Baseline implementation for the access_session_spark_application_sql_spark_plan_graph REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationSqlSparkPlanGraphRequest]
+              #   A request object representing the call parameters. Required.
+              # @param options [::Gapic::CallOptions]
+              #   Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationSqlSparkPlanGraphResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationSqlSparkPlanGraphResponse]
+              #   A result object deserialized from the server's reply
+              def access_session_spark_application_sql_spark_plan_graph request_pb, options = nil
+                raise ::ArgumentError, "request must be provided" if request_pb.nil?
+
+                verb, uri, query_string_params, body = ServiceStub.transcode_access_session_spark_application_sql_spark_plan_graph_request request_pb
+                query_string_params = if query_string_params.any?
+                                        query_string_params.to_h { |p| p.split "=", 2 }
+                                      else
+                                        {}
+                                      end
+
+                response = @client_stub.make_http_request(
+                  verb,
+                  uri: uri,
+                  body: body || "",
+                  params: query_string_params,
+                  method_name: "access_session_spark_application_sql_spark_plan_graph",
+                  options: options
+                )
+                operation = ::Gapic::Rest::TransportOperation.new response
+                result = ::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationSqlSparkPlanGraphResponse.decode_json response.body, ignore_unknown_fields: true
+                catch :response do
+                  yield result, operation if block_given?
+                  result
+                end
+              end
+
+              ##
+              # Baseline implementation for the access_session_spark_application_stage_rdd_operation_graph REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationStageRddOperationGraphRequest]
+              #   A request object representing the call parameters. Required.
+              # @param options [::Gapic::CallOptions]
+              #   Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationStageRddOperationGraphResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationStageRddOperationGraphResponse]
+              #   A result object deserialized from the server's reply
+              def access_session_spark_application_stage_rdd_operation_graph request_pb, options = nil
+                raise ::ArgumentError, "request must be provided" if request_pb.nil?
+
+                verb, uri, query_string_params, body = ServiceStub.transcode_access_session_spark_application_stage_rdd_operation_graph_request request_pb
+                query_string_params = if query_string_params.any?
+                                        query_string_params.to_h { |p| p.split "=", 2 }
+                                      else
+                                        {}
+                                      end
+
+                response = @client_stub.make_http_request(
+                  verb,
+                  uri: uri,
+                  body: body || "",
+                  params: query_string_params,
+                  method_name: "access_session_spark_application_stage_rdd_operation_graph",
+                  options: options
+                )
+                operation = ::Gapic::Rest::TransportOperation.new response
+                result = ::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationStageRddOperationGraphResponse.decode_json response.body, ignore_unknown_fields: true
+                catch :response do
+                  yield result, operation if block_given?
+                  result
+                end
+              end
+
+              ##
+              # Baseline implementation for the access_session_spark_application_environment_info REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationEnvironmentInfoRequest]
+              #   A request object representing the call parameters. Required.
+              # @param options [::Gapic::CallOptions]
+              #   Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationEnvironmentInfoResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationEnvironmentInfoResponse]
+              #   A result object deserialized from the server's reply
+              def access_session_spark_application_environment_info request_pb, options = nil
+                raise ::ArgumentError, "request must be provided" if request_pb.nil?
+
+                verb, uri, query_string_params, body = ServiceStub.transcode_access_session_spark_application_environment_info_request request_pb
+                query_string_params = if query_string_params.any?
+                                        query_string_params.to_h { |p| p.split "=", 2 }
+                                      else
+                                        {}
+                                      end
+
+                response = @client_stub.make_http_request(
+                  verb,
+                  uri: uri,
+                  body: body || "",
+                  params: query_string_params,
+                  method_name: "access_session_spark_application_environment_info",
+                  options: options
+                )
+                operation = ::Gapic::Rest::TransportOperation.new response
+                result = ::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationEnvironmentInfoResponse.decode_json response.body, ignore_unknown_fields: true
+                catch :response do
+                  yield result, operation if block_given?
+                  result
+                end
+              end
+
+              ##
+              # Baseline implementation for the summarize_session_spark_application_jobs REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::SummarizeSessionSparkApplicationJobsRequest]
+              #   A request object representing the call parameters. Required.
+              # @param options [::Gapic::CallOptions]
+              #   Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::SummarizeSessionSparkApplicationJobsResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::SummarizeSessionSparkApplicationJobsResponse]
+              #   A result object deserialized from the server's reply
+              def summarize_session_spark_application_jobs request_pb, options = nil
+                raise ::ArgumentError, "request must be provided" if request_pb.nil?
+
+                verb, uri, query_string_params, body = ServiceStub.transcode_summarize_session_spark_application_jobs_request request_pb
+                query_string_params = if query_string_params.any?
+                                        query_string_params.to_h { |p| p.split "=", 2 }
+                                      else
+                                        {}
+                                      end
+
+                response = @client_stub.make_http_request(
+                  verb,
+                  uri: uri,
+                  body: body || "",
+                  params: query_string_params,
+                  method_name: "summarize_session_spark_application_jobs",
+                  options: options
+                )
+                operation = ::Gapic::Rest::TransportOperation.new response
+                result = ::Google::Cloud::Dataproc::V1::SummarizeSessionSparkApplicationJobsResponse.decode_json response.body, ignore_unknown_fields: true
+                catch :response do
+                  yield result, operation if block_given?
+                  result
+                end
+              end
+
+              ##
+              # Baseline implementation for the summarize_session_spark_application_stages REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::SummarizeSessionSparkApplicationStagesRequest]
+              #   A request object representing the call parameters. Required.
+              # @param options [::Gapic::CallOptions]
+              #   Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::SummarizeSessionSparkApplicationStagesResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::SummarizeSessionSparkApplicationStagesResponse]
+              #   A result object deserialized from the server's reply
+              def summarize_session_spark_application_stages request_pb, options = nil
+                raise ::ArgumentError, "request must be provided" if request_pb.nil?
+
+                verb, uri, query_string_params, body = ServiceStub.transcode_summarize_session_spark_application_stages_request request_pb
+                query_string_params = if query_string_params.any?
+                                        query_string_params.to_h { |p| p.split "=", 2 }
+                                      else
+                                        {}
+                                      end
+
+                response = @client_stub.make_http_request(
+                  verb,
+                  uri: uri,
+                  body: body || "",
+                  params: query_string_params,
+                  method_name: "summarize_session_spark_application_stages",
+                  options: options
+                )
+                operation = ::Gapic::Rest::TransportOperation.new response
+                result = ::Google::Cloud::Dataproc::V1::SummarizeSessionSparkApplicationStagesResponse.decode_json response.body, ignore_unknown_fields: true
+                catch :response do
+                  yield result, operation if block_given?
+                  result
+                end
+              end
+
+              ##
+              # Baseline implementation for the summarize_session_spark_application_stage_attempt_tasks REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::SummarizeSessionSparkApplicationStageAttemptTasksRequest]
+              #   A request object representing the call parameters. Required.
+              # @param options [::Gapic::CallOptions]
+              #   Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::SummarizeSessionSparkApplicationStageAttemptTasksResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::SummarizeSessionSparkApplicationStageAttemptTasksResponse]
+              #   A result object deserialized from the server's reply
+              def summarize_session_spark_application_stage_attempt_tasks request_pb, options = nil
+                raise ::ArgumentError, "request must be provided" if request_pb.nil?
+
+                verb, uri, query_string_params, body = ServiceStub.transcode_summarize_session_spark_application_stage_attempt_tasks_request request_pb
+                query_string_params = if query_string_params.any?
+                                        query_string_params.to_h { |p| p.split "=", 2 }
+                                      else
+                                        {}
+                                      end
+
+                response = @client_stub.make_http_request(
+                  verb,
+                  uri: uri,
+                  body: body || "",
+                  params: query_string_params,
+                  method_name: "summarize_session_spark_application_stage_attempt_tasks",
+                  options: options
+                )
+                operation = ::Gapic::Rest::TransportOperation.new response
+                result = ::Google::Cloud::Dataproc::V1::SummarizeSessionSparkApplicationStageAttemptTasksResponse.decode_json response.body, ignore_unknown_fields: true
+                catch :response do
+                  yield result, operation if block_given?
+                  result
+                end
+              end
+
+              ##
+              # Baseline implementation for the summarize_session_spark_application_executors REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::SummarizeSessionSparkApplicationExecutorsRequest]
+              #   A request object representing the call parameters. Required.
+              # @param options [::Gapic::CallOptions]
+              #   Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::SummarizeSessionSparkApplicationExecutorsResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::SummarizeSessionSparkApplicationExecutorsResponse]
+              #   A result object deserialized from the server's reply
+              def summarize_session_spark_application_executors request_pb, options = nil
+                raise ::ArgumentError, "request must be provided" if request_pb.nil?
+
+                verb, uri, query_string_params, body = ServiceStub.transcode_summarize_session_spark_application_executors_request request_pb
+                query_string_params = if query_string_params.any?
+                                        query_string_params.to_h { |p| p.split "=", 2 }
+                                      else
+                                        {}
+                                      end
+
+                response = @client_stub.make_http_request(
+                  verb,
+                  uri: uri,
+                  body: body || "",
+                  params: query_string_params,
+                  method_name: "summarize_session_spark_application_executors",
+                  options: options
+                )
+                operation = ::Gapic::Rest::TransportOperation.new response
+                result = ::Google::Cloud::Dataproc::V1::SummarizeSessionSparkApplicationExecutorsResponse.decode_json response.body, ignore_unknown_fields: true
+                catch :response do
+                  yield result, operation if block_given?
+                  result
+                end
+              end
+
+              ##
+              # Baseline implementation for the search_session_spark_application_native_sql_queries REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationNativeSqlQueriesRequest]
+              #   A request object representing the call parameters. Required.
+              # @param options [::Gapic::CallOptions]
+              #   Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationNativeSqlQueriesResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationNativeSqlQueriesResponse]
+              #   A result object deserialized from the server's reply
+              def search_session_spark_application_native_sql_queries request_pb, options = nil
+                raise ::ArgumentError, "request must be provided" if request_pb.nil?
+
+                verb, uri, query_string_params, body = ServiceStub.transcode_search_session_spark_application_native_sql_queries_request request_pb
+                query_string_params = if query_string_params.any?
+                                        query_string_params.to_h { |p| p.split "=", 2 }
+                                      else
+                                        {}
+                                      end
+
+                response = @client_stub.make_http_request(
+                  verb,
+                  uri: uri,
+                  body: body || "",
+                  params: query_string_params,
+                  method_name: "search_session_spark_application_native_sql_queries",
+                  options: options
+                )
+                operation = ::Gapic::Rest::TransportOperation.new response
+                result = ::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationNativeSqlQueriesResponse.decode_json response.body, ignore_unknown_fields: true
+                catch :response do
+                  yield result, operation if block_given?
+                  result
+                end
+              end
+
+              ##
+              # Baseline implementation for the access_session_spark_application_native_sql_query REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationNativeSqlQueryRequest]
+              #   A request object representing the call parameters. Required.
+              # @param options [::Gapic::CallOptions]
+              #   Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationNativeSqlQueryResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationNativeSqlQueryResponse]
+              #   A result object deserialized from the server's reply
+              def access_session_spark_application_native_sql_query request_pb, options = nil
+                raise ::ArgumentError, "request must be provided" if request_pb.nil?
+
+                verb, uri, query_string_params, body = ServiceStub.transcode_access_session_spark_application_native_sql_query_request request_pb
+                query_string_params = if query_string_params.any?
+                                        query_string_params.to_h { |p| p.split "=", 2 }
+                                      else
+                                        {}
+                                      end
+
+                response = @client_stub.make_http_request(
+                  verb,
+                  uri: uri,
+                  body: body || "",
+                  params: query_string_params,
+                  method_name: "access_session_spark_application_native_sql_query",
+                  options: options
+                )
+                operation = ::Gapic::Rest::TransportOperation.new response
+                result = ::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationNativeSqlQueryResponse.decode_json response.body, ignore_unknown_fields: true
+                catch :response do
+                  yield result, operation if block_given?
+                  result
+                end
+              end
+
+              ##
+              # Baseline implementation for the access_session_spark_application_native_build_info REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationNativeBuildInfoRequest]
+              #   A request object representing the call parameters. Required.
+              # @param options [::Gapic::CallOptions]
+              #   Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationNativeBuildInfoResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationNativeBuildInfoResponse]
+              #   A result object deserialized from the server's reply
+              def access_session_spark_application_native_build_info request_pb, options = nil
+                raise ::ArgumentError, "request must be provided" if request_pb.nil?
+
+                verb, uri, query_string_params, body = ServiceStub.transcode_access_session_spark_application_native_build_info_request request_pb
+                query_string_params = if query_string_params.any?
+                                        query_string_params.to_h { |p| p.split "=", 2 }
+                                      else
+                                        {}
+                                      end
+
+                response = @client_stub.make_http_request(
+                  verb,
+                  uri: uri,
+                  body: body || "",
+                  params: query_string_params,
+                  method_name: "access_session_spark_application_native_build_info",
+                  options: options
+                )
+                operation = ::Gapic::Rest::TransportOperation.new response
+                result = ::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationNativeBuildInfoResponse.decode_json response.body, ignore_unknown_fields: true
+                catch :response do
+                  yield result, operation if block_given?
+                  result
+                end
+              end
+
+              ##
               # @private
               #
               # GRPC transcoding helper method for the create_session REST call
@@ -375,6 +1255,468 @@ module Google
                                                           uri_template: "/v1/{name}",
                                                           matches: [
                                                             ["name", %r{^projects/[^/]+/locations/[^/]+/sessions/[^/]+/?$}, false]
+                                                          ]
+                                                        )
+                transcoder.transcode request_pb
+              end
+
+              ##
+              # @private
+              #
+              # GRPC transcoding helper method for the search_session_spark_applications REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationsRequest]
+              #   A request object representing the call parameters. Required.
+              # @return [Array(String, [String, nil], Hash{String => String})]
+              #   Uri, Body, Query string parameters
+              def self.transcode_search_session_spark_applications_request request_pb
+                transcoder = Gapic::Rest::GrpcTranscoder.new
+                                                        .with_bindings(
+                                                          uri_method: :get,
+                                                          uri_template: "/v1/{parent}/sparkApplications:search",
+                                                          matches: [
+                                                            ["parent", %r{^projects/[^/]+/locations/[^/]+/sessions/[^/]+/?$}, false]
+                                                          ]
+                                                        )
+                transcoder.transcode request_pb
+              end
+
+              ##
+              # @private
+              #
+              # GRPC transcoding helper method for the access_session_spark_application REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationRequest]
+              #   A request object representing the call parameters. Required.
+              # @return [Array(String, [String, nil], Hash{String => String})]
+              #   Uri, Body, Query string parameters
+              def self.transcode_access_session_spark_application_request request_pb
+                transcoder = Gapic::Rest::GrpcTranscoder.new
+                                                        .with_bindings(
+                                                          uri_method: :get,
+                                                          uri_template: "/v1/{name}:access",
+                                                          matches: [
+                                                            ["name", %r{^projects/[^/]+/locations/[^/]+/sessions/[^/]+/sparkApplications/[^/]+/?$}, false]
+                                                          ]
+                                                        )
+                transcoder.transcode request_pb
+              end
+
+              ##
+              # @private
+              #
+              # GRPC transcoding helper method for the search_session_spark_application_jobs REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationJobsRequest]
+              #   A request object representing the call parameters. Required.
+              # @return [Array(String, [String, nil], Hash{String => String})]
+              #   Uri, Body, Query string parameters
+              def self.transcode_search_session_spark_application_jobs_request request_pb
+                transcoder = Gapic::Rest::GrpcTranscoder.new
+                                                        .with_bindings(
+                                                          uri_method: :get,
+                                                          uri_template: "/v1/{name}:searchJobs",
+                                                          matches: [
+                                                            ["name", %r{^projects/[^/]+/locations/[^/]+/sessions/[^/]+/sparkApplications/[^/]+/?$}, false]
+                                                          ]
+                                                        )
+                transcoder.transcode request_pb
+              end
+
+              ##
+              # @private
+              #
+              # GRPC transcoding helper method for the access_session_spark_application_job REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationJobRequest]
+              #   A request object representing the call parameters. Required.
+              # @return [Array(String, [String, nil], Hash{String => String})]
+              #   Uri, Body, Query string parameters
+              def self.transcode_access_session_spark_application_job_request request_pb
+                transcoder = Gapic::Rest::GrpcTranscoder.new
+                                                        .with_bindings(
+                                                          uri_method: :get,
+                                                          uri_template: "/v1/{name}:accessJob",
+                                                          matches: [
+                                                            ["name", %r{^projects/[^/]+/locations/[^/]+/sessions/[^/]+/sparkApplications/[^/]+/?$}, false]
+                                                          ]
+                                                        )
+                transcoder.transcode request_pb
+              end
+
+              ##
+              # @private
+              #
+              # GRPC transcoding helper method for the search_session_spark_application_stages REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationStagesRequest]
+              #   A request object representing the call parameters. Required.
+              # @return [Array(String, [String, nil], Hash{String => String})]
+              #   Uri, Body, Query string parameters
+              def self.transcode_search_session_spark_application_stages_request request_pb
+                transcoder = Gapic::Rest::GrpcTranscoder.new
+                                                        .with_bindings(
+                                                          uri_method: :get,
+                                                          uri_template: "/v1/{name}:searchStages",
+                                                          matches: [
+                                                            ["name", %r{^projects/[^/]+/locations/[^/]+/sessions/[^/]+/sparkApplications/[^/]+/?$}, false]
+                                                          ]
+                                                        )
+                transcoder.transcode request_pb
+              end
+
+              ##
+              # @private
+              #
+              # GRPC transcoding helper method for the search_session_spark_application_stage_attempts REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationStageAttemptsRequest]
+              #   A request object representing the call parameters. Required.
+              # @return [Array(String, [String, nil], Hash{String => String})]
+              #   Uri, Body, Query string parameters
+              def self.transcode_search_session_spark_application_stage_attempts_request request_pb
+                transcoder = Gapic::Rest::GrpcTranscoder.new
+                                                        .with_bindings(
+                                                          uri_method: :get,
+                                                          uri_template: "/v1/{name}:searchStageAttempts",
+                                                          matches: [
+                                                            ["name", %r{^projects/[^/]+/locations/[^/]+/sessions/[^/]+/sparkApplications/[^/]+/?$}, false]
+                                                          ]
+                                                        )
+                transcoder.transcode request_pb
+              end
+
+              ##
+              # @private
+              #
+              # GRPC transcoding helper method for the access_session_spark_application_stage_attempt REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationStageAttemptRequest]
+              #   A request object representing the call parameters. Required.
+              # @return [Array(String, [String, nil], Hash{String => String})]
+              #   Uri, Body, Query string parameters
+              def self.transcode_access_session_spark_application_stage_attempt_request request_pb
+                transcoder = Gapic::Rest::GrpcTranscoder.new
+                                                        .with_bindings(
+                                                          uri_method: :get,
+                                                          uri_template: "/v1/{name}:accessStageAttempt",
+                                                          matches: [
+                                                            ["name", %r{^projects/[^/]+/locations/[^/]+/sessions/[^/]+/sparkApplications/[^/]+/?$}, false]
+                                                          ]
+                                                        )
+                transcoder.transcode request_pb
+              end
+
+              ##
+              # @private
+              #
+              # GRPC transcoding helper method for the search_session_spark_application_stage_attempt_tasks REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationStageAttemptTasksRequest]
+              #   A request object representing the call parameters. Required.
+              # @return [Array(String, [String, nil], Hash{String => String})]
+              #   Uri, Body, Query string parameters
+              def self.transcode_search_session_spark_application_stage_attempt_tasks_request request_pb
+                transcoder = Gapic::Rest::GrpcTranscoder.new
+                                                        .with_bindings(
+                                                          uri_method: :get,
+                                                          uri_template: "/v1/{name}:searchStageAttemptTasks",
+                                                          matches: [
+                                                            ["name", %r{^projects/[^/]+/locations/[^/]+/sessions/[^/]+/sparkApplications/[^/]+/?$}, false]
+                                                          ]
+                                                        )
+                transcoder.transcode request_pb
+              end
+
+              ##
+              # @private
+              #
+              # GRPC transcoding helper method for the search_session_spark_application_executors REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationExecutorsRequest]
+              #   A request object representing the call parameters. Required.
+              # @return [Array(String, [String, nil], Hash{String => String})]
+              #   Uri, Body, Query string parameters
+              def self.transcode_search_session_spark_application_executors_request request_pb
+                transcoder = Gapic::Rest::GrpcTranscoder.new
+                                                        .with_bindings(
+                                                          uri_method: :get,
+                                                          uri_template: "/v1/{name}:searchExecutors",
+                                                          matches: [
+                                                            ["name", %r{^projects/[^/]+/locations/[^/]+/sessions/[^/]+/sparkApplications/[^/]+/?$}, false]
+                                                          ]
+                                                        )
+                transcoder.transcode request_pb
+              end
+
+              ##
+              # @private
+              #
+              # GRPC transcoding helper method for the search_session_spark_application_executor_stage_summary REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationExecutorStageSummaryRequest]
+              #   A request object representing the call parameters. Required.
+              # @return [Array(String, [String, nil], Hash{String => String})]
+              #   Uri, Body, Query string parameters
+              def self.transcode_search_session_spark_application_executor_stage_summary_request request_pb
+                transcoder = Gapic::Rest::GrpcTranscoder.new
+                                                        .with_bindings(
+                                                          uri_method: :get,
+                                                          uri_template: "/v1/{name}:searchExecutorStageSummary",
+                                                          matches: [
+                                                            ["name", %r{^projects/[^/]+/locations/[^/]+/sessions/[^/]+/sparkApplications/[^/]+/?$}, false]
+                                                          ]
+                                                        )
+                transcoder.transcode request_pb
+              end
+
+              ##
+              # @private
+              #
+              # GRPC transcoding helper method for the search_session_spark_application_sql_queries REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationSqlQueriesRequest]
+              #   A request object representing the call parameters. Required.
+              # @return [Array(String, [String, nil], Hash{String => String})]
+              #   Uri, Body, Query string parameters
+              def self.transcode_search_session_spark_application_sql_queries_request request_pb
+                transcoder = Gapic::Rest::GrpcTranscoder.new
+                                                        .with_bindings(
+                                                          uri_method: :get,
+                                                          uri_template: "/v1/{name}:searchSqlQueries",
+                                                          matches: [
+                                                            ["name", %r{^projects/[^/]+/locations/[^/]+/sessions/[^/]+/sparkApplications/[^/]+/?$}, false]
+                                                          ]
+                                                        )
+                transcoder.transcode request_pb
+              end
+
+              ##
+              # @private
+              #
+              # GRPC transcoding helper method for the access_session_spark_application_sql_query REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationSqlQueryRequest]
+              #   A request object representing the call parameters. Required.
+              # @return [Array(String, [String, nil], Hash{String => String})]
+              #   Uri, Body, Query string parameters
+              def self.transcode_access_session_spark_application_sql_query_request request_pb
+                transcoder = Gapic::Rest::GrpcTranscoder.new
+                                                        .with_bindings(
+                                                          uri_method: :get,
+                                                          uri_template: "/v1/{name}:accessSqlQuery",
+                                                          matches: [
+                                                            ["name", %r{^projects/[^/]+/locations/[^/]+/sessions/[^/]+/sparkApplications/[^/]+/?$}, false]
+                                                          ]
+                                                        )
+                transcoder.transcode request_pb
+              end
+
+              ##
+              # @private
+              #
+              # GRPC transcoding helper method for the access_session_spark_application_sql_spark_plan_graph REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationSqlSparkPlanGraphRequest]
+              #   A request object representing the call parameters. Required.
+              # @return [Array(String, [String, nil], Hash{String => String})]
+              #   Uri, Body, Query string parameters
+              def self.transcode_access_session_spark_application_sql_spark_plan_graph_request request_pb
+                transcoder = Gapic::Rest::GrpcTranscoder.new
+                                                        .with_bindings(
+                                                          uri_method: :get,
+                                                          uri_template: "/v1/{name}:accessSqlPlan",
+                                                          matches: [
+                                                            ["name", %r{^projects/[^/]+/locations/[^/]+/sessions/[^/]+/sparkApplications/[^/]+/?$}, false]
+                                                          ]
+                                                        )
+                transcoder.transcode request_pb
+              end
+
+              ##
+              # @private
+              #
+              # GRPC transcoding helper method for the access_session_spark_application_stage_rdd_operation_graph REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationStageRddOperationGraphRequest]
+              #   A request object representing the call parameters. Required.
+              # @return [Array(String, [String, nil], Hash{String => String})]
+              #   Uri, Body, Query string parameters
+              def self.transcode_access_session_spark_application_stage_rdd_operation_graph_request request_pb
+                transcoder = Gapic::Rest::GrpcTranscoder.new
+                                                        .with_bindings(
+                                                          uri_method: :get,
+                                                          uri_template: "/v1/{name}:accessStageRddGraph",
+                                                          matches: [
+                                                            ["name", %r{^projects/[^/]+/locations/[^/]+/sessions/[^/]+/sparkApplications/[^/]+/?$}, false]
+                                                          ]
+                                                        )
+                transcoder.transcode request_pb
+              end
+
+              ##
+              # @private
+              #
+              # GRPC transcoding helper method for the access_session_spark_application_environment_info REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationEnvironmentInfoRequest]
+              #   A request object representing the call parameters. Required.
+              # @return [Array(String, [String, nil], Hash{String => String})]
+              #   Uri, Body, Query string parameters
+              def self.transcode_access_session_spark_application_environment_info_request request_pb
+                transcoder = Gapic::Rest::GrpcTranscoder.new
+                                                        .with_bindings(
+                                                          uri_method: :get,
+                                                          uri_template: "/v1/{name}:accessEnvironmentInfo",
+                                                          matches: [
+                                                            ["name", %r{^projects/[^/]+/locations/[^/]+/sessions/[^/]+/sparkApplications/[^/]+/?$}, false]
+                                                          ]
+                                                        )
+                transcoder.transcode request_pb
+              end
+
+              ##
+              # @private
+              #
+              # GRPC transcoding helper method for the summarize_session_spark_application_jobs REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::SummarizeSessionSparkApplicationJobsRequest]
+              #   A request object representing the call parameters. Required.
+              # @return [Array(String, [String, nil], Hash{String => String})]
+              #   Uri, Body, Query string parameters
+              def self.transcode_summarize_session_spark_application_jobs_request request_pb
+                transcoder = Gapic::Rest::GrpcTranscoder.new
+                                                        .with_bindings(
+                                                          uri_method: :get,
+                                                          uri_template: "/v1/{name}:summarizeJobs",
+                                                          matches: [
+                                                            ["name", %r{^projects/[^/]+/locations/[^/]+/sessions/[^/]+/sparkApplications/[^/]+/?$}, false]
+                                                          ]
+                                                        )
+                transcoder.transcode request_pb
+              end
+
+              ##
+              # @private
+              #
+              # GRPC transcoding helper method for the summarize_session_spark_application_stages REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::SummarizeSessionSparkApplicationStagesRequest]
+              #   A request object representing the call parameters. Required.
+              # @return [Array(String, [String, nil], Hash{String => String})]
+              #   Uri, Body, Query string parameters
+              def self.transcode_summarize_session_spark_application_stages_request request_pb
+                transcoder = Gapic::Rest::GrpcTranscoder.new
+                                                        .with_bindings(
+                                                          uri_method: :get,
+                                                          uri_template: "/v1/{name}:summarizeStages",
+                                                          matches: [
+                                                            ["name", %r{^projects/[^/]+/locations/[^/]+/sessions/[^/]+/sparkApplications/[^/]+/?$}, false]
+                                                          ]
+                                                        )
+                transcoder.transcode request_pb
+              end
+
+              ##
+              # @private
+              #
+              # GRPC transcoding helper method for the summarize_session_spark_application_stage_attempt_tasks REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::SummarizeSessionSparkApplicationStageAttemptTasksRequest]
+              #   A request object representing the call parameters. Required.
+              # @return [Array(String, [String, nil], Hash{String => String})]
+              #   Uri, Body, Query string parameters
+              def self.transcode_summarize_session_spark_application_stage_attempt_tasks_request request_pb
+                transcoder = Gapic::Rest::GrpcTranscoder.new
+                                                        .with_bindings(
+                                                          uri_method: :get,
+                                                          uri_template: "/v1/{name}:summarizeStageAttemptTasks",
+                                                          matches: [
+                                                            ["name", %r{^projects/[^/]+/locations/[^/]+/sessions/[^/]+/sparkApplications/[^/]+/?$}, false]
+                                                          ]
+                                                        )
+                transcoder.transcode request_pb
+              end
+
+              ##
+              # @private
+              #
+              # GRPC transcoding helper method for the summarize_session_spark_application_executors REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::SummarizeSessionSparkApplicationExecutorsRequest]
+              #   A request object representing the call parameters. Required.
+              # @return [Array(String, [String, nil], Hash{String => String})]
+              #   Uri, Body, Query string parameters
+              def self.transcode_summarize_session_spark_application_executors_request request_pb
+                transcoder = Gapic::Rest::GrpcTranscoder.new
+                                                        .with_bindings(
+                                                          uri_method: :get,
+                                                          uri_template: "/v1/{name}:summarizeExecutors",
+                                                          matches: [
+                                                            ["name", %r{^projects/[^/]+/locations/[^/]+/sessions/[^/]+/sparkApplications/[^/]+/?$}, false]
+                                                          ]
+                                                        )
+                transcoder.transcode request_pb
+              end
+
+              ##
+              # @private
+              #
+              # GRPC transcoding helper method for the search_session_spark_application_native_sql_queries REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::SearchSessionSparkApplicationNativeSqlQueriesRequest]
+              #   A request object representing the call parameters. Required.
+              # @return [Array(String, [String, nil], Hash{String => String})]
+              #   Uri, Body, Query string parameters
+              def self.transcode_search_session_spark_application_native_sql_queries_request request_pb
+                transcoder = Gapic::Rest::GrpcTranscoder.new
+                                                        .with_bindings(
+                                                          uri_method: :get,
+                                                          uri_template: "/v1/{name}:searchNativeSqlQueries",
+                                                          matches: [
+                                                            ["name", %r{^projects/[^/]+/locations/[^/]+/sessions/[^/]+/sparkApplications/[^/]+/?$}, false]
+                                                          ]
+                                                        )
+                transcoder.transcode request_pb
+              end
+
+              ##
+              # @private
+              #
+              # GRPC transcoding helper method for the access_session_spark_application_native_sql_query REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationNativeSqlQueryRequest]
+              #   A request object representing the call parameters. Required.
+              # @return [Array(String, [String, nil], Hash{String => String})]
+              #   Uri, Body, Query string parameters
+              def self.transcode_access_session_spark_application_native_sql_query_request request_pb
+                transcoder = Gapic::Rest::GrpcTranscoder.new
+                                                        .with_bindings(
+                                                          uri_method: :get,
+                                                          uri_template: "/v1/{name}:accessNativeSqlQuery",
+                                                          matches: [
+                                                            ["name", %r{^projects/[^/]+/locations/[^/]+/sessions/[^/]+/sparkApplications/[^/]+/?$}, false]
+                                                          ]
+                                                        )
+                transcoder.transcode request_pb
+              end
+
+              ##
+              # @private
+              #
+              # GRPC transcoding helper method for the access_session_spark_application_native_build_info REST call
+              #
+              # @param request_pb [::Google::Cloud::Dataproc::V1::AccessSessionSparkApplicationNativeBuildInfoRequest]
+              #   A request object representing the call parameters. Required.
+              # @return [Array(String, [String, nil], Hash{String => String})]
+              #   Uri, Body, Query string parameters
+              def self.transcode_access_session_spark_application_native_build_info_request request_pb
+                transcoder = Gapic::Rest::GrpcTranscoder.new
+                                                        .with_bindings(
+                                                          uri_method: :get,
+                                                          uri_template: "/v1/{name}:accessNativeBuildInfo",
+                                                          matches: [
+                                                            ["name", %r{^projects/[^/]+/locations/[^/]+/sessions/[^/]+/sparkApplications/[^/]+/?$}, false]
                                                           ]
                                                         )
                 transcoder.transcode request_pb

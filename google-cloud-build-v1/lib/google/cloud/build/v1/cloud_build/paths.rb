@@ -25,6 +25,25 @@ module Google
           # Path helper methods for the CloudBuild API.
           module Paths
             ##
+            # Create a fully-qualified BitbucketServerConfig resource string.
+            #
+            # The resource will be in the following format:
+            #
+            # `projects/{project}/locations/{location}/bitbucketServerConfigs/{config}`
+            #
+            # @param project [String]
+            # @param location [String]
+            # @param config [String]
+            #
+            # @return [::String]
+            def bitbucket_server_config_path project:, location:, config:
+              raise ::ArgumentError, "project cannot contain /" if project.to_s.include? "/"
+              raise ::ArgumentError, "location cannot contain /" if location.to_s.include? "/"
+
+              "projects/#{project}/locations/#{location}/bitbucketServerConfigs/#{config}"
+            end
+
+            ##
             # Create a fully-qualified Build resource string.
             #
             # @overload build_path(project:, build:)
@@ -292,6 +311,23 @@ module Google
               raise ::ArgumentError, "connection cannot contain /" if connection.to_s.include? "/"
 
               "projects/#{project}/locations/#{location}/connections/#{connection}/repositories/#{repository}"
+            end
+
+            ##
+            # Create a fully-qualified Secret resource string.
+            #
+            # The resource will be in the following format:
+            #
+            # `projects/{project}/secrets/{secret}`
+            #
+            # @param project [String]
+            # @param secret [String]
+            #
+            # @return [::String]
+            def secret_path project:, secret:
+              raise ::ArgumentError, "project cannot contain /" if project.to_s.include? "/"
+
+              "projects/#{project}/secrets/#{secret}"
             end
 
             ##
