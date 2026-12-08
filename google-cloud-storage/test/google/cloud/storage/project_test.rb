@@ -178,6 +178,16 @@ describe Google::Cloud::Storage::Project, :mock_storage do
       end
     end
 
+    it "strips multiple trailing slashes" do
+      {
+        "https://storage.example.com///" => ["https://storage.example.com", "storage.example.com"],
+        "https://proxy.example.com:8443/prefix///" => ["https://proxy.example.com:8443/prefix", "proxy.example.com:8443"]
+      }.each do |endpoint, expected|
+        service = Google::Cloud::Storage::Service.new "my-project", default_credentials, host: endpoint
+        _(service.validated_endpoint).must_equal expected
+      end
+    end
+
     it "keeps non-default ports in the returned host" do
       {
         "http://localhost:9000/" => ["http://localhost:9000", "localhost:9000"],
@@ -211,7 +221,18 @@ describe Google::Cloud::Storage::Project, :mock_storage do
       _(service.validated_endpoint).must_equal ["https://storage.mydomain1.com", "storage.mydomain1.com"]
     end
 
-    ["", "storage.example.com/", "localhost:9000", "ftp://example.com/"].each do |bad_endpoint|
+    [
+      "",
+      "storage.example.com/",
+      "localhost:9000",
+      "ftp://example.com/",
+      "https://user:pass@storage.example.com/",
+      "https://user@storage.example.com/",
+      "https://storage.example.com/?foo=bar",
+      "https://storage.example.com/?",
+      "https://storage.example.com/#frag",
+      "https://storage.example.com/#"
+    ].each do |bad_endpoint|
       it "rejects invalid endpoint #{bad_endpoint.inspect}" do
         service = Google::Cloud::Storage::Service.new "my-project", default_credentials, host: bad_endpoint
         error = expect { service.validated_endpoint }.must_raise ArgumentError

@@ -52,10 +52,10 @@ module Google
         end
 
         # @private
-        # Parses the configured endpoint. Returns the endpoint without a
-        # trailing slash and its host (with the port when it isn't the
+        # Parses the configured endpoint. Returns the endpoint without
+        # trailing slashes and its host (with the port when it isn't the
         # scheme's default). Raises ArgumentError if the endpoint is not an
-        # HTTP/HTTPS URL with a host.
+        # HTTP/HTTPS URL with a host and no userinfo, query, or fragment.
         def validated_endpoint
           url = root_url
           uri = begin
@@ -63,13 +63,13 @@ module Google
           rescue URI::InvalidURIError
             nil
           end
-          unless uri.is_a?(URI::HTTP) && !uri.host.nil? && !uri.host.empty?
+          unless valid_endpoint_uri? uri
             raise ArgumentError, "Invalid endpoint #{url.inspect}: a full URL with an http/https scheme " \
                                  "and host, such as \"https://storage.example.com/\", is required"
           end
           host = uri.host
           host = "#{host}:#{uri.port}" if uri.port && uri.port != uri.default_port
-          [url.chomp("/"), host]
+          [url.sub(%r{/+\z}, ""), host]
         end
 
         ##
@@ -1072,6 +1072,11 @@ module Google
 
         def retry? query_params
           query_params.any? { |_key, val| !val.nil? }
+        end
+
+        def valid_endpoint_uri? uri
+          uri.is_a?(URI::HTTP) && !uri.host.nil? && !uri.host.empty? &&
+            uri.userinfo.nil? && uri.query.nil? && uri.fragment.nil?
         end
       end
     end

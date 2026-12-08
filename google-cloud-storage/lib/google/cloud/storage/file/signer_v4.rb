@@ -96,8 +96,9 @@ module Google
             # goog4_request is not checked.
             scope = "#{datestamp}/auto/storage/goog4_request"
 
+            base_url, base_host = @service.validated_endpoint unless bucket_bound_hostname
             canonical_headers_str, signed_headers_str = canonical_and_signed_headers \
-              headers, virtual_hosted_style, bucket_bound_hostname
+              headers, virtual_hosted_style, bucket_bound_hostname, base_host: base_host
 
             algorithm = "GOOG4-RSA-SHA256"
             expires = determine_expires expires
@@ -125,7 +126,7 @@ module Google
             signature = signer.call string_to_sign
 
             # Construct signed URL
-            hostname = signed_url_hostname scheme, virtual_hosted_style, bucket_bound_hostname
+            hostname = signed_url_hostname scheme, virtual_hosted_style, bucket_bound_hostname, base_url: base_url
             "#{hostname}?#{canonical_query_str}&X-Goog-Signature=#{signature}"
           end
 
@@ -188,8 +189,8 @@ module Google
             conditions.freeze
           end
 
-          def signed_url_hostname scheme, virtual_hosted_style, bucket_bound_hostname
-            url = ext_url scheme, virtual_hosted_style, bucket_bound_hostname
+          def signed_url_hostname scheme, virtual_hosted_style, bucket_bound_hostname, base_url: nil
+            url = ext_url scheme, virtual_hosted_style, bucket_bound_hostname, base_url: base_url
             "#{url}#{file_path path_style?(virtual_hosted_style, bucket_bound_hostname)}"
           end
 
@@ -234,7 +235,7 @@ module Google
             [issuer, signer]
           end
 
-          def canonical_and_signed_headers headers, virtual_hosted_style, bucket_bound_hostname
+          def canonical_and_signed_headers headers, virtual_hosted_style, bucket_bound_hostname, base_host: nil
             if virtual_hosted_style && bucket_bound_hostname
               raise "virtual_hosted_style: #{virtual_hosted_style} and bucket_bound_hostname: " \
                     "#{bucket_bound_hostname} params cannot both be passed together"
@@ -245,7 +246,7 @@ module Google
               [k.downcase, v.strip.gsub(/[^\S\t]+/, " ").gsub(/\t+/, " ")]
             end
             canonical_headers = headers_arr.to_h
-            canonical_headers["host"] = host_name virtual_hosted_style, bucket_bound_hostname
+            canonical_headers["host"] = host_name virtual_hosted_style, bucket_bound_hostname, base_host: base_host
 
             canonical_headers = canonical_headers.sort_by(&:first).to_h
             canonical_headers_str = canonical_headers.map { |k, v| "#{k}:#{v}\n" }.join
@@ -279,9 +280,9 @@ module Google
             CGI.escape(str.to_s).gsub("%7E", "~").gsub "+", "%20"
           end
 
-          def host_name virtual_hosted_style, bucket_bound_hostname
+          def host_name virtual_hosted_style, bucket_bound_hostname, base_host: nil
             return bucket_bound_hostname if bucket_bound_hostname
-            _, base_host = @service.validated_endpoint
+            base_host ||= @service.validated_endpoint.last
             virtual_hosted_style ? "#{@bucket_name}.#{base_host}" : base_host
           end
 
@@ -302,16 +303,17 @@ module Google
 
           ##
           # The external url to the file.
-          def ext_url scheme, virtual_hosted_style, bucket_bound_hostname
-            if virtual_hosted_style
-              parts = @service.validated_endpoint.first.split "//"
-              parts[1] = "#{@bucket_name}.#{parts[1]}"
-              parts.join "//"
-            elsif bucket_bound_hostname
+          def ext_url scheme, virtual_hosted_style, bucket_bound_hostname, base_url: nil
+            if bucket_bound_hostname
               raise ArgumentError, "scheme is required" unless scheme
               URI "#{scheme.to_s.downcase}://#{bucket_bound_hostname}"
+            elsif virtual_hosted_style
+              base_url ||= @service.validated_endpoint.first
+              parts = base_url.split "//"
+              parts[1] = "#{@bucket_name}.#{parts[1]}"
+              parts.join "//"
             else
-              @service.validated_endpoint.first
+              base_url || @service.validated_endpoint.first
             end
           end
 

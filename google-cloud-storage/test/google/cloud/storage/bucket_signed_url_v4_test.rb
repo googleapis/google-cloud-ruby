@@ -490,6 +490,49 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :v4, :mock_storage do
       signed_url = bucket.signed_url file_path, issuer: "native_client_email", signer: ->(_s) { "sig" }, version: :v4
       _(URI(signed_url).host).must_equal "storage.example.com"
     end
+
+    it "prefers bucket_bound_hostname over virtual_hosted_style in ext_url and host_name without validating endpoint" do
+      service = Google::Cloud::Storage::Service.new project, credentials, host: "localhost:9000"
+      signer_v4 = Google::Cloud::Storage::File::SignerV4.new bucket_name, file_path, service
+
+      _(signer_v4.send(:ext_url, "http", true, "cdn.example.com").to_s).must_equal "http://cdn.example.com"
+      _(signer_v4.send(:host_name, true, "cdn.example.com")).must_equal "cdn.example.com"
+    end
+
+    it "raises when virtual_hosted_style and bucket_bound_hostname are both passed to signed_url" do
+      service = Google::Cloud::Storage::Service.new project, credentials, host: "localhost:9000"
+      bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+
+      error = expect do
+        bucket.signed_url file_path,
+                          issuer: "native_client_email",
+                          signer: ->(_s) { "sig" },
+                          virtual_hosted_style: true,
+                          bucket_bound_hostname: "cdn.example.com",
+                          version: :v4
+      end.must_raise RuntimeError
+      _(error.message).must_include "cannot both be passed together"
+    end
+
+    it "reads root_url only once per signed_url invocation" do
+      [false, true].each do |virtual_hosted_style|
+        service = Google::Cloud::Storage::Service.new project, credentials
+        mock = Minitest::Mock.new
+        mock.expect :root_url, "https://storage.example.com/"
+        service.mocked_service = mock
+        bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+
+        signed_url = bucket.signed_url file_path,
+                                       issuer: "native_client_email",
+                                       signer: ->(_s) { "sig" },
+                                       virtual_hosted_style: virtual_hosted_style,
+                                       version: :v4
+
+        expected_host = virtual_hosted_style ? "#{bucket_name}.storage.example.com" : "storage.example.com"
+        _(URI(signed_url).host).must_equal expected_host
+        mock.verify
+      end
+    end
   end
 
   class PoisonSigningKey

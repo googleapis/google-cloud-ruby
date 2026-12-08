@@ -40,15 +40,13 @@ describe Google::Cloud::Storage, :universe_domain do
     let(:ud_bucket_name) { "ud-test-ruby-bucket-#{t}-#{SecureRandom.hex(4)}".downcase }
 
     after do
-      begin
-        ud_bucket = ud_storage.bucket ud_bucket_name
-        if ud_bucket
-          ud_bucket.files.all(&:delete)
-          safe_gcs_execute { ud_bucket.delete }
-        end
-      rescue StandardError => e
-        puts "Failed to clean up bucket #{ud_bucket_name}: #{e.message}"
+      ud_bucket = ud_storage.bucket ud_bucket_name
+      if ud_bucket
+        ud_bucket.files.all(&:delete)
+        safe_gcs_execute { ud_bucket.delete }
       end
+    rescue StandardError => e
+      puts "Failed to clean up bucket #{ud_bucket_name}: #{e.message}"
     end
 
     it "validates presense of test project secret values" do
@@ -96,7 +94,7 @@ describe Google::Cloud::Storage, :universe_domain do
 
       http = Net::HTTP.new uri.host, uri.port
       http.use_ssl = uri.scheme == "https"
-      http.ca_file ||= ENV["SSL_CERT_FILE"] if ENV["SSL_CERT_FILE"]
+      http.ca_file = ENV["SSL_CERT_FILE"] unless ENV["SSL_CERT_FILE"].to_s.empty?
 
       resp = http.get uri.request_uri
       _(resp.code).must_equal "200"
