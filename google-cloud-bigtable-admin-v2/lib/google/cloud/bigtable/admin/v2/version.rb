@@ -22,7 +22,7 @@ module Google
     module Bigtable
       module Admin
         module V2
-          VERSION = "1.25.0"
+          VERSION = "1.26.0"
         end
       end
     end

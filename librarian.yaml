@@ -199,7 +199,7 @@ libraries:
           ruby_cloud_opts:
             ruby-cloud-extra-dependencies: google-cloud-agent_registry-v1=>0.0+<2.a
   - name: google-cloud-ai_platform
-    version: 2.6.0
+    version: 2.7.0
     apis:
       - path: google/cloud/aiplatform/v1
         ruby:
@@ -215,7 +215,7 @@ libraries:
       wrapper_of:
         - v1:1.0
   - name: google-cloud-ai_platform-v1
-    version: 1.52.0
+    version: 1.53.0
     apis:
       - path: google/cloud/aiplatform/v1
         ruby:
@@ -508,7 +508,7 @@ libraries:
       wrapper_of:
         - v1:1.0
   - name: google-cloud-batch-v1
-    version: 1.12.0
+    version: 1.13.0
     apis:
       - path: google/cloud/batch/v1
   - name: google-cloud-bigquery-analytics_hub
@@ -640,7 +640,7 @@ libraries:
           ruby_cloud_opts:
             ruby-cloud-env-prefix: BIGQUERY_STORAGE
   - name: google-cloud-bigtable-admin-v2
-    version: 1.25.0
+    version: 1.26.0
     apis:
       - path: google/bigtable/admin/v2
         ruby:
@@ -743,7 +743,7 @@ libraries:
       wrapper_of:
         - v1:0.26
   - name: google-cloud-build-v1
-    version: 1.17.0
+    version: 1.18.0
     apis:
       - path: google/devtools/cloudbuild/v1
         ruby:
@@ -1283,7 +1283,7 @@ libraries:
       wrapper_of:
         - v1:0.24
   - name: google-cloud-dataproc-v1
-    version: 1.21.0
+    version: 1.22.0
     apis:
       - path: google/cloud/dataproc/v1
         ruby:
@@ -1380,7 +1380,7 @@ libraries:
       wrapper_of:
         - v1:0.0
   - name: google-cloud-design_center-v1
-    version: 0.2.0
+    version: 0.3.0
     apis:
       - path: google/cloud/designcenter/v1
         ruby:
@@ -3406,11 +3406,11 @@ libraries:
           ruby_cloud_opts:
             ruby-cloud-env-prefix: SPEECH
   - name: google-cloud-sql-v1
-    version: 0.9.0
+    version: 0.10.0
     apis:
       - path: google/cloud/sql/v1
   - name: google-cloud-sql-v1beta4
-    version: 0.7.0
+    version: 0.8.0
     apis:
       - path: google/cloud/sql/v1beta4
   - name: google-cloud-storage-control
@@ -3701,7 +3701,7 @@ libraries:
       wrapper_of:
         - v1:0.0
   - name: google-cloud-universal_ledger-v1
-    version: 0.1.0
+    version: 0.2.0
     apis:
       - path: google/cloud/universalledger/v1
   - name: google-cloud-vector_search
