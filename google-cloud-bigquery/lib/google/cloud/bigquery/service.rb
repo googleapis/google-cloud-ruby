@@ -565,6 +565,35 @@ access_policy_version: access_policy_version, update_mode: update_mode
         end
 
         ##
+        # The characters that each ID of a table reference can contain when the ID becomes part of SQL text. The
+        # patterns follow the BigQuery naming rules for
+        # [tables](https://cloud.google.com/bigquery/docs/tables#table_naming),
+        # [datasets](https://cloud.google.com/bigquery/docs/datasets#dataset-naming) and
+        # [projects](https://cloud.google.com/resource-manager/docs/creating-managing-projects). A project ID can also
+        # be domain-scoped (`example.com:my-project`). A table ID can also contain a wildcard (`*`), a partition
+        # decorator (`$`) or a time decorator (`@`).
+        QUERY_ID_PATTERNS = {
+          project_id: /\A[A-Za-z0-9.:-]+\z/,
+          dataset_id: /\A[A-Za-z0-9_]+\z/,
+          table_id:   /\A[\p{L}\p{M}\p{N}\p{Pc}\p{Pd}\p{Zs}*$@]+\z/
+        }.freeze
+
+        ##
+        # Raises ArgumentError unless each ID of the table reference contains only the characters that are valid in
+        # a quoted table name in a query. See {QUERY_ID_PATTERNS}.
+        def self.validate_table_ref_for_query table_ref
+          QUERY_ID_PATTERNS.each do |f, pattern|
+            value = table_ref.send(f).to_s
+            valid = begin
+              pattern.match? value.encode(Encoding::UTF_8)
+            rescue ArgumentError, EncodingError
+              false
+            end
+            raise ArgumentError, "#{f} #{value.inspect} is not valid for use in a query" unless valid
+          end
+        end
+
+        ##
         # Lists all projects to which you have been granted any project role.
         def list_projects max: nil, token: nil
           execute backoff: true do

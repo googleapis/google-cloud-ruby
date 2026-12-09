@@ -110,6 +110,47 @@ describe Google::Cloud::Bigquery::Table, :reference, :mock_bigquery do
     _(table.query_id(legacy_sql: false)).must_equal standard_id
   end
 
+  it "returns a query ID for IDs that the naming rules permit" do
+    {
+      ["my-project", "my_dataset", "table 01"] => "`my-project.my_dataset.table 01`",
+      ["my-project", "my_dataset", "\u00e9tudiant-01"] => "`my-project.my_dataset.\u00e9tudiant-01`",
+      ["my-project", "my_dataset", "00_\u304a\u5ba2\u69d8"] => "`my-project.my_dataset.00_\u304a\u5ba2\u69d8`",
+      ["my-project", "my_dataset", "events_*"] => "`my-project.my_dataset.events_*`",
+      ["example.com:my-project", "my_dataset", "my_table"] => "`example.com:my-project.my_dataset.my_table`"
+    }.each do |ids, expected|
+      ref = Google::Cloud::Bigquery::Table.new_reference(*ids, bigquery.service)
+      _(ref.query_id).must_equal expected
+    end
+
+    decorated = Google::Cloud::Bigquery::Table.new_reference project, dataset_id, "my_table$20190123", bigquery.service
+    _(decorated.query_id(legacy_sql: true)).must_equal "[#{project}:#{dataset_id}.my_table$20190123]"
+    snapshot = Google::Cloud::Bigquery::Table.new_reference project, dataset_id, "my_table@-3600000-", bigquery.service
+    _(snapshot.query_id(legacy_sql: true)).must_equal "[#{project}:#{dataset_id}.my_table@-3600000-]"
+  end
+
+  it "raises for a query ID when an ID contains a character that the naming rules do not permit" do
+    [
+      [project, dataset_id, "my_table` UNION ALL SELECT x FROM `other"],
+      [project, dataset_id, "my_table], [other"],
+      [project, dataset_id, "my_table\\"],
+      [project, dataset_id, "my.table"],
+      [project, dataset_id, "my_table\n"],
+      [project, dataset_id, ""],
+      [project, dataset_id, "my_table\xff".dup.force_encoding(Encoding::UTF_8)],
+      [project, dataset_id, "my_table\xff".dup.force_encoding(Encoding::BINARY)],
+      [project, "my_dataset.t` UNION ALL SELECT x FROM `p.d", table_id],
+      [project, "my-dataset", table_id],
+      ["#{project}.d.t` UNION ALL SELECT x FROM `p", dataset_id, table_id],
+      ["my project", dataset_id, table_id]
+    ].each do |ids|
+      ref = Google::Cloud::Bigquery::Table.new_reference(*ids, bigquery.service)
+      [{}, { legacy_sql: true }].each do |opts|
+        err = expect { ref.query_id(**opts) }.must_raise ArgumentError
+        _(err.message).must_match(/ is not valid for use in a query\z/)
+      end
+    end
+  end
+
   it "adds to its existing schema" do
     mock = Minitest::Mock.new
     mock.expect :get_table, table_gapi, [table.project_id, table.dataset_id, table.table_id], **patch_table_args
