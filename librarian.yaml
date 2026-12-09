@@ -3910,7 +3910,6 @@ libraries:
             ruby-cloud-env-prefix: VIDEO_INTELLIGENCE
     keep:
       - MIGRATING.md
-      - acceptance/google/cloud/video_intelligence/v1/video_intelligence_service_smoke_test.rb
     ruby:
       wrapper_of:
         - v1:1.2
