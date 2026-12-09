@@ -1,5 +1,11 @@
 # Changelog
 
+### 1.53.0 (2026-12-09)
+
+#### Features
+
+* update API sources and regenerate ([#36813](https://github.com/googleapis/google-cloud-ruby/issues/36813)) 
+
 ### 1.52.0 (2026-12-03)
 
 #### Features
