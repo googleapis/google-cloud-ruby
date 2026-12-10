@@ -129,6 +129,115 @@ describe Google::Cloud::Storage::Project, :mock_storage do
     _(service.service.root_url).must_equal "https://storage.mydomain5.com/"
   end
 
+  describe "Service#root_url" do
+    it "returns the default root_url" do
+      service = Google::Cloud::Storage::Service.new "my-project", default_credentials
+      _(service.root_url).must_equal "https://storage.googleapis.com/"
+    end
+
+    it "returns root_url derived from custom universe_domain" do
+      service = Google::Cloud::Storage::Service.new "my-project", default_credentials,
+                                                    universe_domain: "mydomain1.com"
+      _(service.root_url).must_equal "https://storage.mydomain1.com/"
+    end
+
+    it "returns custom host over universe_domain" do
+      service = Google::Cloud::Storage::Service.new "my-project", default_credentials,
+                                                    host: "https://storage.example.com/",
+                                                    universe_domain: "mydomain1.com"
+      _(service.root_url).must_equal "https://storage.example.com/"
+    end
+
+  end
+
+  describe "Service#validated_endpoint" do
+    it "lowercases the scheme and host" do
+      service = Google::Cloud::Storage::Service.new "my-project", default_credentials, host: "HTTPS://Storage.Example.COM:8443/Prefix/"
+      _(service.validated_endpoint).must_equal ["https://storage.example.com:8443/Prefix", "storage.example.com:8443"]
+    end
+
+    it "rejects an endpoint with a path when allow_path is false" do
+      service = Google::Cloud::Storage::Service.new "my-project", default_credentials, host: "https://proxy.example.com/prefix/"
+      _(service.validated_endpoint).must_equal ["https://proxy.example.com/prefix", "proxy.example.com"]
+      error = expect { service.validated_endpoint allow_path: false }.must_raise ArgumentError
+      _(error.message).must_include "path"
+    end
+
+    it "accepts an endpoint without a path when allow_path is false" do
+      service = Google::Cloud::Storage::Service.new "my-project", default_credentials, host: "https://storage.example.com///"
+      _(service.validated_endpoint(allow_path: false)).must_equal ["https://storage.example.com", "storage.example.com"]
+    end
+
+    it "returns base URL without trailing slash and host for HTTP and HTTPS endpoints" do
+      {
+        "https://storage.example.com/" => ["https://storage.example.com", "storage.example.com"],
+        "https://storage.example.com" => ["https://storage.example.com", "storage.example.com"],
+        "http://storage.example.com/" => ["http://storage.example.com", "storage.example.com"]
+      }.each do |endpoint, expected|
+        service = Google::Cloud::Storage::Service.new "my-project", default_credentials, host: endpoint
+        _(service.validated_endpoint).must_equal expected
+      end
+    end
+
+    it "strips multiple trailing slashes" do
+      {
+        "https://storage.example.com///" => ["https://storage.example.com", "storage.example.com"],
+        "https://proxy.example.com:8443/prefix///" => ["https://proxy.example.com:8443/prefix", "proxy.example.com:8443"]
+      }.each do |endpoint, expected|
+        service = Google::Cloud::Storage::Service.new "my-project", default_credentials, host: endpoint
+        _(service.validated_endpoint).must_equal expected
+      end
+    end
+
+    it "keeps non-default ports in the returned host" do
+      {
+        "http://localhost:9000/" => ["http://localhost:9000", "localhost:9000"],
+        "https://proxy.example.com:8443/prefix/" => ["https://proxy.example.com:8443/prefix", "proxy.example.com:8443"]
+      }.each do |endpoint, expected|
+        service = Google::Cloud::Storage::Service.new "my-project", default_credentials, host: endpoint
+        _(service.validated_endpoint).must_equal expected
+      end
+    end
+
+    it "omits default ports :80 and :443 from the returned host" do
+      {
+        "http://localhost:80/" => ["http://localhost:80", "localhost"],
+        "https://storage.example.com:443/" => ["https://storage.example.com:443", "storage.example.com"]
+      }.each do |endpoint, expected|
+        service = Google::Cloud::Storage::Service.new "my-project", default_credentials, host: endpoint
+        _(service.validated_endpoint).must_equal expected
+      end
+    end
+
+    it "handles Addressable::URI root_url values" do
+      service = Google::Cloud::Storage::Service.new "my-project", default_credentials
+      service.service.root_url = Addressable::URI.parse "https://storage.example.com:8443/"
+      _(service.validated_endpoint).must_equal ["https://storage.example.com:8443", "storage.example.com:8443"]
+    end
+
+
+    [
+      "",
+      "storage.example.com/",
+      "localhost:9000",
+      "ftp://example.com/",
+      "https://user:pass@storage.example.com/",
+      "https://user@storage.example.com/",
+      "https://storage.example.com/?foo=bar",
+      "https://storage.example.com/?",
+      "https://storage.example.com/#frag",
+      "https://storage.example.com/#"
+    ].each do |bad_endpoint|
+      it "rejects invalid endpoint #{bad_endpoint.inspect}" do
+        service = Google::Cloud::Storage::Service.new "my-project", default_credentials, host: bad_endpoint
+        error = expect { service.validated_endpoint }.must_raise ArgumentError
+        _(error.message).must_include bad_endpoint.inspect
+        _(error.message).must_include "no userinfo, query, or fragment"
+        _(error.message).must_include "https://storage.example.com/"
+      end
+    end
+  end
+
   it "adds custom headers to the request options" do
     headers = {
       "x-goog-1" => 1,

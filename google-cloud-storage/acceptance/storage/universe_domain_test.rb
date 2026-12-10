@@ -13,6 +13,9 @@
 # limitations under the License.
 
 require "storage_helper"
+require "net/http"
+require "tempfile"
+require "uri"
 
 describe Google::Cloud::Storage, :universe_domain do
   if ENV["KOKORO_GFILE_DIR"]
@@ -50,6 +53,32 @@ describe Google::Cloud::Storage, :universe_domain do
       refute_nil TEST_UNIVERSE_LOCATION, "TEST_UNIVERSE_LOCATION should not be nil"
       refute_nil TEST_UNIVERSE_DOMAIN, "TEST_UNIVERSE_DOMAIN should not be nil"
       refute_nil TEST_UNIVERSE_DOMAIN_CREDENTIAL, "TEST_UNIVERSE_DOMAIN_CREDENTIAL should not be nil"
+    end
+
+    it "generates and downloads from a V4 signed URL with universe_domain" do
+      ud_bucket = ud_storage.create_bucket ud_bucket_name, location: TEST_UNIVERSE_LOCATION
+      ud_file_name = "ud-signed-url-v4-file"
+      ud_file = ud_bucket.create_file StringIO.new("Hello world!"), ud_file_name
+
+      url = ud_file.signed_url method: "GET", expires: 300, version: :v4
+      uri = URI url
+      _(uri.host).must_equal "storage.#{TEST_UNIVERSE_DOMAIN}"
+
+      http = Net::HTTP.new uri.host, uri.port
+      http.use_ssl = uri.scheme == "https"
+      http.ca_file = ENV["SSL_CERT_FILE"] unless ENV["SSL_CERT_FILE"].to_s.empty?
+
+      resp = http.get uri.request_uri
+      _(resp.code).must_equal "200"
+      _(resp.body).must_equal "Hello world!"
+    end
+
+    it "generates a V2 signed URL with universe_domain" do
+      ud_bucket = ud_storage.create_bucket ud_bucket_name, location: TEST_UNIVERSE_LOCATION
+      ud_file = ud_bucket.create_file StringIO.new("Hello world!"), "ud-signed-url-v2-file"
+
+      url = ud_file.signed_url method: "GET", expires: 300, version: :v2
+      _(URI(url).host).must_equal "storage.#{TEST_UNIVERSE_DOMAIN}"
     end
 
     it "creates a new bucket and uploads an object with universe_domain" do
