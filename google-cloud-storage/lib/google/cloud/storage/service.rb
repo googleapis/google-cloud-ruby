@@ -19,6 +19,7 @@ require "google/cloud/config"
 require "digest"
 require "mini_mime"
 require "pathname"
+require "uri"
 
 module Google
   module Cloud
@@ -40,6 +41,42 @@ module Google
         # @private
         def universe_domain
           service.universe_domain
+        end
+
+        # @private
+        # The configured endpoint as a String. google-apis-core may store it as
+        # an Addressable::URI.
+        def root_url
+          @service.root_url.to_s
+        end
+
+        # @private
+        # Parses the configured endpoint. Returns the endpoint without
+        # trailing slashes and its host (with the port when it isn't the
+        # scheme's default), with the scheme and host lowercased. Raises
+        # ArgumentError if the endpoint is not an HTTP/HTTPS URL with a host,
+        # if it contains userinfo, a query, or a fragment, or, when
+        # `allow_path` is false, if it contains a path.
+        def validated_endpoint allow_path: true
+          url = root_url
+          uri = begin
+            URI url
+          rescue URI::InvalidURIError
+            nil
+          end
+          unless valid_endpoint_uri? uri
+            raise ArgumentError, "Invalid endpoint #{url.inspect}: a full URL with an http/https scheme and " \
+                                 "host and no userinfo, query, or fragment, such as " \
+                                 "\"https://storage.example.com/\", is required"
+          end
+          base_url = url.sub(%r{/+\z}, "").sub(%r{\A[^/]+//[^/]+}, &:downcase)
+          if !allow_path && base_url != base_url[%r{\A[^/]+//[^/]+}]
+            raise ArgumentError, "Invalid endpoint #{url.inspect}: signed URLs do not support an endpoint " \
+                                 "with a path"
+          end
+          host = uri.host.downcase
+          host = "#{host}:#{uri.port}" if uri.port && uri.port != uri.default_port
+          [base_url, host]
         end
 
         ##
@@ -1042,6 +1079,11 @@ module Google
 
         def retry? query_params
           query_params.any? { |_key, val| !val.nil? }
+        end
+
+        def valid_endpoint_uri? uri
+          uri.is_a?(URI::HTTP) && !uri.host.nil? && !uri.host.empty? &&
+            uri.userinfo.nil? && uri.query.nil? && uri.fragment.nil?
         end
       end
     end

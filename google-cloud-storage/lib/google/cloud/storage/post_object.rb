@@ -35,6 +35,7 @@ module Google
       #   bucket = storage.bucket "my-todo-app"
       #   post = bucket.post_object "avatars/heidi/400x400.png"
       #
+      #   # The URL reflects the configured endpoint or universe_domain.
       #   post.url #=> "https://storage.googleapis.com"
       #   post.fields[:key] #=> "my-todo-app/avatars/heidi/400x400.png"
       #   post.fields[:GoogleAccessId] #=> "0123456789@gserviceaccount.com"
@@ -50,6 +51,7 @@ module Google
       #   conditions = [["starts-with","$acl","public"]]
       #   post = bucket.generate_signed_post_policy_v4 "avatars/heidi/400x400.png", expires: 10, conditions: conditions
       #
+      #   # The URL reflects the configured endpoint or universe_domain.
       #   post.url #=> "https://storage.googleapis.com/my-todo-app/"
       #   post.fields["key"] #=> "my-todo-app/avatars/heidi/400x400.png"
       #   post.fields["policy"] #=> "ABC...XYZ"

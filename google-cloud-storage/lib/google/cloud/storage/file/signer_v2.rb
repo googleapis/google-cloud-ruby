@@ -111,13 +111,14 @@ module Google
             policy_str = p.to_json
             policy = Base64.strict_encode64(policy_str).delete "\n"
 
+            url = @service.validated_endpoint.first
             signature = generate_signature s, policy
 
             fields[:GoogleAccessId] = i
             fields[:signature] = signature
             fields[:policy] = policy
 
-            Google::Cloud::Storage::PostObject.new GOOGLEAPIS_URL, fields
+            Google::Cloud::Storage::PostObject.new url, fields
           end
 
           def signed_url options

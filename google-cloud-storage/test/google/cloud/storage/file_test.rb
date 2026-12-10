@@ -1615,6 +1615,110 @@ describe Google::Cloud::Storage::File, :mock_storage do
     end
   end
 
+  describe "public_url with custom endpoint and detached instances" do
+    let(:custom_universe_domain) { "mydomain1.com" }
+
+    def build_file service
+      Google::Cloud::Storage::File.from_gapi file_gapi, service
+    end
+
+    it "uses custom universe_domain and supports protocol override" do
+      service = Google::Cloud::Storage::Service.new project, credentials, universe_domain: custom_universe_domain
+      custom_file = build_file service
+
+      _(custom_file.public_url).must_equal "https://storage.#{custom_universe_domain}/#{custom_file.bucket}/#{custom_file.name}"
+      _(custom_file.url).must_equal custom_file.public_url
+      _(custom_file.public_url(protocol: :http)).must_equal "http://storage.#{custom_universe_domain}/#{custom_file.bucket}/#{custom_file.name}"
+      _(custom_file.public_url(protocol: "HTTP")).must_equal "http://storage.#{custom_universe_domain}/#{custom_file.bucket}/#{custom_file.name}"
+    end
+
+    it "uses custom HTTPS endpoint with or without trailing slash" do
+      ["https://storage.example.com/", "https://storage.example.com"].each do |endpoint|
+        service = Google::Cloud::Storage::Service.new project, credentials, host: endpoint
+        custom_file = build_file service
+
+        _(custom_file.public_url).must_equal "https://storage.example.com/#{custom_file.bucket}/#{custom_file.name}"
+        _(custom_file.url).must_equal custom_file.public_url
+      end
+    end
+
+    it "preserves HTTP scheme and non-default port by default and allows protocol override" do
+      service = Google::Cloud::Storage::Service.new project, credentials, host: "http://localhost:9000/"
+      custom_file = build_file service
+
+      _(custom_file.public_url).must_equal "http://localhost:9000/#{custom_file.bucket}/#{custom_file.name}"
+      _(custom_file.public_url(protocol: :https)).must_equal "https://localhost:9000/#{custom_file.bucket}/#{custom_file.name}"
+    end
+
+    it "preserves port and base path prefix on custom endpoint" do
+      service = Google::Cloud::Storage::Service.new project, credentials, host: "https://proxy.example.com:8443/prefix/"
+      custom_file = build_file service
+
+      _(custom_file.public_url).must_equal "https://proxy.example.com:8443/prefix/#{custom_file.bucket}/#{custom_file.name}"
+      _(custom_file.public_url(protocol: :http)).must_equal "http://proxy.example.com:8443/prefix/#{custom_file.bucket}/#{custom_file.name}"
+    end
+
+
+    it "falls back to GOOGLEAPIS_URL when service is nil" do
+      detached = build_file nil
+      _(detached.public_url).must_equal "https://storage.googleapis.com/#{detached.bucket}/#{detached.name}"
+      _(detached.public_url(protocol: :http)).must_equal "http://storage.googleapis.com/#{detached.bucket}/#{detached.name}"
+    end
+
+    it "falls back to GOOGLEAPIS_URL on File::Updater instances" do
+      updater = Google::Cloud::Storage::File::Updater.new file_gapi
+      _(updater.public_url).must_equal "https://storage.googleapis.com/#{updater.bucket}/#{updater.name}"
+      _(updater.public_url(protocol: :http)).must_equal "http://storage.googleapis.com/#{updater.bucket}/#{updater.name}"
+    end
+
+    it "keeps service-backed calls disabled inside update block" do
+      service = Google::Cloud::Storage::Service.new project, credentials, universe_domain: custom_universe_domain
+      custom_file = build_file service
+
+      custom_file.update do |f|
+        _(f.service).must_be :nil?
+        _(expect { f.delete }.must_raise(RuntimeError).message).must_equal "Must have active connection"
+        _(expect { f.reload! }.must_raise(RuntimeError).message).must_equal "Must have active connection"
+      end
+    end
+
+    it "keeps service-backed calls disabled inside rewrite block" do
+      service = Google::Cloud::Storage::Service.new project, credentials, universe_domain: custom_universe_domain
+      custom_file = build_file service
+
+      mock = Minitest::Mock.new
+      mock.expect :rewrite_object, done_rewrite(file_gapi),
+        [custom_file.bucket, custom_file.name, custom_file.bucket, "new-file.ext", nil], **rewrite_object_args(options: {retries: 0})
+      service.mocked_service = mock
+
+      custom_file.rewrite "new-file.ext" do |f|
+        _(f.service).must_be :nil?
+        _(expect { f.delete }.must_raise(RuntimeError).message).must_equal "Must have active connection"
+        _(expect { f.reload! }.must_raise(RuntimeError).message).must_equal "Must have active connection"
+      end
+
+      mock.verify
+    end
+
+    it "forces HTTPS when protocol: :https is passed on an HTTP endpoint" do
+      service = Google::Cloud::Storage::Service.new project, credentials, host: "http://localhost:9000/"
+      custom_file = build_file service
+
+      _(custom_file.public_url(protocol: :https)).must_equal "https://localhost:9000/#{custom_file.bucket}/#{custom_file.name}"
+    end
+
+    ["", "localhost:9000", "ftp://example.com/"].each do |bad_endpoint|
+      it "raises ArgumentError for an invalid endpoint (#{bad_endpoint.inspect})" do
+        service = Google::Cloud::Storage::Service.new project, credentials, host: bad_endpoint
+        custom_file = build_file service
+
+        error = expect { custom_file.public_url }.must_raise ArgumentError
+        _(error.message).must_include bad_endpoint.inspect
+        _(error.message).must_include "https://storage.example.com/"
+      end
+    end
+  end
+
   def gzip_data data
     gz = StringIO.new "".b
     z = Zlib::GzipWriter.new(gz)

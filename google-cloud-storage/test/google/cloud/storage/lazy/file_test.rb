@@ -886,4 +886,55 @@ describe Google::Cloud::Storage::File, :lazy, :mock_storage do
 
     mock.verify
   end
+
+  describe "public_url with custom endpoint and detached instances" do
+    let(:custom_universe_domain) { "mydomain1.com" }
+
+    def build_file service
+      Google::Cloud::Storage::File.new_lazy bucket_name, file_name, service
+    end
+
+    it "uses custom universe_domain and supports protocol override" do
+      service = Google::Cloud::Storage::Service.new project, credentials, universe_domain: custom_universe_domain
+      custom_file = build_file service
+
+      _(custom_file.public_url).must_equal "https://storage.#{custom_universe_domain}/#{custom_file.bucket}/#{custom_file.name}"
+      _(custom_file.url).must_equal custom_file.public_url
+      _(custom_file.public_url(protocol: :http)).must_equal "http://storage.#{custom_universe_domain}/#{custom_file.bucket}/#{custom_file.name}"
+      _(custom_file.public_url(protocol: "HTTP")).must_equal "http://storage.#{custom_universe_domain}/#{custom_file.bucket}/#{custom_file.name}"
+    end
+
+    it "uses custom HTTPS endpoint with or without trailing slash" do
+      ["https://storage.example.com/", "https://storage.example.com"].each do |endpoint|
+        service = Google::Cloud::Storage::Service.new project, credentials, host: endpoint
+        custom_file = build_file service
+
+        _(custom_file.public_url).must_equal "https://storage.example.com/#{custom_file.bucket}/#{custom_file.name}"
+        _(custom_file.url).must_equal custom_file.public_url
+      end
+    end
+
+    it "preserves HTTP scheme and non-default port by default and allows protocol override" do
+      service = Google::Cloud::Storage::Service.new project, credentials, host: "http://localhost:9000/"
+      custom_file = build_file service
+
+      _(custom_file.public_url).must_equal "http://localhost:9000/#{custom_file.bucket}/#{custom_file.name}"
+      _(custom_file.public_url(protocol: :https)).must_equal "https://localhost:9000/#{custom_file.bucket}/#{custom_file.name}"
+    end
+
+    it "preserves port and base path prefix on custom endpoint" do
+      service = Google::Cloud::Storage::Service.new project, credentials, host: "https://proxy.example.com:8443/prefix/"
+      custom_file = build_file service
+
+      _(custom_file.public_url).must_equal "https://proxy.example.com:8443/prefix/#{custom_file.bucket}/#{custom_file.name}"
+      _(custom_file.public_url(protocol: :http)).must_equal "http://proxy.example.com:8443/prefix/#{custom_file.bucket}/#{custom_file.name}"
+    end
+
+
+    it "falls back to GOOGLEAPIS_URL when service is nil" do
+      detached = build_file nil
+      _(detached.public_url).must_equal "https://storage.googleapis.com/#{detached.bucket}/#{detached.name}"
+      _(detached.public_url(protocol: :http)).must_equal "http://storage.googleapis.com/#{detached.bucket}/#{detached.name}"
+    end
+  end
 end
