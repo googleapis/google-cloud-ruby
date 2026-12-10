@@ -60,7 +60,7 @@ module Google
           ##
           # The external url to the file.
           def ext_url
-            root_url = @service.service.root_url.chomp "/"
+            root_url = @service.validated_endpoint.first
             "#{root_url}#{ext_path}"
           end
 
@@ -111,13 +111,14 @@ module Google
             policy_str = p.to_json
             policy = Base64.strict_encode64(policy_str).delete "\n"
 
+            url = @service.validated_endpoint.first
             signature = generate_signature s, policy
 
             fields[:GoogleAccessId] = i
             fields[:signature] = signature
             fields[:policy] = policy
 
-            Google::Cloud::Storage::PostObject.new GOOGLEAPIS_URL, fields
+            Google::Cloud::Storage::PostObject.new url, fields
           end
 
           def signed_url options
@@ -125,9 +126,10 @@ module Google
 
             i = determine_issuer options
             s = determine_signing_key options
+            url = ext_url
 
             sig = generate_signature s, signature_str(options)
-            generate_signed_url i, sig, options[:expires], options[:query]
+            generate_signed_url i, sig, options[:expires], options[:query], base_url: url
           end
 
           def generate_signature signing_key, secret
@@ -143,8 +145,8 @@ module Google
             Base64.strict_encode64(unencoded_signature).delete "\n"
           end
 
-          def generate_signed_url issuer, signed_string, expires, query
-            url = "#{ext_url}?GoogleAccessId=#{url_escape issuer}" \
+          def generate_signed_url issuer, signed_string, expires, query, base_url: ext_url
+            url = "#{base_url}?GoogleAccessId=#{url_escape issuer}" \
                   "&Expires=#{expires}" \
                   "&Signature=#{url_escape signed_string}"
 

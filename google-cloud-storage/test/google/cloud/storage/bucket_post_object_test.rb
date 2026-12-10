@@ -128,4 +128,63 @@ describe Google::Cloud::Storage::Bucket, :post_object, :mock_storage do
 
     signing_key_mock.verify
   end
+
+  describe "Supports custom endpoint" do
+    let(:custom_universe_domain) { "mydomain1.com" }
+    let(:signer) { ->(_policy) { "native-signature" } }
+
+    it "returns post_object url with custom universe_domain" do
+      service = Google::Cloud::Storage::Service.new project, credentials, universe_domain: custom_universe_domain
+      custom_bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+
+      signed_post = custom_bucket.post_object file_path, issuer: "native_client_email", signer: signer
+      _(signed_post.url).must_equal "https://storage.#{custom_universe_domain}"
+    end
+
+    it "returns post_object url without trailing slash for custom endpoint" do
+      ["https://storage.example.com/", "https://storage.example.com"].each do |endpoint|
+        service = Google::Cloud::Storage::Service.new project, credentials, host: endpoint
+        custom_bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+
+        signed_post = custom_bucket.post_object file_path, issuer: "native_client_email", signer: signer
+        _(signed_post.url).must_equal "https://storage.example.com"
+      end
+    end
+
+    it "returns post_object url for custom HTTP endpoint with non-default port" do
+      service = Google::Cloud::Storage::Service.new project, credentials, host: "http://localhost:9000/"
+      custom_bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+
+      signed_post = custom_bucket.post_object file_path, issuer: "native_client_email", signer: signer
+      _(signed_post.url).must_equal "http://localhost:9000"
+    end
+
+    it "ignores mocked_service without :root_url expectation" do
+      service = Google::Cloud::Storage::Service.new project, credentials, universe_domain: custom_universe_domain
+      service.mocked_service = Minitest::Mock.new
+      custom_bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+
+      signed_post = custom_bucket.post_object file_path, issuer: "native_client_email", signer: signer
+      _(signed_post.url).must_equal "https://storage.#{custom_universe_domain}"
+    end
+
+    ["storage.example.com/", "localhost:9000", "", "ftp://example.com/"].each do |bad_endpoint|
+      it "raises ArgumentError without calling signer for an invalid endpoint (#{bad_endpoint.inspect})" do
+        service = Google::Cloud::Storage::Service.new project, credentials, host: bad_endpoint
+        custom_bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+        signer_called = false
+        failing_signer = lambda do |_s|
+          signer_called = true
+          "sig"
+        end
+
+        error = expect do
+          custom_bucket.post_object file_path, issuer: "native_client_email", signer: failing_signer
+        end.must_raise ArgumentError
+        _(signer_called).must_equal false
+        _(error.message).must_include bad_endpoint.inspect
+        _(error.message).must_include "https://storage.example.com/"
+      end
+    end
+  end
 end

@@ -274,6 +274,43 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :mock_storage do
         signing_key_mock.verify
       end
     end
+
+    it "ignores mocked_service without :root_url expectation" do
+      service = Google::Cloud::Storage::Service.new project, credentials, universe_domain: custom_universe_domain
+      service.mocked_service = Minitest::Mock.new
+      bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+
+      signed_url = bucket.signed_url file_path, issuer: "native_client_email", signer: ->(_s) { "sig" }
+      _(URI(signed_url).host).must_equal URI(custom_endpoint).host
+    end
+
+    it "handles Addressable::URI endpoint" do
+      service = Google::Cloud::Storage::Service.new project, credentials
+      service.service.root_url = Addressable::URI.parse custom_endpoint
+      bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+
+      signed_url = bucket.signed_url file_path, issuer: "native_client_email", signer: ->(_s) { "sig" }
+      _(URI(signed_url).host).must_equal URI(custom_endpoint).host
+    end
+
+    ["", "storage.example.com/", "localhost:9000", "ftp://example.com/"].each do |bad_endpoint|
+      it "raises ArgumentError without calling signer for an invalid endpoint (#{bad_endpoint.inspect})" do
+        service = Google::Cloud::Storage::Service.new project, credentials, host: bad_endpoint
+        bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+        signer_called = false
+        signer = lambda do |_s|
+          signer_called = true
+          "sig"
+        end
+
+        error = expect do
+          bucket.signed_url file_path, issuer: "native_client_email", signer: signer
+        end.must_raise ArgumentError
+        _(signer_called).must_equal false
+        _(error.message).must_include bad_endpoint.inspect
+        _(error.message).must_include "https://storage.example.com/"
+      end
+    end
   end
 
   class PoisonSigningKey
