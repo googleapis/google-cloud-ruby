@@ -49,7 +49,7 @@ module Google
             client_class = @transport == :rest ? V1::Firestore::Rest::Client : V1::Firestore::Client
             client_class.new do |config|
               config.credentials = credentials if credentials
-              config.timeout = timeout if timeout
+              override_client_config_timeouts config if timeout
               config.endpoint = host if host
               config.lib_name = "gccl"
               config.lib_version = Google::Cloud::Firestore::VERSION
@@ -262,6 +262,20 @@ module Google
           return nil if mask.empty?
 
           Google::Cloud::Firestore::V1::DocumentMask.new field_paths: mask
+        end
+
+        ##
+        # @private
+        # Applies the timeout to the client-wide config and to every RPC config.
+        # The generated client gives each RPC its own default timeout, which takes
+        # precedence over the client-wide one.
+        def override_client_config_timeouts config
+          config.timeout = timeout
+          rpc_names = config.rpcs.methods - Object.methods
+          rpc_names.each do |rpc_name|
+            rpc = config.rpcs.send rpc_name
+            rpc.timeout = timeout if rpc.respond_to? :timeout=
+          end
         end
       end
     end
