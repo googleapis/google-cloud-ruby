@@ -54,7 +54,7 @@ module Google
           @logging ||=
             V2::LoggingService::Client.new do |config|
               config.credentials = credentials if credentials
-              config.timeout = timeout if timeout
+              override_client_config_timeouts config if timeout
               config.endpoint = host if host
               config.universe_domain = @universe_domain if @universe_domain
               config.lib_name = "gccl"
@@ -69,7 +69,7 @@ module Google
           @sinks ||=
             V2::ConfigService::Client.new do |config|
               config.credentials = credentials if credentials
-              config.timeout = timeout if timeout
+              override_client_config_timeouts config if timeout
               config.endpoint = host if host
               config.universe_domain = @universe_domain if @universe_domain
               config.lib_name = "gccl"
@@ -84,7 +84,7 @@ module Google
           @metrics ||=
             V2::MetricsService::Client.new do |config|
               config.credentials = credentials if credentials
-              config.timeout = timeout if timeout
+              override_client_config_timeouts config if timeout
               config.endpoint = host if host
               config.universe_domain = @universe_domain if @universe_domain
               config.lib_name = "gccl"
@@ -247,6 +247,20 @@ module Google
           return nil if timestamp.nil?
           # Time.at takes microseconds, so convert nano seconds to microseconds
           Time.at timestamp.seconds, Rational(timestamp.nanos, 1000)
+        end
+
+        ##
+        # @private
+        # Applies the timeout to the client-wide config and to every RPC config.
+        # The generated client gives each RPC its own default timeout, which takes
+        # precedence over the client-wide one.
+        def override_client_config_timeouts config
+          config.timeout = timeout
+          rpc_names = config.rpcs.methods - Object.methods
+          rpc_names.each do |rpc_name|
+            rpc = config.rpcs.send rpc_name
+            rpc.timeout = timeout if rpc.respond_to? :timeout=
+          end
         end
       end
     end
