@@ -68,8 +68,13 @@ module Google
       # @param [Integer] open_timeout How long, in seconds, before failed connections time out. Optional.
       # @param [Integer] read_timeout How long, in seconds, before requests time out. Optional.
       # @param [Integer] send_timeout How long, in seconds, before receiving response from server times out. Optional.
-      # @param [String] endpoint Override of the endpoint host name. Optional.
-      #   If the param is nil, uses the default endpoint.
+      # @param [String] endpoint Override of the endpoint. Optional. Must be a
+      #   full URL with an `http`/`https` scheme and no userinfo, query, or
+      #   fragment, for example `"https://storage.example.com/"`. If the param
+      #   is nil, uses the default endpoint. The endpoint (or, when unset,
+      #   `universe_domain`) also determines the host used by {File#public_url},
+      #   signed URLs (including the V4 signed `host` header), and signed POST
+      #   policies. Signed URLs do not support an endpoint with a path.
       # @param universe_domain [String] Override of the universe domain. Optional.
       #   If unset or nil, uses the default unvierse domain
       # @param [Integer] upload_chunk_size The chunk size of storage upload, in bytes.
@@ -150,8 +155,13 @@ module Google
       # @param [Integer] open_timeout How long, in seconds, before failed connections time out. Optional.
       # @param [Integer] read_timeout How long, in seconds, before requests time out. Optional.
       # @param [Integer] send_timeout How long, in seconds, before receiving response from server times out. Optional.
-      # @param [String] endpoint Override of the endpoint host name. Optional.
-      #   If the param is nil, uses the default endpoint.
+      # @param [String] endpoint Override of the endpoint. Optional. Must be a
+      #   full URL with an `http`/`https` scheme and no userinfo, query, or
+      #   fragment, for example `"https://storage.example.com/"`. If the param
+      #   is nil, uses the default endpoint. The endpoint (or, when unset,
+      #   `universe_domain`) also determines the host used by {File#public_url},
+      #   signed URLs (including the V4 signed `host` header), and signed POST
+      #   policies. Signed URLs do not support an endpoint with a path.
       # @param universe_domain [String] Override of the universe domain. Optional.
       #   If unset or nil, uses the default unvierse domain
       # @param [Integer] upload_chunk_size The chunk size of storage upload, in bytes.
@@ -201,8 +211,13 @@ module Google
       #   the keyfile as a String, the contents of the keyfile as a Hash, or a
       #   Google::Auth::Credentials object. (See {Storage::Credentials}) (The
       #   parameter `keyfile` is considered deprecated, but may also be used.)
-      # * `endpoint` - (String) Override of the endpoint host name, or `nil`
-      #   to use the default endpoint.
+      # * `endpoint` - (String) Override of the endpoint, or `nil` to use the
+      #   default endpoint. Must be a full URL with an `http`/`https` scheme and
+      #   no userinfo, query, or fragment, for example
+      #   `"https://storage.example.com/"`. The endpoint (or, when unset,
+      #   `universe_domain`) also determines the host used by {File#public_url},
+      #   signed URLs (including the V4 signed `host` header), and signed POST
+      #   policies. Signed URLs do not support an endpoint with a path.
       # * `scope` - (String, Array<String>) The OAuth 2.0 scopes controlling
       #   the set of resources and operations that the connection can access.
       # * `retries` - (Integer) Number of times to retry requests on server

@@ -245,7 +245,6 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :v4, :mock_storage do
   end
 
   describe "Supports custom endpoint" do
-
     it "returns signed_url with custom universe_domain" do
       service = Google::Cloud::Storage::Service.new project, credentials, universe_domain: custom_universe_domain
       bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
@@ -253,7 +252,10 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :v4, :mock_storage do
       Time.stub :now, Time.new(2012,1,1,0,0,0, "+00:00") do
         signing_key_mock = Minitest::Mock.new
         signing_key_mock.expect :is_a?, false, [Proc]
-        signing_key_mock.expect :sign, "native-signature", [OpenSSL::Digest::SHA256, "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\nc709544abd06ec8c09e9825c9a786a8759cd089bf7c64534ccef6058c0b0f88a"]
+        signing_key_mock.expect :sign, "native-signature", [
+          OpenSSL::Digest::SHA256,
+          "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\n06bd4fc2311aac73a639baadbd4176717ddb934d99e24c008c38706964a557d5"
+        ]
 
         credentials.issuer = "native_client_email"
         credentials.signing_key = signing_key_mock
@@ -273,7 +275,10 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :v4, :mock_storage do
       Time.stub :now, Time.new(2012,1,1,0,0,0, "+00:00") do
         signing_key_mock = Minitest::Mock.new
         signing_key_mock.expect :is_a?, false, [Proc]
-        signing_key_mock.expect :sign, "native-signature", [OpenSSL::Digest::SHA256, "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\ndefeee4e2131c1e8e39d4bd739b856297e93b20265a427c5a70a2fd65c4cfd0a"]
+        signing_key_mock.expect :sign, "native-signature", [
+          OpenSSL::Digest::SHA256,
+          "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\n51083551bf82e79fc763d296b3b601abe50cf25dea82d5265adc883b9855f538"
+        ]
 
         signed_url = bucket.signed_url file_path, issuer: "native_client_email", signing_key: signing_key_mock, version: :v4
 
@@ -281,6 +286,268 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :v4, :mock_storage do
         _(signed_url.host).must_equal URI(custom_endpoint).host
         signing_key_mock.verify
       end
+    end
+
+    it "returns virtual-hosted-style signed_url with custom universe_domain" do
+      service = Google::Cloud::Storage::Service.new project, credentials, universe_domain: custom_universe_domain
+      bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+
+      Time.stub :now, Time.new(2012,1,1,0,0,0, "+00:00") do
+        signing_key_mock = Minitest::Mock.new
+        signing_key_mock.expect :is_a?, false, [Proc]
+        signing_key_mock.expect :sign, "native-signature", [
+          OpenSSL::Digest::SHA256,
+          "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\n47b3942a0f300d4564f9b2a21ac298b808029392c1a341f73f006a1fd59af927"
+        ]
+
+        signed_url = bucket.signed_url file_path,
+                                       issuer: "native_client_email",
+                                       signing_key: signing_key_mock,
+                                       virtual_hosted_style: true,
+                                       version: :v4
+
+        signed_url = URI(signed_url)
+        _(signed_url.host).must_equal "#{bucket_name}.storage.#{custom_universe_domain}"
+        signing_key_mock.verify
+      end
+    end
+
+    it "returns signed_url with custom HTTP endpoint and non-default port" do
+      service = Google::Cloud::Storage::Service.new project, credentials, host: "http://localhost:9000/"
+      bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+
+      Time.stub :now, Time.new(2012,1,1,0,0,0, "+00:00") do
+        signing_key_mock = Minitest::Mock.new
+        signing_key_mock.expect :is_a?, false, [Proc]
+        signing_key_mock.expect :sign, "native-signature", [
+          OpenSSL::Digest::SHA256,
+          "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\n771fb1c3bcbc6791a29d417511e72cdd799d9cbef0866fe8a53538793b35c188"
+        ]
+
+        signed_url = URI(bucket.signed_url(file_path, issuer: "native_client_email", signing_key: signing_key_mock, version: :v4))
+        _(signed_url.scheme).must_equal "http"
+        _(signed_url.host).must_equal "localhost"
+        _(signed_url.port).must_equal 9000
+        signing_key_mock.verify
+      end
+    end
+
+    [
+      ["custom universe_domain", { universe_domain: "mydomain1.com" }],
+      ["custom host", { host: "https://storage.mydomain1.com/" }]
+    ].each do |label, service_opts|
+      it "prefers bucket_bound_hostname over the #{label}" do
+        service = Google::Cloud::Storage::Service.new project, credentials, **service_opts
+        bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+
+        Time.stub :now, Time.new(2012,1,1,0,0,0, "+00:00") do
+          signing_key_mock = Minitest::Mock.new
+          signing_key_mock.expect :is_a?, false, [Proc]
+          signing_key_mock.expect :sign, "native-signature", [
+            OpenSSL::Digest::SHA256,
+            "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\n5a6bdf1fdfacf71b2a500a4b5ce5956a4f6e841387aca43dc6dd505339d8ed61"
+          ]
+
+          signed_url = URI(bucket.signed_url(file_path,
+                                             issuer: "native_client_email",
+                                             signing_key: signing_key_mock,
+                                             bucket_bound_hostname: "cdn.example.com",
+                                             version: :v4))
+          _(signed_url.host).must_equal "cdn.example.com"
+          _(signed_url.path).must_equal "/#{file_path}"
+          signing_key_mock.verify
+        end
+      end
+    end
+
+    it "signs the computed host when a host header is also passed" do
+      service = Google::Cloud::Storage::Service.new project, credentials, universe_domain: custom_universe_domain
+      bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+
+      Time.stub :now, Time.new(2012,1,1,0,0,0, "+00:00") do
+        signing_key_mock = Minitest::Mock.new
+        signing_key_mock.expect :is_a?, false, [Proc]
+        signing_key_mock.expect :sign, "native-signature", [
+          OpenSSL::Digest::SHA256,
+          "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\n51083551bf82e79fc763d296b3b601abe50cf25dea82d5265adc883b9855f538"
+        ]
+
+        signed_url = URI(bucket.signed_url(file_path,
+                                           issuer: "native_client_email",
+                                           signing_key: signing_key_mock,
+                                           headers: { "host" => "custom.example.com" },
+                                           version: :v4))
+        _(signed_url.host).must_equal "storage.#{custom_universe_domain}"
+        _(CGI.parse(signed_url.query)["X-Goog-SignedHeaders"]).must_equal ["host"]
+        signing_key_mock.verify
+      end
+    end
+  end
+
+  describe "endpoint handling" do
+    let(:time_now) { Time.new(2012,1,1,0,0,0, "+00:00") }
+
+    def build_bucket **service_opts
+      service = Google::Cloud::Storage::Service.new project, credentials, **service_opts
+      Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+    end
+
+    def signing_key_expecting string_to_sign
+      signing_key_mock = Minitest::Mock.new
+      signing_key_mock.expect :is_a?, false, [Proc]
+      signing_key_mock.expect :sign, "native-signature", [OpenSSL::Digest::SHA256, string_to_sign]
+      signing_key_mock
+    end
+
+    it "signs the universe_domain host (golden canonical request)" do
+      # Canonical request built by hand; its SHA-256 was computed outside Ruby
+      # with `printf ... | sha256sum`.
+      canonical_request = "GET\n" \
+                          "/bucket/file.ext\n" \
+                          "X-Goog-Algorithm=GOOG4-RSA-SHA256" \
+                          "&X-Goog-Credential=native_client_email%2F20120101%2Fauto%2Fstorage%2Fgoog4_request" \
+                          "&X-Goog-Date=20120101T000000Z&X-Goog-Expires=604800&X-Goog-SignedHeaders=host\n" \
+                          "host:storage.mydomain1.com\n" \
+                          "\n" \
+                          "host\n" \
+                          "UNSIGNED-PAYLOAD"
+      golden_sha = "51083551bf82e79fc763d296b3b601abe50cf25dea82d5265adc883b9855f538"
+      _(Digest::SHA256.hexdigest(canonical_request)).must_equal golden_sha
+
+      bucket = build_bucket universe_domain: "mydomain1.com"
+      Time.stub :now, time_now do
+        signing_key_mock = signing_key_expecting(
+          "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\n#{golden_sha}"
+        )
+        signed_url = bucket.signed_url file_path, issuer: "native_client_email", signing_key: signing_key_mock, version: :v4
+
+        _(signed_url).must_match %r{\Ahttps://storage\.mydomain1\.com/bucket/file\.ext\?}
+        signing_key_mock.verify
+      end
+    end
+
+    ["storage.example.com/", "localhost:9000", "", "ftp://example.com/"].each do |bad_endpoint|
+      it "raises ArgumentError for an invalid endpoint (#{bad_endpoint.inspect})" do
+        bucket = build_bucket host: bad_endpoint
+        signer_called = false
+        signer = lambda do |_s|
+          signer_called = true
+          "sig"
+        end
+        error = expect do
+          bucket.signed_url file_path, issuer: "native_client_email", signer: signer, version: :v4
+        end.must_raise ArgumentError
+        _(signer_called).must_equal false
+        _(error.message).must_include bad_endpoint.inspect
+        _(error.message).must_include "https://storage.example.com/"
+      end
+    end
+
+    it "omits default ports from the signed host" do
+      {
+        # host:storage.example.com
+        "https://storage.example.com:443/" => "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\n544c78fd04ce34d06eb927913366906eca12f52775c344563e2741dec31e5df2",
+        # host:localhost
+        "http://localhost:80/" => "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\na6aa958d31b64462cbc8e0b71dedb58a22cdbc2bf9fe3efc4c9d95357da47fd5"
+      }.each do |endpoint, string_to_sign|
+        bucket = build_bucket host: endpoint
+        Time.stub :now, time_now do
+          signing_key_mock = signing_key_expecting string_to_sign
+          bucket.signed_url file_path, issuer: "native_client_email", signing_key: signing_key_mock, version: :v4
+          signing_key_mock.verify
+        end
+      end
+    end
+
+
+    it "skips endpoint validation with bucket_bound_hostname" do
+      service = Google::Cloud::Storage::Service.new project, credentials, host: "localhost:9000"
+      bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+
+      signed_url = bucket.signed_url file_path,
+                                     issuer: "native_client_email",
+                                     signer: ->(_s) { "sig" },
+                                     bucket_bound_hostname: "cdn.example.com",
+                                     scheme: "http",
+                                     version: :v4
+      _(signed_url).must_match %r{\Ahttp://cdn\.example\.com/file\.ext\?}
+    end
+
+    it "handles Addressable::URI endpoint" do
+      service = Google::Cloud::Storage::Service.new project, credentials
+      service.service.root_url = Addressable::URI.parse "https://storage.example.com/"
+      bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+
+      signed_url = bucket.signed_url file_path, issuer: "native_client_email", signer: ->(_s) { "sig" }, version: :v4
+      _(URI(signed_url).host).must_equal "storage.example.com"
+    end
+
+
+    it "raises when virtual_hosted_style and bucket_bound_hostname are both passed to signed_url" do
+      service = Google::Cloud::Storage::Service.new project, credentials, host: "localhost:9000"
+      bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+
+      error = expect do
+        bucket.signed_url file_path,
+                          issuer: "native_client_email",
+                          signer: ->(_s) { "sig" },
+                          virtual_hosted_style: true,
+                          bucket_bound_hostname: "cdn.example.com",
+                          version: :v4
+      end.must_raise RuntimeError
+      _(error.message).must_include "cannot both be passed together"
+    end
+
+    it "reads the configured endpoint once per signed_url call" do
+      [false, true].each do |virtual_hosted_style|
+        service = Google::Cloud::Storage::Service.new project, credentials
+        bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+        calls = 0
+        root_url = lambda do
+          calls += 1
+          "https://storage.example.com/"
+        end
+
+        signed_url = service.service.stub :root_url, root_url do
+          bucket.signed_url file_path,
+                            issuer: "native_client_email",
+                            signer: ->(_s) { "sig" },
+                            virtual_hosted_style: virtual_hosted_style,
+                            version: :v4
+        end
+
+        expected_host = virtual_hosted_style ? "#{bucket_name}.storage.example.com" : "storage.example.com"
+        _(URI(signed_url).host).must_equal expected_host
+        _(calls).must_equal 1
+      end
+    end
+
+    it "lowercases the scheme and host of a mixed-case endpoint" do
+      service = Google::Cloud::Storage::Service.new project, credentials, host: "HTTPS://Storage.Example.COM/"
+      bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+
+      Time.stub :now, Time.new(2012,1,1,0,0,0, "+00:00") do
+        signing_key_mock = Minitest::Mock.new
+        signing_key_mock.expect :is_a?, false, [Proc]
+        signing_key_mock.expect :sign, "native-signature", [
+          OpenSSL::Digest::SHA256,
+          "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\n544c78fd04ce34d06eb927913366906eca12f52775c344563e2741dec31e5df2"
+        ]
+
+        signed_url = bucket.signed_url file_path, issuer: "native_client_email", signing_key: signing_key_mock, version: :v4
+        _(signed_url).must_match %r{\Ahttps://storage\.example\.com/bucket/file\.ext\?}
+        signing_key_mock.verify
+      end
+    end
+
+    it "raises ArgumentError for an endpoint with a path" do
+      service = Google::Cloud::Storage::Service.new project, credentials, host: "https://proxy.example.com/prefix/"
+      bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+
+      error = expect do
+        bucket.signed_url file_path, issuer: "native_client_email", signer: ->(_s) { "sig" }, version: :v4
+      end.must_raise ArgumentError
+      _(error.message).must_include "path"
     end
   end
 
