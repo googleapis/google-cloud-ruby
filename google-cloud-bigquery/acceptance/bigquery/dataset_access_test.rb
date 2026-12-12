@@ -59,20 +59,29 @@ describe Google::Cloud::Bigquery::Dataset, :access, :bigquery do
     refute dataset.access.reader_user? user_val
   end
 
-  it "adds an access entry with specifying special scope" do
+  it "removes and adds an access entry with specifying special scope" do
     dataset.access do |acl|
-      acl.add_reader_special :all
+      acl.remove_reader_special :readers
     end
-    dataset = bigquery.dataset dataset_id
-    _(dataset.access).wont_be :empty?
-    _(dataset.access.to_a).must_be_kind_of Array
-    assert dataset.access.reader_special? :all
+    reloaded = bigquery.dataset dataset_id
+    refute reloaded.access.reader_special? :readers
 
-    dataset.access do |acl|
-      acl.remove_reader_special :all
+    reloaded.access do |acl|
+      acl.add_reader_special :readers
     end
-    dataset = bigquery.dataset dataset_id
-    refute dataset.access.reader_special? :all
+    reloaded = bigquery.dataset dataset_id
+    _(reloaded.access).wont_be :empty?
+    _(reloaded.access.to_a).must_be_kind_of Array
+    assert reloaded.access.reader_special? :readers
+  ensure
+    unless reloaded&.access&.reader_special? :readers
+      current = bigquery.dataset dataset_id
+      if current && !current.access.reader_special?(:readers)
+        current.access do |acl|
+          acl.add_reader_special :readers
+        end
+      end
+    end
   end
 
   it "adds an access entry with specifying view scope" do
