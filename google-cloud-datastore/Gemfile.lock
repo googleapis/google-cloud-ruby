@@ -22,7 +22,7 @@ PATH
   specs:
     google-cloud-datastore (2.14.2)
       google-cloud-core (~> 1.5)
-      google-cloud-datastore-v1 (>= 0.0, < 2.a)
+      google-cloud-datastore-v1 (>= 0.18.0, < 2.a)
 
 GEM
   remote: https://rubygems.org/
