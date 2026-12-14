@@ -129,14 +129,25 @@ def delete_bucket_helper bucket_name
 end
 
 def retry_resource_exhaustion
+  last_error = nil
   5.times do
     return yield
   rescue Google::Cloud::ResourceExhaustedError => e
+    last_error = e
+    puts "\n#{e} Gonna try again"
+    sleep rand(10..16)
+  rescue Google::Cloud::FailedPreconditionError => e
+    # Bucket IAM grants for the transfer service agent take time to propagate.
+    raise e unless e.message.include? "does not have required permissions"
+
+    last_error = e
     puts "\n#{e} Gonna try again"
     sleep rand(10..16)
   rescue StandardError => e
     puts "\n#{e}"
     raise e
   end
+  raise last_error if last_error.is_a? Google::Cloud::FailedPreconditionError
+
   raise Google::Cloud::ResourceExhaustedError, "Maybe take a break from creating and deleting buckets for a bit"
 end
