@@ -13,6 +13,9 @@
 # limitations under the License.
 
 require "minitest/autorun"
+# Load the library before the test captures stderr, so that warnings printed
+# while dependencies load are not mistaken for output from the sample.
+require "google/cloud/dlp"
 
 describe "DLP Quickstart" do
   it "prints results found in sample text" do
