@@ -54,9 +54,9 @@ module Google
         # @!attribute [r] state
         #   @return [::Google::Cloud::NetworkConnectivity::V1::State]
         #     Output only. The current lifecycle state of this hub.
-        # @!attribute [rw] routing_vpcs
+        # @!attribute [r] routing_vpcs
         #   @return [::Array<::Google::Cloud::NetworkConnectivity::V1::RoutingVPC>]
-        #     The VPC networks associated with this hub's spokes.
+        #     Output only. The VPC networks associated with this hub's spokes.
         #
         #     This field is read-only. Network Connectivity Center automatically
         #     populates it based on the set of spokes attached to the hub.
@@ -93,9 +93,31 @@ module Google
         #     for the hub. If true, Private Service Connect endpoints in VPC spokes
         #     attached to the hub are made accessible to other VPC spokes attached to the
         #     hub. The default value is false.
+        # @!attribute [rw] export_psc_config
+        #   @return [::Google::Cloud::NetworkConnectivity::V1::Hub::ExportPscConfig]
+        #     Optional. Config for more granular control of Private Service Connect
+        #     transitivity.
         class Hub
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
+
+          # Configuration for more granular control of Private Service Connect
+          # connection propagation.
+          # This allows enabling or disabling connection propagation for specific types
+          # of Private Service Connect endpoints.
+          # @!attribute [rw] published_services_and_regional_google_apis
+          #   @return [::Boolean]
+          #     Optional. Controls whether Private Service Connect endpoints for regional
+          #     ILBs and regional Google APIs should be propagated. Default value is true
+          #     if export_psc is true. Otherwise, the default value is false.
+          # @!attribute [rw] global_google_apis
+          #   @return [::Boolean]
+          #     Optional. Controls whether Private Service Connect endpoints for global
+          #     Google APIs should be propagated. The default value is false.
+          class ExportPscConfig
+            include ::Google::Protobuf::MessageExts
+            extend ::Google::Protobuf::MessageExts::ClassMethods
+          end
 
           # @!attribute [rw] key
           #   @return [::String]
@@ -171,6 +193,10 @@ module Google
         # @!attribute [rw] linked_vpc_network
         #   @return [::Google::Cloud::NetworkConnectivity::V1::LinkedVpcNetwork]
         #     Optional. VPC network that is associated with the spoke.
+        # @!attribute [rw] gateway
+        #   @return [::Google::Cloud::NetworkConnectivity::V1::Gateway]
+        #     Optional. This is a gateway that can apply specialized processing to
+        #     traffic going through it.
         # @!attribute [rw] linked_producer_vpc_network
         #   @return [::Google::Cloud::NetworkConnectivity::V1::LinkedProducerVpcNetwork]
         #     Optional. The linked producer VPC that is associated with the spoke.
@@ -193,14 +219,14 @@ module Google
         #     Optional. This checksum is computed by the server based on the value of
         #     other fields, and may be sent on update and delete requests to ensure the
         #     client has an up-to-date value before proceeding.
-        # @!attribute [rw] field_paths_pending_update
+        # @!attribute [r] field_paths_pending_update
         #   @return [::Array<::String>]
-        #     Optional. The list of fields waiting for hub administration's approval.
+        #     Output only. The list of fields waiting for hub administrator's approval.
         class Spoke
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
 
-          # The reason a spoke is inactive.
+          # The reason for the current state of the spoke.
           # @!attribute [rw] code
           #   @return [::Google::Cloud::NetworkConnectivity::V1::Spoke::StateReason::Code]
           #     The code associated with this reason.
@@ -214,7 +240,7 @@ module Google
             include ::Google::Protobuf::MessageExts
             extend ::Google::Protobuf::MessageExts::ClassMethods
 
-            # The Code enum represents the various reasons a state can be `INACTIVE`.
+            # The Code enum represents the various reasons for the state of the spoke.
             module Code
               # No information available.
               CODE_UNSPECIFIED = 0
@@ -360,6 +386,9 @@ module Google
         # @!attribute [rw] next_hop_interconnect_attachment
         #   @return [::Google::Cloud::NetworkConnectivity::V1::NextHopInterconnectAttachment]
         #     Immutable. The next-hop VLAN attachment for packets on this route.
+        # @!attribute [rw] next_hop_spoke
+        #   @return [::Google::Cloud::NetworkConnectivity::V1::NextHopSpoke]
+        #     Immutable. The next-hop spoke for packets on this route.
         class Route
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -1281,9 +1310,36 @@ module Google
         #     Output only. The VPC network where these VPN tunnels are located.
         # @!attribute [rw] include_import_ranges
         #   @return [::Array<::String>]
-        #     Optional. IP ranges allowed to be included during import from hub (does not
-        #     control transit connectivity). The only allowed value for now is
-        #     "ALL_IPV4_RANGES".
+        #     Optional. Hub routes fully encompassed by include import ranges are
+        #     included during import from hub.
+        # @!attribute [r] proposed_include_import_ranges
+        #   @return [::Array<::String>]
+        #     Output only. The proposed include import IP ranges waiting for hub
+        #     administrator's approval.
+        # @!attribute [rw] exclude_import_ranges
+        #   @return [::Array<::String>]
+        #     Optional. Hub routes overlapped/encompassed by exclude import ranges are
+        #     excluded during import from hub.
+        # @!attribute [r] proposed_exclude_import_ranges
+        #   @return [::Array<::String>]
+        #     Output only. The proposed exclude import IP ranges waiting for hub
+        #     administrator's approval.
+        # @!attribute [rw] include_export_ranges
+        #   @return [::Array<::String>]
+        #     Optional. Dynamic routes fully encompassed by include export ranges are
+        #     included during export to hub.
+        # @!attribute [r] proposed_include_export_ranges
+        #   @return [::Array<::String>]
+        #     Output only. The proposed include export IP ranges waiting for hub
+        #     administrator's approval.
+        # @!attribute [rw] exclude_export_ranges
+        #   @return [::Array<::String>]
+        #     Optional. Dynamic routes overlapped/encompassed by exclude export ranges
+        #     are excluded during export to hub.
+        # @!attribute [r] proposed_exclude_export_ranges
+        #   @return [::Array<::String>]
+        #     Output only. The proposed exclude export IP ranges waiting for hub
+        #     administrator's approval.
         class LinkedVpnTunnels
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -1306,9 +1362,36 @@ module Google
         #     Output only. The VPC network where these VLAN attachments are located.
         # @!attribute [rw] include_import_ranges
         #   @return [::Array<::String>]
-        #     Optional. IP ranges allowed to be included during import from hub (does not
-        #     control transit connectivity). The only allowed value for now is
-        #     "ALL_IPV4_RANGES".
+        #     Optional. Hub routes fully encompassed by include import ranges are
+        #     included during import from hub.
+        # @!attribute [r] proposed_include_import_ranges
+        #   @return [::Array<::String>]
+        #     Output only. The proposed include import IP ranges waiting for hub
+        #     administrator's approval.
+        # @!attribute [rw] exclude_import_ranges
+        #   @return [::Array<::String>]
+        #     Optional. Hub routes overlapped/encompassed by exclude import ranges are
+        #     excluded during import from hub.
+        # @!attribute [r] proposed_exclude_import_ranges
+        #   @return [::Array<::String>]
+        #     Output only. The proposed exclude import IP ranges waiting for hub
+        #     administrator's approval.
+        # @!attribute [rw] include_export_ranges
+        #   @return [::Array<::String>]
+        #     Optional. Dynamic routes fully encompassed by include export ranges are
+        #     included during export to hub.
+        # @!attribute [r] proposed_include_export_ranges
+        #   @return [::Array<::String>]
+        #     Output only. The proposed include export IP ranges waiting for hub
+        #     administrator's approval.
+        # @!attribute [rw] exclude_export_ranges
+        #   @return [::Array<::String>]
+        #     Optional. Dynamic routes overlapped/encompassed by exclude export ranges
+        #     are excluded during export to hub.
+        # @!attribute [r] proposed_exclude_export_ranges
+        #   @return [::Array<::String>]
+        #     Output only. The proposed exclude export IP ranges waiting for hub
+        #     administrator's approval.
         class LinkedInterconnectAttachments
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -1332,9 +1415,36 @@ module Google
         #     located.
         # @!attribute [rw] include_import_ranges
         #   @return [::Array<::String>]
-        #     Optional. IP ranges allowed to be included during import from hub (does not
-        #     control transit connectivity). The only allowed value for now is
-        #     "ALL_IPV4_RANGES".
+        #     Optional. Hub routes fully encompassed by include import ranges are
+        #     included during import from hub.
+        # @!attribute [r] proposed_include_import_ranges
+        #   @return [::Array<::String>]
+        #     Output only. The proposed include import IP ranges waiting for hub
+        #     administrator's approval.
+        # @!attribute [rw] exclude_import_ranges
+        #   @return [::Array<::String>]
+        #     Optional. Hub routes overlapped/encompassed by exclude import ranges are
+        #     excluded during import from hub.
+        # @!attribute [r] proposed_exclude_import_ranges
+        #   @return [::Array<::String>]
+        #     Output only. The proposed exclude import IP ranges waiting for hub
+        #     administrator's approval.
+        # @!attribute [rw] include_export_ranges
+        #   @return [::Array<::String>]
+        #     Optional. Dynamic routes fully encompassed by include export ranges are
+        #     included during export to hub.
+        # @!attribute [r] proposed_include_export_ranges
+        #   @return [::Array<::String>]
+        #     Output only. The proposed include export IP ranges waiting for hub
+        #     administrator's approval.
+        # @!attribute [rw] exclude_export_ranges
+        #   @return [::Array<::String>]
+        #     Optional. Dynamic routes overlapped/encompassed by exclude export ranges
+        #     are excluded during export to hub.
+        # @!attribute [r] proposed_exclude_export_ranges
+        #   @return [::Array<::String>]
+        #     Output only. The proposed exclude export IP ranges waiting for hub
+        #     administrator's approval.
         class LinkedRouterApplianceInstances
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -1350,24 +1460,294 @@ module Google
         # @!attribute [rw] include_export_ranges
         #   @return [::Array<::String>]
         #     Optional. IP ranges allowed to be included from peering.
-        # @!attribute [rw] proposed_include_export_ranges
+        # @!attribute [r] proposed_include_export_ranges
         #   @return [::Array<::String>]
-        #     Optional. The proposed include export IP ranges waiting for hub
-        #     administration's approval.
+        #     Output only. The proposed include export IP ranges waiting for hub
+        #     administrator's approval.
         # @!attribute [r] proposed_exclude_export_ranges
         #   @return [::Array<::String>]
         #     Output only. The proposed exclude export IP ranges waiting for hub
-        #     administration's approval.
+        #     administrator's approval.
         # @!attribute [r] producer_vpc_spokes
         #   @return [::Array<::String>]
         #     Output only. The list of Producer VPC spokes that this VPC spoke is a
         #     service consumer VPC spoke for. These producer VPCs are connected through
         #     VPC peering to this spoke's backing VPC network. Because they are directly
-        #     connected throuh VPC peering, NCC export filters do not apply between the
+        #     connected through VPC peering, NCC export filters do not apply between the
         #     service consumer VPC spoke and any of its producer VPC spokes. This VPC
         #     spoke cannot be deleted as long as any of these producer VPC spokes are
         #     connected to the NCC Hub.
         class LinkedVpcNetwork
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # A gateway that can apply specialized traffic processing.
+        # @!attribute [rw] ip_range_reservations
+        #   @return [::Array<::Google::Cloud::NetworkConnectivity::V1::Gateway::IpRangeReservation>]
+        #     Optional. A list of IP ranges that are reserved for this gateway's internal
+        #     intfrastructure.
+        # @!attribute [rw] capacity
+        #   @return [::Google::Cloud::NetworkConnectivity::V1::Gateway::GatewayCapacity]
+        #     Optional. The aggregate processing capacity of this gateway.
+        # @!attribute [r] cloud_routers
+        #   @return [::Array<::String>]
+        #     Output only. The list of Cloud Routers that are connected to this gateway.
+        #     Should be in the form:
+        #     https://www.googleapis.com/compute/v1/projects/\\{project}/regions/\\{region}/routers/\\{router}
+        # @!attribute [r] sac_attachment
+        #   @return [::String]
+        #     Output only. The URI of the connected SACAttachment.
+        #     Should be in the form:
+        #     projects/\\{project}/locations/\\{location}/sacAttachments/\\{sac_attachment}
+        class Gateway
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+
+          # A list of IP ranges that are reserved for this gateway's internal
+          # intfrastructure.
+          # @!attribute [rw] ip_range
+          #   @return [::String]
+          #     Required. A block of IP addresses used to allocate supporting
+          #     infrastructure for this gateway. This block must not overlap with subnets
+          #     in any spokes or peer VPC networks that the gateway can communicate with.
+          #     Example: "10.1.2.0/24"
+          class IpRangeReservation
+            include ::Google::Protobuf::MessageExts
+            extend ::Google::Protobuf::MessageExts::ClassMethods
+          end
+
+          # The aggregate processing capacity of this gateway.
+          module GatewayCapacity
+            # The gateway capacity is unspecified.
+            GATEWAY_CAPACITY_UNSPECIFIED = 0
+
+            # The gateway has 1 Gbps of aggregate processing capacity
+            CAPACITY_1_GBPS = 5
+
+            # The gateway has 10 Gbps of aggregate processing capacity
+            CAPACITY_10_GBPS = 1
+          end
+        end
+
+        # A gateway advertised route is a route that a gateway spoke advertises
+        # somewhere.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Identifier. The name of the gateway advertised route. Route names must be
+        #     unique and use the following form:
+        #          `projects/{project_number}/locations/{region}/spokes/{spoke}/gatewayAdvertisedRoutes/{gateway_advertised_route_id}`
+        # @!attribute [r] create_time
+        #   @return [::Google::Protobuf::Timestamp]
+        #     Output only. The time the gateway advertised route was created.
+        # @!attribute [r] update_time
+        #   @return [::Google::Protobuf::Timestamp]
+        #     Output only. The time the gateway advertised route was last updated.
+        # @!attribute [rw] labels
+        #   @return [::Google::Protobuf::Map{::String => ::String}]
+        #     Optional labels in key-value pair format. For more information about
+        #     labels, see [Requirements for
+        #     labels](https://cloud.google.com/resource-manager/docs/creating-managing-labels#requirements).
+        # @!attribute [rw] description
+        #   @return [::String]
+        #     An optional description of the gateway advertised route.
+        # @!attribute [r] unique_id
+        #   @return [::String]
+        #     Output only. The Google-generated UUID for the gateway advertised route.
+        #     This value is unique across all gateway advertised route resources. If a
+        #     gateway advertised route is deleted and another with the same name is
+        #     created, the new route is assigned a different `unique_id`.
+        # @!attribute [r] state
+        #   @return [::Google::Cloud::NetworkConnectivity::V1::State]
+        #     Output only. The current lifecycle state of this gateway advertised route.
+        # @!attribute [rw] ip_range
+        #   @return [::String]
+        #     Immutable. This route's advertised IP address range. Must be a valid
+        #     CIDR-formatted prefix. If an IP address is provided without a subnet mask,
+        #     it is interpreted as, for IPv4, a `/32` singular IP address range, and, for
+        #     IPv6,
+        #     `/128`.
+        # @!attribute [rw] priority
+        #   @return [::Integer]
+        #     Optional. The priority of this advertised route. You can choose a value
+        #     from `0` to `65335`. If you don't provide a value, Google Cloud assigns a
+        #     priority of `100` to the ranges.
+        # @!attribute [rw] recipient
+        #   @return [::Google::Cloud::NetworkConnectivity::V1::GatewayAdvertisedRoute::Recipient]
+        #     Optional. The recipient of this advertised route.
+        class GatewayAdvertisedRoute
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+
+          # @!attribute [rw] key
+          #   @return [::String]
+          # @!attribute [rw] value
+          #   @return [::String]
+          class LabelsEntry
+            include ::Google::Protobuf::MessageExts
+            extend ::Google::Protobuf::MessageExts::ClassMethods
+          end
+
+          # The recipient of an advertised route.
+          module Recipient
+            # No recipient specified. By default routes are advertised to the hub.
+            RECIPIENT_UNSPECIFIED = 0
+
+            # Advertises a route toward the hub. Other spokes reachable from this spoke
+            # will receive the route.
+            ADVERTISE_TO_HUB = 1
+          end
+        end
+
+        # The request for
+        # {::Google::Cloud::NetworkConnectivity::V1::HubService::Client#create_gateway_advertised_route HubService.CreateGatewayAdvertisedRoute}.
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. The parent resource.
+        # @!attribute [rw] gateway_advertised_route_id
+        #   @return [::String]
+        #     Required. Unique id for the route to create.
+        # @!attribute [rw] gateway_advertised_route
+        #   @return [::Google::Cloud::NetworkConnectivity::V1::GatewayAdvertisedRoute]
+        #     Required. Initial values for the new gateway advertised route.
+        # @!attribute [rw] request_id
+        #   @return [::String]
+        #     Optional. A request ID to identify requests. Specify a unique request ID so
+        #     that if you must retry your request, the server knows to ignore the request
+        #     if it has already been completed. The server guarantees that a request
+        #     doesn't result in creation of duplicate commitments for at least 60
+        #     minutes.
+        #
+        #     For example, consider a situation where you make an initial request and
+        #     the request times out. If you make the request again with the same request
+        #     ID, the server can check to see whether the original operation
+        #     was received. If it was, the server ignores the second request. This
+        #     behavior prevents clients from mistakenly creating duplicate commitments.
+        #
+        #     The request ID must be a valid UUID, with the exception that zero UUID is
+        #     not supported (00000000-0000-0000-0000-000000000000).
+        class CreateGatewayAdvertisedRouteRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # The request for
+        # {::Google::Cloud::NetworkConnectivity::V1::HubService::Client#get_gateway_advertised_route HubService.GetGatewayAdvertisedRoute}.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The name of the gateway advertised route to get.
+        class GetGatewayAdvertisedRouteRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # The request for
+        # {::Google::Cloud::NetworkConnectivity::V1::HubService::Client#list_gateway_advertised_routes HubService.ListGatewayAdvertisedRoutes}.
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. The parent resource's name.
+        # @!attribute [rw] page_size
+        #   @return [::Integer]
+        #     Optional. The maximum number of results per page that should be returned.
+        # @!attribute [rw] page_token
+        #   @return [::String]
+        #     Optional. A page token, received from a previous
+        #     `ListGatewayAdvertisedRoutes` call. Provide this to retrieve the subsequent
+        #     page.
+        #
+        #     When paginating, all other parameters provided to
+        #     `ListGatewayAdvertisedRoutes` must match the call that provided the page
+        #     token.
+        # @!attribute [rw] filter
+        #   @return [::String]
+        #     An expression that filters the list of results.
+        # @!attribute [rw] order_by
+        #   @return [::String]
+        #     Sort the results by a certain order.
+        class ListGatewayAdvertisedRoutesRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Response for
+        # {::Google::Cloud::NetworkConnectivity::V1::HubService::Client#list_gateway_advertised_routes HubService.ListGatewayAdvertisedRoutes}
+        # method.
+        # @!attribute [rw] gateway_advertised_routes
+        #   @return [::Array<::Google::Cloud::NetworkConnectivity::V1::GatewayAdvertisedRoute>]
+        #     The requested gateway advertised routes.
+        # @!attribute [rw] next_page_token
+        #   @return [::String]
+        #     The token for the next page of the response. To see more results,
+        #     use this value as the page_token for your next request. If this value
+        #     is empty, there are no more results.
+        # @!attribute [rw] unreachable
+        #   @return [::Array<::String>]
+        #     Hubs that could not be reached.
+        class ListGatewayAdvertisedRoutesResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # The request for
+        # {::Google::Cloud::NetworkConnectivity::V1::HubService::Client#update_gateway_advertised_route HubService.UpdateGatewayAdvertisedRoute}.
+        # @!attribute [rw] update_mask
+        #   @return [::Google::Protobuf::FieldMask]
+        #     Optional. In the case of an update to an existing group, field mask is used
+        #     to specify the fields to be overwritten. The fields specified in the
+        #     update_mask are relative to the resource, not the full request. A field is
+        #     overwritten if it is in the mask. If the user does not provide a mask, then
+        #     all fields are overwritten.
+        # @!attribute [rw] gateway_advertised_route
+        #   @return [::Google::Cloud::NetworkConnectivity::V1::GatewayAdvertisedRoute]
+        #     Required. The gateway advertised route to update.
+        #
+        #     The gateway advertised route's `name` field is used to identify the gateway
+        #     advertised route to update. Format:
+        #     `projects/{project}/locations/{location}/spokes/{spoke}/gatewayAdvertisedRoutes/{gatewayAdvertisedRoute}`
+        # @!attribute [rw] request_id
+        #   @return [::String]
+        #     Optional. A request ID to identify requests. Specify a unique request ID so
+        #     that if you must retry your request, the server knows to ignore the request
+        #     if it has already been completed. The server guarantees that a request
+        #     doesn't result in creation of duplicate commitments for at least 60
+        #     minutes.
+        #
+        #     For example, consider a situation where you make an initial request and
+        #     the request times out. If you make the request again with the same request
+        #     ID, the server can check to see whether the original operation
+        #     was received. If it was, the server ignores the second request. This
+        #     behavior prevents clients from mistakenly creating duplicate commitments.
+        #
+        #     The request ID must be a valid UUID, with the exception that zero UUID is
+        #     not supported (00000000-0000-0000-0000-000000000000).
+        class UpdateGatewayAdvertisedRouteRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Request for
+        # {::Google::Cloud::NetworkConnectivity::V1::HubService::Client#delete_gateway_advertised_route HubService.DeleteGatewayAdvertisedRoute}
+        # method.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The name of the gateway advertised route to delete.
+        # @!attribute [rw] request_id
+        #   @return [::String]
+        #     Optional. A request ID to identify requests. Specify a unique request ID so
+        #     that if you must retry your request, the server knows to ignore the request
+        #     if it has already been completed. The server guarantees that a request
+        #     doesn't result in creation of duplicate commitments for at least 60
+        #     minutes.
+        #
+        #     For example, consider a situation where you make an initial request and
+        #     the request times out. If you make the request again with the same request
+        #     ID, the server can check to see whether the original operation
+        #     was received. If it was, the server ignores the second request. This
+        #     behavior prevents clients from mistakenly creating duplicate commitments.
+        #
+        #     The request ID must be a valid UUID, with the exception that zero UUID is
+        #     not supported (00000000-0000-0000-0000-000000000000).
+        class DeleteGatewayAdvertisedRouteRequest
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
@@ -1393,14 +1773,14 @@ module Google
         # @!attribute [rw] include_export_ranges
         #   @return [::Array<::String>]
         #     Optional. IP ranges allowed to be included from peering.
-        # @!attribute [rw] proposed_include_export_ranges
+        # @!attribute [r] proposed_include_export_ranges
         #   @return [::Array<::String>]
-        #     Optional. The proposed include export IP ranges waiting for hub
-        #     administration's approval.
+        #     Output only. The proposed include export IP ranges waiting for hub
+        #     administrator's approval.
         # @!attribute [r] proposed_exclude_export_ranges
         #   @return [::Array<::String>]
         #     Output only. The proposed exclude export IP ranges waiting for hub
-        #     administration's approval.
+        #     administrator's approval.
         class LinkedProducerVpcNetwork
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -1486,6 +1866,24 @@ module Google
         #     [supported
         #     locations](https://cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/locations).
         class NextHopInterconnectAttachment
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # A route next hop that leads to a spoke resource.
+        # @!attribute [rw] uri
+        #   @return [::String]
+        #     The URI of the spoke resource.
+        # @!attribute [rw] site_to_site_data_transfer
+        #   @return [::Boolean]
+        #     Indicates whether site-to-site data transfer is allowed for this
+        #     spoke resource. Data transfer is available only in
+        #     [supported
+        #     locations](https://cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/locations).
+        #     Whether this route is accessible to other hybrid spokes with site-to-site
+        #     data transfer enabled. If this is false, the route is only accessible to
+        #     VPC spokes of the connected Hub.
+        class NextHopSpoke
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
@@ -1598,18 +1996,6 @@ module Google
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
 
-        # Supported features for a location
-        module LocationFeature
-          # No publicly supported feature in this location
-          LOCATION_FEATURE_UNSPECIFIED = 0
-
-          # Site-to-cloud spokes are supported in this location
-          SITE_TO_CLOUD_SPOKES = 1
-
-          # Site-to-site spokes are supported in this location
-          SITE_TO_SITE_SPOKES = 2
-        end
-
         # The route's type
         module RouteType
           # No route type information specified
@@ -1627,6 +2013,10 @@ module Google
           # derived from Border Gateway Protocol (BGP) advertisements received from an
           # NCC hybrid spoke.
           DYNAMIC_ROUTE = 3
+
+          # The route leads to a destination within the Private Service Connect
+          # Global Google API range of the VPC network.
+          PSC_GLOBAL_GAPI = 4
         end
 
         # The State enum represents the lifecycle stage of a Network Connectivity
@@ -1684,6 +2074,9 @@ module Google
           # Spokes associated with VPC networks.
           VPC_NETWORK = 4
 
+          # Spokes that are NCC gateways.
+          GATEWAY = 5
+
           # Spokes that are backed by a producer VPC network.
           PRODUCER_VPC_NETWORK = 7
         end
@@ -1712,6 +2105,28 @@ module Google
           # automatically created along with hub creation. Spokes have to join one of
           # the groups during creation.
           STAR = 3
+
+          # Hybrid inspection has 4 groups ('non-prod', 'prod', 'services', and
+          # 'untrusted') that are automatically created along with hub creation.
+          HYBRID_INSPECTION = 4
+        end
+
+        # Supported features for a location
+        module LocationFeature
+          # No publicly supported feature in this location
+          LOCATION_FEATURE_UNSPECIFIED = 0
+
+          # Site-to-cloud spokes are supported in this location
+          SITE_TO_CLOUD_SPOKES = 1
+
+          # Site-to-site spokes are supported in this location
+          SITE_TO_SITE_SPOKES = 2
+
+          # Gateway spokes are supported in this location.
+          GATEWAY_SPOKES = 3
+
+          # Supports transports in this location.
+          TRANSPORTS = 4
         end
       end
     end

@@ -39,6 +39,20 @@ module Google
             end
 
             ##
+            # Create a fully-qualified ChatAppConfig resource string.
+            #
+            # The resource will be in the following format:
+            #
+            # `projects/{project}/chatAppConfig`
+            #
+            # @param project [String]
+            #
+            # @return [::String]
+            def chat_app_config_path project:
+              "projects/#{project}/chatAppConfig"
+            end
+
+            ##
             # Create a fully-qualified Deployment resource string.
             #
             # The resource will be in the following format:
@@ -84,6 +98,23 @@ module Google
             # @return [::String]
             def project_path project:
               "projects/#{project}"
+            end
+
+            ##
+            # Create a fully-qualified Topic resource string.
+            #
+            # The resource will be in the following format:
+            #
+            # `projects/{project}/topics/{topic}`
+            #
+            # @param project [String]
+            # @param topic [String]
+            #
+            # @return [::String]
+            def topic_path project:, topic:
+              raise ::ArgumentError, "project cannot contain /" if project.to_s.include? "/"
+
+              "projects/#{project}/topics/#{topic}"
             end
 
             extend self

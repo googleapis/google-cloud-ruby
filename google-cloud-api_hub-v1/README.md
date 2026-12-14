@@ -32,9 +32,9 @@ In order to use this library, you first need to go through the following steps:
 ```ruby
 require "google/cloud/api_hub/v1"
 
-client = ::Google::Cloud::ApiHub::V1::ApiHub::Rest::Client.new
-request = ::Google::Cloud::ApiHub::V1::CreateApiRequest.new # (request fields as keyword arguments...)
-response = client.create_api request
+client = ::Google::Cloud::ApiHub::V1::ApiHubAddon::Rest::Client.new
+request = ::Google::Cloud::ApiHub::V1::GetAddonRequest.new # (request fields as keyword arguments...)
+response = client.get_addon request
 ```
 
 View the [Client Library Documentation](https://cloud.google.com/ruby/docs/reference/google-cloud-api_hub-v1/latest)
@@ -75,7 +75,7 @@ constructing a client object. For example:
 require "google/cloud/api_hub/v1"
 require "logger"
 
-client = ::Google::Cloud::ApiHub::V1::ApiHub::Rest::Client.new do |config|
+client = ::Google::Cloud::ApiHub::V1::ApiHubAddon::Rest::Client.new do |config|
   config.logger = Logger.new "my-app.log"
 end
 ```

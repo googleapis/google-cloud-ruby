@@ -2260,6 +2260,66 @@ class ::Google::Apps::Chat::V1::ChatService::ClientTest < Minitest::Test
     end
   end
 
+  def test_update_thread_read_state
+    # Create GRPC objects.
+    grpc_response = ::Google::Apps::Chat::V1::ThreadReadState.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    thread_read_state = {}
+    update_mask = {}
+
+    update_thread_read_state_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :update_thread_read_state, name
+      assert_kind_of ::Google::Apps::Chat::V1::UpdateThreadReadStateRequest, request
+      assert_equal Gapic::Protobuf.coerce({}, to: ::Google::Apps::Chat::V1::ThreadReadState), request["thread_read_state"]
+      assert_equal Gapic::Protobuf.coerce({}, to: ::Google::Protobuf::FieldMask), request["update_mask"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, update_thread_read_state_client_stub do
+      # Create client
+      c = ::Google::Apps::Chat::V1::ChatService::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.update_thread_read_state({ thread_read_state: thread_read_state, update_mask: update_mask }) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.update_thread_read_state thread_read_state: thread_read_state, update_mask: update_mask do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.update_thread_read_state ::Google::Apps::Chat::V1::UpdateThreadReadStateRequest.new(thread_read_state: thread_read_state, update_mask: update_mask) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.update_thread_read_state({ thread_read_state: thread_read_state, update_mask: update_mask }, grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.update_thread_read_state(::Google::Apps::Chat::V1::UpdateThreadReadStateRequest.new(thread_read_state: thread_read_state, update_mask: update_mask), grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, update_thread_read_state_client_stub.call_rpc_count
+    end
+  end
+
   def test_get_thread_read_state
     # Create GRPC objects.
     grpc_response = ::Google::Apps::Chat::V1::ThreadReadState.new

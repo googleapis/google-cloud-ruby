@@ -292,6 +292,31 @@
               "methods": [
                 "update_group"
               ]
+            },
+            "CreateGatewayAdvertisedRoute": {
+              "methods": [
+                "create_gateway_advertised_route"
+              ]
+            },
+            "GetGatewayAdvertisedRoute": {
+              "methods": [
+                "get_gateway_advertised_route"
+              ]
+            },
+            "ListGatewayAdvertisedRoutes": {
+              "methods": [
+                "list_gateway_advertised_routes"
+              ]
+            },
+            "UpdateGatewayAdvertisedRoute": {
+              "methods": [
+                "update_gateway_advertised_route"
+              ]
+            },
+            "DeleteGatewayAdvertisedRoute": {
+              "methods": [
+                "delete_gateway_advertised_route"
+              ]
             }
           }
         }

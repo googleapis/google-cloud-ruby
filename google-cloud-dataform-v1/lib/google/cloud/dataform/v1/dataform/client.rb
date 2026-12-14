@@ -3134,6 +3134,106 @@ module Google
             end
 
             ##
+            # Creates a new Workspace in a given Repository asynchronously.
+            #
+            # @overload create_workspace_long_running(request, options = nil)
+            #   Pass arguments to `create_workspace_long_running` via a request object, either of type
+            #   {::Google::Cloud::Dataform::V1::CreateWorkspaceRequest} or an equivalent Hash.
+            #
+            #   @param request [::Google::Cloud::Dataform::V1::CreateWorkspaceRequest, ::Hash]
+            #     A request object representing the call parameters. Required. To specify no
+            #     parameters, or to keep all the default parameter values, pass an empty Hash.
+            #   @param options [::Gapic::CallOptions, ::Hash]
+            #     Overrides the default settings for this call, e.g, timeout, retries, etc. Optional.
+            #
+            # @overload create_workspace_long_running(parent: nil, workspace: nil, workspace_id: nil)
+            #   Pass arguments to `create_workspace_long_running` via keyword arguments. Note that at
+            #   least one keyword argument is required. To specify no parameters, or to keep all
+            #   the default parameter values, pass an empty Hash as a request object (see above).
+            #
+            #   @param parent [::String]
+            #     Required. The repository in which to create the workspace. Must be in the
+            #     format `projects/*/locations/*/repositories/*`.
+            #   @param workspace [::Google::Cloud::Dataform::V1::Workspace, ::Hash]
+            #     Required. The workspace to create.
+            #   @param workspace_id [::String]
+            #     Required. The ID to use for the workspace, which will become the final
+            #     component of the workspace's resource name.
+            #
+            # @yield [response, operation] Access the result along with the RPC operation
+            # @yieldparam response [::Gapic::Operation]
+            # @yieldparam operation [::GRPC::ActiveCall::Operation]
+            #
+            # @return [::Gapic::Operation]
+            #
+            # @raise [::Google::Cloud::Error] if the RPC is aborted.
+            #
+            # @example Basic example
+            #   require "google/cloud/dataform/v1"
+            #
+            #   # Create a client object. The client can be reused for multiple calls.
+            #   client = Google::Cloud::Dataform::V1::Dataform::Client.new
+            #
+            #   # Create a request. To set request fields, pass in keyword arguments.
+            #   request = Google::Cloud::Dataform::V1::CreateWorkspaceRequest.new
+            #
+            #   # Call the create_workspace_long_running method.
+            #   result = client.create_workspace_long_running request
+            #
+            #   # The returned object is of type Gapic::Operation. You can use it to
+            #   # check the status of an operation, cancel it, or wait for results.
+            #   # Here is how to wait for a response.
+            #   result.wait_until_done! timeout: 60
+            #   if result.response?
+            #     p result.response
+            #   else
+            #     puts "No response received."
+            #   end
+            #
+            def create_workspace_long_running request, options = nil
+              raise ::ArgumentError, "request must be provided" if request.nil?
+
+              request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Dataform::V1::CreateWorkspaceRequest
+
+              # Converts hash and nil to an options object
+              options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+              # Customize the options with defaults
+              metadata = @config.rpcs.create_workspace_long_running.metadata.to_h
+
+              # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+              metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                lib_name: @config.lib_name, lib_version: @config.lib_version,
+                gapic_version: ::Google::Cloud::Dataform::V1::VERSION
+              metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+              metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+              header_params = {}
+              if request.parent
+                header_params["parent"] = request.parent
+              end
+
+              request_params_header = header_params.map { |k, v| "#{k}=#{v}" }.join("&")
+              metadata[:"x-goog-request-params"] ||= request_params_header
+
+              options.apply_defaults timeout:      @config.rpcs.create_workspace_long_running.timeout,
+                                     metadata:     metadata,
+                                     retry_policy: @config.rpcs.create_workspace_long_running.retry_policy
+
+              options.apply_defaults timeout:      @config.timeout,
+                                     metadata:     @config.metadata,
+                                     retry_policy: @config.retry_policy
+
+              @dataform_stub.call_rpc :create_workspace_long_running, request, options: options do |response, operation|
+                response = ::Gapic::Operation.new response, @operations_client, options: options
+                yield response, operation if block_given?
+                throw :response, response
+              end
+            rescue ::GRPC::BadStatus => e
+              raise ::Google::Cloud::Error.from_error(e)
+            end
+
+            ##
             # Deletes a single Workspace.
             #
             # @overload delete_workspace(request, options = nil)
@@ -7529,6 +7629,11 @@ module Google
                 #
                 attr_reader :create_workspace
                 ##
+                # RPC-specific configuration for `create_workspace_long_running`
+                # @return [::Gapic::Config::Method]
+                #
+                attr_reader :create_workspace_long_running
+                ##
                 # RPC-specific configuration for `delete_workspace`
                 # @return [::Gapic::Config::Method]
                 #
@@ -7811,6 +7916,8 @@ module Google
                   @get_workspace = ::Gapic::Config::Method.new get_workspace_config
                   create_workspace_config = parent_rpcs.create_workspace if parent_rpcs.respond_to? :create_workspace
                   @create_workspace = ::Gapic::Config::Method.new create_workspace_config
+                  create_workspace_long_running_config = parent_rpcs.create_workspace_long_running if parent_rpcs.respond_to? :create_workspace_long_running
+                  @create_workspace_long_running = ::Gapic::Config::Method.new create_workspace_long_running_config
                   delete_workspace_config = parent_rpcs.delete_workspace if parent_rpcs.respond_to? :delete_workspace
                   @delete_workspace = ::Gapic::Config::Method.new delete_workspace_config
                   install_npm_packages_config = parent_rpcs.install_npm_packages if parent_rpcs.respond_to? :install_npm_packages

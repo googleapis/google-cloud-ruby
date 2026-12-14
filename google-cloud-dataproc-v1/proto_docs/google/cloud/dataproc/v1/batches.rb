@@ -421,6 +421,742 @@ module Google
             extend ::Google::Protobuf::MessageExts::ClassMethods
           end
         end
+
+        # A request to get the summary of Spark Applications
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. The fully qualified name of the batch to retrieve
+        #     in the format
+        #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID"
+        # @!attribute [rw] page_size
+        #   @return [::Integer]
+        #     Optional. Maximum number of applications to return in each response.
+        #     The service may return fewer than this.
+        #     The default page size is 10; the maximum page size is 100.
+        # @!attribute [rw] page_token
+        #   @return [::String]
+        #     Optional. A page token received from a previous `SearchSparkApplications`
+        #     call. Provide this token to retrieve the subsequent page.
+        class SearchSparkApplicationsRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # A list of summary of Spark Applications
+        # @!attribute [r] spark_applications
+        #   @return [::Array<::Google::Cloud::Dataproc::V1::SparkApplication>]
+        #     Output only. High level information corresponding to an application.
+        # @!attribute [rw] next_page_token
+        #   @return [::String]
+        #     This token is included in the response if there are more
+        #     results to fetch. To fetch additional results, provide this value as the
+        #     page_token in a subsequent SearchSparkApplicationsRequest.
+        class SearchSparkApplicationsResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # A request to get the summary of a Spark Application
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The fully qualified name of the spark application to retrieve
+        #     in the format
+        #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent (Batch) resource reference.
+        class AccessSparkApplicationRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # A summary of Spark Application
+        # @!attribute [r] application
+        #   @return [::Google::Cloud::Dataproc::V1::ApplicationInfo]
+        #     Output only. High level information corresponding to an application.
+        class AccessSparkApplicationResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # A request to get the Jobs of a Spark Application
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The fully qualified name of the spark application to retrieve
+        #     in the format
+        #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent (Batch) resource reference.
+        # @!attribute [rw] job_status
+        #   @return [::Google::Cloud::Dataproc::V1::JobExecutionStatus]
+        #     Optional. List only jobs in the specific state.
+        # @!attribute [rw] page_size
+        #   @return [::Integer]
+        #     Optional. Maximum number of jobs to return in each response.
+        #     The service may return fewer than this.
+        #     The default page size is 10; the maximum page size is 100.
+        # @!attribute [rw] page_token
+        #   @return [::String]
+        #     Optional. A page token received from a previous SearchSparkApplicationJobs
+        #     call. Provide this token to retrieve the subsequent page.
+        class SearchSparkApplicationJobsRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # A list of Jobs associated with a Spark Application.
+        # @!attribute [r] spark_application_jobs
+        #   @return [::Array<::Google::Cloud::Dataproc::V1::JobData>]
+        #     Output only. Data corresponding to a spark job.
+        # @!attribute [rw] next_page_token
+        #   @return [::String]
+        #     This token is included in the response if there are more
+        #     results to fetch. To fetch additional results, provide this value as the
+        #     page_token in a subsequent SearchSparkApplicationJobsRequest.
+        class SearchSparkApplicationJobsResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # A request to get details of a particular job associated with a Spark
+        # Application
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The fully qualified name of the spark application to retrieve
+        #     in the format
+        #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent (Batch) resource reference.
+        # @!attribute [rw] job_id
+        #   @return [::Integer]
+        #     Required. Job ID to fetch data for.
+        class AccessSparkApplicationJobRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Details of a particular job associated with Spark Application
+        # @!attribute [r] job_data
+        #   @return [::Google::Cloud::Dataproc::V1::JobData]
+        #     Output only. Data corresponding to a spark job.
+        class AccessSparkApplicationJobResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # A request to get the Stages of a Spark Application
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The fully qualified name of the spark application to retrieve
+        #     in the format
+        #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent (Batch) resource reference.
+        # @!attribute [rw] stage_status
+        #   @return [::Google::Cloud::Dataproc::V1::StageStatus]
+        #     Optional. List only stages in the given state.
+        # @!attribute [rw] page_size
+        #   @return [::Integer]
+        #     Optional. Maximum number of stages (paging based on stage_id) to return in
+        #     each response. The service may return fewer than this. The default page
+        #     size is 10; the maximum page size is 100.
+        # @!attribute [rw] page_token
+        #   @return [::String]
+        #     Optional. A page token received from a previous
+        #     `SearchSparkApplicationStages` call. Provide this token to retrieve the
+        #     subsequent page.
+        # @!attribute [rw] summary_metrics_mask
+        #   @return [::Google::Protobuf::FieldMask]
+        #     Optional. The list of summary metrics fields to include. Empty list will
+        #     default to skip all summary metrics fields. Example, if the response should
+        #     include TaskQuantileMetrics, the request should have
+        #     `task_quantile_metrics` in summary_metrics_mask field
+        class SearchSparkApplicationStagesRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # A list of stages associated with a Spark Application.
+        # @!attribute [r] spark_application_stages
+        #   @return [::Array<::Google::Cloud::Dataproc::V1::StageData>]
+        #     Output only. Data corresponding to a stage.
+        # @!attribute [rw] next_page_token
+        #   @return [::String]
+        #     This token is included in the response if there are more
+        #     results to fetch. To fetch additional results, provide this value as the
+        #     `page_token` in a subsequent `SearchSparkApplicationStagesRequest`.
+        class SearchSparkApplicationStagesResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # A request to get a list of Stage Attempts for a stage of a Spark Application
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The fully qualified name of the spark application to retrieve
+        #     in the format
+        #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent (Batch) resource reference.
+        # @!attribute [rw] stage_id
+        #   @return [::Integer]
+        #     Required. Stage ID for which attempts are to be fetched
+        # @!attribute [rw] page_size
+        #   @return [::Integer]
+        #     Optional. Maximum number of stage attempts (paging based on
+        #     stage_attempt_id) to return in each response. The service may return fewer
+        #     than this. The default page size is 10; the maximum page size is 100.
+        # @!attribute [rw] page_token
+        #   @return [::String]
+        #     Optional. A page token received from a previous
+        #     `SearchSparkApplicationStageAttempts` call. Provide this token to
+        #     retrieve the subsequent page.
+        # @!attribute [rw] summary_metrics_mask
+        #   @return [::Google::Protobuf::FieldMask]
+        #     Optional. The list of summary metrics fields to include. Empty list will
+        #     default to skip all summary metrics fields. Example, if the response should
+        #     include TaskQuantileMetrics, the request should have
+        #     `task_quantile_metrics` in summary_metrics_mask field
+        class SearchSparkApplicationStageAttemptsRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # A list of Stage Attempts for a Stage of a Spark Application.
+        # @!attribute [r] spark_application_stage_attempts
+        #   @return [::Array<::Google::Cloud::Dataproc::V1::StageData>]
+        #     Output only. Data corresponding to a stage attempts
+        # @!attribute [rw] next_page_token
+        #   @return [::String]
+        #     This token is included in the response if there are more
+        #     results to fetch. To fetch additional results, provide this value as the
+        #     `page_token` in a subsequent
+        #     `SearchSparkApplicationStageAttemptsRequest`.
+        class SearchSparkApplicationStageAttemptsResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # A request to get a Stage Attempt for a stage of a Spark Application
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The fully qualified name of the spark application to retrieve
+        #     in the format
+        #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent (Batch) resource reference.
+        # @!attribute [rw] stage_id
+        #   @return [::Integer]
+        #     Required. Stage ID
+        # @!attribute [rw] stage_attempt_id
+        #   @return [::Integer]
+        #     Required. Stage Attempt ID
+        # @!attribute [rw] summary_metrics_mask
+        #   @return [::Google::Protobuf::FieldMask]
+        #     Optional. The list of summary metrics fields to include. Empty list will
+        #     default to skip all summary metrics fields. Example, if the response should
+        #     include TaskQuantileMetrics, the request should have
+        #     `task_quantile_metrics` in summary_metrics_mask field
+        class AccessSparkApplicationStageAttemptRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Stage Attempt for a Stage of a Spark Application
+        # @!attribute [r] stage_data
+        #   @return [::Google::Cloud::Dataproc::V1::StageData]
+        #     Output only. Data corresponding to a stage.
+        class AccessSparkApplicationStageAttemptResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Request to get tasks for a stage of a Spark Application
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The fully qualified name of the spark application to retrieve
+        #     in the format
+        #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent (Batch) resource reference.
+        # @!attribute [rw] stage_id
+        #   @return [::Integer]
+        #     Required. Stage ID
+        # @!attribute [rw] stage_attempt_id
+        #   @return [::Integer]
+        #     Required. Stage Attempt ID
+        # @!attribute [rw] page_size
+        #   @return [::Integer]
+        #     Optional. Maximum number of tasks to return in each response.
+        #     The service may return fewer than this.
+        #     The default page size is 10; the maximum page size is 1000.
+        # @!attribute [rw] page_token
+        #   @return [::String]
+        #     Optional. A page token received from a previous
+        #     `SearchSparkApplicationStageAttemptTasks` call. Provide this token to
+        #     retrieve the subsequent page.
+        class SearchSparkApplicationStageAttemptTasksRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # List of tasks for a stage of a Spark Application
+        # @!attribute [r] spark_application_stage_attempt_tasks
+        #   @return [::Array<::Google::Cloud::Dataproc::V1::TaskData>]
+        #     Output only. Data corresponding to tasks created by spark.
+        # @!attribute [rw] next_page_token
+        #   @return [::String]
+        #     This token is included in the response if there are more
+        #     results to fetch. To fetch additional results, provide this value as the
+        #     `page_token` in a subsequent
+        #     `SearchSparkApplicationStageAttemptTasksRequest`.
+        class SearchSparkApplicationStageAttemptTasksResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Request to get executors for a Spark Application
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The fully qualified name of the spark application to retrieve
+        #     in the format
+        #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent (Batch) resource reference.
+        # @!attribute [rw] executor_status
+        #   @return [::Google::Cloud::Dataproc::V1::ExecutorStatus]
+        #     Optional. Filter to select whether active/ dead or all executors should be
+        #     selected.
+        # @!attribute [rw] page_size
+        #   @return [::Integer]
+        #     Optional. Maximum number of executors to return in each response.
+        #     The service may return fewer than this.
+        #     The default page size is 10; the maximum page size is 100.
+        # @!attribute [rw] page_token
+        #   @return [::String]
+        #     Optional. A page token received from a previous
+        #     `SearchSparkApplicationExecutors` call. Provide this token to
+        #     retrieve the subsequent page.
+        class SearchSparkApplicationExecutorsRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # List of Executors associated with a Spark Application.
+        # @!attribute [rw] spark_application_executors
+        #   @return [::Array<::Google::Cloud::Dataproc::V1::ExecutorSummary>]
+        #     Details about executors used by the application.
+        # @!attribute [rw] next_page_token
+        #   @return [::String]
+        #     This token is included in the response if there are more
+        #     results to fetch. To fetch additional results, provide this value as the
+        #     `page_token` in a subsequent `SearchSparkApplicationExecutorsRequest`.
+        class SearchSparkApplicationExecutorsResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Request to get executor summary with respect to a spark stage attempt.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The fully qualified name of the spark application to retrieve
+        #     in the format
+        #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent (Batch) resource reference.
+        # @!attribute [rw] stage_id
+        #   @return [::Integer]
+        #     Required. Stage ID
+        # @!attribute [rw] stage_attempt_id
+        #   @return [::Integer]
+        #     Required. Stage Attempt ID
+        # @!attribute [rw] page_size
+        #   @return [::Integer]
+        #     Optional. Maximum number of executors to return in each response.
+        #     The service may return fewer than this.
+        #     The default page size is 10; the maximum page size is 100.
+        # @!attribute [rw] page_token
+        #   @return [::String]
+        #     Optional. A page token received from a previous
+        #     `SearchSparkApplicationExecutorStageSummary` call. Provide this token to
+        #     retrieve the subsequent page.
+        class SearchSparkApplicationExecutorStageSummaryRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # List of Executors associated with a Spark Application Stage.
+        # @!attribute [rw] spark_application_stage_executors
+        #   @return [::Array<::Google::Cloud::Dataproc::V1::ExecutorStageSummary>]
+        #     Details about executors used by the application stage.
+        # @!attribute [rw] next_page_token
+        #   @return [::String]
+        #     This token is included in the response if there are more
+        #     results to fetch. To fetch additional results, provide this value as the
+        #     `page_token` in a subsequent
+        #     `SearchSparkApplicationExecutorStageSummaryRequest`.
+        class SearchSparkApplicationExecutorStageSummaryResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Request to get all queries for a Spark Application.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The fully qualified name of the spark application to retrieve
+        #     in the format
+        #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent (Batch) resource reference.
+        # @!attribute [rw] details
+        #   @return [::Boolean]
+        #     Optional. Lists/ hides details of Spark plan nodes. True is set to list and
+        #     false to hide.
+        # @!attribute [rw] plan_description
+        #   @return [::Boolean]
+        #     Optional. Enables/ disables physical plan description on demand
+        # @!attribute [rw] page_size
+        #   @return [::Integer]
+        #     Optional. Maximum number of queries to return in each response.
+        #     The service may return fewer than this.
+        #     The default page size is 10; the maximum page size is 100.
+        # @!attribute [rw] page_token
+        #   @return [::String]
+        #     Optional. A page token received from a previous
+        #     `SearchSparkApplicationSqlQueries` call. Provide this token to
+        #     retrieve the subsequent page.
+        class SearchSparkApplicationSqlQueriesRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # List of all queries for a Spark Application.
+        # @!attribute [r] spark_application_sql_queries
+        #   @return [::Array<::Google::Cloud::Dataproc::V1::SqlExecutionUiData>]
+        #     Output only. SQL Execution Data
+        # @!attribute [rw] next_page_token
+        #   @return [::String]
+        #     This token is included in the response if there are more
+        #      results to fetch. To fetch additional results, provide this value as the
+        #      `page_token` in a subsequent `SearchSparkApplicationSqlQueriesRequest`.
+        class SearchSparkApplicationSqlQueriesResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Request to get a specific query for a Spark Application.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The fully qualified name of the spark application to retrieve
+        #     in the format
+        #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent (Batch) resource reference.
+        # @!attribute [rw] execution_id
+        #   @return [::Integer]
+        #     Required. Execution ID
+        # @!attribute [rw] details
+        #   @return [::Boolean]
+        #     Optional. Lists/ hides details of Spark plan nodes. True is set to list and
+        #     false to hide.
+        # @!attribute [rw] plan_description
+        #   @return [::Boolean]
+        #     Optional. Enables/ disables physical plan description on demand
+        class AccessSparkApplicationSqlQueryRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Details of a query for a Spark Application
+        # @!attribute [rw] execution_data
+        #   @return [::Google::Cloud::Dataproc::V1::SqlExecutionUiData]
+        #     SQL Execution Data
+        class AccessSparkApplicationSqlQueryResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Request SparkPlanGraph for an execution
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The fully qualified name of the spark application to retrieve
+        #     in the format
+        #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent (Batch) resource reference.
+        # @!attribute [rw] execution_id
+        #   @return [::Integer]
+        #     Required. Execution ID
+        class AccessSparkApplicationSqlSparkPlanGraphRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # SparkPlanGraph for a Spark Application execution limited to maximum 10000
+        # clusters.
+        # @!attribute [rw] spark_plan_graph
+        #   @return [::Google::Cloud::Dataproc::V1::SparkPlanGraph]
+        #     SparkPlanGraph for a Spark Application execution.
+        class AccessSparkApplicationSqlSparkPlanGraphResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Request to get RDD operation graph for a Spark Application Stage
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The fully qualified name of the spark application to retrieve
+        #     in the format
+        #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent (Batch) resource reference.
+        # @!attribute [rw] stage_id
+        #   @return [::Integer]
+        #     Required. Stage ID
+        class AccessSparkApplicationStageRddOperationGraphRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # RDD operation graph for a Spark Application Stage limited to maximum 10000
+        # clusters.
+        # @!attribute [rw] rdd_operation_graph
+        #   @return [::Google::Cloud::Dataproc::V1::RddOperationGraph]
+        #     RDD operation graph for a Spark Application Stage.
+        class AccessSparkApplicationStageRddOperationGraphResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Request to get environment details of a Spark Application.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The fully qualified name of the spark application to retrieve
+        #     in the format
+        #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent (Batch) resource reference.
+        class AccessSparkApplicationEnvironmentInfoRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Environment details of a Spark Application.
+        # @!attribute [rw] application_environment_info
+        #   @return [::Google::Cloud::Dataproc::V1::ApplicationEnvironmentInfo]
+        #     Details about the Environment that the application is running in.
+        class AccessSparkApplicationEnvironmentInfoResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Request to get summary of a Spark Application Jobs.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The fully qualified name of the spark application to retrieve
+        #     in the format
+        #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent (Batch) resource reference.
+        class SummarizeSparkApplicationJobsRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Summary of a Spark Application jobs.
+        # @!attribute [rw] jobs_summary
+        #   @return [::Google::Cloud::Dataproc::V1::JobsSummary]
+        #     Summary of a Spark Application Jobs
+        class SummarizeSparkApplicationJobsResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Request to get summary of a Spark Application Stages.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The fully qualified name of the spark application to retrieve
+        #     in the format
+        #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent (Batch) resource reference.
+        class SummarizeSparkApplicationStagesRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Summary of a Spark Application stages.
+        # @!attribute [rw] stages_summary
+        #   @return [::Google::Cloud::Dataproc::V1::StagesSummary]
+        #     Summary of a Spark Application Stages
+        class SummarizeSparkApplicationStagesResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Request to get summary of tasks for a Spark Application Stage Attempt.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The fully qualified name of the spark application to retrieve
+        #     in the format
+        #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent (Batch) resource reference.
+        # @!attribute [rw] stage_id
+        #   @return [::Integer]
+        #     Required. Stage ID
+        # @!attribute [rw] stage_attempt_id
+        #   @return [::Integer]
+        #     Required. Stage Attempt ID
+        class SummarizeSparkApplicationStageAttemptTasksRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Summary of tasks for a Spark Application stage attempt.
+        # @!attribute [rw] stage_attempt_tasks_summary
+        #   @return [::Google::Cloud::Dataproc::V1::StageAttemptTasksSummary]
+        #     Summary of tasks for a Spark Application Stage Attempt
+        class SummarizeSparkApplicationStageAttemptTasksResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Request to get consolidated summary of executors for a Spark Application.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The fully qualified name of the spark application to retrieve
+        #     in the format
+        #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent (Batch) resource reference.
+        class SummarizeSparkApplicationExecutorsRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Consolidated summary of executors for a Spark Application.
+        # @!attribute [rw] application_id
+        #   @return [::String]
+        #     Spark Application Id
+        # @!attribute [rw] active_executor_summary
+        #   @return [::Google::Cloud::Dataproc::V1::ConsolidatedExecutorSummary]
+        #     Consolidated summary for active executors.
+        # @!attribute [rw] dead_executor_summary
+        #   @return [::Google::Cloud::Dataproc::V1::ConsolidatedExecutorSummary]
+        #     Consolidated summary for dead executors.
+        # @!attribute [rw] total_executor_summary
+        #   @return [::Google::Cloud::Dataproc::V1::ConsolidatedExecutorSummary]
+        #     Overall consolidated summary for all executors.
+        class SummarizeSparkApplicationExecutorsResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Request to get all Native queries for a Spark Application.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The fully qualified name of the spark application to retrieve
+        #     in the format
+        #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent (Batch) resource reference.
+        # @!attribute [rw] page_size
+        #   @return [::Integer]
+        #     Optional. Maximum number of queries to return in each response.
+        #     The service may return fewer than this.
+        #     The default page size is 10; the maximum page size is 100.
+        # @!attribute [rw] page_token
+        #   @return [::String]
+        #     Optional. A page token received from a previous
+        #     `SearchSparkApplicationNativeSqlQueries` call. Provide this token to
+        #     retrieve the subsequent page.
+        class SearchSparkApplicationNativeSqlQueriesRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # List of all Native SQL queries details for a Spark Application.
+        # @!attribute [r] spark_application_native_sql_queries
+        #   @return [::Array<::Google::Cloud::Dataproc::V1::NativeSqlExecutionUiData>]
+        #     Output only. Native SQL Execution Data
+        # @!attribute [rw] next_page_token
+        #   @return [::String]
+        #     This token is included in the response if there are more
+        #      results to fetch. To fetch additional results, provide this value as the
+        #      `page_token` in a subsequent
+        #      `SearchSparkApplicationNativeSqlQueriesRequest`.
+        class SearchSparkApplicationNativeSqlQueriesResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Request to get a specific Native query for a Spark Application.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The fully qualified name of the spark application to retrieve
+        #     in the format
+        #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent (Batch) resource reference.
+        # @!attribute [rw] execution_id
+        #   @return [::Integer]
+        #     Required. Execution ID
+        class AccessSparkApplicationNativeSqlQueryRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Details of a query for a Spark Application
+        # @!attribute [rw] execution_data
+        #   @return [::Google::Cloud::Dataproc::V1::NativeSqlExecutionUiData]
+        #     Native SQL Execution Data
+        class AccessSparkApplicationNativeSqlQueryResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Request to get a Native build info for a Spark Application.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The fully qualified name of the spark application to retrieve
+        #     in the format
+        #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Parent (Batch) resource reference.
+        class AccessSparkApplicationNativeBuildInfoRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Details of Native Build Info for a Spark Application
+        # @!attribute [rw] build_info
+        #   @return [::Google::Cloud::Dataproc::V1::NativeBuildInfoUiData]
+        #     Native Build Info Data
+        class AccessSparkApplicationNativeBuildInfoResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
       end
     end
   end

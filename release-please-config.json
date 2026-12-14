@@ -109,6 +109,14 @@
       "component": "google-cloud-agent_registry-v1",
       "version_file": "lib/google/cloud/agent_registry/v1/version.rb"
     },
+    "google-cloud-agent_registry_endpoint": {
+      "component": "google-cloud-agent_registry_endpoint",
+      "version_file": "lib/google/cloud/agent_registry_endpoint/version.rb"
+    },
+    "google-cloud-agent_registry_endpoint-v1": {
+      "component": "google-cloud-agent_registry_endpoint-v1",
+      "version_file": "lib/google/cloud/agent_registry_endpoint/v1/version.rb"
+    },
     "google-cloud-ai_platform": {
       "component": "google-cloud-ai_platform",
       "version_file": "lib/google/cloud/ai_platform/version.rb"
@@ -1756,6 +1764,14 @@
     "google-cloud-translate-v3": {
       "component": "google-cloud-translate-v3",
       "version_file": "lib/google/cloud/translate/v3/version.rb"
+    },
+    "google-cloud-universal_ledger": {
+      "component": "google-cloud-universal_ledger",
+      "version_file": "lib/google/cloud/universal_ledger/version.rb"
+    },
+    "google-cloud-universal_ledger-v1": {
+      "component": "google-cloud-universal_ledger-v1",
+      "version_file": "lib/google/cloud/universal_ledger/v1/version.rb"
     },
     "google-cloud-vector_search": {
       "component": "google-cloud-vector_search",

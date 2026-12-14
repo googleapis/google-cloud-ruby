@@ -330,9 +330,6 @@ module Google
             extend ::Google::Protobuf::MessageExts::ClassMethods
 
             # Configuration of a memory layer.
-            # @!attribute [r] storage_size_gib
-            #   @return [::Integer]
-            #     Output only. Reporting the current size of the memory layer in GiB.
             class MemoryConfig
               include ::Google::Protobuf::MessageExts
               extend ::Google::Protobuf::MessageExts::ClassMethods

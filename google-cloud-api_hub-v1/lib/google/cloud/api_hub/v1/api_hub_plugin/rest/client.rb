@@ -82,6 +82,8 @@ module Google
 
                   default_config.rpcs.disable_plugin.timeout = 60.0
 
+                  default_config.rpcs.manage_plugin_instance_source_data.timeout = 60.0
+
                   default_config
                 end
                 yield @configure if block_given?
@@ -1069,6 +1071,8 @@ module Google
               #
               #       * `state` - The state of the Plugin Instance. Allowed
               #       comparison operators: `=`.
+              #       * `source_project_id` - The source project id of the Plugin Instance.
+              #       Allowed comparison operators: `=`.
               #
               #     A filter function is also supported in the filter string. The filter
               #     function is `id(name)`. The `id(name)` function returns the id of the
@@ -1532,6 +1536,94 @@ module Google
               end
 
               ##
+              # Manages data for a given plugin instance.
+              #
+              # @overload manage_plugin_instance_source_data(request, options = nil)
+              #   Pass arguments to `manage_plugin_instance_source_data` via a request object, either of type
+              #   {::Google::Cloud::ApiHub::V1::ManagePluginInstanceSourceDataRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::ApiHub::V1::ManagePluginInstanceSourceDataRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload manage_plugin_instance_source_data(name: nil, data_type: nil, action: nil, relative_path: nil, data: nil)
+              #   Pass arguments to `manage_plugin_instance_source_data` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. The name of the plugin instance for which data needs to be
+              #     managed. Format:
+              #     `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}`
+              #   @param data_type [::Google::Cloud::ApiHub::V1::ManagePluginInstanceSourceDataRequest::DataType]
+              #     Required. Type of data to be managed.
+              #   @param action [::Google::Cloud::ApiHub::V1::ManagePluginInstanceSourceDataRequest::Action]
+              #     Required. Action to be performed.
+              #   @param relative_path [::String]
+              #     Required. Relative path of data being managed for a given plugin instance.
+              #   @param data [::String]
+              #     Required. Data to be managed.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::ApiHub::V1::ManagePluginInstanceSourceDataResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::ApiHub::V1::ManagePluginInstanceSourceDataResponse]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/api_hub/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::ApiHub::V1::ApiHubPlugin::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::ApiHub::V1::ManagePluginInstanceSourceDataRequest.new
+              #
+              #   # Call the manage_plugin_instance_source_data method.
+              #   result = client.manage_plugin_instance_source_data request
+              #
+              #   # The returned object is of type Google::Cloud::ApiHub::V1::ManagePluginInstanceSourceDataResponse.
+              #   p result
+              #
+              def manage_plugin_instance_source_data request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::ApiHub::V1::ManagePluginInstanceSourceDataRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.manage_plugin_instance_source_data.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::ApiHub::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.manage_plugin_instance_source_data.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.manage_plugin_instance_source_data.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @api_hub_plugin_stub.manage_plugin_instance_source_data request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
               # Configuration class for the ApiHubPlugin REST API.
               #
               # This class represents the configuration for ApiHubPlugin REST,
@@ -1756,6 +1848,11 @@ module Google
                   # @return [::Gapic::Config::Method]
                   #
                   attr_reader :delete_plugin_instance
+                  ##
+                  # RPC-specific configuration for `manage_plugin_instance_source_data`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :manage_plugin_instance_source_data
 
                   # @private
                   def initialize parent_rpcs = nil
@@ -1787,6 +1884,8 @@ module Google
                     @update_plugin_instance = ::Gapic::Config::Method.new update_plugin_instance_config
                     delete_plugin_instance_config = parent_rpcs.delete_plugin_instance if parent_rpcs.respond_to? :delete_plugin_instance
                     @delete_plugin_instance = ::Gapic::Config::Method.new delete_plugin_instance_config
+                    manage_plugin_instance_source_data_config = parent_rpcs.manage_plugin_instance_source_data if parent_rpcs.respond_to? :manage_plugin_instance_source_data
+                    @manage_plugin_instance_source_data = ::Gapic::Config::Method.new manage_plugin_instance_source_data_config
 
                     yield self if block_given?
                   end

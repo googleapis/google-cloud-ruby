@@ -53,6 +53,18 @@ class ::Google::Cloud::GSuiteAddOns::V1::GSuiteAddOns::ClientPathsTest < Minites
     end
   end
 
+  def test_chat_app_config_path
+    grpc_channel = ::GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    ::Gapic::ServiceStub.stub :new, DummyStub.new do
+      client = ::Google::Cloud::GSuiteAddOns::V1::GSuiteAddOns::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      path = client.chat_app_config_path project: "value0"
+      assert_equal "projects/value0/chatAppConfig", path
+    end
+  end
+
   def test_deployment_path
     grpc_channel = ::GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
     ::Gapic::ServiceStub.stub :new, DummyStub.new do
@@ -86,6 +98,18 @@ class ::Google::Cloud::GSuiteAddOns::V1::GSuiteAddOns::ClientPathsTest < Minites
 
       path = client.project_path project: "value0"
       assert_equal "projects/value0", path
+    end
+  end
+
+  def test_topic_path
+    grpc_channel = ::GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    ::Gapic::ServiceStub.stub :new, DummyStub.new do
+      client = ::Google::Cloud::GSuiteAddOns::V1::GSuiteAddOns::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      path = client.topic_path project: "value0", topic: "value1"
+      assert_equal "projects/value0/topics/value1", path
     end
   end
 end

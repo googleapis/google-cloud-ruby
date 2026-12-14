@@ -30,7 +30,7 @@ module Google
             ##
             # REST client for the AgentRegistry service.
             #
-            # Service for managing Agents, Endpoints, McpServers, Services, and Bindings.
+            # Service for managing Agent Registry resources.
             #
             class Client
               # @private
@@ -149,6 +149,108 @@ module Google
                   default_config.rpcs.fetch_available_bindings.retry_policy = {
                     initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
                   }
+
+                  default_config.rpcs.create_skill.timeout = 60.0
+
+                  default_config.rpcs.get_skill.timeout = 60.0
+                  default_config.rpcs.get_skill.retry_policy = {
+                    initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                  }
+
+                  default_config.rpcs.update_skill.timeout = 60.0
+
+                  default_config.rpcs.delete_skill.timeout = 60.0
+
+                  default_config.rpcs.list_skills.timeout = 60.0
+                  default_config.rpcs.list_skills.retry_policy = {
+                    initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                  }
+
+                  default_config.rpcs.search_skills.timeout = 60.0
+                  default_config.rpcs.search_skills.retry_policy = {
+                    initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                  }
+
+                  default_config.rpcs.create_skill_revision.timeout = 60.0
+
+                  default_config.rpcs.get_skill_revision.timeout = 60.0
+                  default_config.rpcs.get_skill_revision.retry_policy = {
+                    initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                  }
+
+                  default_config.rpcs.delete_skill_revision.timeout = 60.0
+
+                  default_config.rpcs.list_skill_revisions.timeout = 60.0
+                  default_config.rpcs.list_skill_revisions.retry_policy = {
+                    initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                  }
+
+                  default_config.rpcs.get_publisher.timeout = 60.0
+                  default_config.rpcs.get_publisher.retry_policy = {
+                    initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                  }
+
+                  default_config.rpcs.list_publishers.timeout = 60.0
+                  default_config.rpcs.list_publishers.retry_policy = {
+                    initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                  }
+
+                  default_config.rpcs.get_ai_application.timeout = 60.0
+                  default_config.rpcs.get_ai_application.retry_policy = {
+                    initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                  }
+
+                  default_config.rpcs.list_ai_applications.timeout = 60.0
+                  default_config.rpcs.list_ai_applications.retry_policy = {
+                    initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                  }
+
+                  default_config.rpcs.get_ai_application_agent.timeout = 60.0
+                  default_config.rpcs.get_ai_application_agent.retry_policy = {
+                    initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                  }
+
+                  default_config.rpcs.list_ai_application_agents.timeout = 60.0
+                  default_config.rpcs.list_ai_application_agents.retry_policy = {
+                    initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                  }
+
+                  default_config.rpcs.get_ai_application_mcp_server.timeout = 60.0
+                  default_config.rpcs.get_ai_application_mcp_server.retry_policy = {
+                    initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                  }
+
+                  default_config.rpcs.list_ai_application_mcp_servers.timeout = 60.0
+                  default_config.rpcs.list_ai_application_mcp_servers.retry_policy = {
+                    initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                  }
+
+                  default_config.rpcs.get_finding.timeout = 60.0
+                  default_config.rpcs.get_finding.retry_policy = {
+                    initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                  }
+
+                  default_config.rpcs.list_findings.timeout = 60.0
+                  default_config.rpcs.list_findings.retry_policy = {
+                    initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                  }
+
+                  default_config.rpcs.get_ai_application_endpoint.timeout = 60.0
+                  default_config.rpcs.get_ai_application_endpoint.retry_policy = {
+                    initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                  }
+
+                  default_config.rpcs.list_ai_application_endpoints.timeout = 60.0
+                  default_config.rpcs.list_ai_application_endpoints.retry_policy = {
+                    initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                  }
+
+                  default_config.rpcs.get_skill_encryption_spec.timeout = 60.0
+                  default_config.rpcs.get_skill_encryption_spec.retry_policy = {
+                    initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                  }
+
+                  default_config.rpcs.update_skill_encryption_spec.timeout = 60.0
 
                   default_config
                 end
@@ -427,7 +529,7 @@ module Google
               #
               #     Examples:
               #
-              #     * `agentId="urn:agent:projects-123:projects:123:locations:us-central1:reasoningEngines:1234"`
+              #     * `agentId="urn:agent:projects-123:projects:123:locations:us-central1:aiplatform:reasoningEngines:1234"`
               #       to find the agent with the specified agent ID.
               #     * `name:important` to find agents whose name contains `important` as a
               #       word.
@@ -2179,6 +2281,2192 @@ module Google
               end
 
               ##
+              # =========================================================================
+              # # Skills Collection APIs
+              #
+              # Creates a Skill resource container, optionally publishing the initial
+              # SkillRevision inline in a single, atomic CRUD roundtrip.
+              #
+              # @overload create_skill(request, options = nil)
+              #   Pass arguments to `create_skill` via a request object, either of type
+              #   {::Google::Cloud::AgentRegistry::V1::CreateSkillRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::AgentRegistry::V1::CreateSkillRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload create_skill(parent: nil, skill_id: nil, skill: nil, request_id: nil)
+              #   Pass arguments to `create_skill` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param parent [::String]
+              #     Required. The project and location location to bootstrap.
+              #   @param skill_id [::String]
+              #     Required. Custom, user-defined unique container identifier.
+              #     Must be unique within the parent project and location.
+              #     This value should be 4-64 characters, and valid characters
+              #     are `/[a-z][0-9]-/`.
+              #   @param skill [::Google::Cloud::AgentRegistry::V1::Skill, ::Hash]
+              #     Required. Skill container body config.
+              #   @param request_id [::String]
+              #     Optional. Signed UUID request idempotency token.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Operation]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Operation]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/agent_registry/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::AgentRegistry::V1::CreateSkillRequest.new
+              #
+              #   # Call the create_skill method.
+              #   result = client.create_skill request
+              #
+              #   # The returned object is of type Gapic::Operation. You can use it to
+              #   # check the status of an operation, cancel it, or wait for results.
+              #   # Here is how to wait for a response.
+              #   result.wait_until_done! timeout: 60
+              #   if result.response?
+              #     p result.response
+              #   else
+              #     puts "No response received."
+              #   end
+              #
+              def create_skill request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::AgentRegistry::V1::CreateSkillRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.create_skill.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::AgentRegistry::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.create_skill.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.create_skill.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @agent_registry_stub.create_skill request, options do |result, operation|
+                  result = ::Gapic::Operation.new result, @operations_client, options: options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Fetches the active configuration and metadata of a Skill.
+              #
+              # @overload get_skill(request, options = nil)
+              #   Pass arguments to `get_skill` via a request object, either of type
+              #   {::Google::Cloud::AgentRegistry::V1::GetSkillRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::AgentRegistry::V1::GetSkillRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload get_skill(name: nil)
+              #   Pass arguments to `get_skill` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. Target resource container name.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::AgentRegistry::V1::Skill]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::AgentRegistry::V1::Skill]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/agent_registry/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::AgentRegistry::V1::GetSkillRequest.new
+              #
+              #   # Call the get_skill method.
+              #   result = client.get_skill request
+              #
+              #   # The returned object is of type Google::Cloud::AgentRegistry::V1::Skill.
+              #   p result
+              #
+              def get_skill request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::AgentRegistry::V1::GetSkillRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.get_skill.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::AgentRegistry::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.get_skill.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.get_skill.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @agent_registry_stub.get_skill request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Updates Skill metadata or overrides active pointers/state using REST
+              # standard PATCH.
+              #
+              # @overload update_skill(request, options = nil)
+              #   Pass arguments to `update_skill` via a request object, either of type
+              #   {::Google::Cloud::AgentRegistry::V1::UpdateSkillRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::AgentRegistry::V1::UpdateSkillRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload update_skill(skill: nil, update_mask: nil, request_id: nil)
+              #   Pass arguments to `update_skill` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param skill [::Google::Cloud::AgentRegistry::V1::Skill, ::Hash]
+              #     Required. Mutable Skill container config fields to write.
+              #   @param update_mask [::Google::Protobuf::FieldMask, ::Hash]
+              #     Optional. Standard update target mask mapping relative fields.
+              #   @param request_id [::String]
+              #     Optional. Signed UUID request idempotency token.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Operation]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Operation]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/agent_registry/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::AgentRegistry::V1::UpdateSkillRequest.new
+              #
+              #   # Call the update_skill method.
+              #   result = client.update_skill request
+              #
+              #   # The returned object is of type Gapic::Operation. You can use it to
+              #   # check the status of an operation, cancel it, or wait for results.
+              #   # Here is how to wait for a response.
+              #   result.wait_until_done! timeout: 60
+              #   if result.response?
+              #     p result.response
+              #   else
+              #     puts "No response received."
+              #   end
+              #
+              def update_skill request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::AgentRegistry::V1::UpdateSkillRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.update_skill.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::AgentRegistry::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.update_skill.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.update_skill.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @agent_registry_stub.update_skill request, options do |result, operation|
+                  result = ::Gapic::Operation.new result, @operations_client, options: options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Deletes a Skill container along with all its revisions.
+              #
+              # @overload delete_skill(request, options = nil)
+              #   Pass arguments to `delete_skill` via a request object, either of type
+              #   {::Google::Cloud::AgentRegistry::V1::DeleteSkillRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::AgentRegistry::V1::DeleteSkillRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload delete_skill(name: nil, request_id: nil, force: nil)
+              #   Pass arguments to `delete_skill` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. Target Skill container name to remove.
+              #   @param request_id [::String]
+              #     Optional. Signed UUID request idempotency token.
+              #   @param force [::Boolean]
+              #     Optional. If set to true, any child SkillRevisions under this Skill will
+              #     also be deleted. Otherwise, the request will only succeed if the Skill has
+              #     no child SkillRevisions.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Operation]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Operation]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/agent_registry/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::AgentRegistry::V1::DeleteSkillRequest.new
+              #
+              #   # Call the delete_skill method.
+              #   result = client.delete_skill request
+              #
+              #   # The returned object is of type Gapic::Operation. You can use it to
+              #   # check the status of an operation, cancel it, or wait for results.
+              #   # Here is how to wait for a response.
+              #   result.wait_until_done! timeout: 60
+              #   if result.response?
+              #     p result.response
+              #   else
+              #     puts "No response received."
+              #   end
+              #
+              def delete_skill request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::AgentRegistry::V1::DeleteSkillRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.delete_skill.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::AgentRegistry::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.delete_skill.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.delete_skill.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @agent_registry_stub.delete_skill request, options do |result, operation|
+                  result = ::Gapic::Operation.new result, @operations_client, options: options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Lists logical Skills available in a project.
+              #
+              # @overload list_skills(request, options = nil)
+              #   Pass arguments to `list_skills` via a request object, either of type
+              #   {::Google::Cloud::AgentRegistry::V1::ListSkillsRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::AgentRegistry::V1::ListSkillsRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload list_skills(parent: nil, page_size: nil, page_token: nil, filter: nil, order_by: nil)
+              #   Pass arguments to `list_skills` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param parent [::String]
+              #     Required. Parent value for ListSkillsRequest
+              #   @param page_size [::Integer]
+              #     Optional. Requested page size. Server may return fewer items than
+              #     requested. If unspecified, server will pick an appropriate default.
+              #   @param page_token [::String]
+              #     Optional. A token identifying a page of results the server should return.
+              #   @param filter [::String]
+              #     Optional. Use this field to specify filter criteria on list results.
+              #     Filter expressions can be used to restrict results based upon filterable
+              #     fields, where equality operators can be used. See
+              #     [instructions](https://docs.cloud.google.com/agent-registry/search-agents-and-tools)
+              #     for more details.
+              #
+              #     Allowed operators: `=`, `<`, `>`, `NOT`, `AND`, `OR`, and `()`.
+              #
+              #     | Field        | `=` | `<`, `>` |
+              #     |--------------|-----|----------|
+              #     | state        | Yes | No       |
+              #     | targetState  | Yes | No       |
+              #     | createTime   | Yes | Yes      |
+              #     | updateTime   | Yes | Yes      |
+              #
+              #     Examples:
+              #
+              #     * `state=ACTIVE` to restrict results to skills in the `ACTIVE` state.
+              #   @param order_by [::String]
+              #     Optional. Hint for how to order the results
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Rest::PagedEnumerable<::Google::Cloud::AgentRegistry::V1::Skill>]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Rest::PagedEnumerable<::Google::Cloud::AgentRegistry::V1::Skill>]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/agent_registry/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::AgentRegistry::V1::ListSkillsRequest.new
+              #
+              #   # Call the list_skills method.
+              #   result = client.list_skills request
+              #
+              #   # The returned object is of type Gapic::PagedEnumerable. You can iterate
+              #   # over elements, and API calls will be issued to fetch pages as needed.
+              #   result.each do |item|
+              #     # Each element is of type ::Google::Cloud::AgentRegistry::V1::Skill.
+              #     p item
+              #   end
+              #
+              def list_skills request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::AgentRegistry::V1::ListSkillsRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.list_skills.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::AgentRegistry::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.list_skills.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.list_skills.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @agent_registry_stub.list_skills request, options do |result, operation|
+                  result = ::Gapic::Rest::PagedEnumerable.new @agent_registry_stub, :list_skills, "skills", request, result, options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Custom deep-search method to filter by frontmatter or query SKILL.md text
+              # blobs.
+              #
+              # @overload search_skills(request, options = nil)
+              #   Pass arguments to `search_skills` via a request object, either of type
+              #   {::Google::Cloud::AgentRegistry::V1::SearchSkillsRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::AgentRegistry::V1::SearchSkillsRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload search_skills(parent: nil, search_type: nil, search_string: nil, filter: nil, page_size: nil, page_token: nil)
+              #   Pass arguments to `search_skills` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param parent [::String]
+              #     Required. Parent value for SearchSkillsRequest. Format:
+              #     `projects/{project}/locations/{location}`.
+              #   @param search_type [::Google::Cloud::AgentRegistry::V1::SearchType]
+              #     Optional. The type of search.
+              #   @param search_string [::String]
+              #     Optional. Search criteria used to select the Skills to return. If no search
+              #     criteria is specified then all accessible Skills will be returned.
+              #
+              #     Search expressions can be used to restrict results based upon searchable
+              #     fields, where the operators can be used along with the suffix wildcard
+              #     symbol `*`. See
+              #     [instructions](https://docs.cloud.google.com/agent-registry/search-agents-and-tools)
+              #     for more details.
+              #
+              #     Allowed operators: `=`, `:`, `NOT`, `AND`, `OR`, and `()`.
+              #
+              #     Searchable fields:
+              #
+              #     | Field                     | `=` | `:` | `*` | Keyword Search |
+              #     |---------------------------|-----|-----|-----|----------------|
+              #     | skillId                   | Yes | Yes | Yes | Included       |
+              #     | name                      | No  | Yes | Yes | Included       |
+              #     | displayName               | No  | Yes | Yes | Included       |
+              #     | description               | No  | Yes | No  | Included       |
+              #     | frontmatter.name          | No  | Yes | No  | Included       |
+              #     | frontmatter.description   | No  | Yes | No  | Included       |
+              #     | frontmatter.compatibility | No  | Yes | No  | Included       |
+              #     | frontmatter.license       | No  | Yes | No  | Included       |
+              #
+              #     Examples:
+              #
+              #     * `skillId="urn:skill:projects-1234:locations:global:private-important-skill"`
+              #       to find the skill with the specified skill ID.
+              #     * `name:important` to find skills whose name contains `important` as a
+              #       word.
+              #     * `displayName:works*` to find skills whose display name contains words
+              #       that start with `works`.
+              #   @param filter [::String]
+              #     Optional. Use this field to specify additional filter criteria on search
+              #     results. Filter expressions can be used to restrict results based upon
+              #     filterable fields, where equality operators can be used. See
+              #     [instructions](https://docs.cloud.google.com/agent-registry/search-agents-and-tools)
+              #     for more details.
+              #
+              #     Allowed operators: `=`, `<`, `>`, `NOT`, `AND`, `OR`, and `()`.
+              #
+              #     | Field        | `=` | `<`, `>` |
+              #     |--------------|-----|----------|
+              #     | state        | Yes | No       |
+              #     | targetState  | Yes | No       |
+              #     | createTime   | Yes | Yes      |
+              #     | updateTime   | Yes | Yes      |
+              #
+              #     Examples:
+              #
+              #     * `state=ACTIVE` to restrict results to skills in the `ACTIVE` state.
+              #   @param page_size [::Integer]
+              #     Optional. The maximum number of search results to return per page. The page
+              #     size is capped at `100`, even if a larger value is specified. A negative
+              #     value will result in an `INVALID_ARGUMENT` error. If unspecified or set to
+              #     `0`, a default value of `20` will be used. The server may return fewer
+              #     results than requested.
+              #   @param page_token [::String]
+              #     Optional. If present, retrieve the next batch of results from the preceding
+              #     call to this method. `page_token` must be the value of `next_page_token`
+              #     from the previous response. The values of all other method parameters, must
+              #     be identical to those in the previous call.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Rest::PagedEnumerable<::Google::Cloud::AgentRegistry::V1::Skill>]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Rest::PagedEnumerable<::Google::Cloud::AgentRegistry::V1::Skill>]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/agent_registry/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::AgentRegistry::V1::SearchSkillsRequest.new
+              #
+              #   # Call the search_skills method.
+              #   result = client.search_skills request
+              #
+              #   # The returned object is of type Gapic::PagedEnumerable. You can iterate
+              #   # over elements, and API calls will be issued to fetch pages as needed.
+              #   result.each do |item|
+              #     # Each element is of type ::Google::Cloud::AgentRegistry::V1::Skill.
+              #     p item
+              #   end
+              #
+              def search_skills request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::AgentRegistry::V1::SearchSkillsRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.search_skills.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::AgentRegistry::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.search_skills.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.search_skills.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @agent_registry_stub.search_skills request, options do |result, operation|
+                  result = ::Gapic::Rest::PagedEnumerable.new @agent_registry_stub, :search_skills, "skills", request, result, options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Creates a new immutable revision and triggers validation pipelines.
+              #
+              # @overload create_skill_revision(request, options = nil)
+              #   Pass arguments to `create_skill_revision` via a request object, either of type
+              #   {::Google::Cloud::AgentRegistry::V1::CreateSkillRevisionRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::AgentRegistry::V1::CreateSkillRevisionRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload create_skill_revision(parent: nil, skill_revision: nil, skill_revision_id: nil, request_id: nil)
+              #   Pass arguments to `create_skill_revision` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param parent [::String]
+              #     Required. Parent logical container name.
+              #   @param skill_revision [::Google::Cloud::AgentRegistry::V1::SkillRevision, ::Hash]
+              #     Required. Immutable SkillRevision snapshot definition schema.
+              #   @param skill_revision_id [::String]
+              #     Optional. Custom, user-defined unique revision identifier.
+              #     Format: 4-63 characters, matching regex `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`
+              #   @param request_id [::String]
+              #     Optional. Signed UUID request idempotency token.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Operation]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Operation]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/agent_registry/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::AgentRegistry::V1::CreateSkillRevisionRequest.new
+              #
+              #   # Call the create_skill_revision method.
+              #   result = client.create_skill_revision request
+              #
+              #   # The returned object is of type Gapic::Operation. You can use it to
+              #   # check the status of an operation, cancel it, or wait for results.
+              #   # Here is how to wait for a response.
+              #   result.wait_until_done! timeout: 60
+              #   if result.response?
+              #     p result.response
+              #   else
+              #     puts "No response received."
+              #   end
+              #
+              def create_skill_revision request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::AgentRegistry::V1::CreateSkillRevisionRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.create_skill_revision.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::AgentRegistry::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.create_skill_revision.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.create_skill_revision.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @agent_registry_stub.create_skill_revision request, options do |result, operation|
+                  result = ::Gapic::Operation.new result, @operations_client, options: options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Gets details of a single immutable Revision.
+              #
+              # @overload get_skill_revision(request, options = nil)
+              #   Pass arguments to `get_skill_revision` via a request object, either of type
+              #   {::Google::Cloud::AgentRegistry::V1::GetSkillRevisionRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::AgentRegistry::V1::GetSkillRevisionRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload get_skill_revision(name: nil)
+              #   Pass arguments to `get_skill_revision` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. Target revision name.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::AgentRegistry::V1::SkillRevision]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::AgentRegistry::V1::SkillRevision]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/agent_registry/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::AgentRegistry::V1::GetSkillRevisionRequest.new
+              #
+              #   # Call the get_skill_revision method.
+              #   result = client.get_skill_revision request
+              #
+              #   # The returned object is of type Google::Cloud::AgentRegistry::V1::SkillRevision.
+              #   p result
+              #
+              def get_skill_revision request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::AgentRegistry::V1::GetSkillRevisionRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.get_skill_revision.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::AgentRegistry::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.get_skill_revision.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.get_skill_revision.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @agent_registry_stub.get_skill_revision request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Deletes a specific revision (restricted to admins to purge accidentally
+              # committed secrets).
+              #
+              # @overload delete_skill_revision(request, options = nil)
+              #   Pass arguments to `delete_skill_revision` via a request object, either of type
+              #   {::Google::Cloud::AgentRegistry::V1::DeleteSkillRevisionRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::AgentRegistry::V1::DeleteSkillRevisionRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload delete_skill_revision(name: nil, request_id: nil)
+              #   Pass arguments to `delete_skill_revision` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. Target revision name to remove.
+              #   @param request_id [::String]
+              #     Optional. Signed UUID request idempotency token.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Operation]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Operation]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/agent_registry/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::AgentRegistry::V1::DeleteSkillRevisionRequest.new
+              #
+              #   # Call the delete_skill_revision method.
+              #   result = client.delete_skill_revision request
+              #
+              #   # The returned object is of type Gapic::Operation. You can use it to
+              #   # check the status of an operation, cancel it, or wait for results.
+              #   # Here is how to wait for a response.
+              #   result.wait_until_done! timeout: 60
+              #   if result.response?
+              #     p result.response
+              #   else
+              #     puts "No response received."
+              #   end
+              #
+              def delete_skill_revision request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::AgentRegistry::V1::DeleteSkillRevisionRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.delete_skill_revision.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::AgentRegistry::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.delete_skill_revision.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.delete_skill_revision.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @agent_registry_stub.delete_skill_revision request, options do |result, operation|
+                  result = ::Gapic::Operation.new result, @operations_client, options: options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Lists all revisions belonging to a parent Skill.
+              #
+              # @overload list_skill_revisions(request, options = nil)
+              #   Pass arguments to `list_skill_revisions` via a request object, either of type
+              #   {::Google::Cloud::AgentRegistry::V1::ListSkillRevisionsRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::AgentRegistry::V1::ListSkillRevisionsRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload list_skill_revisions(parent: nil, page_size: nil, page_token: nil)
+              #   Pass arguments to `list_skill_revisions` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param parent [::String]
+              #     Required. Parent logical container name to query.
+              #   @param page_size [::Integer]
+              #     Optional. Page limit size.
+              #   @param page_token [::String]
+              #     Optional. Page offset token.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Rest::PagedEnumerable<::Google::Cloud::AgentRegistry::V1::SkillRevision>]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Rest::PagedEnumerable<::Google::Cloud::AgentRegistry::V1::SkillRevision>]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/agent_registry/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::AgentRegistry::V1::ListSkillRevisionsRequest.new
+              #
+              #   # Call the list_skill_revisions method.
+              #   result = client.list_skill_revisions request
+              #
+              #   # The returned object is of type Gapic::PagedEnumerable. You can iterate
+              #   # over elements, and API calls will be issued to fetch pages as needed.
+              #   result.each do |item|
+              #     # Each element is of type ::Google::Cloud::AgentRegistry::V1::SkillRevision.
+              #     p item
+              #   end
+              #
+              def list_skill_revisions request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::AgentRegistry::V1::ListSkillRevisionsRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.list_skill_revisions.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::AgentRegistry::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.list_skill_revisions.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.list_skill_revisions.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @agent_registry_stub.list_skill_revisions request, options do |result, operation|
+                  result = ::Gapic::Rest::PagedEnumerable.new @agent_registry_stub, :list_skill_revisions, "skill_revisions", request, result, options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Fetches details of a specific Publisher.
+              #
+              # @overload get_publisher(request, options = nil)
+              #   Pass arguments to `get_publisher` via a request object, either of type
+              #   {::Google::Cloud::AgentRegistry::V1::GetPublisherRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::AgentRegistry::V1::GetPublisherRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload get_publisher(name: nil)
+              #   Pass arguments to `get_publisher` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. Target publisher resource name.
+              #     Format: `projects/{project}/locations/{location}/publishers/{publisher}`
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::AgentRegistry::V1::Publisher]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::AgentRegistry::V1::Publisher]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/agent_registry/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::AgentRegistry::V1::GetPublisherRequest.new
+              #
+              #   # Call the get_publisher method.
+              #   result = client.get_publisher request
+              #
+              #   # The returned object is of type Google::Cloud::AgentRegistry::V1::Publisher.
+              #   p result
+              #
+              def get_publisher request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::AgentRegistry::V1::GetPublisherRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.get_publisher.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::AgentRegistry::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.get_publisher.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.get_publisher.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @agent_registry_stub.get_publisher request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Lists all Publishers in a location.
+              #
+              # @overload list_publishers(request, options = nil)
+              #   Pass arguments to `list_publishers` via a request object, either of type
+              #   {::Google::Cloud::AgentRegistry::V1::ListPublishersRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::AgentRegistry::V1::ListPublishersRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload list_publishers(parent: nil, page_size: nil, page_token: nil)
+              #   Pass arguments to `list_publishers` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param parent [::String]
+              #     Required. Parent location to query.
+              #     Format: `projects/{project}/locations/{location}`
+              #   @param page_size [::Integer]
+              #     Optional. Page limit size.
+              #   @param page_token [::String]
+              #     Optional. Page offset token.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Rest::PagedEnumerable<::Google::Cloud::AgentRegistry::V1::Publisher>]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Rest::PagedEnumerable<::Google::Cloud::AgentRegistry::V1::Publisher>]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/agent_registry/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::AgentRegistry::V1::ListPublishersRequest.new
+              #
+              #   # Call the list_publishers method.
+              #   result = client.list_publishers request
+              #
+              #   # The returned object is of type Gapic::PagedEnumerable. You can iterate
+              #   # over elements, and API calls will be issued to fetch pages as needed.
+              #   result.each do |item|
+              #     # Each element is of type ::Google::Cloud::AgentRegistry::V1::Publisher.
+              #     p item
+              #   end
+              #
+              def list_publishers request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::AgentRegistry::V1::ListPublishersRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.list_publishers.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::AgentRegistry::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.list_publishers.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.list_publishers.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @agent_registry_stub.list_publishers request, options do |result, operation|
+                  result = ::Gapic::Rest::PagedEnumerable.new @agent_registry_stub, :list_publishers, "publishers", request, result, options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Gets details of a single AI Application.
+              #
+              # @overload get_ai_application(request, options = nil)
+              #   Pass arguments to `get_ai_application` via a request object, either of type
+              #   {::Google::Cloud::AgentRegistry::V1::GetAiApplicationRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::AgentRegistry::V1::GetAiApplicationRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload get_ai_application(name: nil)
+              #   Pass arguments to `get_ai_application` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. Target AI Application resource name.
+              #     Format:
+              #     `projects/{project}/locations/{location}/aiApplications/{ai_application}`
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::AgentRegistry::V1::AiApplication]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::AgentRegistry::V1::AiApplication]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/agent_registry/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::AgentRegistry::V1::GetAiApplicationRequest.new
+              #
+              #   # Call the get_ai_application method.
+              #   result = client.get_ai_application request
+              #
+              #   # The returned object is of type Google::Cloud::AgentRegistry::V1::AiApplication.
+              #   p result
+              #
+              def get_ai_application request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::AgentRegistry::V1::GetAiApplicationRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.get_ai_application.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::AgentRegistry::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.get_ai_application.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.get_ai_application.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @agent_registry_stub.get_ai_application request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Lists AI Applications in a given project and location.
+              #
+              # @overload list_ai_applications(request, options = nil)
+              #   Pass arguments to `list_ai_applications` via a request object, either of type
+              #   {::Google::Cloud::AgentRegistry::V1::ListAiApplicationsRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::AgentRegistry::V1::ListAiApplicationsRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload list_ai_applications(parent: nil, page_size: nil, page_token: nil, filter: nil, order_by: nil)
+              #   Pass arguments to `list_ai_applications` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param parent [::String]
+              #     Required. Parent project and location to query.
+              #     Format: `projects/{project}/locations/{location}`
+              #   @param page_size [::Integer]
+              #     Optional. Requested page size. Server may return fewer items than
+              #     requested. If unspecified, server will pick an appropriate default.
+              #   @param page_token [::String]
+              #     Optional. A token identifying a page of results the server should return.
+              #   @param filter [::String]
+              #     Optional. Filtering results.
+              #   @param order_by [::String]
+              #     Optional. Hint for how to order the results.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Rest::PagedEnumerable<::Google::Cloud::AgentRegistry::V1::AiApplication>]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Rest::PagedEnumerable<::Google::Cloud::AgentRegistry::V1::AiApplication>]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/agent_registry/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::AgentRegistry::V1::ListAiApplicationsRequest.new
+              #
+              #   # Call the list_ai_applications method.
+              #   result = client.list_ai_applications request
+              #
+              #   # The returned object is of type Gapic::PagedEnumerable. You can iterate
+              #   # over elements, and API calls will be issued to fetch pages as needed.
+              #   result.each do |item|
+              #     # Each element is of type ::Google::Cloud::AgentRegistry::V1::AiApplication.
+              #     p item
+              #   end
+              #
+              def list_ai_applications request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::AgentRegistry::V1::ListAiApplicationsRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.list_ai_applications.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::AgentRegistry::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.list_ai_applications.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.list_ai_applications.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @agent_registry_stub.list_ai_applications request, options do |result, operation|
+                  result = ::Gapic::Rest::PagedEnumerable.new @agent_registry_stub, :list_ai_applications, "ai_applications", request, result, options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Gets details of a single Agent under an AI Application.
+              #
+              # @overload get_ai_application_agent(request, options = nil)
+              #   Pass arguments to `get_ai_application_agent` via a request object, either of type
+              #   {::Google::Cloud::AgentRegistry::V1::GetAiApplicationAgentRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::AgentRegistry::V1::GetAiApplicationAgentRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload get_ai_application_agent(name: nil)
+              #   Pass arguments to `get_ai_application_agent` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. Name of the resource.
+              #     Format:
+              #     `projects/{project}/locations/{location}/aiApplications/{ai_application}/agents/{agent}`
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::AgentRegistry::V1::Agent]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::AgentRegistry::V1::Agent]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/agent_registry/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::AgentRegistry::V1::GetAiApplicationAgentRequest.new
+              #
+              #   # Call the get_ai_application_agent method.
+              #   result = client.get_ai_application_agent request
+              #
+              #   # The returned object is of type Google::Cloud::AgentRegistry::V1::Agent.
+              #   p result
+              #
+              def get_ai_application_agent request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::AgentRegistry::V1::GetAiApplicationAgentRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.get_ai_application_agent.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::AgentRegistry::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.get_ai_application_agent.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.get_ai_application_agent.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @agent_registry_stub.get_ai_application_agent request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Lists Agents under an AI Application.
+              #
+              # @overload list_ai_application_agents(request, options = nil)
+              #   Pass arguments to `list_ai_application_agents` via a request object, either of type
+              #   {::Google::Cloud::AgentRegistry::V1::ListAiApplicationAgentsRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::AgentRegistry::V1::ListAiApplicationAgentsRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload list_ai_application_agents(parent: nil, page_size: nil, page_token: nil)
+              #   Pass arguments to `list_ai_application_agents` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param parent [::String]
+              #     Required. Parent value (AI Application) for ListAiApplicationAgentsRequest.
+              #     Format:
+              #     `projects/{project}/locations/{location}/aiApplications/{ai_application}`
+              #   @param page_size [::Integer]
+              #     Optional. Requested page size. Server may return fewer items than
+              #     requested. If unspecified, server will pick an appropriate default.
+              #   @param page_token [::String]
+              #     Optional. A token identifying a page of results the server should return.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Rest::PagedEnumerable<::Google::Cloud::AgentRegistry::V1::Agent>]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Rest::PagedEnumerable<::Google::Cloud::AgentRegistry::V1::Agent>]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/agent_registry/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::AgentRegistry::V1::ListAiApplicationAgentsRequest.new
+              #
+              #   # Call the list_ai_application_agents method.
+              #   result = client.list_ai_application_agents request
+              #
+              #   # The returned object is of type Gapic::PagedEnumerable. You can iterate
+              #   # over elements, and API calls will be issued to fetch pages as needed.
+              #   result.each do |item|
+              #     # Each element is of type ::Google::Cloud::AgentRegistry::V1::Agent.
+              #     p item
+              #   end
+              #
+              def list_ai_application_agents request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::AgentRegistry::V1::ListAiApplicationAgentsRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.list_ai_application_agents.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::AgentRegistry::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.list_ai_application_agents.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.list_ai_application_agents.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @agent_registry_stub.list_ai_application_agents request, options do |result, operation|
+                  result = ::Gapic::Rest::PagedEnumerable.new @agent_registry_stub, :list_ai_application_agents, "agents", request, result, options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Gets details of a single McpServer under an AI Application.
+              #
+              # @overload get_ai_application_mcp_server(request, options = nil)
+              #   Pass arguments to `get_ai_application_mcp_server` via a request object, either of type
+              #   {::Google::Cloud::AgentRegistry::V1::GetAiApplicationMcpServerRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::AgentRegistry::V1::GetAiApplicationMcpServerRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload get_ai_application_mcp_server(name: nil)
+              #   Pass arguments to `get_ai_application_mcp_server` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. Name of the resource.
+              #     Format:
+              #     `projects/{project}/locations/{location}/aiApplications/{ai_application}/mcpServers/{mcp_server}`
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::AgentRegistry::V1::McpServer]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::AgentRegistry::V1::McpServer]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/agent_registry/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::AgentRegistry::V1::GetAiApplicationMcpServerRequest.new
+              #
+              #   # Call the get_ai_application_mcp_server method.
+              #   result = client.get_ai_application_mcp_server request
+              #
+              #   # The returned object is of type Google::Cloud::AgentRegistry::V1::McpServer.
+              #   p result
+              #
+              def get_ai_application_mcp_server request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::AgentRegistry::V1::GetAiApplicationMcpServerRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.get_ai_application_mcp_server.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::AgentRegistry::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.get_ai_application_mcp_server.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.get_ai_application_mcp_server.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @agent_registry_stub.get_ai_application_mcp_server request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Lists McpServers under an AI Application.
+              #
+              # @overload list_ai_application_mcp_servers(request, options = nil)
+              #   Pass arguments to `list_ai_application_mcp_servers` via a request object, either of type
+              #   {::Google::Cloud::AgentRegistry::V1::ListAiApplicationMcpServersRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::AgentRegistry::V1::ListAiApplicationMcpServersRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload list_ai_application_mcp_servers(parent: nil, page_size: nil, page_token: nil)
+              #   Pass arguments to `list_ai_application_mcp_servers` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param parent [::String]
+              #     Required. Parent value (AI Application) for
+              #     ListAiApplicationMcpServersRequest.
+              #     Format:
+              #     `projects/{project}/locations/{location}/aiApplications/{ai_application}`
+              #   @param page_size [::Integer]
+              #     Optional. Requested page size. Server may return fewer items than
+              #     requested. If unspecified, server will pick an appropriate default.
+              #   @param page_token [::String]
+              #     Optional. A token identifying a page of results the server should return.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Rest::PagedEnumerable<::Google::Cloud::AgentRegistry::V1::McpServer>]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Rest::PagedEnumerable<::Google::Cloud::AgentRegistry::V1::McpServer>]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/agent_registry/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::AgentRegistry::V1::ListAiApplicationMcpServersRequest.new
+              #
+              #   # Call the list_ai_application_mcp_servers method.
+              #   result = client.list_ai_application_mcp_servers request
+              #
+              #   # The returned object is of type Gapic::PagedEnumerable. You can iterate
+              #   # over elements, and API calls will be issued to fetch pages as needed.
+              #   result.each do |item|
+              #     # Each element is of type ::Google::Cloud::AgentRegistry::V1::McpServer.
+              #     p item
+              #   end
+              #
+              def list_ai_application_mcp_servers request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::AgentRegistry::V1::ListAiApplicationMcpServersRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.list_ai_application_mcp_servers.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::AgentRegistry::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.list_ai_application_mcp_servers.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.list_ai_application_mcp_servers.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @agent_registry_stub.list_ai_application_mcp_servers request, options do |result, operation|
+                  result = ::Gapic::Rest::PagedEnumerable.new @agent_registry_stub, :list_ai_application_mcp_servers, "mcp_servers", request, result, options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Gets details of a single Finding.
+              #
+              # @overload get_finding(request, options = nil)
+              #   Pass arguments to `get_finding` via a request object, either of type
+              #   {::Google::Cloud::AgentRegistry::V1::GetFindingRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::AgentRegistry::V1::GetFindingRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload get_finding(name: nil)
+              #   Pass arguments to `get_finding` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. The name of the Finding to retrieve.
+              #     Format: `projects/{project}/locations/{location}/findings/{finding}`.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::AgentRegistry::V1::Finding]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::AgentRegistry::V1::Finding]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/agent_registry/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::AgentRegistry::V1::GetFindingRequest.new
+              #
+              #   # Call the get_finding method.
+              #   result = client.get_finding request
+              #
+              #   # The returned object is of type Google::Cloud::AgentRegistry::V1::Finding.
+              #   p result
+              #
+              def get_finding request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::AgentRegistry::V1::GetFindingRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.get_finding.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::AgentRegistry::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.get_finding.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.get_finding.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @agent_registry_stub.get_finding request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Lists Findings in a given project and location.
+              #
+              # @overload list_findings(request, options = nil)
+              #   Pass arguments to `list_findings` via a request object, either of type
+              #   {::Google::Cloud::AgentRegistry::V1::ListFindingsRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::AgentRegistry::V1::ListFindingsRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload list_findings(parent: nil, page_size: nil, page_token: nil, filter: nil, order_by: nil)
+              #   Pass arguments to `list_findings` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param parent [::String]
+              #     Required. Parent value for ListFindingsRequest. Format:
+              #     `projects/{project}/locations/{location}`.
+              #   @param page_size [::Integer]
+              #     Optional. Requested page size. Server may return fewer items than
+              #     requested. If unspecified, server will pick an appropriate default.
+              #   @param page_token [::String]
+              #     Optional. A token identifying a page of results the server should return.
+              #   @param filter [::String]
+              #     Optional. Filtering results
+              #   @param order_by [::String]
+              #     Optional. Hint for how to order the results
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Rest::PagedEnumerable<::Google::Cloud::AgentRegistry::V1::Finding>]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Rest::PagedEnumerable<::Google::Cloud::AgentRegistry::V1::Finding>]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/agent_registry/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::AgentRegistry::V1::ListFindingsRequest.new
+              #
+              #   # Call the list_findings method.
+              #   result = client.list_findings request
+              #
+              #   # The returned object is of type Gapic::PagedEnumerable. You can iterate
+              #   # over elements, and API calls will be issued to fetch pages as needed.
+              #   result.each do |item|
+              #     # Each element is of type ::Google::Cloud::AgentRegistry::V1::Finding.
+              #     p item
+              #   end
+              #
+              def list_findings request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::AgentRegistry::V1::ListFindingsRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.list_findings.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::AgentRegistry::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.list_findings.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.list_findings.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @agent_registry_stub.list_findings request, options do |result, operation|
+                  result = ::Gapic::Rest::PagedEnumerable.new @agent_registry_stub, :list_findings, "findings", request, result, options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Gets details of a single Endpoint under an AI Application.
+              #
+              # @overload get_ai_application_endpoint(request, options = nil)
+              #   Pass arguments to `get_ai_application_endpoint` via a request object, either of type
+              #   {::Google::Cloud::AgentRegistry::V1::GetAiApplicationEndpointRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::AgentRegistry::V1::GetAiApplicationEndpointRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload get_ai_application_endpoint(name: nil)
+              #   Pass arguments to `get_ai_application_endpoint` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. Name of the resource.
+              #     Format:
+              #     `projects/{project}/locations/{location}/aiApplications/{ai_application}/endpoints/{endpoint}`
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::AgentRegistry::V1::Endpoint]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::AgentRegistry::V1::Endpoint]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/agent_registry/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::AgentRegistry::V1::GetAiApplicationEndpointRequest.new
+              #
+              #   # Call the get_ai_application_endpoint method.
+              #   result = client.get_ai_application_endpoint request
+              #
+              #   # The returned object is of type Google::Cloud::AgentRegistry::V1::Endpoint.
+              #   p result
+              #
+              def get_ai_application_endpoint request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::AgentRegistry::V1::GetAiApplicationEndpointRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.get_ai_application_endpoint.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::AgentRegistry::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.get_ai_application_endpoint.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.get_ai_application_endpoint.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @agent_registry_stub.get_ai_application_endpoint request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Lists Endpoints under an AI Application.
+              #
+              # @overload list_ai_application_endpoints(request, options = nil)
+              #   Pass arguments to `list_ai_application_endpoints` via a request object, either of type
+              #   {::Google::Cloud::AgentRegistry::V1::ListAiApplicationEndpointsRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::AgentRegistry::V1::ListAiApplicationEndpointsRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload list_ai_application_endpoints(parent: nil, page_size: nil, page_token: nil)
+              #   Pass arguments to `list_ai_application_endpoints` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param parent [::String]
+              #     Required. Parent value (AI Application) for
+              #     ListAiApplicationEndpointsRequest.
+              #     Format:
+              #     `projects/{project}/locations/{location}/aiApplications/{ai_application}`
+              #   @param page_size [::Integer]
+              #     Optional. Requested page size. Server may return fewer items than
+              #     requested. If unspecified, server will pick an appropriate default.
+              #   @param page_token [::String]
+              #     Optional. A token identifying a page of results the server should return.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Rest::PagedEnumerable<::Google::Cloud::AgentRegistry::V1::Endpoint>]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Rest::PagedEnumerable<::Google::Cloud::AgentRegistry::V1::Endpoint>]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/agent_registry/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::AgentRegistry::V1::ListAiApplicationEndpointsRequest.new
+              #
+              #   # Call the list_ai_application_endpoints method.
+              #   result = client.list_ai_application_endpoints request
+              #
+              #   # The returned object is of type Gapic::PagedEnumerable. You can iterate
+              #   # over elements, and API calls will be issued to fetch pages as needed.
+              #   result.each do |item|
+              #     # Each element is of type ::Google::Cloud::AgentRegistry::V1::Endpoint.
+              #     p item
+              #   end
+              #
+              def list_ai_application_endpoints request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::AgentRegistry::V1::ListAiApplicationEndpointsRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.list_ai_application_endpoints.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::AgentRegistry::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.list_ai_application_endpoints.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.list_ai_application_endpoints.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @agent_registry_stub.list_ai_application_endpoints request, options do |result, operation|
+                  result = ::Gapic::Rest::PagedEnumerable.new @agent_registry_stub, :list_ai_application_endpoints, "endpoints", request, result, options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # =========================================================================
+              # # Skill Encryption Spec Service Methods
+              #
+              # Gets the customer-managed encryption key (CMEK) configuration for Skills in
+              # a specific project and location.
+              #
+              # @overload get_skill_encryption_spec(request, options = nil)
+              #   Pass arguments to `get_skill_encryption_spec` via a request object, either of type
+              #   {::Google::Cloud::AgentRegistry::V1::GetSkillEncryptionSpecRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::AgentRegistry::V1::GetSkillEncryptionSpecRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload get_skill_encryption_spec(name: nil)
+              #   Pass arguments to `get_skill_encryption_spec` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. The name of the SkillEncryptionSpec to retrieve.
+              #     Format: `projects/{project}/locations/{location}/skillEncryptionSpec`.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::AgentRegistry::V1::SkillEncryptionSpec]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::AgentRegistry::V1::SkillEncryptionSpec]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/agent_registry/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::AgentRegistry::V1::GetSkillEncryptionSpecRequest.new
+              #
+              #   # Call the get_skill_encryption_spec method.
+              #   result = client.get_skill_encryption_spec request
+              #
+              #   # The returned object is of type Google::Cloud::AgentRegistry::V1::SkillEncryptionSpec.
+              #   p result
+              #
+              def get_skill_encryption_spec request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::AgentRegistry::V1::GetSkillEncryptionSpecRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.get_skill_encryption_spec.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::AgentRegistry::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.get_skill_encryption_spec.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.get_skill_encryption_spec.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @agent_registry_stub.get_skill_encryption_spec request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Updates the customer-managed encryption key (CMEK) configuration for Skills
+              # in a specific project and location.
+              #
+              # This method is only allowed when no Skills exist in the target project and
+              # location. If any Skill already exists in the location, the request fails
+              # with `FAILED_PRECONDITION`.
+              #
+              # @overload update_skill_encryption_spec(request, options = nil)
+              #   Pass arguments to `update_skill_encryption_spec` via a request object, either of type
+              #   {::Google::Cloud::AgentRegistry::V1::UpdateSkillEncryptionSpecRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::AgentRegistry::V1::UpdateSkillEncryptionSpecRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload update_skill_encryption_spec(skill_encryption_spec: nil, update_mask: nil)
+              #   Pass arguments to `update_skill_encryption_spec` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param skill_encryption_spec [::Google::Cloud::AgentRegistry::V1::SkillEncryptionSpec, ::Hash]
+              #     Required. The SkillEncryptionSpec to update.
+              #   @param update_mask [::Google::Protobuf::FieldMask, ::Hash]
+              #     Optional. Field mask is used to specify the fields to be overwritten in the
+              #     SkillEncryptionSpec resource by the update.
+              #     The fields specified in the update_mask are relative to the resource, not
+              #     the full request. A field will be overwritten if it is in the mask. If the
+              #     user does not provide a mask then all fields present in the request will be
+              #     overwritten.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Operation]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Operation]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/agent_registry/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::AgentRegistry::V1::UpdateSkillEncryptionSpecRequest.new
+              #
+              #   # Call the update_skill_encryption_spec method.
+              #   result = client.update_skill_encryption_spec request
+              #
+              #   # The returned object is of type Gapic::Operation. You can use it to
+              #   # check the status of an operation, cancel it, or wait for results.
+              #   # Here is how to wait for a response.
+              #   result.wait_until_done! timeout: 60
+              #   if result.response?
+              #     p result.response
+              #   else
+              #     puts "No response received."
+              #   end
+              #
+              def update_skill_encryption_spec request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::AgentRegistry::V1::UpdateSkillEncryptionSpecRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.update_skill_encryption_spec.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::AgentRegistry::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.update_skill_encryption_spec.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.update_skill_encryption_spec.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @agent_registry_stub.update_skill_encryption_spec request, options do |result, operation|
+                  result = ::Gapic::Operation.new result, @operations_client, options: options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
               # Configuration class for the AgentRegistry REST API.
               #
               # This class represents the configuration for AgentRegistry REST,
@@ -2428,6 +4716,126 @@ module Google
                   # @return [::Gapic::Config::Method]
                   #
                   attr_reader :fetch_available_bindings
+                  ##
+                  # RPC-specific configuration for `create_skill`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :create_skill
+                  ##
+                  # RPC-specific configuration for `get_skill`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :get_skill
+                  ##
+                  # RPC-specific configuration for `update_skill`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :update_skill
+                  ##
+                  # RPC-specific configuration for `delete_skill`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :delete_skill
+                  ##
+                  # RPC-specific configuration for `list_skills`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :list_skills
+                  ##
+                  # RPC-specific configuration for `search_skills`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :search_skills
+                  ##
+                  # RPC-specific configuration for `create_skill_revision`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :create_skill_revision
+                  ##
+                  # RPC-specific configuration for `get_skill_revision`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :get_skill_revision
+                  ##
+                  # RPC-specific configuration for `delete_skill_revision`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :delete_skill_revision
+                  ##
+                  # RPC-specific configuration for `list_skill_revisions`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :list_skill_revisions
+                  ##
+                  # RPC-specific configuration for `get_publisher`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :get_publisher
+                  ##
+                  # RPC-specific configuration for `list_publishers`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :list_publishers
+                  ##
+                  # RPC-specific configuration for `get_ai_application`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :get_ai_application
+                  ##
+                  # RPC-specific configuration for `list_ai_applications`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :list_ai_applications
+                  ##
+                  # RPC-specific configuration for `get_ai_application_agent`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :get_ai_application_agent
+                  ##
+                  # RPC-specific configuration for `list_ai_application_agents`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :list_ai_application_agents
+                  ##
+                  # RPC-specific configuration for `get_ai_application_mcp_server`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :get_ai_application_mcp_server
+                  ##
+                  # RPC-specific configuration for `list_ai_application_mcp_servers`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :list_ai_application_mcp_servers
+                  ##
+                  # RPC-specific configuration for `get_finding`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :get_finding
+                  ##
+                  # RPC-specific configuration for `list_findings`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :list_findings
+                  ##
+                  # RPC-specific configuration for `get_ai_application_endpoint`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :get_ai_application_endpoint
+                  ##
+                  # RPC-specific configuration for `list_ai_application_endpoints`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :list_ai_application_endpoints
+                  ##
+                  # RPC-specific configuration for `get_skill_encryption_spec`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :get_skill_encryption_spec
+                  ##
+                  # RPC-specific configuration for `update_skill_encryption_spec`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :update_skill_encryption_spec
 
                   # @private
                   def initialize parent_rpcs = nil
@@ -2469,6 +4877,54 @@ module Google
                     @delete_binding = ::Gapic::Config::Method.new delete_binding_config
                     fetch_available_bindings_config = parent_rpcs.fetch_available_bindings if parent_rpcs.respond_to? :fetch_available_bindings
                     @fetch_available_bindings = ::Gapic::Config::Method.new fetch_available_bindings_config
+                    create_skill_config = parent_rpcs.create_skill if parent_rpcs.respond_to? :create_skill
+                    @create_skill = ::Gapic::Config::Method.new create_skill_config
+                    get_skill_config = parent_rpcs.get_skill if parent_rpcs.respond_to? :get_skill
+                    @get_skill = ::Gapic::Config::Method.new get_skill_config
+                    update_skill_config = parent_rpcs.update_skill if parent_rpcs.respond_to? :update_skill
+                    @update_skill = ::Gapic::Config::Method.new update_skill_config
+                    delete_skill_config = parent_rpcs.delete_skill if parent_rpcs.respond_to? :delete_skill
+                    @delete_skill = ::Gapic::Config::Method.new delete_skill_config
+                    list_skills_config = parent_rpcs.list_skills if parent_rpcs.respond_to? :list_skills
+                    @list_skills = ::Gapic::Config::Method.new list_skills_config
+                    search_skills_config = parent_rpcs.search_skills if parent_rpcs.respond_to? :search_skills
+                    @search_skills = ::Gapic::Config::Method.new search_skills_config
+                    create_skill_revision_config = parent_rpcs.create_skill_revision if parent_rpcs.respond_to? :create_skill_revision
+                    @create_skill_revision = ::Gapic::Config::Method.new create_skill_revision_config
+                    get_skill_revision_config = parent_rpcs.get_skill_revision if parent_rpcs.respond_to? :get_skill_revision
+                    @get_skill_revision = ::Gapic::Config::Method.new get_skill_revision_config
+                    delete_skill_revision_config = parent_rpcs.delete_skill_revision if parent_rpcs.respond_to? :delete_skill_revision
+                    @delete_skill_revision = ::Gapic::Config::Method.new delete_skill_revision_config
+                    list_skill_revisions_config = parent_rpcs.list_skill_revisions if parent_rpcs.respond_to? :list_skill_revisions
+                    @list_skill_revisions = ::Gapic::Config::Method.new list_skill_revisions_config
+                    get_publisher_config = parent_rpcs.get_publisher if parent_rpcs.respond_to? :get_publisher
+                    @get_publisher = ::Gapic::Config::Method.new get_publisher_config
+                    list_publishers_config = parent_rpcs.list_publishers if parent_rpcs.respond_to? :list_publishers
+                    @list_publishers = ::Gapic::Config::Method.new list_publishers_config
+                    get_ai_application_config = parent_rpcs.get_ai_application if parent_rpcs.respond_to? :get_ai_application
+                    @get_ai_application = ::Gapic::Config::Method.new get_ai_application_config
+                    list_ai_applications_config = parent_rpcs.list_ai_applications if parent_rpcs.respond_to? :list_ai_applications
+                    @list_ai_applications = ::Gapic::Config::Method.new list_ai_applications_config
+                    get_ai_application_agent_config = parent_rpcs.get_ai_application_agent if parent_rpcs.respond_to? :get_ai_application_agent
+                    @get_ai_application_agent = ::Gapic::Config::Method.new get_ai_application_agent_config
+                    list_ai_application_agents_config = parent_rpcs.list_ai_application_agents if parent_rpcs.respond_to? :list_ai_application_agents
+                    @list_ai_application_agents = ::Gapic::Config::Method.new list_ai_application_agents_config
+                    get_ai_application_mcp_server_config = parent_rpcs.get_ai_application_mcp_server if parent_rpcs.respond_to? :get_ai_application_mcp_server
+                    @get_ai_application_mcp_server = ::Gapic::Config::Method.new get_ai_application_mcp_server_config
+                    list_ai_application_mcp_servers_config = parent_rpcs.list_ai_application_mcp_servers if parent_rpcs.respond_to? :list_ai_application_mcp_servers
+                    @list_ai_application_mcp_servers = ::Gapic::Config::Method.new list_ai_application_mcp_servers_config
+                    get_finding_config = parent_rpcs.get_finding if parent_rpcs.respond_to? :get_finding
+                    @get_finding = ::Gapic::Config::Method.new get_finding_config
+                    list_findings_config = parent_rpcs.list_findings if parent_rpcs.respond_to? :list_findings
+                    @list_findings = ::Gapic::Config::Method.new list_findings_config
+                    get_ai_application_endpoint_config = parent_rpcs.get_ai_application_endpoint if parent_rpcs.respond_to? :get_ai_application_endpoint
+                    @get_ai_application_endpoint = ::Gapic::Config::Method.new get_ai_application_endpoint_config
+                    list_ai_application_endpoints_config = parent_rpcs.list_ai_application_endpoints if parent_rpcs.respond_to? :list_ai_application_endpoints
+                    @list_ai_application_endpoints = ::Gapic::Config::Method.new list_ai_application_endpoints_config
+                    get_skill_encryption_spec_config = parent_rpcs.get_skill_encryption_spec if parent_rpcs.respond_to? :get_skill_encryption_spec
+                    @get_skill_encryption_spec = ::Gapic::Config::Method.new get_skill_encryption_spec_config
+                    update_skill_encryption_spec_config = parent_rpcs.update_skill_encryption_spec if parent_rpcs.respond_to? :update_skill_encryption_spec
+                    @update_skill_encryption_spec = ::Gapic::Config::Method.new update_skill_encryption_spec_config
 
                     yield self if block_given?
                   end

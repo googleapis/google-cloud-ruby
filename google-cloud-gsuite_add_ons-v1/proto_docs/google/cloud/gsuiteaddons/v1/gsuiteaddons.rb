@@ -239,6 +239,370 @@ module Google
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
+
+        # Request message to get the Chat app configuration.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. Resource name of the Chat app configuration.
+        #
+        #     Format: `projects/{project}/chatAppConfig`, where `{project}` is the Google
+        #     Cloud project number.
+        # @!attribute [rw] view
+        #   @return [::Google::Cloud::GSuiteAddOns::V1::GetChatAppConfigRequest::ChatAppConfigView]
+        #     Optional. The view of the ChatAppConfig to return. If unspecified, defaults
+        #     to `BASIC`.
+        class GetChatAppConfigRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+
+          # A view that specifies which fields should be populated in the ChatAppConfig
+          # resource.
+          module ChatAppConfigView
+            # The default or unset value. Defaults to `BASIC`.
+            CHAT_APP_CONFIG_VIEW_UNSPECIFIED = 0
+
+            # Populates only the basic metadata about the app configuration, without
+            # the interactive feature configuration.
+            # This is the default value.
+            BASIC = 1
+
+            # Populates all the fields including the interactive feature
+            # configurations.
+            FULL = 2
+          end
+        end
+
+        # Request message for UpdateChatAppConfig.
+        # @!attribute [rw] chat_app_config
+        #   @return [::Google::Cloud::GSuiteAddOns::V1::ChatAppConfig]
+        #     Required. The app configuration to update.
+        # @!attribute [rw] update_mask
+        #   @return [::Google::Protobuf::FieldMask]
+        #     Optional. The list of fields to update.
+        #
+        #     If omitted, only the fields with non-empty values in the provided Chat app
+        #     configuration are updated.
+        class UpdateChatAppConfigRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Represents the configuration of a Google Chat app built as a Google Workspace
+        # add-on.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. Identifier. Resource name of the Chat app configuration.
+        #
+        #     Format: `projects/{project}/chatAppConfig`, where `{project}` is the Google
+        #     Cloud project number.
+        # @!attribute [rw] display_name
+        #   @return [::String]
+        #     Required. The display name of the Chat app. Length should be between 3 and
+        #     25 characters.
+        # @!attribute [rw] avatar_uri
+        #   @return [::String]
+        #     Optional. The URL for the app's avatar image. Must be an HTTPS URL that
+        #     hosts a square (aspect ratio of 1:1) PNG image. Recommended minimum size:
+        #     256 by 256 pixels. A default app avatar will be used if not specified.
+        # @!attribute [rw] description
+        #   @return [::String]
+        #     Required. A short description of the Chat app.
+        #     Should be between 1 and 40 characters.
+        # @!attribute [rw] state
+        #   @return [::Google::Cloud::GSuiteAddOns::V1::ChatAppConfig::AppState]
+        #     Optional. The state of the app. Defaults to `ACTIVE` if not specified.
+        # @!attribute [rw] interactive_feature_config
+        #   @return [::Google::Cloud::GSuiteAddOns::V1::InteractiveFeatureConfig]
+        #     Optional. The settings for interactive features of the app. If this is not
+        #     provided, the app will be non-interactive, meaning that it can use the Chat
+        #     API, but users can't interact with the app.
+        # @!attribute [rw] error_logging_enabled
+        #   @return [::Boolean]
+        #     Optional. Whether to log errors to Cloud Logging. Defaults to `false` if
+        #     not specified.
+        # @!attribute [rw] markup_syntax
+        #   @return [::Google::Cloud::GSuiteAddOns::V1::ChatAppConfig::MarkupSyntax]
+        #     Optional. The default markup syntax for messages sent or read by this Chat
+        #     app. Defaults to `MARKUP_SYNTAX_MARKDOWN` if not specified.
+        class ChatAppConfig
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+
+          # The current state of the Chat app.
+          module AppState
+            # Default value. Unspecified.
+            APP_STATE_UNSPECIFIED = 0
+
+            # Maps to LIVE in the Chat API configuration page.
+            # The app is active, it can be found and used by people with visibility.
+            ACTIVE = 1
+
+            # The app is disabled, it can no longer be found by anyone, and nobody can
+            # talk to the app any more.
+            DISABLED = 2
+          end
+
+          # The markup syntax used to format message text for this Chat app.
+          module MarkupSyntax
+            # Default value. Unspecified. Existing Chat apps created before
+            # `markup_syntax` was introduced have this value and use
+            # `MARKUP_SYNTAX_CHAT` until explicitly updated.
+            MARKUP_SYNTAX_UNSPECIFIED = 0
+
+            # Uses Google Chat's markup syntax.
+            # See
+            # https://developers.google.com/workspace/chat/format-messages#format-texts
+            # for more information.
+            MARKUP_SYNTAX_CHAT = 1
+
+            # Uses Markdown syntax. This syntax is based on the
+            # [CommonMark](https://commonmark.org/help/) specification, with additional
+            # extensions.
+            # See
+            # https://developers.google.com/workspace/chat/format-messages#format-texts
+            # for more information.
+            MARKUP_SYNTAX_MARKDOWN = 2
+          end
+        end
+
+        # Settings for the [interactive
+        # features](https://developers.google.com/workspace/chat/interact-users-overview)
+        # of the app.
+        # @!attribute [rw] supports_multiuser_spaces
+        #   @return [::Boolean]
+        #     Optional. Whether the app can be added to 1:1 human DMs, group chats and
+        #     spaces. Defaults to `false` if not specified.
+        # @!attribute [rw] connection_config
+        #   @return [::Google::Cloud::GSuiteAddOns::V1::ConnectionConfig]
+        #     Required. How the app receives events from Google Chat.
+        # @!attribute [rw] app_commands
+        #   @return [::Array<::Google::Cloud::GSuiteAddOns::V1::AppCommand>]
+        #     Optional. Configuration for app commands.
+        # @!attribute [rw] url_patterns
+        #   @return [::Array<::Google::Cloud::GSuiteAddOns::V1::UrlPattern>]
+        #     Optional. Configuration for link previews.
+        # @!attribute [rw] allowlisted_testing_principals
+        #   @return [::Array<::String>]
+        #     Optional. The email addresses of users and groups in your Google Workspace
+        #     domain who can find and use the app.
+        class InteractiveFeatureConfig
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # How the app receives events.
+        # @!attribute [rw] http_endpoint_config
+        #   @return [::Google::Cloud::GSuiteAddOns::V1::HttpEndpointConfig]
+        #     HTTP endpoint configuration.
+        #
+        #     Note: The following fields are mutually exclusive: `http_endpoint_config`, `apps_script_endpoint_config`, `cloud_pub_sub_endpoint_config`, `dialogflow_endpoint_config`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        # @!attribute [rw] apps_script_endpoint_config
+        #   @return [::Google::Cloud::GSuiteAddOns::V1::AppsScriptEndpointConfig]
+        #     Apps Script deployment configuration.
+        #
+        #     Note: The following fields are mutually exclusive: `apps_script_endpoint_config`, `http_endpoint_config`, `cloud_pub_sub_endpoint_config`, `dialogflow_endpoint_config`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        # @!attribute [rw] cloud_pub_sub_endpoint_config
+        #   @return [::Google::Cloud::GSuiteAddOns::V1::CloudPubSubEndpointConfig]
+        #     Pub/Sub topic configuration.
+        #
+        #     Note: The following fields are mutually exclusive: `cloud_pub_sub_endpoint_config`, `http_endpoint_config`, `apps_script_endpoint_config`, `dialogflow_endpoint_config`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        # @!attribute [rw] dialogflow_endpoint_config
+        #   @return [::Google::Cloud::GSuiteAddOns::V1::DialogflowEndpointConfig]
+        #     Dialogflow configuration.
+        #
+        #     Note: The following fields are mutually exclusive: `dialogflow_endpoint_config`, `http_endpoint_config`, `apps_script_endpoint_config`, `cloud_pub_sub_endpoint_config`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        class ConnectionConfig
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # HTTP endpoint configuration.
+        # @!attribute [rw] common_url
+        #   @return [::String]
+        #     Optional. The HTTPS URL to which Google Chat sends all interactive
+        #     events.
+        #
+        #     Note: The following fields are mutually exclusive: `common_url`, `per_event_endpoint_config`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        # @!attribute [rw] per_event_endpoint_config
+        #   @return [::Google::Cloud::GSuiteAddOns::V1::HttpPerEventEndpointConfig]
+        #     Optional. Separate HTTPS URLs to which Google Chat sends each type of
+        #     interactive event.
+        #
+        #     Note: The following fields are mutually exclusive: `per_event_endpoint_config`, `common_url`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        class HttpEndpointConfig
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # HTTP endpoint configuration for specific event types.
+        # @!attribute [rw] app_command_endpoint
+        #   @return [::String]
+        #     Required. HTTPS URL endpoint for app command events.
+        # @!attribute [rw] added_to_space_endpoint
+        #   @return [::String]
+        #     Required. HTTPS URL endpoint for added to space events.
+        # @!attribute [rw] message_endpoint
+        #   @return [::String]
+        #     Required. HTTPS URL endpoint for message events.
+        # @!attribute [rw] removed_from_space_endpoint
+        #   @return [::String]
+        #     Required. HTTPS URL endpoint for removed from space events.
+        class HttpPerEventEndpointConfig
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Apps Script endpoint configuration.
+        # @!attribute [rw] deployment_id
+        #   @return [::String]
+        #     Required. The Apps Script deployment ID.
+        # @!attribute [rw] per_event_endpoint_config
+        #   @return [::Google::Cloud::GSuiteAddOns::V1::AppsScriptPerEventEndpointConfig]
+        #     Optional. The names of the Apps Script functions that Google Chat calls
+        #     for each type of interactive event. If not specified, Chat calls the
+        #     default function for each event type.
+        class AppsScriptEndpointConfig
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Apps Script endpoint configuration for specific event types.
+        # @!attribute [rw] app_command_endpoint
+        #   @return [::String]
+        #     Optional. Function name for app command events. If not specified, the
+        #     default `onAppCommand` function name will be used.
+        # @!attribute [rw] added_to_space_endpoint
+        #   @return [::String]
+        #     Optional. Function name for added to space events. If not specified, the
+        #     default `onAddedToSpace` function name will be used.
+        # @!attribute [rw] message_endpoint
+        #   @return [::String]
+        #     Optional. Function name for message events. If not specified, the default
+        #     `onMessage` function name will be used.
+        # @!attribute [rw] removed_from_space_endpoint
+        #   @return [::String]
+        #     Optional. Function name for removed from space events. If not specified,
+        #     the default `onRemovedFromSpace` function name will be used.
+        class AppsScriptPerEventEndpointConfig
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Pub/Sub endpoint configuration.
+        # @!attribute [rw] topic
+        #   @return [::String]
+        #     Required. The Pub/Sub topic to which Google Chat publishes all interactive
+        #     events. The topic must be in the same Google Cloud project as the app, and
+        #     Chat must have permission to publish messages to the topic. For details,
+        #     see [Build a Google Chat app with
+        #     Pub/Sub](https://developers.google.com/workspace/chat/quickstart/pub-sub#configure-chat-app).
+        #
+        #     Format: `projects/{project}/topics/{topic}`
+        class CloudPubSubEndpointConfig
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Dialogflow endpoint configuration.
+        # @!attribute [rw] dialogflow_edition
+        #   @return [::Google::Cloud::GSuiteAddOns::V1::DialogflowEndpointConfig::DialogflowEdition]
+        #     Required. The Dialogflow edition.
+        # @!attribute [rw] agent
+        #   @return [::String]
+        #     Optional. The Dialogflow CX agent or environment name.
+        #     Required for Dialogflow CX. Do not set for Dialogflow ES.
+        #
+        #     Format: `projects/{project}/locations/{location}/agents/{agent}` or
+        #     `projects/{project}/locations/{location}/agents/{agent}/environments/{environment}`.
+        class DialogflowEndpointConfig
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+
+          # Dialogflow edition type.
+          module DialogflowEdition
+            # Default value. Unspecified.
+            DIALOGFLOW_EDITION_UNSPECIFIED = 0
+
+            # Dialogflow ES edition. To use this edition, a Dialogflow ES agent must
+            # exist in the same Google Cloud project as the app. Google Chat sends all
+            # interactive events to that agent.
+            ES = 1
+
+            # Dialogflow CX edition. To use this edition, a Dialogflow CX agent must
+            # exist in the same Google Cloud project as the app and be specified in the
+            # `agent` field. Google Chat sends all interactive events to that agent.
+            CX = 2
+          end
+        end
+
+        # Configuration for an [app
+        # command](https://developers.google.com/workspace/chat/commands).
+        # @!attribute [rw] command_type
+        #   @return [::Google::Cloud::GSuiteAddOns::V1::AppCommand::CommandType]
+        #     Required. The type of this command.
+        # @!attribute [rw] command_id
+        #   @return [::Integer]
+        #     Required. The ID of the command (1-1000). Must be unique within the app.
+        # @!attribute [rw] command
+        #   @return [::String]
+        #     Optional. The name of the command. Required for SLASH_COMMAND, do not set
+        #     for other command types. Must start with a "/", e.g., "/command".
+        # @!attribute [rw] display_name
+        #   @return [::String]
+        #     Optional. The user-friendly display name of the command. Required for
+        #     MESSAGE_ACTION and QUICK_COMMAND, do not set for SLASH_COMMAND.
+        # @!attribute [rw] description
+        #   @return [::String]
+        #     Required. A short description of the command.
+        # @!attribute [rw] dialog_enabled
+        #   @return [::Boolean]
+        #     Optional. Whether this command should trigger a dialog. Defaults to
+        #     `false`, if not specified.
+        # @!attribute [rw] loading_notification_message
+        #   @return [::String]
+        #     Optional. A notification to be sent to the user when they trigger the
+        #     message action. Only supported for MESSAGE_ACTION commands.
+        class AppCommand
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+
+          # The type of the App Command.
+          module CommandType
+            # Default value. Unspecified.
+            COMMAND_TYPE_UNSPECIFIED = 0
+
+            # A command invoked by typing a '/' followed by the command name.
+            # It may accept additional arguments in the message text.
+            SLASH_COMMAND = 1
+
+            # A quick command invoked from the message compose context menu.
+            # Quick commands do not accept additional arguments.
+            QUICK_COMMAND = 2
+
+            # A command invoked from a message context menu.
+            MESSAGE_ACTION = 3
+          end
+        end
+
+        # Configuration for a [link
+        # preview](https://developers.google.com/workspace/chat/preview-links).
+        # @!attribute [rw] host_pattern
+        #   @return [::String]
+        #     Required. The domain to match.
+        #     Match a specific subdomain, like "subdomain.example.com", or an entire
+        #     domain by including an asterisk (*) as a leading wildcard character. For
+        #     example, "*.example.com" matches "https://subdomain.example.com" and
+        #     "https://any.number.of.subdomains.example.com".
+        # @!attribute [rw] path_prefix
+        #   @return [::String]
+        #     Optional. Path prefix appended to the host pattern. If blank, matches all
+        #     URLs in the host pattern. For example, when paired with the host pattern
+        #     "subdomain.example.com", specify "path/" to match page URLs that begin with
+        #     "https://subdomain.example.com/path/".
+        class UrlPattern
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
       end
     end
   end

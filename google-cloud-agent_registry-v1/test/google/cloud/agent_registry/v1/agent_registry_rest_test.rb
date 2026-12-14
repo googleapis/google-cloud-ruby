@@ -1144,6 +1144,1341 @@ class ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::ClientTest < Mini
     end
   end
 
+  def test_create_skill
+    # Create test objects.
+    client_result = ::Google::Longrunning::Operation.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    parent = "hello world"
+    skill_id = "hello world"
+    skill = {}
+    request_id = "hello world"
+
+    create_skill_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::ServiceStub.stub :transcode_create_skill_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, create_skill_client_stub do
+        # Create client
+        c = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.create_skill({ parent: parent, skill_id: skill_id, skill: skill, request_id: request_id }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.create_skill parent: parent, skill_id: skill_id, skill: skill, request_id: request_id do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.create_skill ::Google::Cloud::AgentRegistry::V1::CreateSkillRequest.new(parent: parent, skill_id: skill_id, skill: skill, request_id: request_id) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.create_skill({ parent: parent, skill_id: skill_id, skill: skill, request_id: request_id }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.create_skill(::Google::Cloud::AgentRegistry::V1::CreateSkillRequest.new(parent: parent, skill_id: skill_id, skill: skill, request_id: request_id), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, create_skill_client_stub.call_count
+      end
+    end
+  end
+
+  def test_get_skill
+    # Create test objects.
+    client_result = ::Google::Cloud::AgentRegistry::V1::Skill.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+
+    get_skill_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::ServiceStub.stub :transcode_get_skill_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, get_skill_client_stub do
+        # Create client
+        c = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.get_skill({ name: name }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.get_skill name: name do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.get_skill ::Google::Cloud::AgentRegistry::V1::GetSkillRequest.new(name: name) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.get_skill({ name: name }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.get_skill(::Google::Cloud::AgentRegistry::V1::GetSkillRequest.new(name: name), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, get_skill_client_stub.call_count
+      end
+    end
+  end
+
+  def test_update_skill
+    # Create test objects.
+    client_result = ::Google::Longrunning::Operation.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    skill = {}
+    update_mask = {}
+    request_id = "hello world"
+
+    update_skill_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::ServiceStub.stub :transcode_update_skill_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, update_skill_client_stub do
+        # Create client
+        c = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.update_skill({ skill: skill, update_mask: update_mask, request_id: request_id }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.update_skill skill: skill, update_mask: update_mask, request_id: request_id do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.update_skill ::Google::Cloud::AgentRegistry::V1::UpdateSkillRequest.new(skill: skill, update_mask: update_mask, request_id: request_id) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.update_skill({ skill: skill, update_mask: update_mask, request_id: request_id }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.update_skill(::Google::Cloud::AgentRegistry::V1::UpdateSkillRequest.new(skill: skill, update_mask: update_mask, request_id: request_id), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, update_skill_client_stub.call_count
+      end
+    end
+  end
+
+  def test_delete_skill
+    # Create test objects.
+    client_result = ::Google::Longrunning::Operation.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    request_id = "hello world"
+    force = true
+
+    delete_skill_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::ServiceStub.stub :transcode_delete_skill_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, delete_skill_client_stub do
+        # Create client
+        c = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.delete_skill({ name: name, request_id: request_id, force: force }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.delete_skill name: name, request_id: request_id, force: force do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.delete_skill ::Google::Cloud::AgentRegistry::V1::DeleteSkillRequest.new(name: name, request_id: request_id, force: force) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.delete_skill({ name: name, request_id: request_id, force: force }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.delete_skill(::Google::Cloud::AgentRegistry::V1::DeleteSkillRequest.new(name: name, request_id: request_id, force: force), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, delete_skill_client_stub.call_count
+      end
+    end
+  end
+
+  def test_list_skills
+    # Create test objects.
+    client_result = ::Google::Cloud::AgentRegistry::V1::ListSkillsResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    parent = "hello world"
+    page_size = 42
+    page_token = "hello world"
+    filter = "hello world"
+    order_by = "hello world"
+
+    list_skills_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::ServiceStub.stub :transcode_list_skills_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, list_skills_client_stub do
+        # Create client
+        c = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.list_skills({ parent: parent, page_size: page_size, page_token: page_token, filter: filter, order_by: order_by }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.list_skills parent: parent, page_size: page_size, page_token: page_token, filter: filter, order_by: order_by do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.list_skills ::Google::Cloud::AgentRegistry::V1::ListSkillsRequest.new(parent: parent, page_size: page_size, page_token: page_token, filter: filter, order_by: order_by) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.list_skills({ parent: parent, page_size: page_size, page_token: page_token, filter: filter, order_by: order_by }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.list_skills(::Google::Cloud::AgentRegistry::V1::ListSkillsRequest.new(parent: parent, page_size: page_size, page_token: page_token, filter: filter, order_by: order_by), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, list_skills_client_stub.call_count
+      end
+    end
+  end
+
+  def test_search_skills
+    # Create test objects.
+    client_result = ::Google::Cloud::AgentRegistry::V1::SearchSkillsResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    parent = "hello world"
+    search_type = :SEARCH_TYPE_UNSPECIFIED
+    search_string = "hello world"
+    filter = "hello world"
+    page_size = 42
+    page_token = "hello world"
+
+    search_skills_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::ServiceStub.stub :transcode_search_skills_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, search_skills_client_stub do
+        # Create client
+        c = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.search_skills({ parent: parent, search_type: search_type, search_string: search_string, filter: filter, page_size: page_size, page_token: page_token }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.search_skills parent: parent, search_type: search_type, search_string: search_string, filter: filter, page_size: page_size, page_token: page_token do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.search_skills ::Google::Cloud::AgentRegistry::V1::SearchSkillsRequest.new(parent: parent, search_type: search_type, search_string: search_string, filter: filter, page_size: page_size, page_token: page_token) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.search_skills({ parent: parent, search_type: search_type, search_string: search_string, filter: filter, page_size: page_size, page_token: page_token }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.search_skills(::Google::Cloud::AgentRegistry::V1::SearchSkillsRequest.new(parent: parent, search_type: search_type, search_string: search_string, filter: filter, page_size: page_size, page_token: page_token), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, search_skills_client_stub.call_count
+      end
+    end
+  end
+
+  def test_create_skill_revision
+    # Create test objects.
+    client_result = ::Google::Longrunning::Operation.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    parent = "hello world"
+    skill_revision = {}
+    skill_revision_id = "hello world"
+    request_id = "hello world"
+
+    create_skill_revision_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::ServiceStub.stub :transcode_create_skill_revision_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, create_skill_revision_client_stub do
+        # Create client
+        c = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.create_skill_revision({ parent: parent, skill_revision: skill_revision, skill_revision_id: skill_revision_id, request_id: request_id }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.create_skill_revision parent: parent, skill_revision: skill_revision, skill_revision_id: skill_revision_id, request_id: request_id do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.create_skill_revision ::Google::Cloud::AgentRegistry::V1::CreateSkillRevisionRequest.new(parent: parent, skill_revision: skill_revision, skill_revision_id: skill_revision_id, request_id: request_id) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.create_skill_revision({ parent: parent, skill_revision: skill_revision, skill_revision_id: skill_revision_id, request_id: request_id }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.create_skill_revision(::Google::Cloud::AgentRegistry::V1::CreateSkillRevisionRequest.new(parent: parent, skill_revision: skill_revision, skill_revision_id: skill_revision_id, request_id: request_id), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, create_skill_revision_client_stub.call_count
+      end
+    end
+  end
+
+  def test_get_skill_revision
+    # Create test objects.
+    client_result = ::Google::Cloud::AgentRegistry::V1::SkillRevision.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+
+    get_skill_revision_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::ServiceStub.stub :transcode_get_skill_revision_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, get_skill_revision_client_stub do
+        # Create client
+        c = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.get_skill_revision({ name: name }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.get_skill_revision name: name do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.get_skill_revision ::Google::Cloud::AgentRegistry::V1::GetSkillRevisionRequest.new(name: name) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.get_skill_revision({ name: name }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.get_skill_revision(::Google::Cloud::AgentRegistry::V1::GetSkillRevisionRequest.new(name: name), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, get_skill_revision_client_stub.call_count
+      end
+    end
+  end
+
+  def test_delete_skill_revision
+    # Create test objects.
+    client_result = ::Google::Longrunning::Operation.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    request_id = "hello world"
+
+    delete_skill_revision_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::ServiceStub.stub :transcode_delete_skill_revision_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, delete_skill_revision_client_stub do
+        # Create client
+        c = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.delete_skill_revision({ name: name, request_id: request_id }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.delete_skill_revision name: name, request_id: request_id do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.delete_skill_revision ::Google::Cloud::AgentRegistry::V1::DeleteSkillRevisionRequest.new(name: name, request_id: request_id) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.delete_skill_revision({ name: name, request_id: request_id }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.delete_skill_revision(::Google::Cloud::AgentRegistry::V1::DeleteSkillRevisionRequest.new(name: name, request_id: request_id), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, delete_skill_revision_client_stub.call_count
+      end
+    end
+  end
+
+  def test_list_skill_revisions
+    # Create test objects.
+    client_result = ::Google::Cloud::AgentRegistry::V1::ListSkillRevisionsResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    parent = "hello world"
+    page_size = 42
+    page_token = "hello world"
+
+    list_skill_revisions_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::ServiceStub.stub :transcode_list_skill_revisions_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, list_skill_revisions_client_stub do
+        # Create client
+        c = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.list_skill_revisions({ parent: parent, page_size: page_size, page_token: page_token }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.list_skill_revisions parent: parent, page_size: page_size, page_token: page_token do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.list_skill_revisions ::Google::Cloud::AgentRegistry::V1::ListSkillRevisionsRequest.new(parent: parent, page_size: page_size, page_token: page_token) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.list_skill_revisions({ parent: parent, page_size: page_size, page_token: page_token }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.list_skill_revisions(::Google::Cloud::AgentRegistry::V1::ListSkillRevisionsRequest.new(parent: parent, page_size: page_size, page_token: page_token), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, list_skill_revisions_client_stub.call_count
+      end
+    end
+  end
+
+  def test_get_publisher
+    # Create test objects.
+    client_result = ::Google::Cloud::AgentRegistry::V1::Publisher.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+
+    get_publisher_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::ServiceStub.stub :transcode_get_publisher_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, get_publisher_client_stub do
+        # Create client
+        c = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.get_publisher({ name: name }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.get_publisher name: name do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.get_publisher ::Google::Cloud::AgentRegistry::V1::GetPublisherRequest.new(name: name) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.get_publisher({ name: name }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.get_publisher(::Google::Cloud::AgentRegistry::V1::GetPublisherRequest.new(name: name), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, get_publisher_client_stub.call_count
+      end
+    end
+  end
+
+  def test_list_publishers
+    # Create test objects.
+    client_result = ::Google::Cloud::AgentRegistry::V1::ListPublishersResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    parent = "hello world"
+    page_size = 42
+    page_token = "hello world"
+
+    list_publishers_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::ServiceStub.stub :transcode_list_publishers_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, list_publishers_client_stub do
+        # Create client
+        c = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.list_publishers({ parent: parent, page_size: page_size, page_token: page_token }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.list_publishers parent: parent, page_size: page_size, page_token: page_token do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.list_publishers ::Google::Cloud::AgentRegistry::V1::ListPublishersRequest.new(parent: parent, page_size: page_size, page_token: page_token) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.list_publishers({ parent: parent, page_size: page_size, page_token: page_token }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.list_publishers(::Google::Cloud::AgentRegistry::V1::ListPublishersRequest.new(parent: parent, page_size: page_size, page_token: page_token), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, list_publishers_client_stub.call_count
+      end
+    end
+  end
+
+  def test_get_ai_application
+    # Create test objects.
+    client_result = ::Google::Cloud::AgentRegistry::V1::AiApplication.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+
+    get_ai_application_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::ServiceStub.stub :transcode_get_ai_application_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, get_ai_application_client_stub do
+        # Create client
+        c = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.get_ai_application({ name: name }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.get_ai_application name: name do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.get_ai_application ::Google::Cloud::AgentRegistry::V1::GetAiApplicationRequest.new(name: name) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.get_ai_application({ name: name }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.get_ai_application(::Google::Cloud::AgentRegistry::V1::GetAiApplicationRequest.new(name: name), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, get_ai_application_client_stub.call_count
+      end
+    end
+  end
+
+  def test_list_ai_applications
+    # Create test objects.
+    client_result = ::Google::Cloud::AgentRegistry::V1::ListAiApplicationsResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    parent = "hello world"
+    page_size = 42
+    page_token = "hello world"
+    filter = "hello world"
+    order_by = "hello world"
+
+    list_ai_applications_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::ServiceStub.stub :transcode_list_ai_applications_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, list_ai_applications_client_stub do
+        # Create client
+        c = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.list_ai_applications({ parent: parent, page_size: page_size, page_token: page_token, filter: filter, order_by: order_by }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.list_ai_applications parent: parent, page_size: page_size, page_token: page_token, filter: filter, order_by: order_by do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.list_ai_applications ::Google::Cloud::AgentRegistry::V1::ListAiApplicationsRequest.new(parent: parent, page_size: page_size, page_token: page_token, filter: filter, order_by: order_by) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.list_ai_applications({ parent: parent, page_size: page_size, page_token: page_token, filter: filter, order_by: order_by }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.list_ai_applications(::Google::Cloud::AgentRegistry::V1::ListAiApplicationsRequest.new(parent: parent, page_size: page_size, page_token: page_token, filter: filter, order_by: order_by), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, list_ai_applications_client_stub.call_count
+      end
+    end
+  end
+
+  def test_get_ai_application_agent
+    # Create test objects.
+    client_result = ::Google::Cloud::AgentRegistry::V1::Agent.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+
+    get_ai_application_agent_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::ServiceStub.stub :transcode_get_ai_application_agent_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, get_ai_application_agent_client_stub do
+        # Create client
+        c = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.get_ai_application_agent({ name: name }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.get_ai_application_agent name: name do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.get_ai_application_agent ::Google::Cloud::AgentRegistry::V1::GetAiApplicationAgentRequest.new(name: name) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.get_ai_application_agent({ name: name }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.get_ai_application_agent(::Google::Cloud::AgentRegistry::V1::GetAiApplicationAgentRequest.new(name: name), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, get_ai_application_agent_client_stub.call_count
+      end
+    end
+  end
+
+  def test_list_ai_application_agents
+    # Create test objects.
+    client_result = ::Google::Cloud::AgentRegistry::V1::ListAiApplicationAgentsResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    parent = "hello world"
+    page_size = 42
+    page_token = "hello world"
+
+    list_ai_application_agents_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::ServiceStub.stub :transcode_list_ai_application_agents_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, list_ai_application_agents_client_stub do
+        # Create client
+        c = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.list_ai_application_agents({ parent: parent, page_size: page_size, page_token: page_token }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.list_ai_application_agents parent: parent, page_size: page_size, page_token: page_token do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.list_ai_application_agents ::Google::Cloud::AgentRegistry::V1::ListAiApplicationAgentsRequest.new(parent: parent, page_size: page_size, page_token: page_token) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.list_ai_application_agents({ parent: parent, page_size: page_size, page_token: page_token }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.list_ai_application_agents(::Google::Cloud::AgentRegistry::V1::ListAiApplicationAgentsRequest.new(parent: parent, page_size: page_size, page_token: page_token), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, list_ai_application_agents_client_stub.call_count
+      end
+    end
+  end
+
+  def test_get_ai_application_mcp_server
+    # Create test objects.
+    client_result = ::Google::Cloud::AgentRegistry::V1::McpServer.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+
+    get_ai_application_mcp_server_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::ServiceStub.stub :transcode_get_ai_application_mcp_server_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, get_ai_application_mcp_server_client_stub do
+        # Create client
+        c = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.get_ai_application_mcp_server({ name: name }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.get_ai_application_mcp_server name: name do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.get_ai_application_mcp_server ::Google::Cloud::AgentRegistry::V1::GetAiApplicationMcpServerRequest.new(name: name) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.get_ai_application_mcp_server({ name: name }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.get_ai_application_mcp_server(::Google::Cloud::AgentRegistry::V1::GetAiApplicationMcpServerRequest.new(name: name), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, get_ai_application_mcp_server_client_stub.call_count
+      end
+    end
+  end
+
+  def test_list_ai_application_mcp_servers
+    # Create test objects.
+    client_result = ::Google::Cloud::AgentRegistry::V1::ListAiApplicationMcpServersResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    parent = "hello world"
+    page_size = 42
+    page_token = "hello world"
+
+    list_ai_application_mcp_servers_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::ServiceStub.stub :transcode_list_ai_application_mcp_servers_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, list_ai_application_mcp_servers_client_stub do
+        # Create client
+        c = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.list_ai_application_mcp_servers({ parent: parent, page_size: page_size, page_token: page_token }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.list_ai_application_mcp_servers parent: parent, page_size: page_size, page_token: page_token do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.list_ai_application_mcp_servers ::Google::Cloud::AgentRegistry::V1::ListAiApplicationMcpServersRequest.new(parent: parent, page_size: page_size, page_token: page_token) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.list_ai_application_mcp_servers({ parent: parent, page_size: page_size, page_token: page_token }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.list_ai_application_mcp_servers(::Google::Cloud::AgentRegistry::V1::ListAiApplicationMcpServersRequest.new(parent: parent, page_size: page_size, page_token: page_token), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, list_ai_application_mcp_servers_client_stub.call_count
+      end
+    end
+  end
+
+  def test_get_finding
+    # Create test objects.
+    client_result = ::Google::Cloud::AgentRegistry::V1::Finding.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+
+    get_finding_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::ServiceStub.stub :transcode_get_finding_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, get_finding_client_stub do
+        # Create client
+        c = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.get_finding({ name: name }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.get_finding name: name do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.get_finding ::Google::Cloud::AgentRegistry::V1::GetFindingRequest.new(name: name) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.get_finding({ name: name }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.get_finding(::Google::Cloud::AgentRegistry::V1::GetFindingRequest.new(name: name), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, get_finding_client_stub.call_count
+      end
+    end
+  end
+
+  def test_list_findings
+    # Create test objects.
+    client_result = ::Google::Cloud::AgentRegistry::V1::ListFindingsResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    parent = "hello world"
+    page_size = 42
+    page_token = "hello world"
+    filter = "hello world"
+    order_by = "hello world"
+
+    list_findings_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::ServiceStub.stub :transcode_list_findings_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, list_findings_client_stub do
+        # Create client
+        c = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.list_findings({ parent: parent, page_size: page_size, page_token: page_token, filter: filter, order_by: order_by }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.list_findings parent: parent, page_size: page_size, page_token: page_token, filter: filter, order_by: order_by do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.list_findings ::Google::Cloud::AgentRegistry::V1::ListFindingsRequest.new(parent: parent, page_size: page_size, page_token: page_token, filter: filter, order_by: order_by) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.list_findings({ parent: parent, page_size: page_size, page_token: page_token, filter: filter, order_by: order_by }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.list_findings(::Google::Cloud::AgentRegistry::V1::ListFindingsRequest.new(parent: parent, page_size: page_size, page_token: page_token, filter: filter, order_by: order_by), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, list_findings_client_stub.call_count
+      end
+    end
+  end
+
+  def test_get_ai_application_endpoint
+    # Create test objects.
+    client_result = ::Google::Cloud::AgentRegistry::V1::Endpoint.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+
+    get_ai_application_endpoint_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::ServiceStub.stub :transcode_get_ai_application_endpoint_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, get_ai_application_endpoint_client_stub do
+        # Create client
+        c = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.get_ai_application_endpoint({ name: name }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.get_ai_application_endpoint name: name do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.get_ai_application_endpoint ::Google::Cloud::AgentRegistry::V1::GetAiApplicationEndpointRequest.new(name: name) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.get_ai_application_endpoint({ name: name }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.get_ai_application_endpoint(::Google::Cloud::AgentRegistry::V1::GetAiApplicationEndpointRequest.new(name: name), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, get_ai_application_endpoint_client_stub.call_count
+      end
+    end
+  end
+
+  def test_list_ai_application_endpoints
+    # Create test objects.
+    client_result = ::Google::Cloud::AgentRegistry::V1::ListAiApplicationEndpointsResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    parent = "hello world"
+    page_size = 42
+    page_token = "hello world"
+
+    list_ai_application_endpoints_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::ServiceStub.stub :transcode_list_ai_application_endpoints_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, list_ai_application_endpoints_client_stub do
+        # Create client
+        c = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.list_ai_application_endpoints({ parent: parent, page_size: page_size, page_token: page_token }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.list_ai_application_endpoints parent: parent, page_size: page_size, page_token: page_token do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.list_ai_application_endpoints ::Google::Cloud::AgentRegistry::V1::ListAiApplicationEndpointsRequest.new(parent: parent, page_size: page_size, page_token: page_token) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.list_ai_application_endpoints({ parent: parent, page_size: page_size, page_token: page_token }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.list_ai_application_endpoints(::Google::Cloud::AgentRegistry::V1::ListAiApplicationEndpointsRequest.new(parent: parent, page_size: page_size, page_token: page_token), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, list_ai_application_endpoints_client_stub.call_count
+      end
+    end
+  end
+
+  def test_get_skill_encryption_spec
+    # Create test objects.
+    client_result = ::Google::Cloud::AgentRegistry::V1::SkillEncryptionSpec.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+
+    get_skill_encryption_spec_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::ServiceStub.stub :transcode_get_skill_encryption_spec_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, get_skill_encryption_spec_client_stub do
+        # Create client
+        c = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.get_skill_encryption_spec({ name: name }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.get_skill_encryption_spec name: name do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.get_skill_encryption_spec ::Google::Cloud::AgentRegistry::V1::GetSkillEncryptionSpecRequest.new(name: name) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.get_skill_encryption_spec({ name: name }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.get_skill_encryption_spec(::Google::Cloud::AgentRegistry::V1::GetSkillEncryptionSpecRequest.new(name: name), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, get_skill_encryption_spec_client_stub.call_count
+      end
+    end
+  end
+
+  def test_update_skill_encryption_spec
+    # Create test objects.
+    client_result = ::Google::Longrunning::Operation.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    skill_encryption_spec = {}
+    update_mask = {}
+
+    update_skill_encryption_spec_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::ServiceStub.stub :transcode_update_skill_encryption_spec_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, update_skill_encryption_spec_client_stub do
+        # Create client
+        c = ::Google::Cloud::AgentRegistry::V1::AgentRegistry::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.update_skill_encryption_spec({ skill_encryption_spec: skill_encryption_spec, update_mask: update_mask }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.update_skill_encryption_spec skill_encryption_spec: skill_encryption_spec, update_mask: update_mask do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.update_skill_encryption_spec ::Google::Cloud::AgentRegistry::V1::UpdateSkillEncryptionSpecRequest.new(skill_encryption_spec: skill_encryption_spec, update_mask: update_mask) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.update_skill_encryption_spec({ skill_encryption_spec: skill_encryption_spec, update_mask: update_mask }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.update_skill_encryption_spec(::Google::Cloud::AgentRegistry::V1::UpdateSkillEncryptionSpecRequest.new(skill_encryption_spec: skill_encryption_spec, update_mask: update_mask), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, update_skill_encryption_spec_client_stub.call_count
+      end
+    end
+  end
+
   def test_configure
     credentials_token = :dummy_value
 

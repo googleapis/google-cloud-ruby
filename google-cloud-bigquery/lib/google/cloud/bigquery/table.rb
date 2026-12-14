@@ -644,6 +644,9 @@ module Google
         # @return [String] The appropriate table ID for use in queries,
         #   depending on SQL type.
         #
+        # @raise [ArgumentError] if the project ID, dataset ID, or table ID
+        #   contains a character that is not valid in a query.
+        #
         # @example
         #   require "google/cloud/bigquery"
         #
@@ -656,6 +659,7 @@ module Google
         # @!group Attributes
         #
         def query_id standard_sql: nil, legacy_sql: nil
+          Service.validate_table_ref_for_query table_ref
           if Convert.resolve_legacy_sql standard_sql, legacy_sql
             "[#{project_id}:#{dataset_id}.#{table_id}]"
           else

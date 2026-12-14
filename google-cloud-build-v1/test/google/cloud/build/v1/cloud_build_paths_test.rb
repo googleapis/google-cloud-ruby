@@ -41,6 +41,18 @@ class ::Google::Cloud::Build::V1::CloudBuild::ClientPathsTest < Minitest::Test
     end
   end
 
+  def test_bitbucket_server_config_path
+    grpc_channel = ::GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    ::Gapic::ServiceStub.stub :new, DummyStub.new do
+      client = ::Google::Cloud::Build::V1::CloudBuild::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      path = client.bitbucket_server_config_path project: "value0", location: "value1", config: "value2"
+      assert_equal "projects/value0/locations/value1/bitbucketServerConfigs/value2", path
+    end
+  end
+
   def test_build_path
     grpc_channel = ::GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
     ::Gapic::ServiceStub.stub :new, DummyStub.new do
@@ -179,6 +191,18 @@ class ::Google::Cloud::Build::V1::CloudBuild::ClientPathsTest < Minitest::Test
 
       path = client.repository_path project: "value0", location: "value1", connection: "value2", repository: "value3"
       assert_equal "projects/value0/locations/value1/connections/value2/repositories/value3", path
+    end
+  end
+
+  def test_secret_path
+    grpc_channel = ::GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    ::Gapic::ServiceStub.stub :new, DummyStub.new do
+      client = ::Google::Cloud::Build::V1::CloudBuild::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      path = client.secret_path project: "value0", secret: "value1"
+      assert_equal "projects/value0/secrets/value1", path
     end
   end
 

@@ -25,6 +25,7 @@ require "google/cloud/api_hub/v1/bindings_override"
 
 require "google/cloud/api_hub/v1/api_hub/credentials"
 require "google/cloud/api_hub/v1/api_hub/paths"
+require "google/cloud/api_hub/v1/api_hub/rest/operations"
 require "google/cloud/api_hub/v1/api_hub/rest/client"
 
 module Google

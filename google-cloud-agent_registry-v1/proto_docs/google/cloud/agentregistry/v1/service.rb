@@ -76,7 +76,7 @@ module Google
           # The spec of the agent.
           # @!attribute [rw] type
           #   @return [::Google::Cloud::AgentRegistry::V1::Service::AgentSpec::Type]
-          #     Required. The type of the agent spec content.
+          #     Required. Immutable. The type of the agent spec content.
           # @!attribute [rw] content
           #   @return [::Google::Protobuf::Struct]
           #     Optional. The content of the Agent spec in the JSON format.
@@ -103,7 +103,7 @@ module Google
           # The spec of the MCP Server.
           # @!attribute [rw] type
           #   @return [::Google::Cloud::AgentRegistry::V1::Service::McpServerSpec::Type]
-          #     Required. The type of the MCP Server spec content.
+          #     Required. Immutable. The type of the MCP Server spec content.
           # @!attribute [rw] content
           #   @return [::Google::Protobuf::Struct]
           #     Optional. The content of the MCP Server spec.
@@ -113,7 +113,8 @@ module Google
             include ::Google::Protobuf::MessageExts
             extend ::Google::Protobuf::MessageExts::ClassMethods
 
-            # The type of the MCP Server spec.
+            # The type of the MCP Server spec. Additional values may be added in the
+            # future.
             module Type
               # Unspecified type.
               TYPE_UNSPECIFIED = 0
@@ -130,7 +131,7 @@ module Google
           # The spec of the endpoint.
           # @!attribute [rw] type
           #   @return [::Google::Cloud::AgentRegistry::V1::Service::EndpointSpec::Type]
-          #     Required. The type of the endpoint spec content.
+          #     Required. Immutable. The type of the endpoint spec content.
           # @!attribute [rw] content
           #   @return [::Google::Protobuf::Struct]
           #     Optional. The content of the endpoint spec.
@@ -139,7 +140,8 @@ module Google
             include ::Google::Protobuf::MessageExts
             extend ::Google::Protobuf::MessageExts::ClassMethods
 
-            # The type of the endpoint spec.
+            # The type of the endpoint spec. Additional values may be added in the
+            # future.
             module Type
               # Unspecified type.
               TYPE_UNSPECIFIED = 0

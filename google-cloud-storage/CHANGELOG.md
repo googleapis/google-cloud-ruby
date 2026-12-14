@@ -1,5 +1,23 @@
 # Release History
 
+### 1.63.1 (2026-12-14)
+
+#### Documentation
+
+* update V2 signed URL warning wording ([#36820](https://github.com/googleapis/google-cloud-ruby/issues/36820)) 
+* warn to migrate from legacy V2 to V4 signed URLs ([#36819](https://github.com/googleapis/google-cloud-ruby/issues/36819)) 
+
+### 1.63.0 (2026-12-02)
+
+#### Features
+
+* support bucket ip filter ([#34612](https://github.com/googleapis/google-cloud-ruby/issues/34612)) 
+#### Bug Fixes
+
+* forward copy_source_acl option in Bucket#restore_file ([#36746](https://github.com/googleapis/google-cloud-ruby/issues/36746)) 
+* resolve create_bucket default_acl with Bucket::DefaultAcl ([#36747](https://github.com/googleapis/google-cloud-ruby/issues/36747)) 
+* stream gzip decompression when downloading files ([#36748](https://github.com/googleapis/google-cloud-ruby/issues/36748)) 
+
 ### 1.62.2 (2026-11-11)
 
 #### Documentation

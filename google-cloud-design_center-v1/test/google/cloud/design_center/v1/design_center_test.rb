@@ -3146,6 +3146,64 @@ class ::Google::Cloud::DesignCenter::V1::DesignCenter::ClientTest < Minitest::Te
     end
   end
 
+  def test_fetch_shared_template_revision_assessment_report
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::DesignCenter::V1::FetchSharedTemplateRevisionAssessmentReportResponse.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+
+    fetch_shared_template_revision_assessment_report_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :fetch_shared_template_revision_assessment_report, name
+      assert_kind_of ::Google::Cloud::DesignCenter::V1::FetchSharedTemplateRevisionAssessmentReportRequest, request
+      assert_equal "hello world", request["name"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, fetch_shared_template_revision_assessment_report_client_stub do
+      # Create client
+      c = ::Google::Cloud::DesignCenter::V1::DesignCenter::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.fetch_shared_template_revision_assessment_report({ name: name }) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.fetch_shared_template_revision_assessment_report name: name do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.fetch_shared_template_revision_assessment_report ::Google::Cloud::DesignCenter::V1::FetchSharedTemplateRevisionAssessmentReportRequest.new(name: name) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.fetch_shared_template_revision_assessment_report({ name: name }, grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.fetch_shared_template_revision_assessment_report(::Google::Cloud::DesignCenter::V1::FetchSharedTemplateRevisionAssessmentReportRequest.new(name: name), grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, fetch_shared_template_revision_assessment_report_client_stub.call_rpc_count
+    end
+  end
+
   def test_create_catalog_template_revision
     # Create GRPC objects.
     grpc_response = ::Google::Longrunning::Operation.new
@@ -3339,6 +3397,64 @@ class ::Google::Cloud::DesignCenter::V1::DesignCenter::ClientTest < Minitest::Te
 
       # Verify method calls
       assert_equal 5, list_catalog_template_revisions_client_stub.call_rpc_count
+    end
+  end
+
+  def test_fetch_catalog_template_revision_assessment_report
+    # Create GRPC objects.
+    grpc_response = ::Google::Cloud::DesignCenter::V1::FetchCatalogTemplateRevisionAssessmentReportResponse.new
+    grpc_operation = GRPC::ActiveCall::Operation.new nil
+    grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    grpc_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+
+    fetch_catalog_template_revision_assessment_report_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
+      assert_equal :fetch_catalog_template_revision_assessment_report, name
+      assert_kind_of ::Google::Cloud::DesignCenter::V1::FetchCatalogTemplateRevisionAssessmentReportRequest, request
+      assert_equal "hello world", request["name"]
+      refute_nil options
+    end
+
+    Gapic::ServiceStub.stub :new, fetch_catalog_template_revision_assessment_report_client_stub do
+      # Create client
+      c = ::Google::Cloud::DesignCenter::V1::DesignCenter::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      # Use hash object
+      c.fetch_catalog_template_revision_assessment_report({ name: name }) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use named arguments
+      c.fetch_catalog_template_revision_assessment_report name: name do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object
+      c.fetch_catalog_template_revision_assessment_report ::Google::Cloud::DesignCenter::V1::FetchCatalogTemplateRevisionAssessmentReportRequest.new(name: name) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use hash object with options
+      c.fetch_catalog_template_revision_assessment_report({ name: name }, grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Use protobuf object with options
+      c.fetch_catalog_template_revision_assessment_report(::Google::Cloud::DesignCenter::V1::FetchCatalogTemplateRevisionAssessmentReportRequest.new(name: name), grpc_options) do |response, operation|
+        assert_equal grpc_response, response
+        assert_equal grpc_operation, operation
+      end
+
+      # Verify method calls
+      assert_equal 5, fetch_catalog_template_revision_assessment_report_client_stub.call_rpc_count
     end
   end
 

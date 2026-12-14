@@ -143,6 +143,8 @@ module Google
             rpc :GetOdbDnsZone, ::Google::Cloud::OracleDatabase::V1::GetOdbDnsZoneRequest, ::Google::Cloud::OracleDatabase::V1::OdbDnsZone
             # Creates a new ODB DNS Zone in a given ODB Network.
             rpc :CreateOdbDnsZone, ::Google::Cloud::OracleDatabase::V1::CreateOdbDnsZoneRequest, ::Google::Longrunning::Operation
+            # Updates the `labels` of a single ODB DNS Zone.
+            rpc :UpdateOdbDnsZone, ::Google::Cloud::OracleDatabase::V1::UpdateOdbDnsZoneRequest, ::Google::Longrunning::Operation
             # Deletes a single ODB DNS Zone.
             rpc :DeleteOdbDnsZone, ::Google::Cloud::OracleDatabase::V1::DeleteOdbDnsZoneRequest, ::Google::Longrunning::Operation
             # Lists all the Exadb (Exascale) VM Clusters for the given project and

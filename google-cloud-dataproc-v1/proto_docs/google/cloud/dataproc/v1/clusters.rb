@@ -184,6 +184,10 @@ module Google
         # @!attribute [rw] auxiliary_node_groups
         #   @return [::Array<::Google::Cloud::Dataproc::V1::AuxiliaryNodeGroup>]
         #     Optional. The node group settings.
+        # @!attribute [rw] scheduling_config
+        #   @return [::Google::Cloud::Dataproc::V1::SchedulingConfig]
+        #     Optional. Config for scheduling the resources to be allocated when
+        #     available.
         # @!attribute [rw] master_flexible_config
         #   @return [::Google::Cloud::Dataproc::V1::FlexibleInstanceGroupConfig]
         #     Optional. The High Obtainability (HO) config settings for the cluster's
@@ -1618,6 +1622,24 @@ module Google
             # flink metric source
             FLINK = 8
           end
+        end
+
+        # Config for scheduling the request to create Compute Engine resources for the
+        # cluster, when available.
+        # @!attribute [rw] scheduling_timeout
+        #   @return [::Google::Protobuf::Duration]
+        #     Optional. How long to wait for worker resources to be allocated before
+        #     failing the cluster creation request. Max/Default value: 13 days.
+        # @!attribute [rw] requested_run_duration
+        #   @return [::Google::Protobuf::Duration]
+        #     Optional. Required lifetime of the resources, once provisioned.
+        #     Min 10 mins, Max/Default 7 days.
+        #     Note that the cluster can still be deleted before reaching this time.
+        #     This time is a maximum amount of time before the cluster is forcibly
+        #     deleted. Lower times are more likely to start running sooner.
+        class SchedulingConfig
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
         end
 
         # A request to create a cluster.

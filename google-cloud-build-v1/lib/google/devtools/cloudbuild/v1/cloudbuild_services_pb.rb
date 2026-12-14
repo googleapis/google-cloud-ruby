@@ -45,20 +45,46 @@ module Google
             # This method returns a long-running `Operation`, which includes the build
             # ID. Pass the build ID to `GetBuild` to determine the build status (such as
             # `SUCCESS` or `FAILURE`).
+            #
+            # Note: This method only creates builds in the "global" region when using the
+            # legacy resource path projects/{project_id}/builds. For all regions,
+            # use the regional resource path:
+            # `projects/{project_id}/locations/{location}/builds`.
             rpc :CreateBuild, ::Google::Cloud::Build::V1::CreateBuildRequest, ::Google::Longrunning::Operation
             # Returns information about a previously requested build.
             #
             # The `Build` that is returned includes its status (such as `SUCCESS`,
             # `FAILURE`, or `WORKING`), and timing information.
+            #
+            # Note: This method only gets builds in the "global" region when using
+            # the legacy resource path projects/{project_id}/builds/{id}. For all
+            # regions,
+            # use the regional resource path:
+            # `projects/{project_id}/locations/{location}/builds/{id}`.
             rpc :GetBuild, ::Google::Cloud::Build::V1::GetBuildRequest, ::Google::Cloud::Build::V1::Build
             # Lists previously requested builds.
             #
             # Previously requested builds may still be in-progress, or may have finished
             # successfully or unsuccessfully.
+            #
+            # Note: This method only lists builds in the "global" region when using the
+            # legacy resource path projects/{project_id}/builds. For all regions,
+            # use the regional resource path:
+            # `projects/{project_id}/locations/{location}/builds`.
             rpc :ListBuilds, ::Google::Cloud::Build::V1::ListBuildsRequest, ::Google::Cloud::Build::V1::ListBuildsResponse
             # Cancels a build in progress.
+            #
+            # Note: This method only cancels builds in the "global" region when using the
+            # legacy resource path projects/{project_id}/builds/{id}:cancel. For all
+            # regions, use the regional resource path:
+            # `projects/{project_id}/locations/{location}/builds/{id}:cancel`.
             rpc :CancelBuild, ::Google::Cloud::Build::V1::CancelBuildRequest, ::Google::Cloud::Build::V1::Build
             # Creates a new build based on the specified build.
+            #
+            # Note: This method only creates builds in the "global" region when using the
+            # legacy resource path projects/{project_id}/builds/{id}:retry. For all
+            # regions, use the regional resource path:
+            # `projects/{project_id}/locations/{location}/builds/{id}:retry`.
             #
             # This method creates a new build using the original build request, which may
             # or may not result in an identical build.
@@ -92,16 +118,47 @@ module Google
             # the LRO returned from a CreateBuild call.
             #
             # If rejected, the returned LRO will be immediately done.
+            #
+            # Note: This method only approves or rejects builds in the "global" region
+            # when using the legacy resource path
+            # projects/{project_id}/builds/{id}:approve. For all regions, use the
+            # regional resource path:
+            # `projects/{project_id}/locations/{location}/builds/{id}:approve`.
             rpc :ApproveBuild, ::Google::Cloud::Build::V1::ApproveBuildRequest, ::Google::Longrunning::Operation
             # Creates a new `BuildTrigger`.
+            #
+            # Note: This method only creates triggers in the "global" region when using
+            # the legacy resource path projects/{project_id}/triggers. For all regions,
+            # use the regional resource path:
+            # `projects/{project_id}/locations/{location}/triggers`.
             rpc :CreateBuildTrigger, ::Google::Cloud::Build::V1::CreateBuildTriggerRequest, ::Google::Cloud::Build::V1::BuildTrigger
             # Returns information about a `BuildTrigger`.
+            #
+            # Note: This method only gets triggers in the "global" region when using the
+            # legacy resource path projects/{project_id}/triggers/{trigger_id}. For all
+            # regions, use the regional resource path:
+            # `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
             rpc :GetBuildTrigger, ::Google::Cloud::Build::V1::GetBuildTriggerRequest, ::Google::Cloud::Build::V1::BuildTrigger
             # Lists existing `BuildTrigger`s.
+            #
+            # Note: This method only lists triggers in the "global" region when using the
+            # legacy resource path projects/{project_id}/triggers. For all regions,
+            # use the regional resource path:
+            # `projects/{project_id}/locations/{location}/triggers`.
             rpc :ListBuildTriggers, ::Google::Cloud::Build::V1::ListBuildTriggersRequest, ::Google::Cloud::Build::V1::ListBuildTriggersResponse
             # Deletes a `BuildTrigger` by its project ID and trigger ID.
+            #
+            # Note: This method only deletes triggers in the "global" region when using
+            # the legacy resource path projects/{project_id}/triggers/{trigger_id}. For
+            # all regions, use the regional resource path:
+            # `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
             rpc :DeleteBuildTrigger, ::Google::Cloud::Build::V1::DeleteBuildTriggerRequest, ::Google::Protobuf::Empty
             # Updates a `BuildTrigger` by its project ID and trigger ID.
+            #
+            # Note: This method only updates triggers in the "global" region when using
+            # the legacy resource path projects/{project_id}/triggers/{trigger_id}. For
+            # all regions, use the regional resource path:
+            # `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
             rpc :UpdateBuildTrigger, ::Google::Cloud::Build::V1::UpdateBuildTriggerRequest, ::Google::Cloud::Build::V1::BuildTrigger
             # Runs a `BuildTrigger` at a particular source revision.
             #
@@ -111,9 +168,58 @@ module Google
             # POST request that does not include the location endpoint in the path can
             # only be used when running global triggers.
             rpc :RunBuildTrigger, ::Google::Cloud::Build::V1::RunBuildTriggerRequest, ::Google::Longrunning::Operation
+            # ReceiveGitHubDotComWebhook is called when the API receives a github.com
+            # webhook.
+            rpc :ReceiveGitHubDotComWebhook, ::Google::Cloud::Build::V1::WebhookRequest, ::Google::Protobuf::Empty
+            # ReceiveRegionalWebhook is called when the API receives a regional GitHub
+            # webhook.
+            rpc :ReceiveRegionalWebhook, ::Google::Cloud::Build::V1::RegionalWebhookRequest, ::Google::Protobuf::Empty
+            # ReceiveWebhook is called when the API receives a GitHub webhook.
+            rpc :ReceiveWebhook, ::Google::Cloud::Build::V1::WebhookRequest, ::Google::Protobuf::Empty
             # ReceiveTriggerWebhook [Experimental] is called when the API receives a
             # webhook request targeted at a specific trigger.
             rpc :ReceiveTriggerWebhook, ::Google::Cloud::Build::V1::ReceiveTriggerWebhookRequest, ::Google::Cloud::Build::V1::ReceiveTriggerWebhookResponse
+            # Creates a new `BitbucketServerConfig`.
+            #
+            # This API is experimental.
+            rpc :CreateBitbucketServerConfig, ::Google::Cloud::Build::V1::CreateBitbucketServerConfigRequest, ::Google::Longrunning::Operation
+            # Updates an existing `BitbucketServerConfig`.
+            #
+            # This API is experimental.
+            rpc :UpdateBitbucketServerConfig, ::Google::Cloud::Build::V1::UpdateBitbucketServerConfigRequest, ::Google::Longrunning::Operation
+            # Retrieve a `BitbucketServerConfig`.
+            #
+            # This API is experimental.
+            rpc :GetBitbucketServerConfig, ::Google::Cloud::Build::V1::GetBitbucketServerConfigRequest, ::Google::Cloud::Build::V1::BitbucketServerConfig
+            # List all `BitbucketServerConfigs` for a given project.
+            #
+            # This API is experimental.
+            rpc :ListBitbucketServerConfigs, ::Google::Cloud::Build::V1::ListBitbucketServerConfigsRequest, ::Google::Cloud::Build::V1::ListBitbucketServerConfigsResponse
+            # Delete a `BitbucketServerConfig`.
+            #
+            # This API is experimental.
+            rpc :DeleteBitbucketServerConfig, ::Google::Cloud::Build::V1::DeleteBitbucketServerConfigRequest, ::Google::Longrunning::Operation
+            # List all repositories for a given `BitbucketServerConfig`.
+            #
+            # This API is experimental.
+            rpc :ListBitbucketServerRepositories, ::Google::Cloud::Build::V1::ListBitbucketServerRepositoriesRequest, ::Google::Cloud::Build::V1::ListBitbucketServerRepositoriesResponse
+            # Remove a Bitbucket Server repository from a given
+            # BitbucketServerConfig's connected repositories.
+            #
+            # This API is experimental.
+            rpc :RemoveBitbucketServerConnectedRepository, ::Google::Cloud::Build::V1::RemoveBitbucketServerConnectedRepositoryRequest, ::Google::Protobuf::Empty
+            # Batch connecting Bitbucket Server repositories to Cloud Build.
+            rpc :BatchCreateBitbucketServerConnectedRepositories, ::Google::Cloud::Build::V1::BatchCreateBitbucketServerConnectedRepositoriesRequest, ::Google::Longrunning::Operation
+            # Create an association between a GCP project and a GitHub Enterprise server.
+            rpc :CreateGitHubEnterpriseConfig, ::Google::Cloud::Build::V1::CreateGitHubEnterpriseConfigRequest, ::Google::Longrunning::Operation
+            # Update an association between a GCP project and a GitHub Enterprise server.
+            rpc :UpdateGitHubEnterpriseConfig, ::Google::Cloud::Build::V1::UpdateGitHubEnterpriseConfigRequest, ::Google::Longrunning::Operation
+            # Retrieve a GitHubEnterpriseConfig.
+            rpc :GetGitHubEnterpriseConfig, ::Google::Cloud::Build::V1::GetGitHubEnterpriseConfigRequest, ::Google::Cloud::Build::V1::GitHubEnterpriseConfig
+            # List all GitHubEnterpriseConfigs for a given project.
+            rpc :ListGitHubEnterpriseConfigs, ::Google::Cloud::Build::V1::ListGithubEnterpriseConfigsRequest, ::Google::Cloud::Build::V1::ListGithubEnterpriseConfigsResponse
+            # Delete an association between a GCP project and a GitHub Enterprise server.
+            rpc :DeleteGitHubEnterpriseConfig, ::Google::Cloud::Build::V1::DeleteGitHubEnterpriseConfigRequest, ::Google::Longrunning::Operation
             # Creates a `WorkerPool`.
             rpc :CreateWorkerPool, ::Google::Cloud::Build::V1::CreateWorkerPoolRequest, ::Google::Longrunning::Operation
             # Returns details of a `WorkerPool`.

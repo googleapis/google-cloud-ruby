@@ -27,20 +27,65 @@ module Google
             ##
             # Create a fully-qualified Agent resource string.
             #
+            # @overload agent_path(project:, location:, agent:)
+            #   The resource will be in the following format:
+            #
+            #   `projects/{project}/locations/{location}/agents/{agent}`
+            #
+            #   @param project [String]
+            #   @param location [String]
+            #   @param agent [String]
+            #
+            # @overload agent_path(project:, location:, ai_application:, agent:)
+            #   The resource will be in the following format:
+            #
+            #   `projects/{project}/locations/{location}/aiApplications/{ai_application}/agents/{agent}`
+            #
+            #   @param project [String]
+            #   @param location [String]
+            #   @param ai_application [String]
+            #   @param agent [String]
+            #
+            # @return [::String]
+            def agent_path **args
+              resources = {
+                "agent:location:project" => (proc do |project:, location:, agent:|
+                  raise ::ArgumentError, "project cannot contain /" if project.to_s.include? "/"
+                  raise ::ArgumentError, "location cannot contain /" if location.to_s.include? "/"
+
+                  "projects/#{project}/locations/#{location}/agents/#{agent}"
+                end),
+                "agent:ai_application:location:project" => (proc do |project:, location:, ai_application:, agent:|
+                  raise ::ArgumentError, "project cannot contain /" if project.to_s.include? "/"
+                  raise ::ArgumentError, "location cannot contain /" if location.to_s.include? "/"
+                  raise ::ArgumentError, "ai_application cannot contain /" if ai_application.to_s.include? "/"
+
+                  "projects/#{project}/locations/#{location}/aiApplications/#{ai_application}/agents/#{agent}"
+                end)
+              }
+
+              resource = resources[args.keys.sort.join(":")]
+              raise ::ArgumentError, "no resource found for values #{args.keys}" if resource.nil?
+              resource.call(**args)
+            end
+
+            ##
+            # Create a fully-qualified AiApplication resource string.
+            #
             # The resource will be in the following format:
             #
-            # `projects/{project}/locations/{location}/agents/{agent}`
+            # `projects/{project}/locations/{location}/aiApplications/{ai_application}`
             #
             # @param project [String]
             # @param location [String]
-            # @param agent [String]
+            # @param ai_application [String]
             #
             # @return [::String]
-            def agent_path project:, location:, agent:
+            def ai_application_path project:, location:, ai_application:
               raise ::ArgumentError, "project cannot contain /" if project.to_s.include? "/"
               raise ::ArgumentError, "location cannot contain /" if location.to_s.include? "/"
 
-              "projects/#{project}/locations/#{location}/agents/#{agent}"
+              "projects/#{project}/locations/#{location}/aiApplications/#{ai_application}"
             end
 
             ##
@@ -63,22 +108,88 @@ module Google
             end
 
             ##
-            # Create a fully-qualified Endpoint resource string.
+            # Create a fully-qualified CryptoKey resource string.
             #
             # The resource will be in the following format:
             #
-            # `projects/{project}/locations/{location}/endpoints/{endpoint}`
+            # `projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}`
             #
             # @param project [String]
             # @param location [String]
-            # @param endpoint [String]
+            # @param key_ring [String]
+            # @param crypto_key [String]
             #
             # @return [::String]
-            def endpoint_path project:, location:, endpoint:
+            def crypto_key_path project:, location:, key_ring:, crypto_key:
+              raise ::ArgumentError, "project cannot contain /" if project.to_s.include? "/"
+              raise ::ArgumentError, "location cannot contain /" if location.to_s.include? "/"
+              raise ::ArgumentError, "key_ring cannot contain /" if key_ring.to_s.include? "/"
+
+              "projects/#{project}/locations/#{location}/keyRings/#{key_ring}/cryptoKeys/#{crypto_key}"
+            end
+
+            ##
+            # Create a fully-qualified Endpoint resource string.
+            #
+            # @overload endpoint_path(project:, location:, endpoint:)
+            #   The resource will be in the following format:
+            #
+            #   `projects/{project}/locations/{location}/endpoints/{endpoint}`
+            #
+            #   @param project [String]
+            #   @param location [String]
+            #   @param endpoint [String]
+            #
+            # @overload endpoint_path(project:, location:, ai_application:, endpoint:)
+            #   The resource will be in the following format:
+            #
+            #   `projects/{project}/locations/{location}/aiApplications/{ai_application}/endpoints/{endpoint}`
+            #
+            #   @param project [String]
+            #   @param location [String]
+            #   @param ai_application [String]
+            #   @param endpoint [String]
+            #
+            # @return [::String]
+            def endpoint_path **args
+              resources = {
+                "endpoint:location:project" => (proc do |project:, location:, endpoint:|
+                  raise ::ArgumentError, "project cannot contain /" if project.to_s.include? "/"
+                  raise ::ArgumentError, "location cannot contain /" if location.to_s.include? "/"
+
+                  "projects/#{project}/locations/#{location}/endpoints/#{endpoint}"
+                end),
+                "ai_application:endpoint:location:project" => (proc do |project:, location:, ai_application:, endpoint:|
+                  raise ::ArgumentError, "project cannot contain /" if project.to_s.include? "/"
+                  raise ::ArgumentError, "location cannot contain /" if location.to_s.include? "/"
+                  raise ::ArgumentError, "ai_application cannot contain /" if ai_application.to_s.include? "/"
+
+                  "projects/#{project}/locations/#{location}/aiApplications/#{ai_application}/endpoints/#{endpoint}"
+                end)
+              }
+
+              resource = resources[args.keys.sort.join(":")]
+              raise ::ArgumentError, "no resource found for values #{args.keys}" if resource.nil?
+              resource.call(**args)
+            end
+
+            ##
+            # Create a fully-qualified Finding resource string.
+            #
+            # The resource will be in the following format:
+            #
+            # `projects/{project}/locations/{location}/findings/{finding}`
+            #
+            # @param project [String]
+            # @param location [String]
+            # @param finding [String]
+            #
+            # @return [::String]
+            def finding_path project:, location:, finding:
               raise ::ArgumentError, "project cannot contain /" if project.to_s.include? "/"
               raise ::ArgumentError, "location cannot contain /" if location.to_s.include? "/"
 
-              "projects/#{project}/locations/#{location}/endpoints/#{endpoint}"
+              "projects/#{project}/locations/#{location}/findings/#{finding}"
             end
 
             ##
@@ -101,20 +212,65 @@ module Google
             ##
             # Create a fully-qualified McpServer resource string.
             #
+            # @overload mcp_server_path(project:, location:, mcp_server:)
+            #   The resource will be in the following format:
+            #
+            #   `projects/{project}/locations/{location}/mcpServers/{mcp_server}`
+            #
+            #   @param project [String]
+            #   @param location [String]
+            #   @param mcp_server [String]
+            #
+            # @overload mcp_server_path(project:, location:, ai_application:, mcp_server:)
+            #   The resource will be in the following format:
+            #
+            #   `projects/{project}/locations/{location}/aiApplications/{ai_application}/mcpServers/{mcp_server}`
+            #
+            #   @param project [String]
+            #   @param location [String]
+            #   @param ai_application [String]
+            #   @param mcp_server [String]
+            #
+            # @return [::String]
+            def mcp_server_path **args
+              resources = {
+                "location:mcp_server:project" => (proc do |project:, location:, mcp_server:|
+                  raise ::ArgumentError, "project cannot contain /" if project.to_s.include? "/"
+                  raise ::ArgumentError, "location cannot contain /" if location.to_s.include? "/"
+
+                  "projects/#{project}/locations/#{location}/mcpServers/#{mcp_server}"
+                end),
+                "ai_application:location:mcp_server:project" => (proc do |project:, location:, ai_application:, mcp_server:|
+                  raise ::ArgumentError, "project cannot contain /" if project.to_s.include? "/"
+                  raise ::ArgumentError, "location cannot contain /" if location.to_s.include? "/"
+                  raise ::ArgumentError, "ai_application cannot contain /" if ai_application.to_s.include? "/"
+
+                  "projects/#{project}/locations/#{location}/aiApplications/#{ai_application}/mcpServers/#{mcp_server}"
+                end)
+              }
+
+              resource = resources[args.keys.sort.join(":")]
+              raise ::ArgumentError, "no resource found for values #{args.keys}" if resource.nil?
+              resource.call(**args)
+            end
+
+            ##
+            # Create a fully-qualified Publisher resource string.
+            #
             # The resource will be in the following format:
             #
-            # `projects/{project}/locations/{location}/mcpServers/{mcp_server}`
+            # `projects/{project}/locations/{location}/publishers/{publisher}`
             #
             # @param project [String]
             # @param location [String]
-            # @param mcp_server [String]
+            # @param publisher [String]
             #
             # @return [::String]
-            def mcp_server_path project:, location:, mcp_server:
+            def publisher_path project:, location:, publisher:
               raise ::ArgumentError, "project cannot contain /" if project.to_s.include? "/"
               raise ::ArgumentError, "location cannot contain /" if location.to_s.include? "/"
 
-              "projects/#{project}/locations/#{location}/mcpServers/#{mcp_server}"
+              "projects/#{project}/locations/#{location}/publishers/#{publisher}"
             end
 
             ##
@@ -134,6 +290,63 @@ module Google
               raise ::ArgumentError, "location cannot contain /" if location.to_s.include? "/"
 
               "projects/#{project}/locations/#{location}/services/#{service}"
+            end
+
+            ##
+            # Create a fully-qualified Skill resource string.
+            #
+            # The resource will be in the following format:
+            #
+            # `projects/{project}/locations/{location}/skills/{skill}`
+            #
+            # @param project [String]
+            # @param location [String]
+            # @param skill [String]
+            #
+            # @return [::String]
+            def skill_path project:, location:, skill:
+              raise ::ArgumentError, "project cannot contain /" if project.to_s.include? "/"
+              raise ::ArgumentError, "location cannot contain /" if location.to_s.include? "/"
+
+              "projects/#{project}/locations/#{location}/skills/#{skill}"
+            end
+
+            ##
+            # Create a fully-qualified SkillEncryptionSpec resource string.
+            #
+            # The resource will be in the following format:
+            #
+            # `projects/{project}/locations/{location}/skillEncryptionSpec`
+            #
+            # @param project [String]
+            # @param location [String]
+            #
+            # @return [::String]
+            def skill_encryption_spec_path project:, location:
+              raise ::ArgumentError, "project cannot contain /" if project.to_s.include? "/"
+
+              "projects/#{project}/locations/#{location}/skillEncryptionSpec"
+            end
+
+            ##
+            # Create a fully-qualified SkillRevision resource string.
+            #
+            # The resource will be in the following format:
+            #
+            # `projects/{project}/locations/{location}/skills/{skill}/revisions/{revision}`
+            #
+            # @param project [String]
+            # @param location [String]
+            # @param skill [String]
+            # @param revision [String]
+            #
+            # @return [::String]
+            def skill_revision_path project:, location:, skill:, revision:
+              raise ::ArgumentError, "project cannot contain /" if project.to_s.include? "/"
+              raise ::ArgumentError, "location cannot contain /" if location.to_s.include? "/"
+              raise ::ArgumentError, "skill cannot contain /" if skill.to_s.include? "/"
+
+              "projects/#{project}/locations/#{location}/skills/#{skill}/revisions/#{revision}"
             end
 
             extend self

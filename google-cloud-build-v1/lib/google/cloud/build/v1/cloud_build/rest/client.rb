@@ -19,6 +19,8 @@
 require "google/cloud/errors"
 require "google/devtools/cloudbuild/v1/cloudbuild_pb"
 require "google/cloud/build/v1/cloud_build/rest/service_stub"
+require "google/cloud/location/rest"
+require "google/iam/v1/rest"
 
 module Google
   module Cloud
@@ -230,6 +232,22 @@ module Google
                   entry.set "defaultTimeout", @config.timeout if @config.timeout
                   entry.set "quotaProject", @quota_project_id if @quota_project_id
                 end
+
+                @location_client = Google::Cloud::Location::Locations::Rest::Client.new do |config|
+                  config.credentials = credentials
+                  config.quota_project = @quota_project_id
+                  config.endpoint = @cloud_build_stub.endpoint
+                  config.universe_domain = @cloud_build_stub.universe_domain
+                  config.logger = @cloud_build_stub.logger if config.respond_to? :logger=
+                end
+
+                @iam_policy_client = Google::Iam::V1::IAMPolicy::Rest::Client.new do |config|
+                  config.credentials = credentials
+                  config.quota_project = @quota_project_id
+                  config.endpoint = @cloud_build_stub.endpoint
+                  config.universe_domain = @cloud_build_stub.universe_domain
+                  config.logger = @cloud_build_stub.logger if config.respond_to? :logger=
+                end
               end
 
               ##
@@ -238,6 +256,20 @@ module Google
               # @return [::Google::Cloud::Build::V1::CloudBuild::Rest::Operations]
               #
               attr_reader :operations_client
+
+              ##
+              # Get the associated client for mix-in of the Locations.
+              #
+              # @return [Google::Cloud::Location::Locations::Rest::Client]
+              #
+              attr_reader :location_client
+
+              ##
+              # Get the associated client for mix-in of the IAMPolicy.
+              #
+              # @return [Google::Iam::V1::IAMPolicy::Rest::Client]
+              #
+              attr_reader :iam_policy_client
 
               ##
               # The logger used for request/response debug logging.
@@ -256,6 +288,11 @@ module Google
               # This method returns a long-running `Operation`, which includes the build
               # ID. Pass the build ID to `GetBuild` to determine the build status (such as
               # `SUCCESS` or `FAILURE`).
+              #
+              # Note: This method only creates builds in the "global" region when using the
+              # legacy resource path projects/\\{project_id}/builds. For all regions,
+              # use the regional resource path:
+              # `projects/{project_id}/locations/{location}/builds`.
               #
               # @overload create_build(request, options = nil)
               #   Pass arguments to `create_build` via a request object, either of type
@@ -352,6 +389,12 @@ module Google
               # The `Build` that is returned includes its status (such as `SUCCESS`,
               # `FAILURE`, or `WORKING`), and timing information.
               #
+              # Note: This method only gets builds in the "global" region when using
+              # the legacy resource path projects/\\{project_id}/builds/\\{id}. For all
+              # regions,
+              # use the regional resource path:
+              # `projects/{project_id}/locations/{location}/builds/{id}`.
+              #
               # @overload get_build(request, options = nil)
               #   Pass arguments to `get_build` via a request object, either of type
               #   {::Google::Cloud::Build::V1::GetBuildRequest} or an equivalent Hash.
@@ -437,6 +480,11 @@ module Google
               #
               # Previously requested builds may still be in-progress, or may have finished
               # successfully or unsuccessfully.
+              #
+              # Note: This method only lists builds in the "global" region when using the
+              # legacy resource path projects/\\{project_id}/builds. For all regions,
+              # use the regional resource path:
+              # `projects/{project_id}/locations/{location}/builds`.
               #
               # @overload list_builds(request, options = nil)
               #   Pass arguments to `list_builds` via a request object, either of type
@@ -539,6 +587,11 @@ module Google
               ##
               # Cancels a build in progress.
               #
+              # Note: This method only cancels builds in the "global" region when using the
+              # legacy resource path projects/\\{project_id}/builds/\\{id}:cancel. For all
+              # regions, use the regional resource path:
+              # `projects/{project_id}/locations/{location}/builds/{id}:cancel`.
+              #
               # @overload cancel_build(request, options = nil)
               #   Pass arguments to `cancel_build` via a request object, either of type
               #   {::Google::Cloud::Build::V1::CancelBuildRequest} or an equivalent Hash.
@@ -621,6 +674,11 @@ module Google
 
               ##
               # Creates a new build based on the specified build.
+              #
+              # Note: This method only creates builds in the "global" region when using the
+              # legacy resource path projects/\\{project_id}/builds/\\{id}:retry. For all
+              # regions, use the regional resource path:
+              # `projects/{project_id}/locations/{location}/builds/{id}:retry`.
               #
               # This method creates a new build using the original build request, which may
               # or may not result in an identical build.
@@ -745,6 +803,12 @@ module Google
               #
               # If rejected, the returned LRO will be immediately done.
               #
+              # Note: This method only approves or rejects builds in the "global" region
+              # when using the legacy resource path
+              # projects/\\{project_id}/builds/\\{id}:approve. For all regions, use the
+              # regional resource path:
+              # `projects/{project_id}/locations/{location}/builds/{id}:approve`.
+              #
               # @overload approve_build(request, options = nil)
               #   Pass arguments to `approve_build` via a request object, either of type
               #   {::Google::Cloud::Build::V1::ApproveBuildRequest} or an equivalent Hash.
@@ -835,6 +899,11 @@ module Google
               ##
               # Creates a new `BuildTrigger`.
               #
+              # Note: This method only creates triggers in the "global" region when using
+              # the legacy resource path projects/\\{project_id}/triggers. For all regions,
+              # use the regional resource path:
+              # `projects/{project_id}/locations/{location}/triggers`.
+              #
               # @overload create_build_trigger(request, options = nil)
               #   Pass arguments to `create_build_trigger` via a request object, either of type
               #   {::Google::Cloud::Build::V1::CreateBuildTriggerRequest} or an equivalent Hash.
@@ -918,6 +987,11 @@ module Google
               ##
               # Returns information about a `BuildTrigger`.
               #
+              # Note: This method only gets triggers in the "global" region when using the
+              # legacy resource path projects/\\{project_id}/triggers/\\{trigger_id}. For all
+              # regions, use the regional resource path:
+              # `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
+              #
               # @overload get_build_trigger(request, options = nil)
               #   Pass arguments to `get_build_trigger` via a request object, either of type
               #   {::Google::Cloud::Build::V1::GetBuildTriggerRequest} or an equivalent Hash.
@@ -1000,6 +1074,11 @@ module Google
 
               ##
               # Lists existing `BuildTrigger`s.
+              #
+              # Note: This method only lists triggers in the "global" region when using the
+              # legacy resource path projects/\\{project_id}/triggers. For all regions,
+              # use the regional resource path:
+              # `projects/{project_id}/locations/{location}/triggers`.
               #
               # @overload list_build_triggers(request, options = nil)
               #   Pass arguments to `list_build_triggers` via a request object, either of type
@@ -1092,6 +1171,11 @@ module Google
               ##
               # Deletes a `BuildTrigger` by its project ID and trigger ID.
               #
+              # Note: This method only deletes triggers in the "global" region when using
+              # the legacy resource path projects/\\{project_id}/triggers/\\{trigger_id}. For
+              # all regions, use the regional resource path:
+              # `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
+              #
               # @overload delete_build_trigger(request, options = nil)
               #   Pass arguments to `delete_build_trigger` via a request object, either of type
               #   {::Google::Cloud::Build::V1::DeleteBuildTriggerRequest} or an equivalent Hash.
@@ -1174,6 +1258,11 @@ module Google
 
               ##
               # Updates a `BuildTrigger` by its project ID and trigger ID.
+              #
+              # Note: This method only updates triggers in the "global" region when using
+              # the legacy resource path projects/\\{project_id}/triggers/\\{trigger_id}. For
+              # all regions, use the regional resource path:
+              # `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
               #
               # @overload update_build_trigger(request, options = nil)
               #   Pass arguments to `update_build_trigger` via a request object, either of type
@@ -1360,6 +1449,253 @@ module Google
               end
 
               ##
+              # ReceiveGitHubDotComWebhook is called when the API receives a github.com
+              # webhook.
+              #
+              # @overload receive_git_hub_dot_com_webhook(request, options = nil)
+              #   Pass arguments to `receive_git_hub_dot_com_webhook` via a request object, either of type
+              #   {::Google::Cloud::Build::V1::WebhookRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Build::V1::WebhookRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload receive_git_hub_dot_com_webhook(body: nil, webhook_key: nil)
+              #   Pass arguments to `receive_git_hub_dot_com_webhook` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param body [::Google::Api::HttpBody, ::Hash]
+              #     HTTP request body.
+              #   @param webhook_key [::String]
+              #     For GitHub Enterprise webhooks, this key is used to associate the webhook
+              #     request with the GitHubEnterpriseConfig to use for validation.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Protobuf::Empty]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Protobuf::Empty]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/build/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Build::V1::CloudBuild::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Build::V1::WebhookRequest.new
+              #
+              #   # Call the receive_git_hub_dot_com_webhook method.
+              #   result = client.receive_git_hub_dot_com_webhook request
+              #
+              #   # The returned object is of type Google::Protobuf::Empty.
+              #   p result
+              #
+              def receive_git_hub_dot_com_webhook request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Build::V1::WebhookRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.receive_git_hub_dot_com_webhook.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Build::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.receive_git_hub_dot_com_webhook.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.receive_git_hub_dot_com_webhook.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @cloud_build_stub.receive_git_hub_dot_com_webhook request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # ReceiveRegionalWebhook is called when the API receives a regional GitHub
+              # webhook.
+              #
+              # @overload receive_regional_webhook(request, options = nil)
+              #   Pass arguments to `receive_regional_webhook` via a request object, either of type
+              #   {::Google::Cloud::Build::V1::RegionalWebhookRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Build::V1::RegionalWebhookRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload receive_regional_webhook(location: nil, body: nil, webhook_key: nil)
+              #   Pass arguments to `receive_regional_webhook` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param location [::String]
+              #     Required. The location where the webhook should be sent.
+              #   @param body [::Google::Api::HttpBody, ::Hash]
+              #     HTTP request body.
+              #   @param webhook_key [::String]
+              #     For GitHub Enterprise webhooks, this key is used to associate the webhook
+              #     request with the GitHubEnterpriseConfig to use for validation.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Protobuf::Empty]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Protobuf::Empty]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/build/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Build::V1::CloudBuild::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Build::V1::RegionalWebhookRequest.new
+              #
+              #   # Call the receive_regional_webhook method.
+              #   result = client.receive_regional_webhook request
+              #
+              #   # The returned object is of type Google::Protobuf::Empty.
+              #   p result
+              #
+              def receive_regional_webhook request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Build::V1::RegionalWebhookRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.receive_regional_webhook.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Build::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.receive_regional_webhook.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.receive_regional_webhook.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @cloud_build_stub.receive_regional_webhook request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # ReceiveWebhook is called when the API receives a GitHub webhook.
+              #
+              # @overload receive_webhook(request, options = nil)
+              #   Pass arguments to `receive_webhook` via a request object, either of type
+              #   {::Google::Cloud::Build::V1::WebhookRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Build::V1::WebhookRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload receive_webhook(body: nil, webhook_key: nil)
+              #   Pass arguments to `receive_webhook` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param body [::Google::Api::HttpBody, ::Hash]
+              #     HTTP request body.
+              #   @param webhook_key [::String]
+              #     For GitHub Enterprise webhooks, this key is used to associate the webhook
+              #     request with the GitHubEnterpriseConfig to use for validation.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Protobuf::Empty]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Protobuf::Empty]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/build/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Build::V1::CloudBuild::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Build::V1::WebhookRequest.new
+              #
+              #   # Call the receive_webhook method.
+              #   result = client.receive_webhook request
+              #
+              #   # The returned object is of type Google::Protobuf::Empty.
+              #   p result
+              #
+              def receive_webhook request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Build::V1::WebhookRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.receive_webhook.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Build::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.receive_webhook.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.receive_webhook.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @cloud_build_stub.receive_webhook request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
               # ReceiveTriggerWebhook [Experimental] is called when the API receives a
               # webhook request targeted at a specific trigger.
               #
@@ -1442,6 +1778,1192 @@ module Google
 
                 @cloud_build_stub.receive_trigger_webhook request, options do |result, operation|
                   yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Creates a new `BitbucketServerConfig`.
+              #
+              # This API is experimental.
+              #
+              # @overload create_bitbucket_server_config(request, options = nil)
+              #   Pass arguments to `create_bitbucket_server_config` via a request object, either of type
+              #   {::Google::Cloud::Build::V1::CreateBitbucketServerConfigRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Build::V1::CreateBitbucketServerConfigRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload create_bitbucket_server_config(parent: nil, bitbucket_server_config: nil, bitbucket_server_config_id: nil)
+              #   Pass arguments to `create_bitbucket_server_config` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param parent [::String]
+              #     Required. Name of the parent resource.
+              #   @param bitbucket_server_config [::Google::Cloud::Build::V1::BitbucketServerConfig, ::Hash]
+              #     Required. The Bitbucket Server configuration. Name should not be set.
+              #   @param bitbucket_server_config_id [::String]
+              #     Optional. The ID to use for the BitbucketServerConfig, which will become
+              #     the final component of the BitbucketServerConfig's resource name.
+              #
+              #     bitbucket_server_config_id must meet the following requirements:
+              #     + They must contain only alphanumeric characters and dashes.
+              #     + They can be 1-64 characters long.
+              #     + They must begin and end with an alphanumeric character.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Operation]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Operation]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/build/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Build::V1::CloudBuild::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Build::V1::CreateBitbucketServerConfigRequest.new
+              #
+              #   # Call the create_bitbucket_server_config method.
+              #   result = client.create_bitbucket_server_config request
+              #
+              #   # The returned object is of type Gapic::Operation. You can use it to
+              #   # check the status of an operation, cancel it, or wait for results.
+              #   # Here is how to wait for a response.
+              #   result.wait_until_done! timeout: 60
+              #   if result.response?
+              #     p result.response
+              #   else
+              #     puts "No response received."
+              #   end
+              #
+              def create_bitbucket_server_config request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Build::V1::CreateBitbucketServerConfigRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.create_bitbucket_server_config.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Build::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.create_bitbucket_server_config.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.create_bitbucket_server_config.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @cloud_build_stub.create_bitbucket_server_config request, options do |result, operation|
+                  result = ::Gapic::Operation.new result, @operations_client, options: options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Updates an existing `BitbucketServerConfig`.
+              #
+              # This API is experimental.
+              #
+              # @overload update_bitbucket_server_config(request, options = nil)
+              #   Pass arguments to `update_bitbucket_server_config` via a request object, either of type
+              #   {::Google::Cloud::Build::V1::UpdateBitbucketServerConfigRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Build::V1::UpdateBitbucketServerConfigRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload update_bitbucket_server_config(bitbucket_server_config: nil, update_mask: nil)
+              #   Pass arguments to `update_bitbucket_server_config` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param bitbucket_server_config [::Google::Cloud::Build::V1::BitbucketServerConfig, ::Hash]
+              #     Required. The config to update. Name is used to identify the config to
+              #     update.
+              #   @param update_mask [::Google::Protobuf::FieldMask, ::Hash]
+              #     Update mask for the resource. If this is set, the server will only update
+              #     the fields specified in the field mask. Otherwise, a full update of the
+              #     mutable resource fields will be performed.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Operation]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Operation]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/build/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Build::V1::CloudBuild::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Build::V1::UpdateBitbucketServerConfigRequest.new
+              #
+              #   # Call the update_bitbucket_server_config method.
+              #   result = client.update_bitbucket_server_config request
+              #
+              #   # The returned object is of type Gapic::Operation. You can use it to
+              #   # check the status of an operation, cancel it, or wait for results.
+              #   # Here is how to wait for a response.
+              #   result.wait_until_done! timeout: 60
+              #   if result.response?
+              #     p result.response
+              #   else
+              #     puts "No response received."
+              #   end
+              #
+              def update_bitbucket_server_config request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Build::V1::UpdateBitbucketServerConfigRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.update_bitbucket_server_config.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Build::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.update_bitbucket_server_config.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.update_bitbucket_server_config.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @cloud_build_stub.update_bitbucket_server_config request, options do |result, operation|
+                  result = ::Gapic::Operation.new result, @operations_client, options: options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Retrieve a `BitbucketServerConfig`.
+              #
+              # This API is experimental.
+              #
+              # @overload get_bitbucket_server_config(request, options = nil)
+              #   Pass arguments to `get_bitbucket_server_config` via a request object, either of type
+              #   {::Google::Cloud::Build::V1::GetBitbucketServerConfigRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Build::V1::GetBitbucketServerConfigRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload get_bitbucket_server_config(name: nil)
+              #   Pass arguments to `get_bitbucket_server_config` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. The config resource name.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Build::V1::BitbucketServerConfig]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Build::V1::BitbucketServerConfig]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/build/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Build::V1::CloudBuild::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Build::V1::GetBitbucketServerConfigRequest.new
+              #
+              #   # Call the get_bitbucket_server_config method.
+              #   result = client.get_bitbucket_server_config request
+              #
+              #   # The returned object is of type Google::Cloud::Build::V1::BitbucketServerConfig.
+              #   p result
+              #
+              def get_bitbucket_server_config request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Build::V1::GetBitbucketServerConfigRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.get_bitbucket_server_config.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Build::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.get_bitbucket_server_config.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.get_bitbucket_server_config.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @cloud_build_stub.get_bitbucket_server_config request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # List all `BitbucketServerConfigs` for a given project.
+              #
+              # This API is experimental.
+              #
+              # @overload list_bitbucket_server_configs(request, options = nil)
+              #   Pass arguments to `list_bitbucket_server_configs` via a request object, either of type
+              #   {::Google::Cloud::Build::V1::ListBitbucketServerConfigsRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Build::V1::ListBitbucketServerConfigsRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload list_bitbucket_server_configs(parent: nil, page_size: nil, page_token: nil)
+              #   Pass arguments to `list_bitbucket_server_configs` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param parent [::String]
+              #     Required. Name of the parent resource.
+              #   @param page_size [::Integer]
+              #     The maximum number of configs to return. The service may return fewer than
+              #     this value.
+              #     If unspecified, at most 50 configs will be returned.
+              #     The maximum value is 1000; values above 1000 will be coerced to 1000.
+              #   @param page_token [::String]
+              #     A page token, received from a previous `ListBitbucketServerConfigsRequest`
+              #     call. Provide this to retrieve the subsequent page.
+              #
+              #     When paginating, all other parameters provided to
+              #     `ListBitbucketServerConfigsRequest` must match the call that provided the
+              #     page token.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Rest::PagedEnumerable<::Google::Cloud::Build::V1::BitbucketServerConfig>]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Rest::PagedEnumerable<::Google::Cloud::Build::V1::BitbucketServerConfig>]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/build/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Build::V1::CloudBuild::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Build::V1::ListBitbucketServerConfigsRequest.new
+              #
+              #   # Call the list_bitbucket_server_configs method.
+              #   result = client.list_bitbucket_server_configs request
+              #
+              #   # The returned object is of type Gapic::PagedEnumerable. You can iterate
+              #   # over elements, and API calls will be issued to fetch pages as needed.
+              #   result.each do |item|
+              #     # Each element is of type ::Google::Cloud::Build::V1::BitbucketServerConfig.
+              #     p item
+              #   end
+              #
+              def list_bitbucket_server_configs request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Build::V1::ListBitbucketServerConfigsRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.list_bitbucket_server_configs.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Build::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.list_bitbucket_server_configs.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.list_bitbucket_server_configs.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @cloud_build_stub.list_bitbucket_server_configs request, options do |result, operation|
+                  result = ::Gapic::Rest::PagedEnumerable.new @cloud_build_stub, :list_bitbucket_server_configs, "bitbucket_server_configs", request, result, options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Delete a `BitbucketServerConfig`.
+              #
+              # This API is experimental.
+              #
+              # @overload delete_bitbucket_server_config(request, options = nil)
+              #   Pass arguments to `delete_bitbucket_server_config` via a request object, either of type
+              #   {::Google::Cloud::Build::V1::DeleteBitbucketServerConfigRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Build::V1::DeleteBitbucketServerConfigRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload delete_bitbucket_server_config(name: nil)
+              #   Pass arguments to `delete_bitbucket_server_config` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. The config resource name.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Operation]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Operation]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/build/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Build::V1::CloudBuild::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Build::V1::DeleteBitbucketServerConfigRequest.new
+              #
+              #   # Call the delete_bitbucket_server_config method.
+              #   result = client.delete_bitbucket_server_config request
+              #
+              #   # The returned object is of type Gapic::Operation. You can use it to
+              #   # check the status of an operation, cancel it, or wait for results.
+              #   # Here is how to wait for a response.
+              #   result.wait_until_done! timeout: 60
+              #   if result.response?
+              #     p result.response
+              #   else
+              #     puts "No response received."
+              #   end
+              #
+              def delete_bitbucket_server_config request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Build::V1::DeleteBitbucketServerConfigRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.delete_bitbucket_server_config.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Build::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.delete_bitbucket_server_config.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.delete_bitbucket_server_config.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @cloud_build_stub.delete_bitbucket_server_config request, options do |result, operation|
+                  result = ::Gapic::Operation.new result, @operations_client, options: options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # List all repositories for a given `BitbucketServerConfig`.
+              #
+              # This API is experimental.
+              #
+              # @overload list_bitbucket_server_repositories(request, options = nil)
+              #   Pass arguments to `list_bitbucket_server_repositories` via a request object, either of type
+              #   {::Google::Cloud::Build::V1::ListBitbucketServerRepositoriesRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Build::V1::ListBitbucketServerRepositoriesRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload list_bitbucket_server_repositories(parent: nil, page_size: nil, page_token: nil)
+              #   Pass arguments to `list_bitbucket_server_repositories` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param parent [::String]
+              #     Required. Name of the parent resource.
+              #   @param page_size [::Integer]
+              #     The maximum number of configs to return. The service may return fewer than
+              #     this value.
+              #     The maximum value is 1000; values above 1000 will be coerced to 1000.
+              #   @param page_token [::String]
+              #     A page token, received from a previous
+              #     `ListBitbucketServerRepositoriesRequest` call. Provide this to retrieve
+              #     the subsequent page.
+              #
+              #     When paginating, all other parameters provided to
+              #     `ListBitbucketServerConfigsRequest` must match the call that provided the
+              #     page token.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Rest::PagedEnumerable<::Google::Cloud::Build::V1::BitbucketServerRepository>]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Rest::PagedEnumerable<::Google::Cloud::Build::V1::BitbucketServerRepository>]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/build/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Build::V1::CloudBuild::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Build::V1::ListBitbucketServerRepositoriesRequest.new
+              #
+              #   # Call the list_bitbucket_server_repositories method.
+              #   result = client.list_bitbucket_server_repositories request
+              #
+              #   # The returned object is of type Gapic::PagedEnumerable. You can iterate
+              #   # over elements, and API calls will be issued to fetch pages as needed.
+              #   result.each do |item|
+              #     # Each element is of type ::Google::Cloud::Build::V1::BitbucketServerRepository.
+              #     p item
+              #   end
+              #
+              def list_bitbucket_server_repositories request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Build::V1::ListBitbucketServerRepositoriesRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.list_bitbucket_server_repositories.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Build::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.list_bitbucket_server_repositories.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.list_bitbucket_server_repositories.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @cloud_build_stub.list_bitbucket_server_repositories request, options do |result, operation|
+                  result = ::Gapic::Rest::PagedEnumerable.new @cloud_build_stub, :list_bitbucket_server_repositories, "bitbucket_server_repositories", request, result, options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Remove a Bitbucket Server repository from a given
+              # BitbucketServerConfig's connected repositories.
+              #
+              # This API is experimental.
+              #
+              # @overload remove_bitbucket_server_connected_repository(request, options = nil)
+              #   Pass arguments to `remove_bitbucket_server_connected_repository` via a request object, either of type
+              #   {::Google::Cloud::Build::V1::RemoveBitbucketServerConnectedRepositoryRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Build::V1::RemoveBitbucketServerConnectedRepositoryRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload remove_bitbucket_server_connected_repository(config: nil, connected_repository: nil)
+              #   Pass arguments to `remove_bitbucket_server_connected_repository` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param config [::String]
+              #     Required. The name of the `BitbucketServerConfig` to remove a connected
+              #     repository. Format:
+              #     `projects/{project}/locations/{location}/bitbucketServerConfigs/{config}`
+              #   @param connected_repository [::Google::Cloud::Build::V1::BitbucketServerRepositoryId, ::Hash]
+              #     The connected repository to remove.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Protobuf::Empty]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Protobuf::Empty]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/build/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Build::V1::CloudBuild::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Build::V1::RemoveBitbucketServerConnectedRepositoryRequest.new
+              #
+              #   # Call the remove_bitbucket_server_connected_repository method.
+              #   result = client.remove_bitbucket_server_connected_repository request
+              #
+              #   # The returned object is of type Google::Protobuf::Empty.
+              #   p result
+              #
+              def remove_bitbucket_server_connected_repository request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Build::V1::RemoveBitbucketServerConnectedRepositoryRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.remove_bitbucket_server_connected_repository.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Build::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.remove_bitbucket_server_connected_repository.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.remove_bitbucket_server_connected_repository.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @cloud_build_stub.remove_bitbucket_server_connected_repository request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Batch connecting Bitbucket Server repositories to Cloud Build.
+              #
+              # @overload batch_create_bitbucket_server_connected_repositories(request, options = nil)
+              #   Pass arguments to `batch_create_bitbucket_server_connected_repositories` via a request object, either of type
+              #   {::Google::Cloud::Build::V1::BatchCreateBitbucketServerConnectedRepositoriesRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Build::V1::BatchCreateBitbucketServerConnectedRepositoriesRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload batch_create_bitbucket_server_connected_repositories(parent: nil, requests: nil)
+              #   Pass arguments to `batch_create_bitbucket_server_connected_repositories` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param parent [::String]
+              #     The name of the `BitbucketServerConfig` that added connected repository.
+              #     Format:
+              #     `projects/{project}/locations/{location}/bitbucketServerConfigs/{config}`
+              #   @param requests [::Array<::Google::Cloud::Build::V1::CreateBitbucketServerConnectedRepositoryRequest, ::Hash>]
+              #     Required. Requests to connect Bitbucket Server repositories.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Operation]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Operation]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/build/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Build::V1::CloudBuild::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Build::V1::BatchCreateBitbucketServerConnectedRepositoriesRequest.new
+              #
+              #   # Call the batch_create_bitbucket_server_connected_repositories method.
+              #   result = client.batch_create_bitbucket_server_connected_repositories request
+              #
+              #   # The returned object is of type Gapic::Operation. You can use it to
+              #   # check the status of an operation, cancel it, or wait for results.
+              #   # Here is how to wait for a response.
+              #   result.wait_until_done! timeout: 60
+              #   if result.response?
+              #     p result.response
+              #   else
+              #     puts "No response received."
+              #   end
+              #
+              def batch_create_bitbucket_server_connected_repositories request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Build::V1::BatchCreateBitbucketServerConnectedRepositoriesRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.batch_create_bitbucket_server_connected_repositories.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Build::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.batch_create_bitbucket_server_connected_repositories.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.batch_create_bitbucket_server_connected_repositories.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @cloud_build_stub.batch_create_bitbucket_server_connected_repositories request, options do |result, operation|
+                  result = ::Gapic::Operation.new result, @operations_client, options: options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Create an association between a GCP project and a GitHub Enterprise server.
+              #
+              # @overload create_git_hub_enterprise_config(request, options = nil)
+              #   Pass arguments to `create_git_hub_enterprise_config` via a request object, either of type
+              #   {::Google::Cloud::Build::V1::CreateGitHubEnterpriseConfigRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Build::V1::CreateGitHubEnterpriseConfigRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload create_git_hub_enterprise_config(project_id: nil, parent: nil, config: nil, ghe_config_id: nil)
+              #   Pass arguments to `create_git_hub_enterprise_config` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param project_id [::String]
+              #     ID of the project.
+              #   @param parent [::String]
+              #     Name of the parent project.
+              #     For example: projects/\\{$project_number} or projects/\\{$project_id}
+              #   @param config [::Google::Cloud::Build::V1::GitHubEnterpriseConfig, ::Hash]
+              #     Required. The GitHubEnterprise configuration. Name should not be set.
+              #   @param ghe_config_id [::String]
+              #     Optional. The ID to use for the GithubEnterpriseConfig, which will become
+              #     the final component of the GithubEnterpriseConfig's resource name.
+              #
+              #     ghe_config_id must meet the following requirements:
+              #     + They must contain only alphanumeric characters and dashes.
+              #     + They can be 1-64 characters long.
+              #     + They must begin and end with an alphanumeric character
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Operation]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Operation]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/build/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Build::V1::CloudBuild::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Build::V1::CreateGitHubEnterpriseConfigRequest.new
+              #
+              #   # Call the create_git_hub_enterprise_config method.
+              #   result = client.create_git_hub_enterprise_config request
+              #
+              #   # The returned object is of type Gapic::Operation. You can use it to
+              #   # check the status of an operation, cancel it, or wait for results.
+              #   # Here is how to wait for a response.
+              #   result.wait_until_done! timeout: 60
+              #   if result.response?
+              #     p result.response
+              #   else
+              #     puts "No response received."
+              #   end
+              #
+              def create_git_hub_enterprise_config request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Build::V1::CreateGitHubEnterpriseConfigRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.create_git_hub_enterprise_config.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Build::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.create_git_hub_enterprise_config.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.create_git_hub_enterprise_config.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @cloud_build_stub.create_git_hub_enterprise_config request, options do |result, operation|
+                  result = ::Gapic::Operation.new result, @operations_client, options: options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Update an association between a GCP project and a GitHub Enterprise server.
+              #
+              # @overload update_git_hub_enterprise_config(request, options = nil)
+              #   Pass arguments to `update_git_hub_enterprise_config` via a request object, either of type
+              #   {::Google::Cloud::Build::V1::UpdateGitHubEnterpriseConfigRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Build::V1::UpdateGitHubEnterpriseConfigRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload update_git_hub_enterprise_config(github_enterprise_config: nil, update_mask: nil)
+              #   Pass arguments to `update_git_hub_enterprise_config` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param github_enterprise_config [::Google::Cloud::Build::V1::GitHubEnterpriseConfig, ::Hash]
+              #     Required. The `GitHubEnterpriseConfig` to update.
+              #     The `name` field is used to identify the `GitHubEnterpriseConfig`
+              #     to be updated.
+              #     Format: "projects/project-1/githubEnterpriseConfigs/id"
+              #   @param update_mask [::Google::Protobuf::FieldMask, ::Hash]
+              #     Update mask for the resource. If this is set,
+              #     the server will only update the fields specified in the field mask.
+              #     Otherwise, a full update of the mutable resource fields will be performed.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Operation]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Operation]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/build/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Build::V1::CloudBuild::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Build::V1::UpdateGitHubEnterpriseConfigRequest.new
+              #
+              #   # Call the update_git_hub_enterprise_config method.
+              #   result = client.update_git_hub_enterprise_config request
+              #
+              #   # The returned object is of type Gapic::Operation. You can use it to
+              #   # check the status of an operation, cancel it, or wait for results.
+              #   # Here is how to wait for a response.
+              #   result.wait_until_done! timeout: 60
+              #   if result.response?
+              #     p result.response
+              #   else
+              #     puts "No response received."
+              #   end
+              #
+              def update_git_hub_enterprise_config request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Build::V1::UpdateGitHubEnterpriseConfigRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.update_git_hub_enterprise_config.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Build::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.update_git_hub_enterprise_config.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.update_git_hub_enterprise_config.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @cloud_build_stub.update_git_hub_enterprise_config request, options do |result, operation|
+                  result = ::Gapic::Operation.new result, @operations_client, options: options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Retrieve a GitHubEnterpriseConfig.
+              #
+              # @overload get_git_hub_enterprise_config(request, options = nil)
+              #   Pass arguments to `get_git_hub_enterprise_config` via a request object, either of type
+              #   {::Google::Cloud::Build::V1::GetGitHubEnterpriseConfigRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Build::V1::GetGitHubEnterpriseConfigRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload get_git_hub_enterprise_config(project_id: nil, config_id: nil, name: nil)
+              #   Pass arguments to `get_git_hub_enterprise_config` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param project_id [::String]
+              #     ID of the project
+              #   @param config_id [::String]
+              #     Unique identifier of the `GitHubEnterpriseConfig`
+              #   @param name [::String]
+              #     This field should contain the name of the enterprise config resource.
+              #     For example:
+              #     "projects/\\{$project_id}/locations/\\{$location_id}/githubEnterpriseConfigs/\\{$config_id}"
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Build::V1::GitHubEnterpriseConfig]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Build::V1::GitHubEnterpriseConfig]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/build/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Build::V1::CloudBuild::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Build::V1::GetGitHubEnterpriseConfigRequest.new
+              #
+              #   # Call the get_git_hub_enterprise_config method.
+              #   result = client.get_git_hub_enterprise_config request
+              #
+              #   # The returned object is of type Google::Cloud::Build::V1::GitHubEnterpriseConfig.
+              #   p result
+              #
+              def get_git_hub_enterprise_config request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Build::V1::GetGitHubEnterpriseConfigRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.get_git_hub_enterprise_config.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Build::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.get_git_hub_enterprise_config.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.get_git_hub_enterprise_config.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @cloud_build_stub.get_git_hub_enterprise_config request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # List all GitHubEnterpriseConfigs for a given project.
+              #
+              # @overload list_git_hub_enterprise_configs(request, options = nil)
+              #   Pass arguments to `list_git_hub_enterprise_configs` via a request object, either of type
+              #   {::Google::Cloud::Build::V1::ListGithubEnterpriseConfigsRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Build::V1::ListGithubEnterpriseConfigsRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload list_git_hub_enterprise_configs(project_id: nil, parent: nil)
+              #   Pass arguments to `list_git_hub_enterprise_configs` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param project_id [::String]
+              #     ID of the project
+              #   @param parent [::String]
+              #     Name of the parent project.
+              #     For example: projects/\\{$project_number} or projects/\\{$project_id}
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Build::V1::ListGithubEnterpriseConfigsResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Build::V1::ListGithubEnterpriseConfigsResponse]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/build/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Build::V1::CloudBuild::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Build::V1::ListGithubEnterpriseConfigsRequest.new
+              #
+              #   # Call the list_git_hub_enterprise_configs method.
+              #   result = client.list_git_hub_enterprise_configs request
+              #
+              #   # The returned object is of type Google::Cloud::Build::V1::ListGithubEnterpriseConfigsResponse.
+              #   p result
+              #
+              def list_git_hub_enterprise_configs request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Build::V1::ListGithubEnterpriseConfigsRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.list_git_hub_enterprise_configs.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Build::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.list_git_hub_enterprise_configs.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.list_git_hub_enterprise_configs.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @cloud_build_stub.list_git_hub_enterprise_configs request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Delete an association between a GCP project and a GitHub Enterprise server.
+              #
+              # @overload delete_git_hub_enterprise_config(request, options = nil)
+              #   Pass arguments to `delete_git_hub_enterprise_config` via a request object, either of type
+              #   {::Google::Cloud::Build::V1::DeleteGitHubEnterpriseConfigRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Build::V1::DeleteGitHubEnterpriseConfigRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload delete_git_hub_enterprise_config(project_id: nil, config_id: nil, name: nil)
+              #   Pass arguments to `delete_git_hub_enterprise_config` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param project_id [::String]
+              #     ID of the project
+              #   @param config_id [::String]
+              #     Unique identifier of the `GitHubEnterpriseConfig`
+              #   @param name [::String]
+              #     This field should contain the name of the enterprise config resource.
+              #     For example:
+              #     "projects/\\{$project_id}/locations/\\{$location_id}/githubEnterpriseConfigs/\\{$config_id}"
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Operation]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Operation]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/build/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Build::V1::CloudBuild::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Build::V1::DeleteGitHubEnterpriseConfigRequest.new
+              #
+              #   # Call the delete_git_hub_enterprise_config method.
+              #   result = client.delete_git_hub_enterprise_config request
+              #
+              #   # The returned object is of type Gapic::Operation. You can use it to
+              #   # check the status of an operation, cancel it, or wait for results.
+              #   # Here is how to wait for a response.
+              #   result.wait_until_done! timeout: 60
+              #   if result.response?
+              #     p result.response
+              #   else
+              #     puts "No response received."
+              #   end
+              #
+              def delete_git_hub_enterprise_config request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Build::V1::DeleteGitHubEnterpriseConfigRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.delete_git_hub_enterprise_config.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Build::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.delete_git_hub_enterprise_config.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.delete_git_hub_enterprise_config.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @cloud_build_stub.delete_git_hub_enterprise_config request, options do |result, operation|
+                  result = ::Gapic::Operation.new result, @operations_client, options: options
+                  yield result, operation if block_given?
+                  throw :response, result
                 end
               rescue ::Gapic::Rest::Error => e
                 raise ::Google::Cloud::Error.from_error(e)
@@ -2198,10 +3720,90 @@ module Google
                   #
                   attr_reader :run_build_trigger
                   ##
+                  # RPC-specific configuration for `receive_git_hub_dot_com_webhook`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :receive_git_hub_dot_com_webhook
+                  ##
+                  # RPC-specific configuration for `receive_regional_webhook`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :receive_regional_webhook
+                  ##
+                  # RPC-specific configuration for `receive_webhook`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :receive_webhook
+                  ##
                   # RPC-specific configuration for `receive_trigger_webhook`
                   # @return [::Gapic::Config::Method]
                   #
                   attr_reader :receive_trigger_webhook
+                  ##
+                  # RPC-specific configuration for `create_bitbucket_server_config`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :create_bitbucket_server_config
+                  ##
+                  # RPC-specific configuration for `update_bitbucket_server_config`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :update_bitbucket_server_config
+                  ##
+                  # RPC-specific configuration for `get_bitbucket_server_config`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :get_bitbucket_server_config
+                  ##
+                  # RPC-specific configuration for `list_bitbucket_server_configs`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :list_bitbucket_server_configs
+                  ##
+                  # RPC-specific configuration for `delete_bitbucket_server_config`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :delete_bitbucket_server_config
+                  ##
+                  # RPC-specific configuration for `list_bitbucket_server_repositories`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :list_bitbucket_server_repositories
+                  ##
+                  # RPC-specific configuration for `remove_bitbucket_server_connected_repository`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :remove_bitbucket_server_connected_repository
+                  ##
+                  # RPC-specific configuration for `batch_create_bitbucket_server_connected_repositories`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :batch_create_bitbucket_server_connected_repositories
+                  ##
+                  # RPC-specific configuration for `create_git_hub_enterprise_config`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :create_git_hub_enterprise_config
+                  ##
+                  # RPC-specific configuration for `update_git_hub_enterprise_config`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :update_git_hub_enterprise_config
+                  ##
+                  # RPC-specific configuration for `get_git_hub_enterprise_config`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :get_git_hub_enterprise_config
+                  ##
+                  # RPC-specific configuration for `list_git_hub_enterprise_configs`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :list_git_hub_enterprise_configs
+                  ##
+                  # RPC-specific configuration for `delete_git_hub_enterprise_config`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :delete_git_hub_enterprise_config
                   ##
                   # RPC-specific configuration for `create_worker_pool`
                   # @return [::Gapic::Config::Method]
@@ -2259,8 +3861,40 @@ module Google
                     @update_build_trigger = ::Gapic::Config::Method.new update_build_trigger_config
                     run_build_trigger_config = parent_rpcs.run_build_trigger if parent_rpcs.respond_to? :run_build_trigger
                     @run_build_trigger = ::Gapic::Config::Method.new run_build_trigger_config
+                    receive_git_hub_dot_com_webhook_config = parent_rpcs.receive_git_hub_dot_com_webhook if parent_rpcs.respond_to? :receive_git_hub_dot_com_webhook
+                    @receive_git_hub_dot_com_webhook = ::Gapic::Config::Method.new receive_git_hub_dot_com_webhook_config
+                    receive_regional_webhook_config = parent_rpcs.receive_regional_webhook if parent_rpcs.respond_to? :receive_regional_webhook
+                    @receive_regional_webhook = ::Gapic::Config::Method.new receive_regional_webhook_config
+                    receive_webhook_config = parent_rpcs.receive_webhook if parent_rpcs.respond_to? :receive_webhook
+                    @receive_webhook = ::Gapic::Config::Method.new receive_webhook_config
                     receive_trigger_webhook_config = parent_rpcs.receive_trigger_webhook if parent_rpcs.respond_to? :receive_trigger_webhook
                     @receive_trigger_webhook = ::Gapic::Config::Method.new receive_trigger_webhook_config
+                    create_bitbucket_server_config_config = parent_rpcs.create_bitbucket_server_config if parent_rpcs.respond_to? :create_bitbucket_server_config
+                    @create_bitbucket_server_config = ::Gapic::Config::Method.new create_bitbucket_server_config_config
+                    update_bitbucket_server_config_config = parent_rpcs.update_bitbucket_server_config if parent_rpcs.respond_to? :update_bitbucket_server_config
+                    @update_bitbucket_server_config = ::Gapic::Config::Method.new update_bitbucket_server_config_config
+                    get_bitbucket_server_config_config = parent_rpcs.get_bitbucket_server_config if parent_rpcs.respond_to? :get_bitbucket_server_config
+                    @get_bitbucket_server_config = ::Gapic::Config::Method.new get_bitbucket_server_config_config
+                    list_bitbucket_server_configs_config = parent_rpcs.list_bitbucket_server_configs if parent_rpcs.respond_to? :list_bitbucket_server_configs
+                    @list_bitbucket_server_configs = ::Gapic::Config::Method.new list_bitbucket_server_configs_config
+                    delete_bitbucket_server_config_config = parent_rpcs.delete_bitbucket_server_config if parent_rpcs.respond_to? :delete_bitbucket_server_config
+                    @delete_bitbucket_server_config = ::Gapic::Config::Method.new delete_bitbucket_server_config_config
+                    list_bitbucket_server_repositories_config = parent_rpcs.list_bitbucket_server_repositories if parent_rpcs.respond_to? :list_bitbucket_server_repositories
+                    @list_bitbucket_server_repositories = ::Gapic::Config::Method.new list_bitbucket_server_repositories_config
+                    remove_bitbucket_server_connected_repository_config = parent_rpcs.remove_bitbucket_server_connected_repository if parent_rpcs.respond_to? :remove_bitbucket_server_connected_repository
+                    @remove_bitbucket_server_connected_repository = ::Gapic::Config::Method.new remove_bitbucket_server_connected_repository_config
+                    batch_create_bitbucket_server_connected_repositories_config = parent_rpcs.batch_create_bitbucket_server_connected_repositories if parent_rpcs.respond_to? :batch_create_bitbucket_server_connected_repositories
+                    @batch_create_bitbucket_server_connected_repositories = ::Gapic::Config::Method.new batch_create_bitbucket_server_connected_repositories_config
+                    create_git_hub_enterprise_config_config = parent_rpcs.create_git_hub_enterprise_config if parent_rpcs.respond_to? :create_git_hub_enterprise_config
+                    @create_git_hub_enterprise_config = ::Gapic::Config::Method.new create_git_hub_enterprise_config_config
+                    update_git_hub_enterprise_config_config = parent_rpcs.update_git_hub_enterprise_config if parent_rpcs.respond_to? :update_git_hub_enterprise_config
+                    @update_git_hub_enterprise_config = ::Gapic::Config::Method.new update_git_hub_enterprise_config_config
+                    get_git_hub_enterprise_config_config = parent_rpcs.get_git_hub_enterprise_config if parent_rpcs.respond_to? :get_git_hub_enterprise_config
+                    @get_git_hub_enterprise_config = ::Gapic::Config::Method.new get_git_hub_enterprise_config_config
+                    list_git_hub_enterprise_configs_config = parent_rpcs.list_git_hub_enterprise_configs if parent_rpcs.respond_to? :list_git_hub_enterprise_configs
+                    @list_git_hub_enterprise_configs = ::Gapic::Config::Method.new list_git_hub_enterprise_configs_config
+                    delete_git_hub_enterprise_config_config = parent_rpcs.delete_git_hub_enterprise_config if parent_rpcs.respond_to? :delete_git_hub_enterprise_config
+                    @delete_git_hub_enterprise_config = ::Gapic::Config::Method.new delete_git_hub_enterprise_config_config
                     create_worker_pool_config = parent_rpcs.create_worker_pool if parent_rpcs.respond_to? :create_worker_pool
                     @create_worker_pool = ::Gapic::Config::Method.new create_worker_pool_config
                     get_worker_pool_config = parent_rpcs.get_worker_pool if parent_rpcs.respond_to? :get_worker_pool

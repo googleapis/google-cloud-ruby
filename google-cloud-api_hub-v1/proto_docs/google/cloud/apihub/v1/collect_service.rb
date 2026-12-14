@@ -136,6 +136,14 @@ module Google
         #   @return [::Google::Protobuf::Timestamp]
         #     Required. Timestamp indicating when the spec was last updated at the
         #     source.
+        # @!attribute [rw] deployment_resource_uris
+        #   @return [::Array<::String>]
+        #     Optional. The gateway-side URIs of deployments that serve this spec. If
+        #     provided, the API Hub service creates links between this spec and the
+        #     deployments identified by these URIs. URIs that don't match any known
+        #     deployment are ignored; a subsequent ingestion cycle that includes the
+        #     missing deployment will re-establish the link. The maximum number of URIs
+        #     allowed is 100.
         class SpecMetadata
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods

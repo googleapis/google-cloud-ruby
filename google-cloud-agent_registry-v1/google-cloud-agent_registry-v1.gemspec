@@ -24,6 +24,7 @@ Gem::Specification.new do |gem|
   gem.required_ruby_version = ">= 3.2"
 
   gem.add_dependency "gapic-common", "~> 1.6"
+  gem.add_dependency "google-cloud-app_hub-v1", "> 0.0", "< 2.a"
   gem.add_dependency "google-cloud-errors", "~> 1.0"
   gem.add_dependency "google-cloud-location", "~> 1.0"
 end

@@ -100,4 +100,19 @@ class ::Google::Cloud::Dataproc::V1::SessionController::ClientPathsTest < Minite
       assert_equal "projects/value0/locations/value1/sessionTemplates/value2", path
     end
   end
+
+  def test_spark_application_path
+    grpc_channel = ::GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+    ::Gapic::ServiceStub.stub :new, DummyStub.new do
+      client = ::Google::Cloud::Dataproc::V1::SessionController::Client.new do |config|
+        config.credentials = grpc_channel
+      end
+
+      path = client.spark_application_path project: "value0", location: "value1", batch: "value2", application: "value3"
+      assert_equal "projects/value0/locations/value1/batches/value2/sparkApplications/value3", path
+
+      path = client.spark_application_path project: "value0", location: "value1", session: "value2", application: "value3"
+      assert_equal "projects/value0/locations/value1/sessions/value2/sparkApplications/value3", path
+    end
+  end
 end

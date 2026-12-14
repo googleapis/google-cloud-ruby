@@ -16,6 +16,42 @@ require "helper"
 require "google/cloud/bigquery"
 
 describe Google::Cloud do
+  let(:emulator_host) { "http://localhost:9050/" }
+  # Stands in for Credentials.default and Credentials.new, and fails the test
+  # if the library loads credentials.
+  let(:unexpected_credentials) { ->(*, **) { flunk "Credentials must not be loaded" } }
+
+  # Runs the block with all environment variables cleared except
+  # BIGQUERY_EMULATOR_HOST, with the project ID that Google Compute Engine
+  # provides, and with the given stand-in for Credentials.default.
+  def stub_environment default_credentials_stub, emulator_host_env: nil, project_id: "project-id", &block
+    env = { "BIGQUERY_EMULATOR_HOST" => emulator_host_env }
+    ENV.stub :[], ->(name) { env[name] } do
+      Google::Cloud.stub :env, OpenStruct.new(project_id: project_id) do
+        Google::Cloud::Bigquery::Credentials.stub :default, default_credentials_stub, &block
+      end
+    end
+  end
+
+  # Runs the block like stub_environment, and fails the test if the library
+  # loads any credentials.
+  def stub_emulator_environment **options, &block
+    stub_environment unexpected_credentials, **options do
+      Google::Cloud::Bigquery::Credentials.stub :new, unexpected_credentials, &block
+    end
+  end
+
+  # Asserts that the project sends its requests to the emulator host, without
+  # credentials.
+  def assert_emulator_project bigquery
+    _(bigquery).must_be_kind_of Google::Cloud::Bigquery::Project
+    _(bigquery.project).must_equal "project-id"
+    _(bigquery.service.host).must_equal emulator_host
+    _(bigquery.service.credentials).must_be :nil?
+    _(bigquery.service.service.root_url).must_equal emulator_host
+    _(bigquery.service.service.authorization).must_be :nil?
+  end
+
   describe "#bigquery" do
     it "calls out to Google::Cloud.bigquery" do
       gcloud = Google::Cloud.new
@@ -176,6 +212,76 @@ describe Google::Cloud do
             _(bigquery.service).must_be_kind_of OpenStruct
           end
         end
+      end
+    end
+
+    it "uses default credentials with provided endpoint" do
+      stub_environment default_credentials do
+        bigquery = Google::Cloud::Bigquery.new endpoint: "https://bigquery-endpoint2.example.com/"
+        _(bigquery).must_be_kind_of Google::Cloud::Bigquery::Project
+        _(bigquery.project).must_equal "project-id"
+        _(bigquery.service.host).must_equal "https://bigquery-endpoint2.example.com/"
+        _(bigquery.service.credentials).must_equal default_credentials
+      end
+    end
+
+    it "uses BIGQUERY_EMULATOR_HOST environment variable" do
+      stub_emulator_environment emulator_host_env: emulator_host do
+        assert_emulator_project Google::Cloud::Bigquery.new
+      end
+    end
+
+    it "ignores an empty BIGQUERY_EMULATOR_HOST environment variable" do
+      stub_environment default_credentials, emulator_host_env: "" do
+        bigquery = Google::Cloud::Bigquery.new
+        _(bigquery).must_be_kind_of Google::Cloud::Bigquery::Project
+        _(bigquery.project).must_equal "project-id"
+        _(bigquery.service.host).must_be :nil?
+        _(bigquery.service.credentials).must_equal default_credentials
+        _(bigquery.service.service.root_url).must_equal "https://bigquery.googleapis.com/"
+      end
+    end
+
+    it "allows emulator_host to be set" do
+      stub_emulator_environment do
+        assert_emulator_project Google::Cloud::Bigquery.new(emulator_host: emulator_host)
+      end
+    end
+
+    it "prefers the emulator_host argument over the BIGQUERY_EMULATOR_HOST environment variable" do
+      stub_emulator_environment emulator_host_env: "http://localhost:9060/" do
+        assert_emulator_project Google::Cloud::Bigquery.new(emulator_host: emulator_host)
+      end
+    end
+
+    it "ignores an empty emulator_host argument" do
+      stub_emulator_environment emulator_host_env: emulator_host do
+        assert_emulator_project Google::Cloud::Bigquery.new(emulator_host: "")
+      end
+    end
+
+    it "prefers emulator_host over provided credentials and endpoint" do
+      stub_emulator_environment do
+        bigquery = Google::Cloud::Bigquery.new credentials: default_credentials,
+                                               endpoint: "https://bigquery-endpoint2.example.com/",
+                                               emulator_host: emulator_host
+        assert_emulator_project bigquery
+      end
+    end
+
+    it "does not load a provided keyfile with emulator_host" do
+      stub_emulator_environment do
+        bigquery = Google::Cloud::Bigquery.new keyfile: "path/to/keyfile.json", emulator_host: emulator_host
+        assert_emulator_project bigquery
+      end
+    end
+
+    it "raises when project_id is missing with emulator_host" do
+      stub_emulator_environment project_id: nil do
+        err = expect do
+          Google::Cloud::Bigquery.new emulator_host: emulator_host
+        end.must_raise ArgumentError
+        _(err.message).must_equal "project_id is missing"
       end
     end
 
@@ -533,6 +639,19 @@ describe Google::Cloud do
             end
           end
         end
+      end
+    end
+
+    it "uses bigquery config for emulator_host" do
+      stub_emulator_environment project_id: nil do
+        # Set new configuration
+        Google::Cloud::Bigquery.configure do |config|
+          config.project_id = "project-id"
+          config.credentials = "path/to/keyfile.json"
+          config.emulator_host = emulator_host
+        end
+
+        assert_emulator_project Google::Cloud::Bigquery.new
       end
     end
   end

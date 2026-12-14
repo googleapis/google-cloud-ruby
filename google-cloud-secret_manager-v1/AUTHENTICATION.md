@@ -56,7 +56,7 @@ To configure a credentials file for an individual client initialization:
 ```ruby
 require "google/cloud/secret_manager/v1"
 
-client = ::Google::Cloud::SecretManager::V1::SecretManagerService::Client.new do |config|
+client = ::Google::Cloud::SecretManager::V1::SecretOperationsService::Client.new do |config|
   config.credentials = "path/to/credentialfile.json"
 end
 ```
@@ -66,11 +66,11 @@ To configure a credentials file globally for all clients:
 ```ruby
 require "google/cloud/secret_manager/v1"
 
-::Google::Cloud::SecretManager::V1::SecretManagerService::Client.configure do |config|
+::Google::Cloud::SecretManager::V1::SecretOperationsService::Client.configure do |config|
   config.credentials = "path/to/credentialfile.json"
 end
 
-client = ::Google::Cloud::SecretManager::V1::SecretManagerService::Client.new
+client = ::Google::Cloud::SecretManager::V1::SecretOperationsService::Client.new
 ```
 
 ### Environment Variables
@@ -100,7 +100,7 @@ require "google/cloud/secret_manager/v1"
 
 ENV["GOOGLE_APPLICATION_CREDENTIALS"] = "path/to/credentialfile.json"
 
-client = ::Google::Cloud::SecretManager::V1::SecretManagerService::Client.new
+client = ::Google::Cloud::SecretManager::V1::SecretOperationsService::Client.new
 ```
 
 ### Local ADC file

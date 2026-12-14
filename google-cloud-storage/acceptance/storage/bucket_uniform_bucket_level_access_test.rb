@@ -51,9 +51,14 @@ describe Google::Cloud::Storage::Bucket, :uniform_bucket_level_access, :storage 
     assert bucket.uniform_bucket_level_access?
     _(bucket.uniform_bucket_level_access_locked_at).must_be_kind_of DateTime
 
-    expect do
-      file.acl.add_reader user_val
-    end.must_raise Google::Cloud::InvalidArgumentError
+    # Wait for uniform bucket-level access enforcement to propagate to object ACL writes.
+    try_with_backoff "waiting for uniform bucket-level access ACL enforcement",
+                     limit: 5,
+                     exceptions: [Minitest::Assertion] do
+      expect do
+        file.acl.add_reader user_val
+      end.must_raise Google::Cloud::InvalidArgumentError
+    end
   end
 
   it "sets uniform_bucket_level_access true and is unable to get the file" do
@@ -137,9 +142,14 @@ describe Google::Cloud::Storage::Bucket, :uniform_bucket_level_access, :storage 
     assert bucket.policy_only?
     _(bucket.policy_only_locked_at).must_be_kind_of DateTime
 
-    expect do
-      file.acl.add_reader user_val
-    end.must_raise Google::Cloud::InvalidArgumentError
+    # Wait for uniform bucket-level access enforcement to propagate to object ACL writes.
+    try_with_backoff "waiting for uniform bucket-level access ACL enforcement",
+                     limit: 5,
+                     exceptions: [Minitest::Assertion] do
+      expect do
+        file.acl.add_reader user_val
+      end.must_raise Google::Cloud::InvalidArgumentError
+    end
   end
 
   it "sets DEPRECATED policy_only true and is unable to get the file" do
