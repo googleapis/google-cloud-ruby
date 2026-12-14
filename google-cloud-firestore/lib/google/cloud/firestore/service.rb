@@ -14,6 +14,7 @@
 
 require "cgi/escape"
 
+require "google-cloud-firestore"
 require "google/cloud/env"
 require "google/cloud/errors"
 require "google/cloud/firestore/credentials"
@@ -295,11 +296,7 @@ module Google
         end
 
         def configured_firestore_option key
-          return unless Google::Cloud.respond_to?(:configure) &&
-                        Google::Cloud.configure.subconfig?(:firestore)
-
-          config = Google::Cloud.configure.firestore
-          config[key] if config.respond_to? key
+          Google::Cloud.configure.firestore[key]
         end
       end
     end

@@ -511,48 +511,6 @@ describe Google::Cloud::Firestore::Service do
                          expected_config_universe: nil,
                          expected_stub_endpoint: emulator_host
       end
-
-      it "safely falls back when Google::Cloud lacks configure or firestore subconfig" do
-        service = Google::Cloud::Firestore::Service.new(
-          project, credentials, database: database, transport: transport
-        )
-        empty_config = Google::Cloud::Config.new
-        original_stderr = $stderr
-        captured_stderr = StringIO.new
-        $stderr = captured_stderr
-
-        Google::Cloud.stub :configure, empty_config do
-          _(service.universe_domain).must_equal default_universe
-          ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"] = custom_universe
-          _(service.universe_domain).must_equal custom_universe
-          assert_v1_client service,
-                           transport: transport,
-                           expected_universe: custom_universe,
-                           expected_config_endpoint: nil,
-                           expected_config_universe: nil,
-                           expected_stub_endpoint: "firestore.#{custom_universe}"
-        end
-
-        ENV.delete "GOOGLE_CLOUD_UNIVERSE_DOMAIN"
-        fresh_service = Google::Cloud::Firestore::Service.new(
-          project, credentials, database: database, transport: transport
-        )
-        orig_respond_to = Google::Cloud.method :respond_to?
-        stub_respond_to = ->(name, *args) { name == :configure ? false : orig_respond_to.call(name, *args) }
-        Google::Cloud.stub :respond_to?, stub_respond_to do
-          _(fresh_service.universe_domain).must_equal default_universe
-          assert_v1_client fresh_service,
-                           transport: transport,
-                           expected_universe: default_universe,
-                           expected_config_endpoint: nil,
-                           expected_config_universe: nil,
-                           expected_stub_endpoint: "firestore.#{default_universe}"
-        end
-
-        _(captured_stderr.string).must_be_empty
-      ensure
-        $stderr = original_stderr
-      end
     end
   end
 
