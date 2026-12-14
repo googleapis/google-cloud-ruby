@@ -102,21 +102,6 @@ describe Google::Cloud::Datastore::Dataset, :mock_datastore do
     end
   end
 
-  it "returns universe_domain from mocked_service when it responds to universe_domain" do
-    ENV.stub :[], nil do
-      universe = "mocked.example.com"
-      dataset.service.mocked_service.expect :universe_domain, universe
-      _(dataset.universe_domain).must_equal universe
-    end
-  end
-
-  it "falls back when mocked_service returns nil for universe_domain" do
-    ENV.stub :[], nil do
-      dataset.service.mocked_service.expect :universe_domain, nil
-      _(dataset.universe_domain).must_equal "googleapis.com"
-    end
-  end
-
   it "allocate_ids returns complete keys on secondary database" do
     keys = [Google::Cloud::Datastore::Key.new("ds-test").to_grpc]
     allocate_res = Google::Cloud::Datastore::V1::AllocateIdsResponse.new(

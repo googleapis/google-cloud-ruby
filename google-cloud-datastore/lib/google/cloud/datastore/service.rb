@@ -13,6 +13,7 @@
 # limitations under the License.
 
 
+require "google-cloud-datastore"
 require "google/cloud/errors"
 require "google/cloud/datastore/credentials"
 require "google/cloud/datastore/version"
@@ -43,9 +44,7 @@ module Google
         end
 
         def universe_domain
-          client = mocked_service || @service
-          client_universe = client.universe_domain if client.respond_to? :universe_domain
-          client_universe ||
+          @service&.universe_domain ||
             resolved_universe_domain ||
             ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"] ||
             "googleapis.com"
@@ -256,11 +255,7 @@ module Google
         end
 
         def configured_datastore_option key
-          return unless Google::Cloud.respond_to?(:configure) &&
-                        Google::Cloud.configure.subconfig?(:datastore)
-
-          config = Google::Cloud.configure.datastore
-          config[key] if config.respond_to? key
+          Google::Cloud.configure.datastore[key]
         end
       end
     end

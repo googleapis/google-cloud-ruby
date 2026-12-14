@@ -219,44 +219,15 @@ describe Google::Cloud::Datastore::Service do
     v1_config.instance_variable_set :@parent_config, original_parent
   end
 
-  it "handles mocked_service with and without respond_to?(:universe_domain)" do
+  it "ignores mocked_service and falls back to resolved universe_domain when @service is nil" do
     service = Google::Cloud::Datastore::Service.new project, credentials, database
+    mock_without_method = Minitest::Mock.new
+    service.mocked_service = mock_without_method
 
-    # Minitest::Mock expecting :universe_domain once with non-nil return
-    mock_with_value = Minitest::Mock.new
-    mock_with_value.expect :universe_domain, custom_universe
-    service.mocked_service = mock_with_value
-    _(service.universe_domain).must_equal custom_universe
-    mock_with_value.verify
-
-    # OpenStruct responding to :universe_domain with non-nil value
-    service.mocked_service = OpenStruct.new universe_domain: other_universe
-    _(service.universe_domain).must_equal other_universe
-
-    # OpenStruct responding to :universe_domain with nil falls back to resolved/ENV/default
-    service.mocked_service = OpenStruct.new universe_domain: nil
     _(service.universe_domain).must_equal default_universe
     ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"] = custom_universe
     _(service.universe_domain).must_equal custom_universe
-
-    # Minitest::Mock expecting :universe_domain once returning nil falls back without calling twice
-    mock_with_nil = Minitest::Mock.new
-    mock_with_nil.expect :universe_domain, nil
-    service.mocked_service = mock_with_nil
-    _(service.universe_domain).must_equal custom_universe
-    mock_with_nil.verify
-
-    # Minitest::Mock without :universe_domain expectation does not raise
-    mock_without_method = Minitest::Mock.new
-    service.mocked_service = mock_without_method
-    _(service.universe_domain).must_equal custom_universe
     mock_without_method.verify
-
-    # Plain Object without :universe_domain method falls back
-    service.mocked_service = Object.new
-    _(service.universe_domain).must_equal custom_universe
-    ENV.delete "GOOGLE_CLOUD_UNIVERSE_DOMAIN"
-    _(service.universe_domain).must_equal default_universe
   end
 
   # Guards against Google::Cloud::Datastore.configure.endpoint polluting V1 @parent_config.
@@ -470,37 +441,6 @@ describe Google::Cloud::Datastore::Service do
                      expected_config_endpoint: emulator_host,
                      expected_config_universe: nil,
                      expected_stub_endpoint: emulator_host
-  end
-
-  it "safely falls back when Google::Cloud lacks configure or datastore subconfig" do
-    service = Google::Cloud::Datastore::Service.new project, credentials, database
-    empty_config = Google::Cloud::Config.new
-    original_stderr = $stderr
-    captured_stderr = StringIO.new
-    $stderr = captured_stderr
-
-    Google::Cloud.stub :configure, empty_config do
-      _(service.universe_domain).must_equal default_universe
-      ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"] = custom_universe
-      _(service.universe_domain).must_equal custom_universe
-      _(service.service.universe_domain).must_equal custom_universe
-      _(service.service.datastore_stub.endpoint).must_equal "datastore.#{custom_universe}"
-      _(service.service.configure.endpoint).must_be :nil?
-    end
-
-    ENV.delete "GOOGLE_CLOUD_UNIVERSE_DOMAIN"
-    fresh_service = Google::Cloud::Datastore::Service.new project, credentials, database
-    orig_respond_to = Google::Cloud.method :respond_to?
-    Google::Cloud.stub :respond_to?, ->(name, *args) { name == :configure ? false : orig_respond_to.call(name, *args) } do
-      _(fresh_service.universe_domain).must_equal default_universe
-      _(fresh_service.service.universe_domain).must_equal default_universe
-      _(fresh_service.service.datastore_stub.endpoint).must_equal "datastore.#{default_universe}"
-      _(fresh_service.service.configure.endpoint).must_be :nil?
-    end
-
-    _(captured_stderr.string).must_be_empty
-  ensure
-    $stderr = original_stderr
   end
 end
 
