@@ -56,6 +56,23 @@ module Google
             end
 
             ##
+            # Create a fully-qualified Team resource string.
+            #
+            # The resource will be in the following format:
+            #
+            # `networks/{network_code}/teams/{team}`
+            #
+            # @param network_code [String]
+            # @param team [String]
+            #
+            # @return [::String]
+            def team_path network_code:, team:
+              raise ::ArgumentError, "network_code cannot contain /" if network_code.to_s.include? "/"
+
+              "networks/#{network_code}/teams/#{team}"
+            end
+
+            ##
             # Create a fully-qualified User resource string.
             #
             # The resource will be in the following format:

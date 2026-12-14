@@ -5,7 +5,7 @@
 require 'google/protobuf'
 
 
-descriptor_data = "\n(google/ads/admanager/v1/site_enums.proto\x12\x17google.ads.admanager.v1\"\x84\x01\n\x19SiteDisapprovalReasonEnum\"g\n\x15SiteDisapprovalReason\x12\'\n#SITE_DISAPPROVAL_REASON_UNSPECIFIED\x10\x00\x12\x0b\n\x07\x43ONTENT\x10\x01\x12\t\n\x05OTHER\x10\x02\x12\r\n\tOWNERSHIP\x10\x03\"\xa3\x01\n\x16SiteApprovalStatusEnum\"\x88\x01\n\x12SiteApprovalStatus\x12$\n SITE_APPROVAL_STATUS_UNSPECIFIED\x10\x00\x12\x0c\n\x08\x41PPROVED\x10\x01\x12\x0f\n\x0b\x44ISAPPROVED\x10\x02\x12\t\n\x05\x44RAFT\x10\x03\x12\x13\n\x0fREQUIRES_REVIEW\x10\x04\x12\r\n\tUNCHECKED\x10\x05\x42\xc2\x01\n\x1b\x63om.google.ads.admanager.v1B\x0eSiteEnumsProtoP\x01Z@google.golang.org/genproto/googleapis/ads/admanager/v1;admanager\xaa\x02\x17Google.Ads.AdManager.V1\xca\x02\x17Google\\Ads\\AdManager\\V1\xea\x02\x1aGoogle::Ads::AdManager::V1b\x06proto3"
+descriptor_data = "\n(google/ads/admanager/v1/site_enums.proto\x12\x17google.ads.admanager.v1\"\x84\x01\n\x19SiteDisapprovalReasonEnum\"g\n\x15SiteDisapprovalReason\x12\'\n#SITE_DISAPPROVAL_REASON_UNSPECIFIED\x10\x00\x12\x0b\n\x07\x43ONTENT\x10\x01\x12\t\n\x05OTHER\x10\x02\x12\r\n\tOWNERSHIP\x10\x03\"\xa3\x01\n\x16SiteApprovalStatusEnum\"\x88\x01\n\x12SiteApprovalStatus\x12$\n SITE_APPROVAL_STATUS_UNSPECIFIED\x10\x00\x12\x0c\n\x08\x41PPROVED\x10\x01\x12\x0f\n\x0b\x44ISAPPROVED\x10\x02\x12\t\n\x05\x44RAFT\x10\x03\x12\x13\n\x0fREQUIRES_REVIEW\x10\x04\x12\r\n\tUNCHECKED\x10\x05\"n\n\x1aSiteDeactivationReasonEnum\"P\n\x16SiteDeactivationReason\x12(\n$SITE_DEACTIVATION_REASON_UNSPECIFIED\x10\x00\x12\x0c\n\x08\x44ORMANCY\x10\x01\"}\n\x1aSiteDeactivationStatusEnum\"_\n\x16SiteDeactivationStatus\x12(\n$SITE_DEACTIVATION_STATUS_UNSPECIFIED\x10\x00\x12\n\n\x06WARNED\x10\x01\x12\x0f\n\x0b\x44\x45\x41\x43TIVATED\x10\x02\x42\xc2\x01\n\x1b\x63om.google.ads.admanager.v1B\x0eSiteEnumsProtoP\x01Z@google.golang.org/genproto/googleapis/ads/admanager/v1;admanager\xaa\x02\x17Google.Ads.AdManager.V1\xca\x02\x17Google\\Ads\\AdManager\\V1\xea\x02\x1aGoogle::Ads::AdManager::V1b\x06proto3"
 
 pool = ::Google::Protobuf::DescriptorPool.generated_pool
 pool.add_serialized_file(descriptor_data)
@@ -18,6 +18,10 @@ module Google
         SiteDisapprovalReasonEnum::SiteDisapprovalReason = ::Google::Protobuf::DescriptorPool.generated_pool.lookup("google.ads.admanager.v1.SiteDisapprovalReasonEnum.SiteDisapprovalReason").enummodule
         SiteApprovalStatusEnum = ::Google::Protobuf::DescriptorPool.generated_pool.lookup("google.ads.admanager.v1.SiteApprovalStatusEnum").msgclass
         SiteApprovalStatusEnum::SiteApprovalStatus = ::Google::Protobuf::DescriptorPool.generated_pool.lookup("google.ads.admanager.v1.SiteApprovalStatusEnum.SiteApprovalStatus").enummodule
+        SiteDeactivationReasonEnum = ::Google::Protobuf::DescriptorPool.generated_pool.lookup("google.ads.admanager.v1.SiteDeactivationReasonEnum").msgclass
+        SiteDeactivationReasonEnum::SiteDeactivationReason = ::Google::Protobuf::DescriptorPool.generated_pool.lookup("google.ads.admanager.v1.SiteDeactivationReasonEnum.SiteDeactivationReason").enummodule
+        SiteDeactivationStatusEnum = ::Google::Protobuf::DescriptorPool.generated_pool.lookup("google.ads.admanager.v1.SiteDeactivationStatusEnum").msgclass
+        SiteDeactivationStatusEnum::SiteDeactivationStatus = ::Google::Protobuf::DescriptorPool.generated_pool.lookup("google.ads.admanager.v1.SiteDeactivationStatusEnum.SiteDeactivationStatus").enummodule
       end
     end
   end

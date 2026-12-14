@@ -66,6 +66,7 @@ module Google
         #     **Filterable fields:**
         #
         #     * `adUnitCode`
+        #     * `ctvApplication`
         #     * `displayName`
         #     * `effectiveAdsenseEnabled`
         #     * `explicitlyTargeted`

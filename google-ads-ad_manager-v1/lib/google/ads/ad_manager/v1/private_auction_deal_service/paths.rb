@@ -464,6 +464,23 @@ module Google
             end
 
             ##
+            # Create a fully-qualified PrivateAuction resource string.
+            #
+            # The resource will be in the following format:
+            #
+            # `networks/{network_code}/privateAuctions/{private_auction}`
+            #
+            # @param network_code [String]
+            # @param private_auction [String]
+            #
+            # @return [::String]
+            def private_auction_path network_code:, private_auction:
+              raise ::ArgumentError, "network_code cannot contain /" if network_code.to_s.include? "/"
+
+              "networks/#{network_code}/privateAuctions/#{private_auction}"
+            end
+
+            ##
             # Create a fully-qualified PrivateAuctionDeal resource string.
             #
             # The resource will be in the following format:
@@ -478,6 +495,23 @@ module Google
               raise ::ArgumentError, "network_code cannot contain /" if network_code.to_s.include? "/"
 
               "networks/#{network_code}/privateAuctionDeals/#{private_auction_deal}"
+            end
+
+            ##
+            # Create a fully-qualified ProgrammaticBuyer resource string.
+            #
+            # The resource will be in the following format:
+            #
+            # `networks/{network_code}/programmaticBuyers/{programmatic_buyer}`
+            #
+            # @param network_code [String]
+            # @param programmatic_buyer [String]
+            #
+            # @return [::String]
+            def programmatic_buyer_path network_code:, programmatic_buyer:
+              raise ::ArgumentError, "network_code cannot contain /" if network_code.to_s.include? "/"
+
+              "networks/#{network_code}/programmaticBuyers/#{programmatic_buyer}"
             end
 
             ##

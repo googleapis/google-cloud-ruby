@@ -21,30 +21,6 @@ module Google
   module Ads
     module AdManager
       module V1
-        # Request message for `BatchApproveAndOverbookOrders` method.
-        # @!attribute [rw] parent
-        #   @return [::String]
-        #     Required. The parent, which owns this collection of Orders.
-        #     Format: `networks/{network_code}`
-        # @!attribute [rw] names
-        #   @return [::Array<::String>]
-        #     Required. The resource names of the orders to approve and overbook.
-        #     Format: `networks/{network_code}/orders/{order_id}`
-        # @!attribute [rw] skip_inventory_check
-        #   @return [::Boolean]
-        #     Optional. Indicates whether the inventory check should be skipped when
-        #     performing this action.
-        class BatchApproveAndOverbookOrdersRequest
-          include ::Google::Protobuf::MessageExts
-          extend ::Google::Protobuf::MessageExts::ClassMethods
-        end
-
-        # Response object for `BatchApproveAndOverbookOrders` method.
-        class BatchApproveAndOverbookOrdersResponse
-          include ::Google::Protobuf::MessageExts
-          extend ::Google::Protobuf::MessageExts::ClassMethods
-        end
-
         # Request message for `BatchApproveOrders` method.
         # @!attribute [rw] parent
         #   @return [::String]
@@ -58,6 +34,12 @@ module Google
         #   @return [::Boolean]
         #     Optional. Indicates whether the inventory check should be skipped when
         #     performing this action.
+        # @!attribute [rw] allow_overbook
+        #   @return [::Boolean]
+        #     Optional. Indicates whether to allow overbooking when performing this
+        #     action. Cannot be set to true if
+        #     {::Google::Ads::AdManager::V1::BatchApproveOrdersRequest#skip_inventory_check skipInventoryCheck}
+        #     is also true.
         class BatchApproveOrdersRequest
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -82,6 +64,12 @@ module Google
         #   @return [::Boolean]
         #     Optional. Indicates whether the inventory check should be skipped when
         #     performing this action.
+        # @!attribute [rw] allow_overbook
+        #   @return [::Boolean]
+        #     Optional. Indicates whether to allow overbooking when performing this
+        #     action. Cannot be set to true if
+        #     {::Google::Ads::AdManager::V1::BatchSubmitOrdersForApprovalRequest#skip_inventory_check skipInventoryCheck}
+        #     is also true.
         class BatchSubmitOrdersForApprovalRequest
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -89,25 +77,6 @@ module Google
 
         # Response object for `BatchSubmitOrdersForApproval` method.
         class BatchSubmitOrdersForApprovalResponse
-          include ::Google::Protobuf::MessageExts
-          extend ::Google::Protobuf::MessageExts::ClassMethods
-        end
-
-        # Request message for `BatchSubmitOrdersForApprovalAndOverbook` method.
-        # @!attribute [rw] parent
-        #   @return [::String]
-        #     Required. Format: `networks/{network_code}`
-        # @!attribute [rw] names
-        #   @return [::Array<::String>]
-        #     Required. The resource names of the orders to submit for approval and
-        #     overbook. Format: `networks/{network_code}/orders/{order_id}`
-        class BatchSubmitOrdersForApprovalAndOverbookRequest
-          include ::Google::Protobuf::MessageExts
-          extend ::Google::Protobuf::MessageExts::ClassMethods
-        end
-
-        # Response object for `BatchSubmitOrdersForApprovalAndOverbook` method.
-        class BatchSubmitOrdersForApprovalAndOverbookResponse
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
@@ -145,6 +114,12 @@ module Google
         #   @return [::Boolean]
         #     Optional. Indicates whether the inventory check should be skipped when
         #     performing this action.
+        # @!attribute [rw] allow_overbook
+        #   @return [::Boolean]
+        #     Optional. Indicates whether to allow overbooking when performing this
+        #     action. Cannot be set to true if
+        #     {::Google::Ads::AdManager::V1::BatchResumeOrdersRequest#skip_inventory_check skipInventoryCheck}
+        #     is also true.
         class BatchResumeOrdersRequest
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -152,26 +127,6 @@ module Google
 
         # Response object for `BatchResumeOrders` method.
         class BatchResumeOrdersResponse
-          include ::Google::Protobuf::MessageExts
-          extend ::Google::Protobuf::MessageExts::ClassMethods
-        end
-
-        # Request message for `BatchResumeAndOverbookOrders` method.
-        # @!attribute [rw] parent
-        #   @return [::String]
-        #     Required. The parent, which owns this collection of Orders.
-        #     Format: `networks/{network_code}`
-        # @!attribute [rw] names
-        #   @return [::Array<::String>]
-        #     Required. The resource names of the orders to resume and overbook.
-        #     Format: `networks/{network_code}/orders/{order_id}`
-        class BatchResumeAndOverbookOrdersRequest
-          include ::Google::Protobuf::MessageExts
-          extend ::Google::Protobuf::MessageExts::ClassMethods
-        end
-
-        # Response object for `BatchResumeAndOverbookOrders` method.
-        class BatchResumeAndOverbookOrdersResponse
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
@@ -412,7 +367,6 @@ module Google
         #     * `externalOrderId`
         #     * `impressionsDelivered`
         #     * `name`
-        #     * `orderId`
         #     * `poNumber`
         #     * `programmatic`
         #     * `salesperson`

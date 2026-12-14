@@ -80,6 +80,12 @@ module Google
         #     Optional. The slate to use for this live stream. If not set, network
         #     default slate will be used. Format:
         #     "networks/\\{network_code}/slates/\\{slate_id}"
+        # @!attribute [rw] slate_hevc_transcode_enabled
+        #   @return [::Boolean]
+        #     Optional. Whether HEVC transcode readiness checks are enabled for the
+        #     slates of this live stream. When enabled, activating the live stream
+        #     verifies that its slates are transcoded for HEVC in addition to non-HEVC
+        #     formats.
         # @!attribute [rw] dvr_window_duration
         #   @return [::Google::Protobuf::Duration]
         #     Optional. The duration of the DVR window. If unset the default window as

@@ -26,10 +26,6 @@ module Google
         #   @return [::String]
         #     Identifier. The resource name of the `TaxonomyCategory`.
         #     Format: `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
-        # @!attribute [r] taxonomy_category_id
-        #   @deprecated This field is deprecated and may be removed in the next major version update.
-        #   @return [::Integer]
-        #     Output only. Deprecated: `TaxonomyCategory` ID.
         # @!attribute [r] display_name
         #   @return [::String]
         #     Output only. Display name of the `TaxonomyCategory`.
@@ -38,9 +34,15 @@ module Google
         #     Output only. Whether this `TaxonomyCategory` only serves to group its
         #     children.
         # @!attribute [r] parent_taxonomy_category_id
+        #   @deprecated This field is deprecated and may be removed in the next major version update.
         #   @return [::Integer]
-        #     Output only. The ID of the parent category this `TaxonomyCategory` descends
-        #     from.
+        #     Output only. Deprecated: Use `parent_taxonomy_category` instead.
+        #     The ID of the parent category this `TaxonomyCategory` descends from.
+        # @!attribute [r] parent_taxonomy_category
+        #   @return [::String]
+        #     Output only. The resource name of the parent `TaxonomyCategory` this
+        #     category descends from. Format:
+        #     `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
         # @!attribute [r] taxonomy_type
         #   @return [::Google::Ads::AdManager::V1::TaxonomyTypeEnum::TaxonomyType]
         #     Output only. The taxonomy that this `TaxonomyCategory` belongs to.
@@ -48,8 +50,15 @@ module Google
         #   @return [::Array<::String>]
         #     Output only. The list of names of the ancestors of this `TaxonomyCategory`.
         # @!attribute [r] ancestor_taxonomy_category_ids
+        #   @deprecated This field is deprecated and may be removed in the next major version update.
         #   @return [::Array<::Integer>]
-        #     Output only. The list of IDs of the ancestors of this `TaxonomyCategory`.
+        #     Output only. Deprecated: Use `ancestor_taxonomy_categories` instead.
+        #     The list of IDs of the ancestors of this `TaxonomyCategory`.
+        # @!attribute [r] ancestor_taxonomy_categories
+        #   @return [::Array<::String>]
+        #     Output only. The resource names of the ancestor `TaxonomyCategory`
+        #     resources of this category. Format:
+        #     `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
         class TaxonomyCategory
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods

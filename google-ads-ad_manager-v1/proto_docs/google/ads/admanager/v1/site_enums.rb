@@ -73,6 +73,42 @@ module Google
             UNCHECKED = 5
           end
         end
+
+        # Wrapper message for
+        # {::Google::Ads::AdManager::V1::SiteDeactivationReasonEnum::SiteDeactivationReason SiteDeactivationReasonEnum.SiteDeactivationReason}
+        class SiteDeactivationReasonEnum
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+
+          # The list of reasons a Site may be deactivated.
+          module SiteDeactivationReason
+            # Default value. This value is unused.
+            SITE_DEACTIVATION_REASON_UNSPECIFIED = 0
+
+            # The site has ceased serving ads for an extended period.
+            DORMANCY = 1
+          end
+        end
+
+        # Wrapper message for
+        # {::Google::Ads::AdManager::V1::SiteDeactivationStatusEnum::SiteDeactivationStatus SiteDeactivationStatusEnum.SiteDeactivationStatus}
+        class SiteDeactivationStatusEnum
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+
+          # Represents the deactivation status of a site.
+          module SiteDeactivationStatus
+            # Default value. This value is unused.
+            SITE_DEACTIVATION_STATUS_UNSPECIFIED = 0
+
+            # The site is scheduled for deactivation, but is still approved to serve
+            # ads.
+            WARNED = 1
+
+            # The site has been deactivated and must be resubmitted for approval.
+            DEACTIVATED = 2
+          end
+        end
       end
     end
   end

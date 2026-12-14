@@ -566,6 +566,40 @@ module Google
             end
 
             ##
+            # Create a fully-qualified Proposal resource string.
+            #
+            # The resource will be in the following format:
+            #
+            # `networks/{network_code}/proposals/{proposal}`
+            #
+            # @param network_code [String]
+            # @param proposal [String]
+            #
+            # @return [::String]
+            def proposal_path network_code:, proposal:
+              raise ::ArgumentError, "network_code cannot contain /" if network_code.to_s.include? "/"
+
+              "networks/#{network_code}/proposals/#{proposal}"
+            end
+
+            ##
+            # Create a fully-qualified ProposalLineItem resource string.
+            #
+            # The resource will be in the following format:
+            #
+            # `networks/{network_code}/proposalLineItems/{proposal_line_item}`
+            #
+            # @param network_code [String]
+            # @param proposal_line_item [String]
+            #
+            # @return [::String]
+            def proposal_line_item_path network_code:, proposal_line_item:
+              raise ::ArgumentError, "network_code cannot contain /" if network_code.to_s.include? "/"
+
+              "networks/#{network_code}/proposalLineItems/#{proposal_line_item}"
+            end
+
+            ##
             # Create a fully-qualified TaxonomyCategory resource string.
             #
             # The resource will be in the following format:

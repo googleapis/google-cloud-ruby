@@ -45,9 +45,50 @@ module Google
         #   @return [::Array<::Google::Ads::AdManager::V1::DisapprovalReason>]
         #     Output only. Provides reasons for disapproving the Site. It is null when
         #     the Site is not disapproved.
+        # @!attribute [r] deactivation_details
+        #   @return [::Google::Ads::AdManager::V1::Site::DeactivationDetails]
+        #     Output only. Information about the pending or completed deactivation of the
+        #     Site. Only set when a condition that leads to deactivation has been
+        #     detected. While deactivation is pending,
+        #     {::Google::Ads::AdManager::V1::Site#approval_status approvalStatus} remains
+        #     {::Google::Ads::AdManager::V1::SiteApprovalStatusEnum::SiteApprovalStatus::APPROVED APPROVED}
+        #     and {::Google::Ads::AdManager::V1::Site::DeactivationDetails#status status} is
+        #     {::Google::Ads::AdManager::V1::SiteDeactivationStatusEnum::SiteDeactivationStatus::WARNED WARNED};
+        #     once deactivated,
+        #     {::Google::Ads::AdManager::V1::Site#approval_status approvalStatus} becomes
+        #     {::Google::Ads::AdManager::V1::SiteApprovalStatusEnum::SiteApprovalStatus::REQUIRES_REVIEW REQUIRES_REVIEW},
+        #     {::Google::Ads::AdManager::V1::Site::DeactivationDetails#status status} becomes
+        #     {::Google::Ads::AdManager::V1::SiteDeactivationStatusEnum::SiteDeactivationStatus::DEACTIVATED DEACTIVATED},
+        #     and the Site must be resubmitted for approval.
         class Site
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
+
+          # Details of a Site's scheduled or completed deactivation.
+          # @!attribute [r] status
+          #   @return [::Google::Ads::AdManager::V1::SiteDeactivationStatusEnum::SiteDeactivationStatus]
+          #     Output only. The deactivation status of the Site.
+          # @!attribute [r] reason
+          #   @return [::Google::Ads::AdManager::V1::SiteDeactivationReasonEnum::SiteDeactivationReason]
+          #     Output only. The reason the Site is scheduled for deactivation or has
+          #     been deactivated.
+          # @!attribute [r] detection_time
+          #   @return [::Google::Protobuf::Timestamp]
+          #     Output only. The time at which the condition described by
+          #     {::Google::Ads::AdManager::V1::Site::DeactivationDetails#reason reason} was
+          #     detected.
+          # @!attribute [r] expected_deactivation_time
+          #   @return [::Google::Protobuf::Timestamp]
+          #     Output only. The time at which the Site is expected to be deactivated if
+          #     the condition described by
+          #     {::Google::Ads::AdManager::V1::Site::DeactivationDetails#reason reason} is not
+          #     resolved. Only set when
+          #     {::Google::Ads::AdManager::V1::Site::DeactivationDetails#status status} is
+          #     {::Google::Ads::AdManager::V1::SiteDeactivationStatusEnum::SiteDeactivationStatus::WARNED WARNED}.
+          class DeactivationDetails
+            include ::Google::Protobuf::MessageExts
+            extend ::Google::Protobuf::MessageExts::ClassMethods
+          end
         end
 
         # Represents the reason for which Google disapproved the Site.

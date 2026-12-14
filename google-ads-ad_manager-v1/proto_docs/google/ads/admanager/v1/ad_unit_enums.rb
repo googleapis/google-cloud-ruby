@@ -63,6 +63,11 @@ module Google
 
             # Height and width are ranges.
             DYNAMIC_SIZE = 3
+
+            # Automatically adjusts the ad unit size to fit the space available. Called
+            # "Auto size" in the Ad Manager UI. Once an ad unit is saved with this
+            # mode, its smart size mode and ad unit sizes can't be changed.
+            RESPONSIVE = 4
           end
         end
 

@@ -3225,7 +3225,8 @@ module Google
             # Corresponds to "Demand source value" in the Ad Manager UI (when showing
             # API fields).
             #
-            # Compatible with the following report types: `ADS_TRAFFIC_NAVIGATOR`
+            # Compatible with the following report types: `ADS_TRAFFIC_NAVIGATOR`,
+            # `HISTORICAL`
             #
             # Data format: `ENUM`
             DEMAND_SOURCE = 592
@@ -3247,7 +3248,8 @@ module Google
             #
             # Corresponds to "Demand source" in the Ad Manager UI.
             #
-            # Compatible with the following report types: `ADS_TRAFFIC_NAVIGATOR`
+            # Compatible with the following report types: `ADS_TRAFFIC_NAVIGATOR`,
+            # `HISTORICAL`
             #
             # Data format: `STRING`
             DEMAND_SOURCE_NAME = 593
@@ -3299,7 +3301,7 @@ module Google
             #
             # Compatible with the following report types: `HISTORICAL`,
             # `PRIVACY_AND_MESSAGING`, `AD_SPEED`, `REAL_TIME_VIDEO`,
-            # `OFF_PROPERTY_CAMPAIGNS`, `ON_PLATFORM_MULTICALL`
+            # `OFF_PROPERTY_CAMPAIGNS`, `ON_PLATFORM_MULTICALL`, `YOUTUBE_CONSOLIDATED`
             #
             # Data format: `ENUM`
             DEVICE_CATEGORY = 15
@@ -3313,7 +3315,7 @@ module Google
             #
             # Compatible with the following report types: `HISTORICAL`,
             # `PRIVACY_AND_MESSAGING`, `AD_SPEED`, `REAL_TIME_VIDEO`,
-            # `OFF_PROPERTY_CAMPAIGNS`, `ON_PLATFORM_MULTICALL`
+            # `OFF_PROPERTY_CAMPAIGNS`, `ON_PLATFORM_MULTICALL`, `YOUTUBE_CONSOLIDATED`
             #
             # Data format: `STRING`
             DEVICE_CATEGORY_NAME = 16
@@ -3679,7 +3681,8 @@ module Google
             # Data format: `INTEGER`
             HOUR = 100
 
-            # Impression Counting Method ENUM.
+            # Deprecated: No longer supported.
+            #  Impression Counting Method ENUM.
             #
             #
             #
@@ -3691,7 +3694,8 @@ module Google
             # Data format: `ENUM`
             IMPRESSION_COUNTING_METHOD = 577
 
-            # Localized impression counting method name.
+            # Deprecated: No longer supported.
+            #  Localized impression counting method name.
             #
             #
             #
@@ -5046,6 +5050,11 @@ module Google
             MOBILE_SDK_VERSION_NAME = 130
 
             # Breaks down reporting data by month and year.
+            #  In
+            #  {::Google::Ads::AdManager::V1::ReportService::Rest::Client#fetch_report_result_rows FetchReportResultRows},
+            #  this is a 0-indexed integer counting the number of months since January
+            #  1900. For example, 1200 represents January 2000 and 1520 represents
+            #  September 2026.
             #
             #
             #
@@ -5832,6 +5841,121 @@ module Google
             # Data format: `STRING_LIST`
             PLACEMENT_STATUS_NAME_ALL = 365
 
+            # The prefetch stage of a pod request.
+            #
+            #
+            #
+            # Corresponds to "Pod prefetch stage value" in the Ad Manager UI (when
+            # showing API fields).
+            #
+            # Compatible with the following report types: `HISTORICAL`
+            #
+            # Data format: `ENUM`
+            POD_PREFETCH_STAGE = 879
+
+            # The localized name of the prefetch stage of a pod request.
+            #
+            #
+            #
+            # Corresponds to "Pod prefetch stage" in the Ad Manager UI.
+            #
+            # Compatible with the following report types: `HISTORICAL`
+            #
+            # Data format: `STRING`
+            POD_PREFETCH_STAGE_NAME = 880
+
+            # The requested duration bucket of a pod in seconds.
+            #
+            #
+            #
+            # Corresponds to "Pod requested duration bucket value" in the Ad Manager UI
+            # (when showing API fields).
+            #
+            # Compatible with the following report types: `HISTORICAL`
+            #
+            # Data format: `ENUM`
+            POD_REQUESTED_DURATION_BUCKET = 881
+
+            # The localized name of the requested duration bucket of a pod in seconds.
+            #
+            #
+            #
+            # Corresponds to "Pod requested duration bucket" in the Ad Manager UI.
+            #
+            # Compatible with the following report types: `HISTORICAL`
+            #
+            # Data format: `STRING`
+            POD_REQUESTED_DURATION_BUCKET_NAME = 882
+
+            # The served duration bucket of a pod in seconds.
+            #
+            #
+            #
+            # Corresponds to "Pod served duration bucket value" in the Ad Manager UI
+            # (when showing API fields).
+            #
+            # Compatible with the following report types: `HISTORICAL`
+            #
+            # Data format: `ENUM`
+            POD_SERVED_DURATION_BUCKET = 883
+
+            # The localized name of the served duration bucket of a pod in seconds.
+            #
+            #
+            #
+            # Corresponds to "Pod served duration bucket" in the Ad Manager UI.
+            #
+            # Compatible with the following report types: `HISTORICAL`
+            #
+            # Data format: `STRING`
+            POD_SERVED_DURATION_BUCKET_NAME = 884
+
+            # The fill rate of the served duration of a pod.
+            #
+            #
+            #
+            # Corresponds to "Pod served duration fill rate value" in the Ad Manager UI
+            # (when showing API fields).
+            #
+            # Compatible with the following report types: `HISTORICAL`
+            #
+            # Data format: `ENUM`
+            POD_SERVED_DURATION_FILL_RATE = 885
+
+            # The localized name of the fill rate of the served duration of a pod.
+            #
+            #
+            #
+            # Corresponds to "Pod served duration fill rate" in the Ad Manager UI.
+            #
+            # Compatible with the following report types: `HISTORICAL`
+            #
+            # Data format: `STRING`
+            POD_SERVED_DURATION_FILL_RATE_NAME = 886
+
+            # The unfilled duration bucket of a pod in seconds.
+            #
+            #
+            #
+            # Corresponds to "Pod unfilled duration bucket value" in the Ad Manager UI
+            # (when showing API fields).
+            #
+            # Compatible with the following report types: `HISTORICAL`
+            #
+            # Data format: `ENUM`
+            POD_UNFILLED_DURATION_BUCKET = 887
+
+            # The localized name of the unfilled duration bucket of a pod in seconds.
+            #
+            #
+            #
+            # Corresponds to "Pod unfilled duration bucket" in the Ad Manager UI.
+            #
+            # Compatible with the following report types: `HISTORICAL`
+            #
+            # Data format: `STRING`
+            POD_UNFILLED_DURATION_BUCKET_NAME = 888
+
             # The criteria ID of the postal code in which the ad served.
             #
             #
@@ -6615,31 +6739,6 @@ module Google
             # Data format: `STRING`
             THIRD_PARTY_ID_STATUS_NAME = 403
 
-            # Deprecated: No longer supported.
-            #   Reports the status of Topics in the ad request.
-            #
-            #
-            #
-            # Corresponds to "Topics status value" in the Ad Manager UI (when showing
-            # API fields).
-            #
-            # Compatible with the following report types: `HISTORICAL`
-            #
-            # Data format: `ENUM`
-            TOPICS_STATUS = 504
-
-            # Deprecated: No longer supported.
-            #   The localized name of the status of Topics in the ad request.
-            #
-            #
-            #
-            # Corresponds to "Topics status" in the Ad Manager UI.
-            #
-            # Compatible with the following report types: `HISTORICAL`
-            #
-            # Data format: `STRING`
-            TOPICS_STATUS_NAME = 505
-
             # Inventory top private domain dimension
             #
             #
@@ -7087,7 +7186,8 @@ module Google
             #
             # Corresponds to "Position in pod" in the Ad Manager UI.
             #
-            # Compatible with the following report types: `HISTORICAL`
+            # Compatible with the following report types: `HISTORICAL`,
+            # `YOUTUBE_CONSOLIDATED`
             #
             # Data format: `STRING`
             VIDEO_POSITION_IN_POD = 538
@@ -7292,9 +7392,41 @@ module Google
             # Data format: `STRING`
             YOUTUBE_AD_TYPE_NAME = 400
 
-            # Deprecated: Use `LANDING_PAGE_DOMAIN` instead.
-            # The domain name of the advertiser.
-            ADVERTISER_DOMAIN_NAME = 242
+            # The YouTube inventory type for the ad request or impression.
+            #
+            #
+            #
+            # Corresponds to "YouTube inventory type value" in the Ad Manager UI (when
+            # showing API fields).
+            #
+            # Compatible with the following report types: `YOUTUBE_CONSOLIDATED`
+            #
+            # Data format: `ENUM`
+            YOUTUBE_INVENTORY_TYPE = 900
+
+            # The localized name of the YouTube inventory type for the ad request or
+            #  impression.
+            #
+            #
+            #
+            # Corresponds to "YouTube inventory type" in the Ad Manager UI.
+            #
+            # Compatible with the following report types: `YOUTUBE_CONSOLIDATED`
+            #
+            # Data format: `STRING`
+            YOUTUBE_INVENTORY_TYPE_NAME = 901
+
+            # The position of the pod in the video stream. For example pre-roll,
+            #  mid-roll, post-roll.
+            #
+            #
+            #
+            # Corresponds to "Position of pod (YouTube)" in the Ad Manager UI.
+            #
+            # Compatible with the following report types: `YOUTUBE_CONSOLIDATED`
+            #
+            # Data format: `STRING`
+            YOUTUBE_POSITION_OF_POD = 902
 
             # Custom field option ID for Line Item with custom field ID equal to the ID
             # in index 0 of `ReportDefinition.line_item_custom_field_ids`.
@@ -10174,7 +10306,9 @@ module Google
             # Data format: `INTEGER`
             AD_SERVER_TARGETED_IMPRESSIONS = 275
 
-            # The number of tracked ads delivered by the ad server.
+            # Deprecated: Use `AD_SERVER_IMPRESSIONS` instead.
+            #  The number of tracked ads delivered by the ad server.
+            #  This value will be removed on or after January 1, 2027.
             #
             #
             #
@@ -10223,15 +10357,10 @@ module Google
             # Data format: `INTEGER`
             AD_SERVER_UNFILTERED_DOWNLOADED_IMPRESSIONS = 260
 
-            # Deprecated: This metric has been renamed to
-            # `AD_SERVER_UNFILTERED_DOWNLOADED_IMPRESSIONS`.
-            # The server will normalize any requests using this value to
-            # `AD_SERVER_UNFILTERED_DOWNLOADED_IMPRESSIONS`.
-            # This value will be removed on or after October 1, 2025.
-            AD_SERVER_UNFILTERED_IMPRESSIONS = 260
-
-            # The number of tracked ads delivered by the ad server before invalid
+            # Deprecated: Use `AD_SERVER_UNFILTERED_DOWNLOADED_IMPRESSIONS` instead.
+            #  The number of tracked ads delivered by the ad server before invalid
             #  traffic filtrations.
+            #  This value will be removed on or after January 1, 2027.
             #
             #
             #
@@ -12530,6 +12659,64 @@ module Google
             # Data format: `MONEY`
             POD_ECPM_WITHOUT_CPD = 739
 
+            # Total pod requested duration in seconds.
+            #
+            #
+            #
+            # Corresponds to "Total pod requested duration (seconds)" in the Ad Manager
+            # UI.
+            #
+            # Compatible with the following report types: `HISTORICAL`
+            #
+            # Data format: `INTEGER`
+            POD_REQUESTED_DURATION_SECONDS = 768
+
+            # Total pod requests.
+            #
+            #
+            #
+            # Corresponds to "Total pod requests" in the Ad Manager UI.
+            #
+            # Compatible with the following report types: `HISTORICAL`
+            #
+            # Data format: `INTEGER`
+            POD_REQUESTS = 769
+
+            # Total pod served count.
+            #
+            #
+            #
+            # Corresponds to "Total pod served count" in the Ad Manager UI.
+            #
+            # Compatible with the following report types: `HISTORICAL`
+            #
+            # Data format: `INTEGER`
+            POD_SERVED_COUNT = 770
+
+            # Total pod served duration in seconds.
+            #
+            #
+            #
+            # Corresponds to "Total pod served duration (seconds)" in the Ad Manager
+            # UI.
+            #
+            # Compatible with the following report types: `HISTORICAL`
+            #
+            # Data format: `INTEGER`
+            POD_SERVED_DURATION_SECONDS = 771
+
+            # Total pod unfilled duration in seconds.
+            #
+            #
+            #
+            # Corresponds to "Total pod unfilled duration (seconds)" in the Ad Manager
+            # UI.
+            #
+            # Compatible with the following report types: `HISTORICAL`
+            #
+            # Data format: `INTEGER`
+            POD_UNFILLED_DURATION_SECONDS = 772
+
             # Total pod views.
             #
             #
@@ -13171,65 +13358,79 @@ module Google
             # Data format: `INTEGER`
             SESSIONS = 239
 
-            # The number of successfully matched ad requests for sponsored placement.
+            # Percentage of multi-slot ad requests sent for sponsored product ads that
+            #  returned at least one ad. Each sponsored product ad request can have
+            #  multiple slots (or product tiles). The ad request is considered matched
+            #  if at least one of the slots in the request is filled.
             #
             #
             #
-            # Corresponds to "Sponsored placement matched ad requests" in the Ad
+            # Corresponds to "Sponsored product ad request match rate" in the Ad
             # Manager UI.
             #
             # Compatible with the following report types: `HISTORICAL`
             #
-            # Data format: `INTEGER`
-            SPONSORED_PLACEMENT_MATCHED_AD_REQUESTS = 725
-
-            # The number of successfully matched requests for sponsored placement
-            #  divided by the total number of requests for sponsored placement.
-            #
-            #
-            #
-            # Corresponds to "Sponsored placement slot fill rate" in the Ad Manager UI.
-            #
-            # Compatible with the following report types: `HISTORICAL`
-            #
             # Data format: `PERCENT`
-            SPONSORED_PLACEMENT_SLOT_FILL_RATE = 726
+            SPONSORED_PRODUCT_AD_REQUEST_MATCH_RATE = 726
 
-            # The total number of ad requests for sponsored placement.
+            # Number of multi-slot ad requests sent for sponsored product ads that
+            #  returned at least one ad. Each sponsored product ad request can have
+            #  multiple slots (or product tiles). The ad request is considered matched
+            #  if at least one of the slots in the request is filled.
             #
             #
             #
-            # Corresponds to "Sponsored placement total ad requests" in the Ad Manager
+            # Corresponds to "Sponsored product matched ad requests" in the Ad Manager
             # UI.
             #
             # Compatible with the following report types: `HISTORICAL`
             #
             # Data format: `INTEGER`
-            SPONSORED_PLACEMENT_TOTAL_AD_REQUESTS = 727
+            SPONSORED_PRODUCT_MATCHED_AD_REQUESTS = 725
 
-            # The number of unmatched ad requests for sponsored placement.
+            # Percentage of requested sponsored product slots that returned an ad. Each
+            #  sponsored product ad request can have multiple slots (or product tiles).
+            #  This value counts each slot within each request. Example: If 6 ads were
+            #  returned out of 10 total slots over 2 ad requests, this value is 60%.
             #
             #
             #
-            # Corresponds to "Sponsored placement unmatched ad requests" in the Ad
+            # Corresponds to "Sponsored product slot match rate" in the Ad Manager UI.
+            #
+            # Compatible with the following report types: `HISTORICAL`
+            #
+            # Data format: `PERCENT`
+            SPONSORED_PRODUCT_SLOT_MATCH_RATE = 729
+
+            # Total number of multi-slot ad requests sent for sponsored product ads.
+            #  Each sponsored product ad request can have multiple slots (or product
+            #  tiles). This value counts the total number of ad requests, not the total
+            #  number of slots in all requests.
+            #
+            #
+            #
+            # Corresponds to "Sponsored product total ad requests" in the Ad Manager
+            # UI.
+            #
+            # Compatible with the following report types: `HISTORICAL`
+            #
+            # Data format: `INTEGER`
+            SPONSORED_PRODUCT_TOTAL_AD_REQUESTS = 727
+
+            # Number of multi-slot ad requests sent for sponsored products that
+            #  returned no ads. Each sponsored product ad request can have multiple
+            #  slots (or product tiles). The ad request is considered unmatched if none
+            #  of the slots in the request are filled.
+            #
+            #
+            #
+            # Corresponds to "Sponsored product unmatched ad requests" in the Ad
             # Manager UI.
             #
             # Compatible with the following report types: `HISTORICAL`
             #
             # Data format: `INTEGER`
-            SPONSORED_PLACEMENT_UNMATCHED_AD_REQUESTS = 728
-
-            # The number of successfully matched requests for sponsored product
-            #  divided by the total number of requests for sponsored product.
-            #
-            #
-            #
-            # Corresponds to "Sponsored product match rate" in the Ad Manager UI.
-            #
-            # Compatible with the following report types: `HISTORICAL`
-            #
-            # Data format: `PERCENT`
-            SPONSORED_PRODUCT_MATCH_RATE = 729
+            SPONSORED_PRODUCT_UNMATCHED_AD_REQUESTS = 728
 
             # Percent of tag load time to 1st ad request in [0, 500ms) range.
             #

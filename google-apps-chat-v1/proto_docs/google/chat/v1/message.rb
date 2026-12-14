@@ -399,7 +399,33 @@ module Google
         #     the messages are posted in different threads. To reply in a
         #     thread created by a person or another Chat app, specify the thread `name`
         #     field instead.
+        # @!attribute [rw] thread_metadata
+        #   @return [::Google::Apps::Chat::V1::ThreadMetadata]
+        #     Optional. Thread metadata for rendering and managing this thread as a
+        #     session. For details, see [Organize conversations into
+        #     sessions](https://developers.google.com/workspace/chat/sessions).
         class Thread
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Thread metadata used to render and manage a session in Google Chat.
+        # Only applicable to agentic features enabled apps.
+        # @!attribute [rw] title
+        #   @return [::String]
+        #     Optional. Title of the thread. A title describing the session's topic.
+        #
+        #     The maximum length is 1024 characters.
+        #
+        #     If not specified, it defaults to the first message in the session.
+        # @!attribute [rw] icon
+        #   @return [::Google::Apps::Chat::V1::Icon]
+        #     Optional. Icon of the thread. An icon displayed next to the session title.
+        #
+        #     Only material icons are supported. If not specified, it defaults to the
+        #     [Notes](https://fonts.google.com/icons?selected=Material+Symbols+Outlined:notes)
+        #     Material Icon.
+        class ThreadMetadata
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end

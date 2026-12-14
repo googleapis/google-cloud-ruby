@@ -264,7 +264,6 @@ module Google
               # Lists `Order` objects.
               #
               # Fields used for literal matching in filter string:
-              # * `order_id`
               # * `display_name`
               # * `external_order_id`
               #
@@ -322,7 +321,6 @@ module Google
               #     * `externalOrderId`
               #     * `impressionsDelivered`
               #     * `name`
-              #     * `orderId`
               #     * `poNumber`
               #     * `programmatic`
               #     * `salesperson`
@@ -585,7 +583,7 @@ module Google
               #   @param options [::Gapic::CallOptions, ::Hash]
               #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
               #
-              # @overload batch_approve_orders(parent: nil, names: nil, skip_inventory_check: nil)
+              # @overload batch_approve_orders(parent: nil, names: nil, skip_inventory_check: nil, allow_overbook: nil)
               #   Pass arguments to `batch_approve_orders` via keyword arguments. Note that at
               #   least one keyword argument is required. To specify no parameters, or to keep all
               #   the default parameter values, pass an empty Hash as a request object (see above).
@@ -599,6 +597,11 @@ module Google
               #   @param skip_inventory_check [::Boolean]
               #     Optional. Indicates whether the inventory check should be skipped when
               #     performing this action.
+              #   @param allow_overbook [::Boolean]
+              #     Optional. Indicates whether to allow overbooking when performing this
+              #     action. Cannot be set to true if
+              #     {::Google::Ads::AdManager::V1::BatchApproveOrdersRequest#skip_inventory_check skipInventoryCheck}
+              #     is also true.
               # @yield [result, operation] Access the result along with the TransportOperation object
               # @yieldparam result [::Google::Ads::AdManager::V1::BatchApproveOrdersResponse]
               # @yieldparam operation [::Gapic::Rest::TransportOperation]
@@ -658,91 +661,6 @@ module Google
               end
 
               ##
-              # Approves and overbooks a list of `Order` objects.
-              #
-              # @overload batch_approve_and_overbook_orders(request, options = nil)
-              #   Pass arguments to `batch_approve_and_overbook_orders` via a request object, either of type
-              #   {::Google::Ads::AdManager::V1::BatchApproveAndOverbookOrdersRequest} or an equivalent Hash.
-              #
-              #   @param request [::Google::Ads::AdManager::V1::BatchApproveAndOverbookOrdersRequest, ::Hash]
-              #     A request object representing the call parameters. Required. To specify no
-              #     parameters, or to keep all the default parameter values, pass an empty Hash.
-              #   @param options [::Gapic::CallOptions, ::Hash]
-              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
-              #
-              # @overload batch_approve_and_overbook_orders(parent: nil, names: nil, skip_inventory_check: nil)
-              #   Pass arguments to `batch_approve_and_overbook_orders` via keyword arguments. Note that at
-              #   least one keyword argument is required. To specify no parameters, or to keep all
-              #   the default parameter values, pass an empty Hash as a request object (see above).
-              #
-              #   @param parent [::String]
-              #     Required. The parent, which owns this collection of Orders.
-              #     Format: `networks/{network_code}`
-              #   @param names [::Array<::String>]
-              #     Required. The resource names of the orders to approve and overbook.
-              #     Format: `networks/{network_code}/orders/{order_id}`
-              #   @param skip_inventory_check [::Boolean]
-              #     Optional. Indicates whether the inventory check should be skipped when
-              #     performing this action.
-              # @yield [result, operation] Access the result along with the TransportOperation object
-              # @yieldparam result [::Google::Ads::AdManager::V1::BatchApproveAndOverbookOrdersResponse]
-              # @yieldparam operation [::Gapic::Rest::TransportOperation]
-              #
-              # @return [::Google::Ads::AdManager::V1::BatchApproveAndOverbookOrdersResponse]
-              #
-              # @raise [::Google::Cloud::Error] if the REST call is aborted.
-              #
-              # @example Basic example
-              #   require "google/ads/ad_manager/v1"
-              #
-              #   # Create a client object. The client can be reused for multiple calls.
-              #   client = Google::Ads::AdManager::V1::OrderService::Rest::Client.new
-              #
-              #   # Create a request. To set request fields, pass in keyword arguments.
-              #   request = Google::Ads::AdManager::V1::BatchApproveAndOverbookOrdersRequest.new
-              #
-              #   # Call the batch_approve_and_overbook_orders method.
-              #   result = client.batch_approve_and_overbook_orders request
-              #
-              #   # The returned object is of type Google::Ads::AdManager::V1::BatchApproveAndOverbookOrdersResponse.
-              #   p result
-              #
-              def batch_approve_and_overbook_orders request, options = nil
-                raise ::ArgumentError, "request must be provided" if request.nil?
-
-                request = ::Gapic::Protobuf.coerce request, to: ::Google::Ads::AdManager::V1::BatchApproveAndOverbookOrdersRequest
-
-                # Converts hash and nil to an options object
-                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
-
-                # Customize the options with defaults
-                call_metadata = @config.rpcs.batch_approve_and_overbook_orders.metadata.to_h
-
-                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
-                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
-                  lib_name: @config.lib_name, lib_version: @config.lib_version,
-                  gapic_version: ::Google::Ads::AdManager::V1::VERSION,
-                  transports_version_send: [:rest]
-
-                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
-                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
-
-                options.apply_defaults timeout:      @config.rpcs.batch_approve_and_overbook_orders.timeout,
-                                       metadata:     call_metadata,
-                                       retry_policy: @config.rpcs.batch_approve_and_overbook_orders.retry_policy
-
-                options.apply_defaults timeout:      @config.timeout,
-                                       metadata:     @config.metadata,
-                                       retry_policy: @config.retry_policy
-
-                @order_service_stub.batch_approve_and_overbook_orders request, options do |result, operation|
-                  yield result, operation if block_given?
-                end
-              rescue ::Gapic::Rest::Error => e
-                raise ::Google::Cloud::Error.from_error(e)
-              end
-
-              ##
               # Submits a list of `Order` objects for approval.
               #
               # @overload batch_submit_orders_for_approval(request, options = nil)
@@ -755,7 +673,7 @@ module Google
               #   @param options [::Gapic::CallOptions, ::Hash]
               #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
               #
-              # @overload batch_submit_orders_for_approval(parent: nil, names: nil, skip_inventory_check: nil)
+              # @overload batch_submit_orders_for_approval(parent: nil, names: nil, skip_inventory_check: nil, allow_overbook: nil)
               #   Pass arguments to `batch_submit_orders_for_approval` via keyword arguments. Note that at
               #   least one keyword argument is required. To specify no parameters, or to keep all
               #   the default parameter values, pass an empty Hash as a request object (see above).
@@ -769,6 +687,11 @@ module Google
               #   @param skip_inventory_check [::Boolean]
               #     Optional. Indicates whether the inventory check should be skipped when
               #     performing this action.
+              #   @param allow_overbook [::Boolean]
+              #     Optional. Indicates whether to allow overbooking when performing this
+              #     action. Cannot be set to true if
+              #     {::Google::Ads::AdManager::V1::BatchSubmitOrdersForApprovalRequest#skip_inventory_check skipInventoryCheck}
+              #     is also true.
               # @yield [result, operation] Access the result along with the TransportOperation object
               # @yieldparam result [::Google::Ads::AdManager::V1::BatchSubmitOrdersForApprovalResponse]
               # @yieldparam operation [::Gapic::Rest::TransportOperation]
@@ -821,87 +744,6 @@ module Google
                                        retry_policy: @config.retry_policy
 
                 @order_service_stub.batch_submit_orders_for_approval request, options do |result, operation|
-                  yield result, operation if block_given?
-                end
-              rescue ::Gapic::Rest::Error => e
-                raise ::Google::Cloud::Error.from_error(e)
-              end
-
-              ##
-              # Submits and overbooks a list of `Order` objects for approval.
-              #
-              # @overload batch_submit_orders_for_approval_and_overbook(request, options = nil)
-              #   Pass arguments to `batch_submit_orders_for_approval_and_overbook` via a request object, either of type
-              #   {::Google::Ads::AdManager::V1::BatchSubmitOrdersForApprovalAndOverbookRequest} or an equivalent Hash.
-              #
-              #   @param request [::Google::Ads::AdManager::V1::BatchSubmitOrdersForApprovalAndOverbookRequest, ::Hash]
-              #     A request object representing the call parameters. Required. To specify no
-              #     parameters, or to keep all the default parameter values, pass an empty Hash.
-              #   @param options [::Gapic::CallOptions, ::Hash]
-              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
-              #
-              # @overload batch_submit_orders_for_approval_and_overbook(parent: nil, names: nil)
-              #   Pass arguments to `batch_submit_orders_for_approval_and_overbook` via keyword arguments. Note that at
-              #   least one keyword argument is required. To specify no parameters, or to keep all
-              #   the default parameter values, pass an empty Hash as a request object (see above).
-              #
-              #   @param parent [::String]
-              #     Required. Format: `networks/{network_code}`
-              #   @param names [::Array<::String>]
-              #     Required. The resource names of the orders to submit for approval and
-              #     overbook. Format: `networks/{network_code}/orders/{order_id}`
-              # @yield [result, operation] Access the result along with the TransportOperation object
-              # @yieldparam result [::Google::Ads::AdManager::V1::BatchSubmitOrdersForApprovalAndOverbookResponse]
-              # @yieldparam operation [::Gapic::Rest::TransportOperation]
-              #
-              # @return [::Google::Ads::AdManager::V1::BatchSubmitOrdersForApprovalAndOverbookResponse]
-              #
-              # @raise [::Google::Cloud::Error] if the REST call is aborted.
-              #
-              # @example Basic example
-              #   require "google/ads/ad_manager/v1"
-              #
-              #   # Create a client object. The client can be reused for multiple calls.
-              #   client = Google::Ads::AdManager::V1::OrderService::Rest::Client.new
-              #
-              #   # Create a request. To set request fields, pass in keyword arguments.
-              #   request = Google::Ads::AdManager::V1::BatchSubmitOrdersForApprovalAndOverbookRequest.new
-              #
-              #   # Call the batch_submit_orders_for_approval_and_overbook method.
-              #   result = client.batch_submit_orders_for_approval_and_overbook request
-              #
-              #   # The returned object is of type Google::Ads::AdManager::V1::BatchSubmitOrdersForApprovalAndOverbookResponse.
-              #   p result
-              #
-              def batch_submit_orders_for_approval_and_overbook request, options = nil
-                raise ::ArgumentError, "request must be provided" if request.nil?
-
-                request = ::Gapic::Protobuf.coerce request, to: ::Google::Ads::AdManager::V1::BatchSubmitOrdersForApprovalAndOverbookRequest
-
-                # Converts hash and nil to an options object
-                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
-
-                # Customize the options with defaults
-                call_metadata = @config.rpcs.batch_submit_orders_for_approval_and_overbook.metadata.to_h
-
-                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
-                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
-                  lib_name: @config.lib_name, lib_version: @config.lib_version,
-                  gapic_version: ::Google::Ads::AdManager::V1::VERSION,
-                  transports_version_send: [:rest]
-
-                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
-                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
-
-                options.apply_defaults timeout:      @config.rpcs.batch_submit_orders_for_approval_and_overbook.timeout,
-                                       metadata:     call_metadata,
-                                       retry_policy: @config.rpcs.batch_submit_orders_for_approval_and_overbook.retry_policy
-
-                options.apply_defaults timeout:      @config.timeout,
-                                       metadata:     @config.metadata,
-                                       retry_policy: @config.retry_policy
-
-                @order_service_stub.batch_submit_orders_for_approval_and_overbook request, options do |result, operation|
                   yield result, operation if block_given?
                 end
               rescue ::Gapic::Rest::Error => e
@@ -1086,7 +928,7 @@ module Google
               #   @param options [::Gapic::CallOptions, ::Hash]
               #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
               #
-              # @overload batch_resume_orders(parent: nil, names: nil, skip_inventory_check: nil)
+              # @overload batch_resume_orders(parent: nil, names: nil, skip_inventory_check: nil, allow_overbook: nil)
               #   Pass arguments to `batch_resume_orders` via keyword arguments. Note that at
               #   least one keyword argument is required. To specify no parameters, or to keep all
               #   the default parameter values, pass an empty Hash as a request object (see above).
@@ -1100,6 +942,11 @@ module Google
               #   @param skip_inventory_check [::Boolean]
               #     Optional. Indicates whether the inventory check should be skipped when
               #     performing this action.
+              #   @param allow_overbook [::Boolean]
+              #     Optional. Indicates whether to allow overbooking when performing this
+              #     action. Cannot be set to true if
+              #     {::Google::Ads::AdManager::V1::BatchResumeOrdersRequest#skip_inventory_check skipInventoryCheck}
+              #     is also true.
               # @yield [result, operation] Access the result along with the TransportOperation object
               # @yieldparam result [::Google::Ads::AdManager::V1::BatchResumeOrdersResponse]
               # @yieldparam operation [::Gapic::Rest::TransportOperation]
@@ -1152,88 +999,6 @@ module Google
                                        retry_policy: @config.retry_policy
 
                 @order_service_stub.batch_resume_orders request, options do |result, operation|
-                  yield result, operation if block_given?
-                end
-              rescue ::Gapic::Rest::Error => e
-                raise ::Google::Cloud::Error.from_error(e)
-              end
-
-              ##
-              # Resumes and overbooks a list of `Order` objects.
-              #
-              # @overload batch_resume_and_overbook_orders(request, options = nil)
-              #   Pass arguments to `batch_resume_and_overbook_orders` via a request object, either of type
-              #   {::Google::Ads::AdManager::V1::BatchResumeAndOverbookOrdersRequest} or an equivalent Hash.
-              #
-              #   @param request [::Google::Ads::AdManager::V1::BatchResumeAndOverbookOrdersRequest, ::Hash]
-              #     A request object representing the call parameters. Required. To specify no
-              #     parameters, or to keep all the default parameter values, pass an empty Hash.
-              #   @param options [::Gapic::CallOptions, ::Hash]
-              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
-              #
-              # @overload batch_resume_and_overbook_orders(parent: nil, names: nil)
-              #   Pass arguments to `batch_resume_and_overbook_orders` via keyword arguments. Note that at
-              #   least one keyword argument is required. To specify no parameters, or to keep all
-              #   the default parameter values, pass an empty Hash as a request object (see above).
-              #
-              #   @param parent [::String]
-              #     Required. The parent, which owns this collection of Orders.
-              #     Format: `networks/{network_code}`
-              #   @param names [::Array<::String>]
-              #     Required. The resource names of the orders to resume and overbook.
-              #     Format: `networks/{network_code}/orders/{order_id}`
-              # @yield [result, operation] Access the result along with the TransportOperation object
-              # @yieldparam result [::Google::Ads::AdManager::V1::BatchResumeAndOverbookOrdersResponse]
-              # @yieldparam operation [::Gapic::Rest::TransportOperation]
-              #
-              # @return [::Google::Ads::AdManager::V1::BatchResumeAndOverbookOrdersResponse]
-              #
-              # @raise [::Google::Cloud::Error] if the REST call is aborted.
-              #
-              # @example Basic example
-              #   require "google/ads/ad_manager/v1"
-              #
-              #   # Create a client object. The client can be reused for multiple calls.
-              #   client = Google::Ads::AdManager::V1::OrderService::Rest::Client.new
-              #
-              #   # Create a request. To set request fields, pass in keyword arguments.
-              #   request = Google::Ads::AdManager::V1::BatchResumeAndOverbookOrdersRequest.new
-              #
-              #   # Call the batch_resume_and_overbook_orders method.
-              #   result = client.batch_resume_and_overbook_orders request
-              #
-              #   # The returned object is of type Google::Ads::AdManager::V1::BatchResumeAndOverbookOrdersResponse.
-              #   p result
-              #
-              def batch_resume_and_overbook_orders request, options = nil
-                raise ::ArgumentError, "request must be provided" if request.nil?
-
-                request = ::Gapic::Protobuf.coerce request, to: ::Google::Ads::AdManager::V1::BatchResumeAndOverbookOrdersRequest
-
-                # Converts hash and nil to an options object
-                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
-
-                # Customize the options with defaults
-                call_metadata = @config.rpcs.batch_resume_and_overbook_orders.metadata.to_h
-
-                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
-                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
-                  lib_name: @config.lib_name, lib_version: @config.lib_version,
-                  gapic_version: ::Google::Ads::AdManager::V1::VERSION,
-                  transports_version_send: [:rest]
-
-                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
-                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
-
-                options.apply_defaults timeout:      @config.rpcs.batch_resume_and_overbook_orders.timeout,
-                                       metadata:     call_metadata,
-                                       retry_policy: @config.rpcs.batch_resume_and_overbook_orders.retry_policy
-
-                options.apply_defaults timeout:      @config.timeout,
-                                       metadata:     @config.metadata,
-                                       retry_policy: @config.retry_policy
-
-                @order_service_stub.batch_resume_and_overbook_orders request, options do |result, operation|
                   yield result, operation if block_given?
                 end
               rescue ::Gapic::Rest::Error => e
@@ -2070,20 +1835,10 @@ module Google
                   #
                   attr_reader :batch_approve_orders
                   ##
-                  # RPC-specific configuration for `batch_approve_and_overbook_orders`
-                  # @return [::Gapic::Config::Method]
-                  #
-                  attr_reader :batch_approve_and_overbook_orders
-                  ##
                   # RPC-specific configuration for `batch_submit_orders_for_approval`
                   # @return [::Gapic::Config::Method]
                   #
                   attr_reader :batch_submit_orders_for_approval
-                  ##
-                  # RPC-specific configuration for `batch_submit_orders_for_approval_and_overbook`
-                  # @return [::Gapic::Config::Method]
-                  #
-                  attr_reader :batch_submit_orders_for_approval_and_overbook
                   ##
                   # RPC-specific configuration for `batch_submit_orders_for_approval_without_reservation_changes`
                   # @return [::Gapic::Config::Method]
@@ -2099,11 +1854,6 @@ module Google
                   # @return [::Gapic::Config::Method]
                   #
                   attr_reader :batch_resume_orders
-                  ##
-                  # RPC-specific configuration for `batch_resume_and_overbook_orders`
-                  # @return [::Gapic::Config::Method]
-                  #
-                  attr_reader :batch_resume_and_overbook_orders
                   ##
                   # RPC-specific configuration for `batch_approve_orders_without_reservation`
                   # @return [::Gapic::Config::Method]
@@ -2157,20 +1907,14 @@ module Google
                     @batch_update_orders = ::Gapic::Config::Method.new batch_update_orders_config
                     batch_approve_orders_config = parent_rpcs.batch_approve_orders if parent_rpcs.respond_to? :batch_approve_orders
                     @batch_approve_orders = ::Gapic::Config::Method.new batch_approve_orders_config
-                    batch_approve_and_overbook_orders_config = parent_rpcs.batch_approve_and_overbook_orders if parent_rpcs.respond_to? :batch_approve_and_overbook_orders
-                    @batch_approve_and_overbook_orders = ::Gapic::Config::Method.new batch_approve_and_overbook_orders_config
                     batch_submit_orders_for_approval_config = parent_rpcs.batch_submit_orders_for_approval if parent_rpcs.respond_to? :batch_submit_orders_for_approval
                     @batch_submit_orders_for_approval = ::Gapic::Config::Method.new batch_submit_orders_for_approval_config
-                    batch_submit_orders_for_approval_and_overbook_config = parent_rpcs.batch_submit_orders_for_approval_and_overbook if parent_rpcs.respond_to? :batch_submit_orders_for_approval_and_overbook
-                    @batch_submit_orders_for_approval_and_overbook = ::Gapic::Config::Method.new batch_submit_orders_for_approval_and_overbook_config
                     batch_submit_orders_for_approval_without_reservation_changes_config = parent_rpcs.batch_submit_orders_for_approval_without_reservation_changes if parent_rpcs.respond_to? :batch_submit_orders_for_approval_without_reservation_changes
                     @batch_submit_orders_for_approval_without_reservation_changes = ::Gapic::Config::Method.new batch_submit_orders_for_approval_without_reservation_changes_config
                     batch_pause_orders_config = parent_rpcs.batch_pause_orders if parent_rpcs.respond_to? :batch_pause_orders
                     @batch_pause_orders = ::Gapic::Config::Method.new batch_pause_orders_config
                     batch_resume_orders_config = parent_rpcs.batch_resume_orders if parent_rpcs.respond_to? :batch_resume_orders
                     @batch_resume_orders = ::Gapic::Config::Method.new batch_resume_orders_config
-                    batch_resume_and_overbook_orders_config = parent_rpcs.batch_resume_and_overbook_orders if parent_rpcs.respond_to? :batch_resume_and_overbook_orders
-                    @batch_resume_and_overbook_orders = ::Gapic::Config::Method.new batch_resume_and_overbook_orders_config
                     batch_approve_orders_without_reservation_config = parent_rpcs.batch_approve_orders_without_reservation if parent_rpcs.respond_to? :batch_approve_orders_without_reservation
                     @batch_approve_orders_without_reservation = ::Gapic::Config::Method.new batch_approve_orders_without_reservation_config
                     batch_archive_orders_config = parent_rpcs.batch_archive_orders if parent_rpcs.respond_to? :batch_archive_orders

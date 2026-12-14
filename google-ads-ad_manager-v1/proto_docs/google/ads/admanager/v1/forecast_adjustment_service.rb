@@ -197,7 +197,8 @@ module Google
         # @!attribute [rw] names
         #   @return [::Array<::String>]
         #     Required. The resource names of the `ForecastAdjustment` objects to
-        #     activate.
+        #     activate. Format:
+        #     `networks/{network_code}/forecastAdjustments/{forecastAdjustmentId}`
         class BatchActivateForecastAdjustmentsRequest
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -216,7 +217,8 @@ module Google
         # @!attribute [rw] names
         #   @return [::Array<::String>]
         #     Required. The resource names of the `ForecastAdjustment` objects to
-        #     deactivate.
+        #     deactivate. Format:
+        #     `networks/{network_code}/forecastAdjustments/{forecastAdjustmentId}`
         class BatchDeactivateForecastAdjustmentsRequest
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods

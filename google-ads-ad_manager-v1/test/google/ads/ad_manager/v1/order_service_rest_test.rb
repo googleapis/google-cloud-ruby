@@ -312,6 +312,7 @@ class ::Google::Ads::AdManager::V1::OrderService::Rest::ClientTest < Minitest::T
     parent = "hello world"
     names = ["hello world"]
     skip_inventory_check = true
+    allow_overbook = true
 
     batch_approve_orders_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
       assert options.metadata.key? :"x-goog-api-client"
@@ -327,88 +328,32 @@ class ::Google::Ads::AdManager::V1::OrderService::Rest::ClientTest < Minitest::T
         end
 
         # Use hash object
-        c.batch_approve_orders({ parent: parent, names: names, skip_inventory_check: skip_inventory_check }) do |_result, response|
+        c.batch_approve_orders({ parent: parent, names: names, skip_inventory_check: skip_inventory_check, allow_overbook: allow_overbook }) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use named arguments
-        c.batch_approve_orders parent: parent, names: names, skip_inventory_check: skip_inventory_check do |_result, response|
+        c.batch_approve_orders parent: parent, names: names, skip_inventory_check: skip_inventory_check, allow_overbook: allow_overbook do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use protobuf object
-        c.batch_approve_orders ::Google::Ads::AdManager::V1::BatchApproveOrdersRequest.new(parent: parent, names: names, skip_inventory_check: skip_inventory_check) do |_result, response|
+        c.batch_approve_orders ::Google::Ads::AdManager::V1::BatchApproveOrdersRequest.new(parent: parent, names: names, skip_inventory_check: skip_inventory_check, allow_overbook: allow_overbook) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use hash object with options
-        c.batch_approve_orders({ parent: parent, names: names, skip_inventory_check: skip_inventory_check }, call_options) do |_result, response|
+        c.batch_approve_orders({ parent: parent, names: names, skip_inventory_check: skip_inventory_check, allow_overbook: allow_overbook }, call_options) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use protobuf object with options
-        c.batch_approve_orders(::Google::Ads::AdManager::V1::BatchApproveOrdersRequest.new(parent: parent, names: names, skip_inventory_check: skip_inventory_check), call_options) do |_result, response|
+        c.batch_approve_orders(::Google::Ads::AdManager::V1::BatchApproveOrdersRequest.new(parent: parent, names: names, skip_inventory_check: skip_inventory_check, allow_overbook: allow_overbook), call_options) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Verify method calls
         assert_equal 5, batch_approve_orders_client_stub.call_count
-      end
-    end
-  end
-
-  def test_batch_approve_and_overbook_orders
-    # Create test objects.
-    client_result = ::Google::Ads::AdManager::V1::BatchApproveAndOverbookOrdersResponse.new
-    http_response = OpenStruct.new body: client_result.to_json
-
-    call_options = {}
-
-    # Create request parameters for a unary method.
-    parent = "hello world"
-    names = ["hello world"]
-    skip_inventory_check = true
-
-    batch_approve_and_overbook_orders_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
-      assert options.metadata.key? :"x-goog-api-client"
-      assert options.metadata[:"x-goog-api-client"].include? "rest"
-      refute options.metadata[:"x-goog-api-client"].include? "grpc"
-    end
-
-    ::Google::Ads::AdManager::V1::OrderService::Rest::ServiceStub.stub :transcode_batch_approve_and_overbook_orders_request, ["", "", {}] do
-      Gapic::Rest::ClientStub.stub :new, batch_approve_and_overbook_orders_client_stub do
-        # Create client
-        c = ::Google::Ads::AdManager::V1::OrderService::Rest::Client.new do |config|
-          config.credentials = :dummy_value
-        end
-
-        # Use hash object
-        c.batch_approve_and_overbook_orders({ parent: parent, names: names, skip_inventory_check: skip_inventory_check }) do |_result, response|
-          assert_equal http_response, response.underlying_op
-        end
-
-        # Use named arguments
-        c.batch_approve_and_overbook_orders parent: parent, names: names, skip_inventory_check: skip_inventory_check do |_result, response|
-          assert_equal http_response, response.underlying_op
-        end
-
-        # Use protobuf object
-        c.batch_approve_and_overbook_orders ::Google::Ads::AdManager::V1::BatchApproveAndOverbookOrdersRequest.new(parent: parent, names: names, skip_inventory_check: skip_inventory_check) do |_result, response|
-          assert_equal http_response, response.underlying_op
-        end
-
-        # Use hash object with options
-        c.batch_approve_and_overbook_orders({ parent: parent, names: names, skip_inventory_check: skip_inventory_check }, call_options) do |_result, response|
-          assert_equal http_response, response.underlying_op
-        end
-
-        # Use protobuf object with options
-        c.batch_approve_and_overbook_orders(::Google::Ads::AdManager::V1::BatchApproveAndOverbookOrdersRequest.new(parent: parent, names: names, skip_inventory_check: skip_inventory_check), call_options) do |_result, response|
-          assert_equal http_response, response.underlying_op
-        end
-
-        # Verify method calls
-        assert_equal 5, batch_approve_and_overbook_orders_client_stub.call_count
       end
     end
   end
@@ -424,6 +369,7 @@ class ::Google::Ads::AdManager::V1::OrderService::Rest::ClientTest < Minitest::T
     parent = "hello world"
     names = ["hello world"]
     skip_inventory_check = true
+    allow_overbook = true
 
     batch_submit_orders_for_approval_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
       assert options.metadata.key? :"x-goog-api-client"
@@ -439,87 +385,32 @@ class ::Google::Ads::AdManager::V1::OrderService::Rest::ClientTest < Minitest::T
         end
 
         # Use hash object
-        c.batch_submit_orders_for_approval({ parent: parent, names: names, skip_inventory_check: skip_inventory_check }) do |_result, response|
+        c.batch_submit_orders_for_approval({ parent: parent, names: names, skip_inventory_check: skip_inventory_check, allow_overbook: allow_overbook }) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use named arguments
-        c.batch_submit_orders_for_approval parent: parent, names: names, skip_inventory_check: skip_inventory_check do |_result, response|
+        c.batch_submit_orders_for_approval parent: parent, names: names, skip_inventory_check: skip_inventory_check, allow_overbook: allow_overbook do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use protobuf object
-        c.batch_submit_orders_for_approval ::Google::Ads::AdManager::V1::BatchSubmitOrdersForApprovalRequest.new(parent: parent, names: names, skip_inventory_check: skip_inventory_check) do |_result, response|
+        c.batch_submit_orders_for_approval ::Google::Ads::AdManager::V1::BatchSubmitOrdersForApprovalRequest.new(parent: parent, names: names, skip_inventory_check: skip_inventory_check, allow_overbook: allow_overbook) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use hash object with options
-        c.batch_submit_orders_for_approval({ parent: parent, names: names, skip_inventory_check: skip_inventory_check }, call_options) do |_result, response|
+        c.batch_submit_orders_for_approval({ parent: parent, names: names, skip_inventory_check: skip_inventory_check, allow_overbook: allow_overbook }, call_options) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use protobuf object with options
-        c.batch_submit_orders_for_approval(::Google::Ads::AdManager::V1::BatchSubmitOrdersForApprovalRequest.new(parent: parent, names: names, skip_inventory_check: skip_inventory_check), call_options) do |_result, response|
+        c.batch_submit_orders_for_approval(::Google::Ads::AdManager::V1::BatchSubmitOrdersForApprovalRequest.new(parent: parent, names: names, skip_inventory_check: skip_inventory_check, allow_overbook: allow_overbook), call_options) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Verify method calls
         assert_equal 5, batch_submit_orders_for_approval_client_stub.call_count
-      end
-    end
-  end
-
-  def test_batch_submit_orders_for_approval_and_overbook
-    # Create test objects.
-    client_result = ::Google::Ads::AdManager::V1::BatchSubmitOrdersForApprovalAndOverbookResponse.new
-    http_response = OpenStruct.new body: client_result.to_json
-
-    call_options = {}
-
-    # Create request parameters for a unary method.
-    parent = "hello world"
-    names = ["hello world"]
-
-    batch_submit_orders_for_approval_and_overbook_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
-      assert options.metadata.key? :"x-goog-api-client"
-      assert options.metadata[:"x-goog-api-client"].include? "rest"
-      refute options.metadata[:"x-goog-api-client"].include? "grpc"
-    end
-
-    ::Google::Ads::AdManager::V1::OrderService::Rest::ServiceStub.stub :transcode_batch_submit_orders_for_approval_and_overbook_request, ["", "", {}] do
-      Gapic::Rest::ClientStub.stub :new, batch_submit_orders_for_approval_and_overbook_client_stub do
-        # Create client
-        c = ::Google::Ads::AdManager::V1::OrderService::Rest::Client.new do |config|
-          config.credentials = :dummy_value
-        end
-
-        # Use hash object
-        c.batch_submit_orders_for_approval_and_overbook({ parent: parent, names: names }) do |_result, response|
-          assert_equal http_response, response.underlying_op
-        end
-
-        # Use named arguments
-        c.batch_submit_orders_for_approval_and_overbook parent: parent, names: names do |_result, response|
-          assert_equal http_response, response.underlying_op
-        end
-
-        # Use protobuf object
-        c.batch_submit_orders_for_approval_and_overbook ::Google::Ads::AdManager::V1::BatchSubmitOrdersForApprovalAndOverbookRequest.new(parent: parent, names: names) do |_result, response|
-          assert_equal http_response, response.underlying_op
-        end
-
-        # Use hash object with options
-        c.batch_submit_orders_for_approval_and_overbook({ parent: parent, names: names }, call_options) do |_result, response|
-          assert_equal http_response, response.underlying_op
-        end
-
-        # Use protobuf object with options
-        c.batch_submit_orders_for_approval_and_overbook(::Google::Ads::AdManager::V1::BatchSubmitOrdersForApprovalAndOverbookRequest.new(parent: parent, names: names), call_options) do |_result, response|
-          assert_equal http_response, response.underlying_op
-        end
-
-        # Verify method calls
-        assert_equal 5, batch_submit_orders_for_approval_and_overbook_client_stub.call_count
       end
     end
   end
@@ -645,6 +536,7 @@ class ::Google::Ads::AdManager::V1::OrderService::Rest::ClientTest < Minitest::T
     parent = "hello world"
     names = ["hello world"]
     skip_inventory_check = true
+    allow_overbook = true
 
     batch_resume_orders_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
       assert options.metadata.key? :"x-goog-api-client"
@@ -660,87 +552,32 @@ class ::Google::Ads::AdManager::V1::OrderService::Rest::ClientTest < Minitest::T
         end
 
         # Use hash object
-        c.batch_resume_orders({ parent: parent, names: names, skip_inventory_check: skip_inventory_check }) do |_result, response|
+        c.batch_resume_orders({ parent: parent, names: names, skip_inventory_check: skip_inventory_check, allow_overbook: allow_overbook }) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use named arguments
-        c.batch_resume_orders parent: parent, names: names, skip_inventory_check: skip_inventory_check do |_result, response|
+        c.batch_resume_orders parent: parent, names: names, skip_inventory_check: skip_inventory_check, allow_overbook: allow_overbook do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use protobuf object
-        c.batch_resume_orders ::Google::Ads::AdManager::V1::BatchResumeOrdersRequest.new(parent: parent, names: names, skip_inventory_check: skip_inventory_check) do |_result, response|
+        c.batch_resume_orders ::Google::Ads::AdManager::V1::BatchResumeOrdersRequest.new(parent: parent, names: names, skip_inventory_check: skip_inventory_check, allow_overbook: allow_overbook) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use hash object with options
-        c.batch_resume_orders({ parent: parent, names: names, skip_inventory_check: skip_inventory_check }, call_options) do |_result, response|
+        c.batch_resume_orders({ parent: parent, names: names, skip_inventory_check: skip_inventory_check, allow_overbook: allow_overbook }, call_options) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use protobuf object with options
-        c.batch_resume_orders(::Google::Ads::AdManager::V1::BatchResumeOrdersRequest.new(parent: parent, names: names, skip_inventory_check: skip_inventory_check), call_options) do |_result, response|
+        c.batch_resume_orders(::Google::Ads::AdManager::V1::BatchResumeOrdersRequest.new(parent: parent, names: names, skip_inventory_check: skip_inventory_check, allow_overbook: allow_overbook), call_options) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Verify method calls
         assert_equal 5, batch_resume_orders_client_stub.call_count
-      end
-    end
-  end
-
-  def test_batch_resume_and_overbook_orders
-    # Create test objects.
-    client_result = ::Google::Ads::AdManager::V1::BatchResumeAndOverbookOrdersResponse.new
-    http_response = OpenStruct.new body: client_result.to_json
-
-    call_options = {}
-
-    # Create request parameters for a unary method.
-    parent = "hello world"
-    names = ["hello world"]
-
-    batch_resume_and_overbook_orders_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
-      assert options.metadata.key? :"x-goog-api-client"
-      assert options.metadata[:"x-goog-api-client"].include? "rest"
-      refute options.metadata[:"x-goog-api-client"].include? "grpc"
-    end
-
-    ::Google::Ads::AdManager::V1::OrderService::Rest::ServiceStub.stub :transcode_batch_resume_and_overbook_orders_request, ["", "", {}] do
-      Gapic::Rest::ClientStub.stub :new, batch_resume_and_overbook_orders_client_stub do
-        # Create client
-        c = ::Google::Ads::AdManager::V1::OrderService::Rest::Client.new do |config|
-          config.credentials = :dummy_value
-        end
-
-        # Use hash object
-        c.batch_resume_and_overbook_orders({ parent: parent, names: names }) do |_result, response|
-          assert_equal http_response, response.underlying_op
-        end
-
-        # Use named arguments
-        c.batch_resume_and_overbook_orders parent: parent, names: names do |_result, response|
-          assert_equal http_response, response.underlying_op
-        end
-
-        # Use protobuf object
-        c.batch_resume_and_overbook_orders ::Google::Ads::AdManager::V1::BatchResumeAndOverbookOrdersRequest.new(parent: parent, names: names) do |_result, response|
-          assert_equal http_response, response.underlying_op
-        end
-
-        # Use hash object with options
-        c.batch_resume_and_overbook_orders({ parent: parent, names: names }, call_options) do |_result, response|
-          assert_equal http_response, response.underlying_op
-        end
-
-        # Use protobuf object with options
-        c.batch_resume_and_overbook_orders(::Google::Ads::AdManager::V1::BatchResumeAndOverbookOrdersRequest.new(parent: parent, names: names), call_options) do |_result, response|
-          assert_equal http_response, response.underlying_op
-        end
-
-        # Verify method calls
-        assert_equal 5, batch_resume_and_overbook_orders_client_stub.call_count
       end
     end
   end

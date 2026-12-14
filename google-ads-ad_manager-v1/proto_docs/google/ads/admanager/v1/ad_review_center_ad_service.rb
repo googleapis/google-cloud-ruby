@@ -64,9 +64,18 @@ module Google
         #     Optional. The page token to fetch the next page of AdReviewCenterAds. This
         #     is the value returned from a previous Search request, or empty.
         # @!attribute [rw] ad_review_center_ad_id
+        #   @deprecated This field is deprecated and may be removed in the next major version update.
         #   @return [::Array<::String>]
-        #     Optional. Only return ads with the given AdReviewCenterAd IDs. If provided,
-        #     no other filter can be set (other than page size and page token).
+        #     Optional. Deprecated: Use `ad_review_center_ads` instead.
+        #     Only return ads with the given AdReviewCenterAd IDs. If provided, no other
+        #     filter can be set (other than page size and page token).
+        # @!attribute [rw] ad_review_center_ads
+        #   @return [::Array<::String>]
+        #     Optional. Only return ads with the given
+        #     {::Google::Ads::AdManager::V1::AdReviewCenterAd AdReviewCenterAd} instances. If
+        #     provided, no other filter can be set (other than page size and page token).
+        #     Format:
+        #     `networks/{network_code}/webProperties/{web_property_code}/adReviewCenterAds/{ad_review_center_ad_id}`
         # @!attribute [rw] date_time_range
         #   @return [::Google::Type::Interval]
         #     Optional. If provided, only return ads that served within the given date
@@ -80,10 +89,18 @@ module Google
         #     AND. For example, ['car', 'blue'] will match ads that contain both "car"
         #     and "blue", but not an ad that only contains "car".
         # @!attribute [rw] buyer_account_id
+        #   @deprecated This field is deprecated and may be removed in the next major version update.
         #   @return [::Array<::Integer>]
+        #     Optional. Deprecated: Use `programmatic_buyers` instead.
+        #     If provided, restrict the search to creatives belonging to one of the given
+        #     Adx buyer account IDs. Only applicable to RTB creatives. Adx buyer account
+        #     IDs can be found using the `ProgrammaticBuyerService`.
+        # @!attribute [rw] programmatic_buyers
+        #   @return [::Array<::String>]
         #     Optional. If provided, restrict the search to creatives belonging to one of
-        #     the given Adx buyer account IDs. Only applicable to RTB creatives. Adx
-        #     buyer account IDs can be found using the `ProgrammaticBuyerService`.
+        #     the given {::Google::Ads::AdManager::V1::ProgrammaticBuyer ProgrammaticBuyer}
+        #     instances. Only applicable to RTB creatives. Format:
+        #     `networks/{network_code}/programmaticBuyers/{programmatic_buyer_id}`
         # @!attribute [rw] ad_response_id
         #   @return [::Array<::String>]
         #     Optional. If provided, only return ads with the given ad response IDs.

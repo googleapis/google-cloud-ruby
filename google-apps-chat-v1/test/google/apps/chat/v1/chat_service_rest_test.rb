@@ -539,6 +539,283 @@ class ::Google::Apps::Chat::V1::ChatService::Rest::ClientTest < Minitest::Test
     end
   end
 
+  def test_create_stream_message
+    # Create test objects.
+    client_result = ::Google::Apps::Chat::V1::StreamMessage.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    parent = "hello world"
+    stream_message = {}
+
+    create_stream_message_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Apps::Chat::V1::ChatService::Rest::ServiceStub.stub :transcode_create_stream_message_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, create_stream_message_client_stub do
+        # Create client
+        c = ::Google::Apps::Chat::V1::ChatService::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.create_stream_message({ parent: parent, stream_message: stream_message }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.create_stream_message parent: parent, stream_message: stream_message do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.create_stream_message ::Google::Apps::Chat::V1::CreateStreamMessageRequest.new(parent: parent, stream_message: stream_message) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.create_stream_message({ parent: parent, stream_message: stream_message }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.create_stream_message(::Google::Apps::Chat::V1::CreateStreamMessageRequest.new(parent: parent, stream_message: stream_message), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, create_stream_message_client_stub.call_count
+      end
+    end
+  end
+
+  def test_append_stream_message_content
+    # Create test objects.
+    client_result = ::Google::Apps::Chat::V1::StreamMessage.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    chunk_token = "hello world"
+    progress_text = "hello world"
+    stream_content_chunks = [{}]
+
+    append_stream_message_content_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Apps::Chat::V1::ChatService::Rest::ServiceStub.stub :transcode_append_stream_message_content_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, append_stream_message_content_client_stub do
+        # Create client
+        c = ::Google::Apps::Chat::V1::ChatService::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.append_stream_message_content({ name: name, chunk_token: chunk_token, progress_text: progress_text, stream_content_chunks: stream_content_chunks }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.append_stream_message_content name: name, chunk_token: chunk_token, progress_text: progress_text, stream_content_chunks: stream_content_chunks do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.append_stream_message_content ::Google::Apps::Chat::V1::AppendStreamMessageContentRequest.new(name: name, chunk_token: chunk_token, progress_text: progress_text, stream_content_chunks: stream_content_chunks) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.append_stream_message_content({ name: name, chunk_token: chunk_token, progress_text: progress_text, stream_content_chunks: stream_content_chunks }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.append_stream_message_content(::Google::Apps::Chat::V1::AppendStreamMessageContentRequest.new(name: name, chunk_token: chunk_token, progress_text: progress_text, stream_content_chunks: stream_content_chunks), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, append_stream_message_content_client_stub.call_count
+      end
+    end
+  end
+
+  def test_update_stream_message
+    # Create test objects.
+    client_result = ::Google::Apps::Chat::V1::StreamMessage.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    stream_message = {}
+    update_mask = {}
+
+    update_stream_message_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Apps::Chat::V1::ChatService::Rest::ServiceStub.stub :transcode_update_stream_message_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, update_stream_message_client_stub do
+        # Create client
+        c = ::Google::Apps::Chat::V1::ChatService::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.update_stream_message({ stream_message: stream_message, update_mask: update_mask }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.update_stream_message stream_message: stream_message, update_mask: update_mask do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.update_stream_message ::Google::Apps::Chat::V1::UpdateStreamMessageRequest.new(stream_message: stream_message, update_mask: update_mask) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.update_stream_message({ stream_message: stream_message, update_mask: update_mask }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.update_stream_message(::Google::Apps::Chat::V1::UpdateStreamMessageRequest.new(stream_message: stream_message, update_mask: update_mask), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, update_stream_message_client_stub.call_count
+      end
+    end
+  end
+
+  def test_commit_stream_message
+    # Create test objects.
+    client_result = ::Google::Apps::Chat::V1::CommitStreamMessageResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    chunk_token = "hello world"
+    stream_content_chunks = [{}]
+
+    commit_stream_message_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Apps::Chat::V1::ChatService::Rest::ServiceStub.stub :transcode_commit_stream_message_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, commit_stream_message_client_stub do
+        # Create client
+        c = ::Google::Apps::Chat::V1::ChatService::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.commit_stream_message({ name: name, chunk_token: chunk_token, stream_content_chunks: stream_content_chunks }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.commit_stream_message name: name, chunk_token: chunk_token, stream_content_chunks: stream_content_chunks do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.commit_stream_message ::Google::Apps::Chat::V1::CommitStreamMessageRequest.new(name: name, chunk_token: chunk_token, stream_content_chunks: stream_content_chunks) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.commit_stream_message({ name: name, chunk_token: chunk_token, stream_content_chunks: stream_content_chunks }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.commit_stream_message(::Google::Apps::Chat::V1::CommitStreamMessageRequest.new(name: name, chunk_token: chunk_token, stream_content_chunks: stream_content_chunks), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, commit_stream_message_client_stub.call_count
+      end
+    end
+  end
+
+  def test_delete_stream_message
+    # Create test objects.
+    client_result = ::Google::Protobuf::Empty.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+
+    delete_stream_message_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Apps::Chat::V1::ChatService::Rest::ServiceStub.stub :transcode_delete_stream_message_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, delete_stream_message_client_stub do
+        # Create client
+        c = ::Google::Apps::Chat::V1::ChatService::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.delete_stream_message({ name: name }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.delete_stream_message name: name do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.delete_stream_message ::Google::Apps::Chat::V1::DeleteStreamMessageRequest.new(name: name) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.delete_stream_message({ name: name }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.delete_stream_message(::Google::Apps::Chat::V1::DeleteStreamMessageRequest.new(name: name), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, delete_stream_message_client_stub.call_count
+      end
+    end
+  end
+
   def test_get_attachment
     # Create test objects.
     client_result = ::Google::Apps::Chat::V1::Attachment.new
@@ -2134,6 +2411,171 @@ class ::Google::Apps::Chat::V1::ChatService::Rest::ClientTest < Minitest::Test
 
         # Verify method calls
         assert_equal 5, get_thread_read_state_client_stub.call_count
+      end
+    end
+  end
+
+  def test_get_thread
+    # Create test objects.
+    client_result = ::Google::Apps::Chat::V1::Thread.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+
+    get_thread_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Apps::Chat::V1::ChatService::Rest::ServiceStub.stub :transcode_get_thread_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, get_thread_client_stub do
+        # Create client
+        c = ::Google::Apps::Chat::V1::ChatService::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.get_thread({ name: name }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.get_thread name: name do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.get_thread ::Google::Apps::Chat::V1::GetThreadRequest.new(name: name) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.get_thread({ name: name }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.get_thread(::Google::Apps::Chat::V1::GetThreadRequest.new(name: name), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, get_thread_client_stub.call_count
+      end
+    end
+  end
+
+  def test_update_thread
+    # Create test objects.
+    client_result = ::Google::Apps::Chat::V1::Thread.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    thread = {}
+    update_mask = {}
+
+    update_thread_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Apps::Chat::V1::ChatService::Rest::ServiceStub.stub :transcode_update_thread_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, update_thread_client_stub do
+        # Create client
+        c = ::Google::Apps::Chat::V1::ChatService::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.update_thread({ thread: thread, update_mask: update_mask }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.update_thread thread: thread, update_mask: update_mask do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.update_thread ::Google::Apps::Chat::V1::UpdateThreadRequest.new(thread: thread, update_mask: update_mask) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.update_thread({ thread: thread, update_mask: update_mask }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.update_thread(::Google::Apps::Chat::V1::UpdateThreadRequest.new(thread: thread, update_mask: update_mask), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, update_thread_client_stub.call_count
+      end
+    end
+  end
+
+  def test_list_threads
+    # Create test objects.
+    client_result = ::Google::Apps::Chat::V1::ListThreadsResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    parent = "hello world"
+    page_size = 42
+    page_token = "hello world"
+
+    list_threads_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Apps::Chat::V1::ChatService::Rest::ServiceStub.stub :transcode_list_threads_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, list_threads_client_stub do
+        # Create client
+        c = ::Google::Apps::Chat::V1::ChatService::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.list_threads({ parent: parent, page_size: page_size, page_token: page_token }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.list_threads parent: parent, page_size: page_size, page_token: page_token do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.list_threads ::Google::Apps::Chat::V1::ListThreadsRequest.new(parent: parent, page_size: page_size, page_token: page_token) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.list_threads({ parent: parent, page_size: page_size, page_token: page_token }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.list_threads(::Google::Apps::Chat::V1::ListThreadsRequest.new(parent: parent, page_size: page_size, page_token: page_token), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, list_threads_client_stub.call_count
       end
     end
   end

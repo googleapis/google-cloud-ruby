@@ -38,6 +38,10 @@ module Google
         #     Optional. A list of inline citations referenced within the message text
         #     (via
         #     `<chat-citation>` tags) that render as interactive hover cards.
+        # @!attribute [rw] steps
+        #   @return [::Google::Apps::Chat::V1::Steps]
+        #     Optional. A component that displays the steps taken by a Chat app to
+        #     generate the message.
         class Elements
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods

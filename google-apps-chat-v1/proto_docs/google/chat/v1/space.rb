@@ -180,6 +180,13 @@ module Google
         #     authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
         #
         #     Note: The following fields are mutually exclusive: `permission_settings`, `predefined_permission_settings`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        # @!attribute [r] session_state
+        #   @return [::Google::Apps::Chat::V1::Space::SpaceSessionState]
+        #     Output only. Session state of the space.
+        # @!attribute [r] session_enable_time
+        #   @return [::Google::Protobuf::Timestamp]
+        #     Output only. Timestamp at which the space's session support status becomes
+        #     supported. Unset if the space does not have session support enabled.
         # @!attribute [r] import_mode_expire_time
         #   @return [::Google::Protobuf::Timestamp]
         #     Output only. The time when the space will be automatically deleted by the
@@ -469,6 +476,18 @@ module Google
             # Setting to make the space an announcement space where only space managers
             # can post messages.
             ANNOUNCEMENT_SPACE = 2
+          end
+
+          # Session state of the space.
+          module SpaceSessionState
+            # Unspecified. Don't use.
+            SPACE_SESSION_STATE_UNSPECIFIED = 0
+
+            # Space does not have session support.
+            NOT_SUPPORTED = 1
+
+            # Space supports session based on threads.
+            THREAD = 2
           end
         end
 

@@ -72,7 +72,6 @@ module Google
         #     * `name`
         #     * `role`
         #     * `serviceAccount`
-        #     * `userId`
         # @!attribute [rw] order_by
         #   @return [::String]
         #     Optional. Expression to specify sorting order.
@@ -194,6 +193,7 @@ module Google
         # @!attribute [rw] names
         #   @return [::Array<::String>]
         #     Required. The resource names of the `User` objects to activate.
+        #     Format: `networks/{network_code}/users/{user_id}`
         class BatchActivateUsersRequest
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -212,6 +212,7 @@ module Google
         # @!attribute [rw] names
         #   @return [::Array<::String>]
         #     Required. The resource names of the `User` objects to deactivate.
+        #     Format: `networks/{network_code}/users/{user_id}`
         class BatchDeactivateUsersRequest
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods

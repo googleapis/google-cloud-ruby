@@ -193,6 +193,7 @@ module Google
         # @!attribute [rw] names
         #   @return [::Array<::String>]
         #     Required. The resource names of the `Site` objects to deactivate.
+        #     Format: `networks/{network_code}/sites/{site_id}`
         class BatchDeactivateSitesRequest
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -211,6 +212,7 @@ module Google
         # @!attribute [rw] names
         #   @return [::Array<::String>]
         #     Required. The resource names of the `Site` objects to submit for approval.
+        #     Format: `networks/{network_code}/sites/{site_id}`
         class BatchSubmitSitesForApprovalRequest
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods

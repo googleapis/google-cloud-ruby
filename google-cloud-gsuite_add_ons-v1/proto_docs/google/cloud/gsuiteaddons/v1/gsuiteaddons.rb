@@ -385,6 +385,9 @@ module Google
         #   @return [::Array<::String>]
         #     Optional. The email addresses of users and groups in your Google Workspace
         #     domain who can find and use the app.
+        # @!attribute [rw] agentic_config
+        #   @return [::Google::Cloud::GSuiteAddOns::V1::AgenticConfig]
+        #     Optional. Configuration for agentic features of the Chat app.
         class InteractiveFeatureConfig
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -600,6 +603,16 @@ module Google
         #     "subdomain.example.com", specify "path/" to match page URLs that begin with
         #     "https://subdomain.example.com/path/".
         class UrlPattern
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Configuration for agentic features of the Chat app.
+        # @!attribute [rw] is_agentic
+        #   @return [::Boolean]
+        #     Optional. Whether the app is declared as an agentic app. Defaults to
+        #     `false` if not specified.
+        class AgenticConfig
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end

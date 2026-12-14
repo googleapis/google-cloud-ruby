@@ -5,7 +5,7 @@
 require 'google/protobuf'
 
 
-descriptor_data = "\n6google/ads/admanager/v1/cdn_security_policy_enum.proto\x12\x17google.ads.admanager.v1\"\x85\x01\n\x19\x43\x64nSecurityPolicyTypeEnum\"h\n\x15\x43\x64nSecurityPolicyType\x12(\n$CDN_SECURITY_POLICY_TYPE_UNSPECIFIED\x10\x00\x12\n\n\x06\x41KAMAI\x10\x01\x12\x0f\n\x0b\x43LOUD_MEDIA\x10\x02\x12\x08\n\x04NONE\x10\x03\x42\xce\x01\n\x1b\x63om.google.ads.admanager.v1B\x1a\x43\x64nSecurityPolicyEnumProtoP\x01Z@google.golang.org/genproto/googleapis/ads/admanager/v1;admanager\xaa\x02\x17Google.Ads.AdManager.V1\xca\x02\x17Google\\Ads\\AdManager\\V1\xea\x02\x1aGoogle::Ads::AdManager::V1b\x06proto3"
+descriptor_data = "\n6google/ads/admanager/v1/cdn_security_policy_enum.proto\x12\x17google.ads.admanager.v1\"\x89\x01\n\x19\x43\x64nSecurityPolicyTypeEnum\"l\n\x15\x43\x64nSecurityPolicyType\x12(\n$CDN_SECURITY_POLICY_TYPE_UNSPECIFIED\x10\x00\x12\n\n\x06\x41KAMAI\x10\x01\x12\x13\n\x0b\x43LOUD_MEDIA\x10\x02\x1a\x02\x08\x01\x12\x08\n\x04NONE\x10\x03\x42\xce\x01\n\x1b\x63om.google.ads.admanager.v1B\x1a\x43\x64nSecurityPolicyEnumProtoP\x01Z@google.golang.org/genproto/googleapis/ads/admanager/v1;admanager\xaa\x02\x17Google.Ads.AdManager.V1\xca\x02\x17Google\\Ads\\AdManager\\V1\xea\x02\x1aGoogle::Ads::AdManager::V1b\x06proto3"
 
 pool = ::Google::Protobuf::DescriptorPool.generated_pool
 pool.add_serialized_file(descriptor_data)
