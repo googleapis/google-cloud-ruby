@@ -1,5 +1,12 @@
 # Release History
 
+### 1.63.1 (2026-12-14)
+
+#### Documentation
+
+* update V2 signed URL warning wording ([#36820](https://github.com/googleapis/google-cloud-ruby/issues/36820)) 
+* warn to migrate from legacy V2 to V4 signed URLs ([#36819](https://github.com/googleapis/google-cloud-ruby/issues/36819)) 
+
 ### 1.63.0 (2026-12-02)
 
 #### Features
