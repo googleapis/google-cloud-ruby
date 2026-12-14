@@ -1,5 +1,11 @@
 # Release History
 
+### 3.10.1 (2026-12-02)
+
+#### Bug Fixes
+
+* honor universe_domain and sign requests via apply! ([#36737](https://github.com/googleapis/google-cloud-ruby/issues/36737)) 
+
 ### 3.10.0 (2026-11-04)
 
 #### Features

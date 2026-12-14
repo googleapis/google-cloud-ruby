@@ -1474,6 +1474,46 @@ module Google
               end
 
               ##
+              # Baseline implementation for the update_thread_read_state REST call
+              #
+              # @param request_pb [::Google::Apps::Chat::V1::UpdateThreadReadStateRequest]
+              #   A request object representing the call parameters. Required.
+              # @param options [::Gapic::CallOptions]
+              #   Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Apps::Chat::V1::ThreadReadState]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Apps::Chat::V1::ThreadReadState]
+              #   A result object deserialized from the server's reply
+              def update_thread_read_state request_pb, options = nil
+                raise ::ArgumentError, "request must be provided" if request_pb.nil?
+
+                verb, uri, query_string_params, body = ServiceStub.transcode_update_thread_read_state_request request_pb
+                query_string_params = if query_string_params.any?
+                                        query_string_params.to_h { |p| p.split "=", 2 }
+                                      else
+                                        {}
+                                      end
+
+                response = @client_stub.make_http_request(
+                  verb,
+                  uri: uri,
+                  body: body || "",
+                  params: query_string_params,
+                  method_name: "update_thread_read_state",
+                  options: options
+                )
+                operation = ::Gapic::Rest::TransportOperation.new response
+                result = ::Google::Apps::Chat::V1::ThreadReadState.decode_json response.body, ignore_unknown_fields: true
+                catch :response do
+                  yield result, operation if block_given?
+                  result
+                end
+              end
+
+              ##
               # Baseline implementation for the get_thread_read_state REST call
               #
               # @param request_pb [::Google::Apps::Chat::V1::GetThreadReadStateRequest]
@@ -2929,6 +2969,28 @@ module Google
                                                           body: "space_read_state",
                                                           matches: [
                                                             ["space_read_state.name", %r{^users/[^/]+/spaces/[^/]+/spaceReadState/?$}, false]
+                                                          ]
+                                                        )
+                transcoder.transcode request_pb
+              end
+
+              ##
+              # @private
+              #
+              # GRPC transcoding helper method for the update_thread_read_state REST call
+              #
+              # @param request_pb [::Google::Apps::Chat::V1::UpdateThreadReadStateRequest]
+              #   A request object representing the call parameters. Required.
+              # @return [Array(String, [String, nil], Hash{String => String})]
+              #   Uri, Body, Query string parameters
+              def self.transcode_update_thread_read_state_request request_pb
+                transcoder = Gapic::Rest::GrpcTranscoder.new
+                                                        .with_bindings(
+                                                          uri_method: :patch,
+                                                          uri_template: "/v1/{thread_read_state.name}",
+                                                          body: "thread_read_state",
+                                                          matches: [
+                                                            ["thread_read_state.name", %r{^users/[^/]+/spaces/[^/]+/threads/[^/]+/threadReadState/?$}, false]
                                                           ]
                                                         )
                 transcoder.transcode request_pb

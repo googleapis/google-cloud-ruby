@@ -36,9 +36,9 @@ In order to use this library, you first need to go through the following steps:
 ```ruby
 require "google/cloud/secret_manager"
 
-client = Google::Cloud::SecretManager.secret_manager_service
-request = ::Google::Cloud::SecretManager::V1::ListSecretsRequest.new # (request fields as keyword arguments...)
-response = client.list_secrets request
+client = Google::Cloud::SecretManager.secret_operations_service
+request = ::Google::Cloud::SecretManager::V1::ListBackupsRequest.new # (request fields as keyword arguments...)
+response = client.list_backups request
 ```
 
 ## Debug Logging

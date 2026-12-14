@@ -31,9 +31,9 @@ In order to use this library, you first need to go through the following steps:
 ```ruby
 require "google/cloud/secret_manager/v1"
 
-client = ::Google::Cloud::SecretManager::V1::SecretManagerService::Client.new
-request = ::Google::Cloud::SecretManager::V1::ListSecretsRequest.new # (request fields as keyword arguments...)
-response = client.list_secrets request
+client = ::Google::Cloud::SecretManager::V1::SecretOperationsService::Client.new
+request = ::Google::Cloud::SecretManager::V1::ListBackupsRequest.new # (request fields as keyword arguments...)
+response = client.list_backups request
 ```
 
 View the [Client Library Documentation](https://cloud.google.com/ruby/docs/reference/google-cloud-secret_manager-v1/latest)
@@ -74,7 +74,7 @@ constructing a client object. For example:
 require "google/cloud/secret_manager/v1"
 require "logger"
 
-client = ::Google::Cloud::SecretManager::V1::SecretManagerService::Client.new do |config|
+client = ::Google::Cloud::SecretManager::V1::SecretOperationsService::Client.new do |config|
   config.logger = Logger.new "my-app.log"
 end
 ```

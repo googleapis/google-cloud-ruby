@@ -170,6 +170,12 @@ module Google
         #     provided the parent is
         #     `projects/test-project-id/locations/test-location-id`.
         #
+        #     Another supported filter function is `plugins(source_metadata)`. This
+        #     function filters for resources that are associated with a specific plugin.
+        #     For example, `plugins(source_metadata) :
+        #     "projects/test-project-id/locations/test-location-id/plugins/test-plugin-id"`
+        #     will return resources sourced from the given plugin.
+        #
         #     Expressions are combined with either `AND` logic operator or `OR` logical
         #     operator but not both of them together i.e. only one of the `AND` or `OR`
         #     operator can be used throughout the filter string and both the operators
@@ -636,6 +642,33 @@ module Google
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
 
+        # The
+        # {::Google::Cloud::ApiHub::V1::ApiHub::Rest::Client#fetch_additional_spec_content FetchAdditionalSpecContent}
+        # method's request.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The name of the spec whose contents need to be retrieved.
+        #     Format:
+        #     `projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs/{spec}`
+        # @!attribute [rw] spec_content_type
+        #   @return [::Google::Cloud::ApiHub::V1::SpecContentType]
+        #     Optional. The type of the spec contents to be retrieved.
+        class FetchAdditionalSpecContentRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # The
+        # {::Google::Cloud::ApiHub::V1::ApiHub::Rest::Client#fetch_additional_spec_content FetchAdditionalSpecContent}
+        # method's response.
+        # @!attribute [rw] additional_spec_content
+        #   @return [::Google::Cloud::ApiHub::V1::AdditionalSpecContent]
+        #     The additional spec content.
+        class FetchAdditionalSpecContentResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
         # The {::Google::Cloud::ApiHub::V1::ApiHub::Rest::Client#create_api_operation CreateApiOperation}
         # method's request.
         # @!attribute [rw] parent
@@ -656,7 +689,7 @@ module Google
         #     This value should be 4-500 characters, overall resource name which
         #     will be of format
         #     `projects/{project}/locations/{location}/apis/{api}/versions/{version}/operations/{operation}`,
-        #     its length is limited to 700 characters, and valid characters are
+        #     its length is limited to 1000 characters, and valid characters are
         #     /[a-z][A-Z][0-9]-_/.
         # @!attribute [rw] api_operation
         #   @return [::Google::Cloud::ApiHub::V1::ApiOperation]
@@ -1558,6 +1591,255 @@ module Google
         class ListExternalApisResponse
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # The
+        # {::Google::Cloud::ApiHub::V1::ApiHub::Rest::Client#retrieve_api_views RetrieveApiViews}
+        # method's request.
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. The parent resource name.
+        #     Format: `projects/{project}/locations/{location}`.
+        # @!attribute [rw] filter
+        #   @return [::String]
+        #     Optional. The filter expression.
+        # @!attribute [rw] page_size
+        #   @return [::Integer]
+        #     Optional. The maximum number of results to return. Default to 100.
+        # @!attribute [rw] page_token
+        #   @return [::String]
+        #     Optional. A page token, received from a previous `RetrieveApiViews`
+        #     call. Provide this to retrieve the subsequent page.
+        # @!attribute [rw] view
+        #   @return [::Google::Cloud::ApiHub::V1::ApiViewType]
+        #     Required. The view type to return.
+        class RetrieveApiViewsRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # The view of an API.
+        # @!attribute [rw] mcp_server_view
+        #   @return [::Google::Cloud::ApiHub::V1::FlattenedApiVersionDeploymentView]
+        #     MCP server view.
+        #
+        #     Note: The following fields are mutually exclusive: `mcp_server_view`, `mcp_tool_view`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        # @!attribute [rw] mcp_tool_view
+        #   @return [::Google::Cloud::ApiHub::V1::FlattenedApiVersionOperationDeploymentView]
+        #     MCP tools view.
+        #
+        #     Note: The following fields are mutually exclusive: `mcp_tool_view`, `mcp_server_view`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        class ApiView
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # A flattened view of an API, its version and one of the linked deployments.
+        # @!attribute [rw] api
+        #   @return [::Google::Cloud::ApiHub::V1::Api]
+        #     Optional. The API.
+        # @!attribute [rw] version
+        #   @return [::Google::Cloud::ApiHub::V1::Version]
+        #     Optional. The version.
+        # @!attribute [rw] deployment
+        #   @return [::Google::Cloud::ApiHub::V1::Deployment]
+        #     Optional. The deployment.
+        class FlattenedApiVersionDeploymentView
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # A flattened view of an API, its version, one of its operations and one of the
+        # linked deployments. If there are no deployments linked to the operation then
+        # the result will be empty.
+        # @!attribute [rw] api
+        #   @return [::Google::Cloud::ApiHub::V1::Api]
+        #     Optional. The API.
+        # @!attribute [rw] version
+        #   @return [::Google::Cloud::ApiHub::V1::Version]
+        #     Optional. The version.
+        # @!attribute [rw] api_operation
+        #   @return [::Google::Cloud::ApiHub::V1::ApiOperation]
+        #     Optional. The API operation.
+        # @!attribute [rw] deployment
+        #   @return [::Google::Cloud::ApiHub::V1::Deployment]
+        #     Optional. The deployment.
+        class FlattenedApiVersionOperationDeploymentView
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # The
+        # {::Google::Cloud::ApiHub::V1::ApiHub::Rest::Client#retrieve_api_views RetrieveApiViews}
+        # method's response.
+        # @!attribute [r] api_views
+        #   @return [::Array<::Google::Cloud::ApiHub::V1::ApiView>]
+        #     Output only. The list of API views.
+        # @!attribute [rw] next_page_token
+        #   @return [::String]
+        #     Next page token.
+        class RetrieveApiViewsResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Request message for
+        # {::Google::Cloud::ApiHub::V1::ApiHub::Rest::Client#configure_and_deploy_server ApiHub.ConfigureAndDeployServer}.
+        # @!attribute [rw] mcp_server_config
+        #   @return [::Google::Cloud::ApiHub::V1::McpServerConfig]
+        #     MCP (Model Context Protocol) server configuration.
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Format: `projects/{project}/locations/{location}`
+        class ConfigureAndDeployServerRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # MCP-specific server configuration.
+        # @!attribute [rw] apigee_x_target_details
+        #   @return [::Google::Cloud::ApiHub::V1::ApigeeXTargetDetails]
+        #     Optional. The target Apigee X configuration.
+        # @!attribute [rw] tools
+        #   @return [::Array<::Google::Cloud::ApiHub::V1::McpServerConfig::McpToolConfig>]
+        #     Required. The tools to expose on the MCP server.
+        class McpServerConfig
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+
+          # A tool exposed by the MCP server. Each tool wraps exactly one API
+          # Hub operation under a caller-supplied identifier.
+          # @!attribute [rw] tool_id
+          #   @return [::String]
+          #     Required. Caller-supplied identifier for the tool; each tool must have a
+          #     unique identifier. This will be by used by agents to invoke the tool.
+          #     Tool ID must be unique across all tools in the given MCP server
+          #     configuration.
+          # @!attribute [rw] description
+          #   @return [::String]
+          #     Required. Description of what the tool does and how it is used.
+          #     Description serves as key reference for the agent to know about the tool
+          #     capabilities.
+          # @!attribute [rw] operation
+          #   @return [::Google::Cloud::ApiHub::V1::OperationConfig]
+          #     Required. The API Hub operation this tool exposes. Each tool
+          #     wraps exactly one operation; callers that want to expose multiple
+          #     operations should declare multiple tools.
+          class McpToolConfig
+            include ::Google::Protobuf::MessageExts
+            extend ::Google::Protobuf::MessageExts::ClassMethods
+          end
+        end
+
+        # The target configuration for Apigee X.
+        # Note: If this API is called while an earlier deployment is still in
+        # progress, the earlier deployment will be aborted and a new deployment will
+        # be triggered.
+        # @!attribute [rw] environment
+        #   @return [::String]
+        #     Required. The specific Apigee environment where the server will be
+        #     deployed.
+        # @!attribute [rw] proxy
+        #   @return [::String]
+        #     Required. This name identifies the proxy resource in Apigee. It typically
+        #     follows a standard alphanumeric format (e.g., "mcp-discovery-server").
+        # @!attribute [rw] target_project
+        #   @return [::String]
+        #     Required. The runtime project that hosts the Apigee X organization. This
+        #     must be one of the runtime projects attached to the API Hub host project.
+        # @!attribute [rw] metadata
+        #   @return [::Google::Cloud::ApiHub::V1::ApigeeXTargetDetails::MetaData]
+        #     Optional. Metadata for the proxy configuration in Apigee X.
+        # @!attribute [r] deployed_revision
+        #   @return [::String]
+        #     Output only. The revision number of the Apigee proxy that was deployed.
+        class ApigeeXTargetDetails
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+
+          # Metadata for the server configuration in Apigee X.
+          # @!attribute [rw] display_name
+          #   @return [::String]
+          #     Optional. Display name for the server. For apigee target, this will be
+          #     used as revision display name.
+          # @!attribute [rw] description
+          #   @return [::String]
+          #     Optional. Description for the server. For apigee target, this will be
+          #     used as revision description.
+          class MetaData
+            include ::Google::Protobuf::MessageExts
+            extend ::Google::Protobuf::MessageExts::ClassMethods
+          end
+        end
+
+        # API hub Operation config.
+        # @!attribute [rw] operation
+        #   @return [::String]
+        #     Full API Hub operation resource name:
+        #     `projects/{project}/locations/{location}/apis/{api}/versions/{version}/operations/{operation}`
+        #
+        #     Note: The following fields are mutually exclusive: `operation`, `http_operation`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        # @!attribute [rw] http_operation
+        #   @return [::Google::Cloud::ApiHub::V1::OperationConfig::HttpOperationConfig]
+        #     The HTTP operation config.
+        #
+        #     Note: The following fields are mutually exclusive: `http_operation`, `operation`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        class OperationConfig
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+
+          # Identifies a single API Hub operation by spec resource name + HTTP
+          # path + HTTP method.
+          # @!attribute [rw] spec
+          #   @return [::String]
+          #     Required. Spec resource name:
+          #     `projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs/{spec}`
+          # @!attribute [rw] path
+          #   @return [::String]
+          #     Required. HTTP path of the operation within the referenced spec.
+          #     Match is exact (no template substitution): the path here must
+          #     appear verbatim on an APIOperationRevision belonging to the spec.
+          # @!attribute [rw] method
+          #   @return [::Google::Cloud::ApiHub::V1::HttpOperation::Method]
+          #     Required. HTTP method of the operation within the referenced spec.
+          #     (GET / PUT / POST / DELETE / OPTIONS / HEAD / PATCH / TRACE).
+          class HttpOperationConfig
+            include ::Google::Protobuf::MessageExts
+            extend ::Google::Protobuf::MessageExts::ClassMethods
+          end
+        end
+
+        # Response message for
+        # {::Google::Cloud::ApiHub::V1::ApiHub::Rest::Client#configure_and_deploy_server ApiHub.ConfigureAndDeployServer}.
+        # @!attribute [rw] mcp_server_details
+        #   @return [::Google::Cloud::ApiHub::V1::McpServerDetails]
+        #     MCP server result.
+        class ConfigureAndDeployServerResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Result of the
+        # {::Google::Cloud::ApiHub::V1::ApiHub::Rest::Client#configure_and_deploy_server ApiHub.ConfigureAndDeployServer}
+        # method for MCP servers.
+        # @!attribute [rw] apigee_x_details
+        #   @return [::Google::Cloud::ApiHub::V1::ApigeeXTargetDetails]
+        #     Details of the Apigee X deployment.
+        class McpServerDetails
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # The view type of API.
+        module ApiViewType
+          # The default view type.
+          API_VIEW_TYPE_UNSPECIFIED = 0
+
+          # The MCP server view in API hub.
+          MCP_SERVER = 1
+
+          # The MCP tool view in API hub.
+          MCP_TOOL = 2
         end
       end
     end

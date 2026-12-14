@@ -75,6 +75,20 @@ describe Google::Cloud::Bigquery::Service do
     _(v2_service.universe_domain).must_equal "googleapis.com"
   end
 
+  it "does not set authorization without credentials" do
+    # Not even the authorization that Google::Apis uses by default.
+    default_options = Google::Apis::RequestOptions.default
+    default_authorization = default_options.authorization
+    default_options.authorization = client
+    service = Service.new project_id, nil, host: host
+
+    v2_service = service.service
+    _(v2_service.authorization).must_be :nil?
+    _(v2_service.root_url).must_equal host
+  ensure
+    default_options.authorization = default_authorization
+  end
+
   it "supports setting a universe domain argument" do
     service = Google::Cloud::Bigquery::Service.new "my-project", default_credentials, universe_domain: "mydomain1.com"
     _(service.universe_domain).must_equal "mydomain1.com"

@@ -270,6 +270,11 @@
                 "create_odb_dns_zone"
               ]
             },
+            "UpdateOdbDnsZone": {
+              "methods": [
+                "update_odb_dns_zone"
+              ]
+            },
             "DeleteOdbDnsZone": {
               "methods": [
                 "delete_odb_dns_zone"

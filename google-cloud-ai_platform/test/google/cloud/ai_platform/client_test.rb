@@ -41,6 +41,27 @@ class Google::Cloud::AIPlatform::ClientConstructionMinitest < Minitest::Test
     end
   end
 
+  def test_agent_anomaly_detection_service_grpc
+    skip unless Google::Cloud::AIPlatform.agent_anomaly_detection_service_available? transport: :grpc
+    Gapic::ServiceStub.stub :new, DummyStub.new do
+      grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+      client = Google::Cloud::AIPlatform.agent_anomaly_detection_service transport: :grpc do |config|
+        config.credentials = grpc_channel
+      end
+      assert_kind_of Google::Cloud::AIPlatform::V1::AgentAnomalyDetectionService::Client, client
+    end
+  end
+
+  def test_agent_anomaly_detection_service_rest
+    skip unless Google::Cloud::AIPlatform.agent_anomaly_detection_service_available? transport: :rest
+    Gapic::Rest::ClientStub.stub :new, DummyStub.new do
+      client = Google::Cloud::AIPlatform.agent_anomaly_detection_service transport: :rest do |config|
+        config.credentials = :dummy_credentials
+      end
+      assert_kind_of Google::Cloud::AIPlatform::V1::AgentAnomalyDetectionService::Rest::Client, client
+    end
+  end
+
   def test_data_foundry_service_grpc
     skip unless Google::Cloud::AIPlatform.data_foundry_service_available? transport: :grpc
     Gapic::ServiceStub.stub :new, DummyStub.new do
@@ -626,6 +647,27 @@ class Google::Cloud::AIPlatform::ClientConstructionMinitest < Minitest::Test
         config.credentials = :dummy_credentials
       end
       assert_kind_of Google::Cloud::AIPlatform::V1::ScheduleService::Rest::Client, client
+    end
+  end
+
+  def test_semantic_governance_policy_service_grpc
+    skip unless Google::Cloud::AIPlatform.semantic_governance_policy_service_available? transport: :grpc
+    Gapic::ServiceStub.stub :new, DummyStub.new do
+      grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
+      client = Google::Cloud::AIPlatform.semantic_governance_policy_service transport: :grpc do |config|
+        config.credentials = grpc_channel
+      end
+      assert_kind_of Google::Cloud::AIPlatform::V1::SemanticGovernancePolicyService::Client, client
+    end
+  end
+
+  def test_semantic_governance_policy_service_rest
+    skip unless Google::Cloud::AIPlatform.semantic_governance_policy_service_available? transport: :rest
+    Gapic::Rest::ClientStub.stub :new, DummyStub.new do
+      client = Google::Cloud::AIPlatform.semantic_governance_policy_service transport: :rest do |config|
+        config.credentials = :dummy_credentials
+      end
+      assert_kind_of Google::Cloud::AIPlatform::V1::SemanticGovernancePolicyService::Rest::Client, client
     end
   end
 

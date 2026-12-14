@@ -796,6 +796,61 @@ class ::Google::Cloud::ApiHub::V1::ApiHub::Rest::ClientTest < Minitest::Test
     end
   end
 
+  def test_fetch_additional_spec_content
+    # Create test objects.
+    client_result = ::Google::Cloud::ApiHub::V1::FetchAdditionalSpecContentResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+    spec_content_type = :SPEC_CONTENT_TYPE_UNSPECIFIED
+
+    fetch_additional_spec_content_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::ApiHub::V1::ApiHub::Rest::ServiceStub.stub :transcode_fetch_additional_spec_content_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, fetch_additional_spec_content_client_stub do
+        # Create client
+        c = ::Google::Cloud::ApiHub::V1::ApiHub::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.fetch_additional_spec_content({ name: name, spec_content_type: spec_content_type }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.fetch_additional_spec_content name: name, spec_content_type: spec_content_type do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.fetch_additional_spec_content ::Google::Cloud::ApiHub::V1::FetchAdditionalSpecContentRequest.new(name: name, spec_content_type: spec_content_type) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.fetch_additional_spec_content({ name: name, spec_content_type: spec_content_type }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.fetch_additional_spec_content(::Google::Cloud::ApiHub::V1::FetchAdditionalSpecContentRequest.new(name: name, spec_content_type: spec_content_type), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, fetch_additional_spec_content_client_stub.call_count
+      end
+    end
+  end
+
   def test_list_specs
     # Create test objects.
     client_result = ::Google::Cloud::ApiHub::V1::ListSpecsResponse.new
@@ -2173,6 +2228,119 @@ class ::Google::Cloud::ApiHub::V1::ApiHub::Rest::ClientTest < Minitest::Test
 
         # Verify method calls
         assert_equal 5, list_external_apis_client_stub.call_count
+      end
+    end
+  end
+
+  def test_retrieve_api_views
+    # Create test objects.
+    client_result = ::Google::Cloud::ApiHub::V1::RetrieveApiViewsResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    parent = "hello world"
+    filter = "hello world"
+    page_size = 42
+    page_token = "hello world"
+    view = :API_VIEW_TYPE_UNSPECIFIED
+
+    retrieve_api_views_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::ApiHub::V1::ApiHub::Rest::ServiceStub.stub :transcode_retrieve_api_views_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, retrieve_api_views_client_stub do
+        # Create client
+        c = ::Google::Cloud::ApiHub::V1::ApiHub::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.retrieve_api_views({ parent: parent, filter: filter, page_size: page_size, page_token: page_token, view: view }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.retrieve_api_views parent: parent, filter: filter, page_size: page_size, page_token: page_token, view: view do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.retrieve_api_views ::Google::Cloud::ApiHub::V1::RetrieveApiViewsRequest.new(parent: parent, filter: filter, page_size: page_size, page_token: page_token, view: view) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.retrieve_api_views({ parent: parent, filter: filter, page_size: page_size, page_token: page_token, view: view }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.retrieve_api_views(::Google::Cloud::ApiHub::V1::RetrieveApiViewsRequest.new(parent: parent, filter: filter, page_size: page_size, page_token: page_token, view: view), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, retrieve_api_views_client_stub.call_count
+      end
+    end
+  end
+
+  def test_configure_and_deploy_server
+    # Create test objects.
+    client_result = ::Google::Longrunning::Operation.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    mcp_server_config = {}
+    parent = "hello world"
+
+    configure_and_deploy_server_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::ApiHub::V1::ApiHub::Rest::ServiceStub.stub :transcode_configure_and_deploy_server_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, configure_and_deploy_server_client_stub do
+        # Create client
+        c = ::Google::Cloud::ApiHub::V1::ApiHub::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.configure_and_deploy_server({ mcp_server_config: mcp_server_config, parent: parent }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.configure_and_deploy_server mcp_server_config: mcp_server_config, parent: parent do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.configure_and_deploy_server ::Google::Cloud::ApiHub::V1::ConfigureAndDeployServerRequest.new(mcp_server_config: mcp_server_config, parent: parent) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.configure_and_deploy_server({ mcp_server_config: mcp_server_config, parent: parent }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.configure_and_deploy_server(::Google::Cloud::ApiHub::V1::ConfigureAndDeployServerRequest.new(mcp_server_config: mcp_server_config, parent: parent), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, configure_and_deploy_server_client_stub.call_count
       end
     end
   end

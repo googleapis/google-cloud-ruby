@@ -36,9 +36,9 @@ In order to use this library, you first need to go through the following steps:
 ```ruby
 require "google/cloud/ai_platform"
 
-client = Google::Cloud::AIPlatform.data_foundry_service
-request = ::Google::Cloud::AIPlatform::V1::GenerateSyntheticDataRequest.new # (request fields as keyword arguments...)
-response = client.generate_synthetic_data request
+client = Google::Cloud::AIPlatform.agent_anomaly_detection_service
+request = ::Google::Cloud::AIPlatform::V1::GetAgentAnomalyDetectionScopeRequest.new # (request fields as keyword arguments...)
+response = client.get_agent_anomaly_detection_scope request
 ```
 
 ## Debug Logging

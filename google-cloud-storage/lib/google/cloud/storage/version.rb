@@ -16,7 +16,7 @@
 module Google
   module Cloud
     module Storage
-      VERSION = "1.62.2".freeze
+      VERSION = "1.63.1".freeze
     end
   end
 end

@@ -54,6 +54,16 @@
               "methods": [
                 "get_install_status"
               ]
+            },
+            "GetChatAppConfig": {
+              "methods": [
+                "get_chat_app_config"
+              ]
+            },
+            "UpdateChatAppConfig": {
+              "methods": [
+                "update_chat_app_config"
+              ]
             }
           }
         }

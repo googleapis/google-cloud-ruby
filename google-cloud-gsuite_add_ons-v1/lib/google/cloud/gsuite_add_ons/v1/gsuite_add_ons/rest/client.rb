@@ -29,34 +29,7 @@ module Google
             ##
             # REST client for the GSuiteAddOns service.
             #
-            # A service for managing Google Workspace add-ons deployments.
-            #
-            # A Google Workspace add-on is a third-party embedded component that can be
-            # installed in Google Workspace Applications like Gmail, Calendar, Drive, and
-            # the Google Docs, Sheets, and Slides editors. Google Workspace add-ons can
-            # display UI cards, receive contextual information from the host application,
-            # and perform actions in the host application (See:
-            # https://developers.google.com/gsuite/add-ons/overview for more information).
-            #
-            # A Google Workspace add-on deployment resource specifies metadata about the
-            # add-on, including a specification of the entry points in the host application
-            # that trigger add-on executions (see:
-            # https://developers.google.com/gsuite/add-ons/concepts/gsuite-manifests).
-            # Add-on deployments defined via the Google Workspace add-ons API define their
-            # entrypoints using HTTPS URLs (See:
-            # https://developers.google.com/gsuite/add-ons/guides/alternate-runtimes),
-            #
-            # A Google Workspace add-on deployment can be installed in developer mode,
-            # which allows an add-on developer to test the experience an end-user would see
-            # when installing and running the add-on in their G Suite applications.  When
-            # running in developer mode, more detailed error messages are exposed in the
-            # add-on UI to aid in debugging.
-            #
-            # A Google Workspace add-on deployment can be published to Google Workspace
-            # Marketplace, which allows other Google Workspace users to discover and
-            # install the add-on.  See:
-            # https://developers.google.com/gsuite/add-ons/how-tos/publish-add-on-overview
-            # for details.
+            # A service for managing Google Workspace add-ons.
             #
             class Client
               # @private
@@ -963,6 +936,185 @@ module Google
               end
 
               ##
+              # Gets the Chat app configuration of a project. Only Chat apps built as
+              # Google Workspace add-ons are supported. Each Google Cloud project has
+              # exactly one Chat app configuration.
+              #
+              # Requires authenticating and authorizing with user credentials and the
+              # `gsuiteaddons.chatAppConfigs.get` and `chat.bots.get` IAM permissions on
+              # the project.
+              #
+              # @overload get_chat_app_config(request, options = nil)
+              #   Pass arguments to `get_chat_app_config` via a request object, either of type
+              #   {::Google::Cloud::GSuiteAddOns::V1::GetChatAppConfigRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::GSuiteAddOns::V1::GetChatAppConfigRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload get_chat_app_config(name: nil, view: nil)
+              #   Pass arguments to `get_chat_app_config` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. Resource name of the Chat app configuration.
+              #
+              #     Format: `projects/{project}/chatAppConfig`, where `{project}` is the Google
+              #     Cloud project number.
+              #   @param view [::Google::Cloud::GSuiteAddOns::V1::GetChatAppConfigRequest::ChatAppConfigView]
+              #     Optional. The view of the ChatAppConfig to return. If unspecified, defaults
+              #     to `BASIC`.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::GSuiteAddOns::V1::ChatAppConfig]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::GSuiteAddOns::V1::ChatAppConfig]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/gsuite_add_ons/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::GSuiteAddOns::V1::GSuiteAddOns::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::GSuiteAddOns::V1::GetChatAppConfigRequest.new
+              #
+              #   # Call the get_chat_app_config method.
+              #   result = client.get_chat_app_config request
+              #
+              #   # The returned object is of type Google::Cloud::GSuiteAddOns::V1::ChatAppConfig.
+              #   p result
+              #
+              def get_chat_app_config request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::GSuiteAddOns::V1::GetChatAppConfigRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.get_chat_app_config.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::GSuiteAddOns::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.get_chat_app_config.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.get_chat_app_config.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @g_suite_add_ons_stub.get_chat_app_config request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Updates the Chat app configuration of a project. Only Chat apps built as
+              # Google Workspace add-ons are supported. Each Google Cloud project has
+              # exactly one Chat app configuration.
+              #
+              # Requires authenticating and authorizing with user credentials and the
+              # `gsuiteaddons.chatAppConfigs.update`, `chat.bots.update` and
+              # `chat.bots.get` IAM permissions on the project.
+              #
+              # @overload update_chat_app_config(request, options = nil)
+              #   Pass arguments to `update_chat_app_config` via a request object, either of type
+              #   {::Google::Cloud::GSuiteAddOns::V1::UpdateChatAppConfigRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::GSuiteAddOns::V1::UpdateChatAppConfigRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload update_chat_app_config(chat_app_config: nil, update_mask: nil)
+              #   Pass arguments to `update_chat_app_config` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param chat_app_config [::Google::Cloud::GSuiteAddOns::V1::ChatAppConfig, ::Hash]
+              #     Required. The app configuration to update.
+              #   @param update_mask [::Google::Protobuf::FieldMask, ::Hash]
+              #     Optional. The list of fields to update.
+              #
+              #     If omitted, only the fields with non-empty values in the provided Chat app
+              #     configuration are updated.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::GSuiteAddOns::V1::ChatAppConfig]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::GSuiteAddOns::V1::ChatAppConfig]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/gsuite_add_ons/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::GSuiteAddOns::V1::GSuiteAddOns::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::GSuiteAddOns::V1::UpdateChatAppConfigRequest.new
+              #
+              #   # Call the update_chat_app_config method.
+              #   result = client.update_chat_app_config request
+              #
+              #   # The returned object is of type Google::Cloud::GSuiteAddOns::V1::ChatAppConfig.
+              #   p result
+              #
+              def update_chat_app_config request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::GSuiteAddOns::V1::UpdateChatAppConfigRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.update_chat_app_config.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::GSuiteAddOns::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.update_chat_app_config.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.update_chat_app_config.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @g_suite_add_ons_stub.update_chat_app_config request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
               # Configuration class for the GSuiteAddOns REST API.
               #
               # This class represents the configuration for GSuiteAddOns REST,
@@ -1155,6 +1307,16 @@ module Google
                   # @return [::Gapic::Config::Method]
                   #
                   attr_reader :get_install_status
+                  ##
+                  # RPC-specific configuration for `get_chat_app_config`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :get_chat_app_config
+                  ##
+                  # RPC-specific configuration for `update_chat_app_config`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :update_chat_app_config
 
                   # @private
                   def initialize parent_rpcs = nil
@@ -1176,6 +1338,10 @@ module Google
                     @uninstall_deployment = ::Gapic::Config::Method.new uninstall_deployment_config
                     get_install_status_config = parent_rpcs.get_install_status if parent_rpcs.respond_to? :get_install_status
                     @get_install_status = ::Gapic::Config::Method.new get_install_status_config
+                    get_chat_app_config_config = parent_rpcs.get_chat_app_config if parent_rpcs.respond_to? :get_chat_app_config
+                    @get_chat_app_config = ::Gapic::Config::Method.new get_chat_app_config_config
+                    update_chat_app_config_config = parent_rpcs.update_chat_app_config if parent_rpcs.respond_to? :update_chat_app_config
+                    @update_chat_app_config = ::Gapic::Config::Method.new update_chat_app_config_config
 
                     yield self if block_given?
                   end

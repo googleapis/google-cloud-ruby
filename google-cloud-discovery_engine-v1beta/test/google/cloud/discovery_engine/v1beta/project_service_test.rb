@@ -75,6 +75,9 @@ class ::Google::Cloud::DiscoveryEngine::V1beta::ProjectService::ClientTest < Min
     accept_data_use_terms = true
     data_use_terms_version = "hello world"
     saas_params = {}
+    provision_intent = :PROVISION_INTENT_UNSPECIFIED
+    idp_config = {}
+    pre_provision_mode = true
 
     provision_project_client_stub = ClientStub.new grpc_response, grpc_operation do |name, request, options:|
       assert_equal :provision_project, name
@@ -83,6 +86,9 @@ class ::Google::Cloud::DiscoveryEngine::V1beta::ProjectService::ClientTest < Min
       assert_equal true, request["accept_data_use_terms"]
       assert_equal "hello world", request["data_use_terms_version"]
       assert_equal Gapic::Protobuf.coerce({}, to: ::Google::Cloud::DiscoveryEngine::V1beta::ProvisionProjectRequest::SaasParams), request["saas_params"]
+      assert_equal :PROVISION_INTENT_UNSPECIFIED, request["provision_intent"]
+      assert_equal Gapic::Protobuf.coerce({}, to: ::Google::Cloud::DiscoveryEngine::V1beta::IdpConfig), request["idp_config"]
+      assert_equal true, request["pre_provision_mode"]
       refute_nil options
     end
 
@@ -93,35 +99,35 @@ class ::Google::Cloud::DiscoveryEngine::V1beta::ProjectService::ClientTest < Min
       end
 
       # Use hash object
-      c.provision_project({ name: name, accept_data_use_terms: accept_data_use_terms, data_use_terms_version: data_use_terms_version, saas_params: saas_params }) do |response, operation|
+      c.provision_project({ name: name, accept_data_use_terms: accept_data_use_terms, data_use_terms_version: data_use_terms_version, saas_params: saas_params, provision_intent: provision_intent, idp_config: idp_config, pre_provision_mode: pre_provision_mode }) do |response, operation|
         assert_kind_of Gapic::Operation, response
         assert_equal grpc_response, response.grpc_op
         assert_equal grpc_operation, operation
       end
 
       # Use named arguments
-      c.provision_project name: name, accept_data_use_terms: accept_data_use_terms, data_use_terms_version: data_use_terms_version, saas_params: saas_params do |response, operation|
+      c.provision_project name: name, accept_data_use_terms: accept_data_use_terms, data_use_terms_version: data_use_terms_version, saas_params: saas_params, provision_intent: provision_intent, idp_config: idp_config, pre_provision_mode: pre_provision_mode do |response, operation|
         assert_kind_of Gapic::Operation, response
         assert_equal grpc_response, response.grpc_op
         assert_equal grpc_operation, operation
       end
 
       # Use protobuf object
-      c.provision_project ::Google::Cloud::DiscoveryEngine::V1beta::ProvisionProjectRequest.new(name: name, accept_data_use_terms: accept_data_use_terms, data_use_terms_version: data_use_terms_version, saas_params: saas_params) do |response, operation|
+      c.provision_project ::Google::Cloud::DiscoveryEngine::V1beta::ProvisionProjectRequest.new(name: name, accept_data_use_terms: accept_data_use_terms, data_use_terms_version: data_use_terms_version, saas_params: saas_params, provision_intent: provision_intent, idp_config: idp_config, pre_provision_mode: pre_provision_mode) do |response, operation|
         assert_kind_of Gapic::Operation, response
         assert_equal grpc_response, response.grpc_op
         assert_equal grpc_operation, operation
       end
 
       # Use hash object with options
-      c.provision_project({ name: name, accept_data_use_terms: accept_data_use_terms, data_use_terms_version: data_use_terms_version, saas_params: saas_params }, grpc_options) do |response, operation|
+      c.provision_project({ name: name, accept_data_use_terms: accept_data_use_terms, data_use_terms_version: data_use_terms_version, saas_params: saas_params, provision_intent: provision_intent, idp_config: idp_config, pre_provision_mode: pre_provision_mode }, grpc_options) do |response, operation|
         assert_kind_of Gapic::Operation, response
         assert_equal grpc_response, response.grpc_op
         assert_equal grpc_operation, operation
       end
 
       # Use protobuf object with options
-      c.provision_project(::Google::Cloud::DiscoveryEngine::V1beta::ProvisionProjectRequest.new(name: name, accept_data_use_terms: accept_data_use_terms, data_use_terms_version: data_use_terms_version, saas_params: saas_params), grpc_options) do |response, operation|
+      c.provision_project(::Google::Cloud::DiscoveryEngine::V1beta::ProvisionProjectRequest.new(name: name, accept_data_use_terms: accept_data_use_terms, data_use_terms_version: data_use_terms_version, saas_params: saas_params, provision_intent: provision_intent, idp_config: idp_config, pre_provision_mode: pre_provision_mode), grpc_options) do |response, operation|
         assert_kind_of Gapic::Operation, response
         assert_equal grpc_response, response.grpc_op
         assert_equal grpc_operation, operation

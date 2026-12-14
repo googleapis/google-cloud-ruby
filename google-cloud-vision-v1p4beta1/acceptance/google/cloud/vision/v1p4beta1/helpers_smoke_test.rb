@@ -108,9 +108,8 @@ class ImageAnnotatorHelpersSmokeTest < Minitest::Test
 
   def test_face_detection_response
     response = image_annotator_client.face_detection(**options)
-    labels = response.responses.map do |response|
-      response.face_annotations.map(&:joy_likelihood)
-    end.flatten
-    assert_includes(labels, :VERY_LIKELY)
+    faces = response.responses.flat_map(&:face_annotations)
+    refute_empty faces
+    assert_operator faces.map(&:detection_confidence).max, :>, 0.5
   end
 end

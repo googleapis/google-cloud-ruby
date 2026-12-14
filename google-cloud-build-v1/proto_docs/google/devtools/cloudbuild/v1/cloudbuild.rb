@@ -36,7 +36,7 @@ module Google
         # @!attribute [rw] name
         #   @return [::String]
         #     Identifier. Format:
-        #     `projects/{project}/locations/{location}/defaultServiceAccount`
+        #     `projects/{project}/locations/{location}/defaultServiceAccount`.
         # @!attribute [r] service_account_email
         #   @return [::String]
         #     Output only. The email address of the service account identity that will be
@@ -260,32 +260,55 @@ module Google
         #   @return [::Google::Cloud::Build::V1::StorageSource]
         #     If provided, get the source from this location in Cloud Storage.
         #
-        #     Note: The following fields are mutually exclusive: `storage_source`, `repo_source`, `git_source`, `storage_source_manifest`, `connected_repository`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        #     Note: The following fields are mutually exclusive: `storage_source`, `repo_source`, `git_source`, `storage_source_manifest`, `connected_repository`, `developer_connect_config`. If a field in that set is populated, all other fields in the set will automatically be cleared.
         # @!attribute [rw] repo_source
         #   @return [::Google::Cloud::Build::V1::RepoSource]
         #     If provided, get the source from this location in a Cloud Source
         #     Repository.
         #
-        #     Note: The following fields are mutually exclusive: `repo_source`, `storage_source`, `git_source`, `storage_source_manifest`, `connected_repository`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        #     Note: The following fields are mutually exclusive: `repo_source`, `storage_source`, `git_source`, `storage_source_manifest`, `connected_repository`, `developer_connect_config`. If a field in that set is populated, all other fields in the set will automatically be cleared.
         # @!attribute [rw] git_source
         #   @return [::Google::Cloud::Build::V1::GitSource]
         #     If provided, get the source from this Git repository.
         #
-        #     Note: The following fields are mutually exclusive: `git_source`, `storage_source`, `repo_source`, `storage_source_manifest`, `connected_repository`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        #     Note: The following fields are mutually exclusive: `git_source`, `storage_source`, `repo_source`, `storage_source_manifest`, `connected_repository`, `developer_connect_config`. If a field in that set is populated, all other fields in the set will automatically be cleared.
         # @!attribute [rw] storage_source_manifest
         #   @return [::Google::Cloud::Build::V1::StorageSourceManifest]
         #     If provided, get the source from this manifest in Cloud Storage.
         #     This feature is in Preview; see description
         #     [here](https://github.com/GoogleCloudPlatform/cloud-builders/tree/master/gcs-fetcher).
         #
-        #     Note: The following fields are mutually exclusive: `storage_source_manifest`, `storage_source`, `repo_source`, `git_source`, `connected_repository`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        #     Note: The following fields are mutually exclusive: `storage_source_manifest`, `storage_source`, `repo_source`, `git_source`, `connected_repository`, `developer_connect_config`. If a field in that set is populated, all other fields in the set will automatically be cleared.
         # @!attribute [rw] connected_repository
         #   @return [::Google::Cloud::Build::V1::ConnectedRepository]
         #     Optional. If provided, get the source from this 2nd-gen Google Cloud
         #     Build repository resource.
         #
-        #     Note: The following fields are mutually exclusive: `connected_repository`, `storage_source`, `repo_source`, `git_source`, `storage_source_manifest`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        #     Note: The following fields are mutually exclusive: `connected_repository`, `storage_source`, `repo_source`, `git_source`, `storage_source_manifest`, `developer_connect_config`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        # @!attribute [rw] developer_connect_config
+        #   @return [::Google::Cloud::Build::V1::DeveloperConnectConfig]
+        #     If provided, get the source from this Developer Connect config.
+        #
+        #     Note: The following fields are mutually exclusive: `developer_connect_config`, `storage_source`, `repo_source`, `git_source`, `storage_source_manifest`, `connected_repository`. If a field in that set is populated, all other fields in the set will automatically be cleared.
         class Source
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # This config defines the location of a source through Developer Connect.
+        # @!attribute [rw] git_repository_link
+        #   @return [::String]
+        #     Required. The Developer Connect Git repository link, formatted as
+        #     `projects/*/locations/*/connections/*/gitRepositoryLink/*`.
+        # @!attribute [rw] dir
+        #   @return [::String]
+        #     Required. Directory, relative to the source root, in which to run the
+        #     build.
+        # @!attribute [rw] revision
+        #   @return [::String]
+        #     Required. The revision to fetch from the Git repository such as a branch, a
+        #     tag, a commit SHA, or any Git ref.
+        class DeveloperConnectConfig
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
@@ -304,9 +327,29 @@ module Google
         # @!attribute [r] artifact_registry_package
         #   @return [::String]
         #     Output only. Path to the artifact in Artifact Registry.
+        # @!attribute [r] oci_media_type
+        #   @return [::Google::Cloud::Build::V1::BuiltImage::OCIMediaType]
+        #     Output only. The OCI media type of the artifact. Non-OCI images, such as
+        #     Docker images, will have an unspecified value.
         class BuiltImage
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
+
+          # Possible values for the OCI media type of the artifact.
+          # See https://specs.opencontainers.org/image-spec/media-types/ for more
+          # details.
+          module OCIMediaType
+            # Default value.
+            OCI_MEDIA_TYPE_UNSPECIFIED = 0
+
+            # The artifact is an image manifest, which represents a single image with
+            # all its layers.
+            IMAGE_MANIFEST = 1
+
+            # The artifact is an image index, which can contain a list of image
+            # manifests.
+            IMAGE_INDEX = 2
+          end
         end
 
         # Artifact uploaded using the PythonPackage directive.
@@ -381,6 +424,38 @@ module Google
         class UploadedNpmPackage
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # A generic artifact uploaded to Artifact Registry using the GenericArtifact
+        # directive.
+        # @!attribute [r] uri
+        #   @return [::String]
+        #     Output only. URI of the uploaded artifact. Ex:
+        #     projects/p1/locations/us/repositories/r1/packages/p1/versions/v1
+        # @!attribute [r] artifact_fingerprint
+        #   @return [::Google::Cloud::Build::V1::FileHashes]
+        #     Output only. The hash of the whole artifact.
+        # @!attribute [r] file_hashes
+        #   @return [::Google::Protobuf::Map{::String => ::Google::Cloud::Build::V1::FileHashes}]
+        #     Output only. The file hashes that make up the generic artifact.
+        # @!attribute [r] push_timing
+        #   @return [::Google::Cloud::Build::V1::TimeSpan]
+        #     Output only. Stores timing information for pushing the specified artifact.
+        # @!attribute [r] artifact_registry_package
+        #   @return [::String]
+        #     Output only. Path to the artifact in Artifact Registry.
+        class UploadedGenericArtifact
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+
+          # @!attribute [rw] key
+          #   @return [::String]
+          # @!attribute [rw] value
+          #   @return [::Google::Cloud::Build::V1::FileHashes]
+          class FileHashesEntry
+            include ::Google::Protobuf::MessageExts
+            extend ::Google::Protobuf::MessageExts::ClassMethods
+          end
         end
 
         # A step in the build pipeline.
@@ -501,7 +576,25 @@ module Google
         #     Option to include built-in and custom substitutions as env variables
         #     for this build step. This option will override the global option
         #     in BuildOption.
+        # @!attribute [rw] results
+        #   @return [::Array<::Google::Cloud::Build::V1::StepResult>]
+        #     Declaration of results for this build step.
         class BuildStep
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # StepResult is the declaration of a result for a build step.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The name of the result.
+        # @!attribute [rw] attestation_content
+        #   @return [::String]
+        #     Optional. The content of the attestation to be generated.
+        # @!attribute [rw] attestation_type
+        #   @return [::String]
+        #     Optional. The type of attestation to be generated.
+        class StepResult
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
@@ -550,6 +643,10 @@ module Google
         #     can produce this output by writing to `$BUILDER_OUTPUT/output`. Only the
         #     first 50KB of data is stored. Note that the `$BUILDER_OUTPUT` variable is
         #     read-only and can't be substituted.
+        # @!attribute [rw] build_step_results
+        #   @return [::Google::Protobuf::Map{::String => ::Google::Cloud::Build::V1::BuildStepResults}]
+        #     Results for build steps.
+        #     step_id -> <key, value>
         # @!attribute [rw] artifact_timing
         #   @return [::Google::Cloud::Build::V1::TimeSpan]
         #     Time to push all non-container artifacts to Cloud Storage.
@@ -566,9 +663,70 @@ module Google
         # @!attribute [rw] npm_packages
         #   @return [::Array<::Google::Cloud::Build::V1::UploadedNpmPackage>]
         #     Npm packages uploaded to Artifact Registry at the end of the build.
+        # @!attribute [r] generic_artifacts
+        #   @return [::Array<::Google::Cloud::Build::V1::UploadedGenericArtifact>]
+        #     Output only. Generic artifacts uploaded to Artifact Registry at the end of
+        #     the build.
+        # @!attribute [r] resource_usage
+        #   @return [::Google::Cloud::Build::V1::BuildResourceUsage]
+        #     Output only. Aggregated metrics for the build.
         class Results
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
+
+          # @!attribute [rw] key
+          #   @return [::String]
+          # @!attribute [rw] value
+          #   @return [::Google::Cloud::Build::V1::BuildStepResults]
+          class BuildStepResultsEntry
+            include ::Google::Protobuf::MessageExts
+            extend ::Google::Protobuf::MessageExts::ClassMethods
+          end
+        end
+
+        # Aggregated/summary metrics over the entire build lifecycle.
+        # @!attribute [r] total_cpu_duration
+        #   @return [::Google::Protobuf::Duration]
+        #     Output only. Total CPU execution time consumed across all cores during
+        #     build execution.
+        # @!attribute [r] average_cpu_utilization
+        #   @return [::Float]
+        #     Output only. The average CPU utilization ratio across all vCPUs over the
+        #     duration of the build, expressed as a fraction in the range [0.0, 1.0].
+        # @!attribute [r] peak_cpu_utilization
+        #   @return [::Float]
+        #     Output only. The highest CPU utilization ratio across all vCPUs observed
+        #     over the duration of the build, expressed as a fraction in the range
+        #     [0.0, 1.0].
+        # @!attribute [r] average_memory_utilization
+        #   @return [::Float]
+        #     Output only. The average memory utilization ratio over the duration of the
+        #     build, expressed as a fraction in the range [0.0, 1.0].
+        # @!attribute [r] peak_memory_utilization
+        #   @return [::Float]
+        #     Output only. The highest memory utilization ratio observed over the
+        #     duration of the build, expressed as a fraction in the range [0.0, 1.0].
+        class BuildResourceUsage
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Results for a build step.
+        # @!attribute [rw] results
+        #   @return [::Google::Protobuf::Map{::String => ::String}]
+        #     Results for a build step.
+        class BuildStepResults
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+
+          # @!attribute [rw] key
+          #   @return [::String]
+          # @!attribute [rw] value
+          #   @return [::String]
+          class ResultsEntry
+            include ::Google::Protobuf::MessageExts
+            extend ::Google::Protobuf::MessageExts::ClassMethods
+          end
         end
 
         # An artifact that was uploaded during a build. This
@@ -874,15 +1032,34 @@ module Google
         #     If set to true disable all dependency fetching (ignoring the default
         #     source as well).
         #
-        #     Note: The following fields are mutually exclusive: `empty`, `git_source`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        #     Note: The following fields are mutually exclusive: `empty`, `git_source`, `generic_artifact`. If a field in that set is populated, all other fields in the set will automatically be cleared.
         # @!attribute [rw] git_source
         #   @return [::Google::Cloud::Build::V1::Dependency::GitSourceDependency]
         #     Represents a git repository as a build dependency.
         #
-        #     Note: The following fields are mutually exclusive: `git_source`, `empty`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        #     Note: The following fields are mutually exclusive: `git_source`, `empty`, `generic_artifact`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        # @!attribute [rw] generic_artifact
+        #   @return [::Google::Cloud::Build::V1::Dependency::GenericArtifactDependency]
+        #     Represents a generic artifact as a build dependency.
+        #
+        #     Note: The following fields are mutually exclusive: `generic_artifact`, `empty`, `git_source`. If a field in that set is populated, all other fields in the set will automatically be cleared.
         class Dependency
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
+
+          # Represents a generic artifact as a build dependency.
+          # @!attribute [rw] resource
+          #   @return [::String]
+          #     Required. The location to download the artifact files from. Ex:
+          #     projects/p1/locations/us/repositories/r1/packages/p1/versions/v1
+          # @!attribute [rw] dest_path
+          #   @return [::String]
+          #     Optional. Where the artifact files should be placed on the worker.
+          #     Required when specified in `Build.dependencies`.
+          class GenericArtifactDependency
+            include ::Google::Protobuf::MessageExts
+            extend ::Google::Protobuf::MessageExts::ClassMethods
+          end
 
           # Represents a git repository as a build dependency.
           # @!attribute [rw] repository
@@ -1012,6 +1189,22 @@ module Google
         #     account's credentials.
         #
         #     If any packages fail to be pushed, the build is marked FAILURE.
+        # @!attribute [rw] oci
+        #   @return [::Array<::Google::Cloud::Build::V1::Artifacts::Oci>]
+        #     Optional. A list of OCI images to be uploaded to Artifact Registry upon
+        #     successful completion of all build steps.
+        #
+        #     OCI images in the specified paths will be uploaded
+        #     to the specified Artifact Registry repository using the builder service
+        #     account's credentials.
+        #
+        #     If any images fail to be pushed, the build is marked FAILURE.
+        # @!attribute [rw] generic_artifacts
+        #   @return [::Array<::Google::Cloud::Build::V1::Artifacts::GenericArtifact>]
+        #     Optional. A list of generic artifacts to be uploaded to Artifact Registry
+        #     upon successful completion of all build steps.
+        #
+        #     If any artifacts fail to be pushed, the build is marked FAILURE.
         class Artifacts
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -1066,6 +1259,12 @@ module Google
           #   @return [::String]
           #     Maven `version` value used when uploading the artifact to Artifact
           #     Registry.
+          # @!attribute [rw] deploy_folder
+          #   @return [::String]
+          #     Optional. Path to a folder containing the files to upload to Artifact
+          #     Registry. This can be either an absolute path, e.g.
+          #     `/workspace/my-app/target/`, or a relative path from /workspace, e.g.
+          #     `my-app/target/`. This field is mutually exclusive with the `path` field.
           class MavenArtifact
             include ::Google::Protobuf::MessageExts
             extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -1144,6 +1343,40 @@ module Google
           #
           #     Only one of `archive` or `package_path` can be specified.
           class NpmPackage
+            include ::Google::Protobuf::MessageExts
+            extend ::Google::Protobuf::MessageExts::ClassMethods
+          end
+
+          # OCI image to upload to Artifact Registry upon successful completion of all
+          # build steps.
+          # @!attribute [rw] file
+          #   @return [::String]
+          #     Required. Path on the local file system where to find the container to
+          #     upload. e.g. /workspace/my-image.tar
+          # @!attribute [rw] registry_path
+          #   @return [::String]
+          #     Required. Registry path to upload the container to.
+          #     e.g. us-east1-docker.pkg.dev/my-project/my-repo/my-image
+          # @!attribute [rw] tags
+          #   @return [::Array<::String>]
+          #     Optional. Tags to apply to the uploaded image.
+          #     e.g. latest, 1.0.0
+          class Oci
+            include ::Google::Protobuf::MessageExts
+            extend ::Google::Protobuf::MessageExts::ClassMethods
+          end
+
+          # Generic artifact to upload to Artifact Registry upon successful completion
+          # of all build steps.
+          # @!attribute [rw] registry_path
+          #   @return [::String]
+          #     Required. Registry path to upload the generic artifact to, in the form
+          #     projects/$PROJECT/locations/$LOCATION/repositories/$REPO/packages/$PACKAGE/versions/$VERSION
+          # @!attribute [rw] folder
+          #   @return [::String]
+          #     Required. Path to the generic artifact in the build's workspace to be
+          #     uploaded to Artifact Registry.
+          class GenericArtifact
             include ::Google::Protobuf::MessageExts
             extend ::Google::Protobuf::MessageExts::ClassMethods
           end
@@ -1256,6 +1489,9 @@ module Google
 
             # Use a sha512 hash.
             SHA512 = 4
+
+            # Use a dirsum_sha256 hash.
+            DIRSUM_SHA256 = 5
           end
         end
 
@@ -1555,6 +1791,15 @@ module Google
         #     Format:
         #     `projects/{project}/locations/{location}/githubEnterpriseConfigs/{id}`.
         #     `projects/{project}/githubEnterpriseConfigs/{id}`.
+        #
+        #     Note: The following fields are mutually exclusive: `github_enterprise_config`, `bitbucket_server_config`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        # @!attribute [rw] bitbucket_server_config
+        #   @return [::String]
+        #     The full resource name of the bitbucket server config.
+        #     Format:
+        #     `projects/{project}/locations/{location}/bitbucketServerConfigs/{id}`.
+        #
+        #     Note: The following fields are mutually exclusive: `bitbucket_server_config`, `github_enterprise_config`. If a field in that set is populated, all other fields in the set will automatically be cleared.
         class GitRepoSource
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -1593,6 +1838,15 @@ module Google
         #     Format:
         #     `projects/{project}/locations/{location}/githubEnterpriseConfigs/{id}`.
         #     `projects/{project}/githubEnterpriseConfigs/{id}`.
+        #
+        #     Note: The following fields are mutually exclusive: `github_enterprise_config`, `bitbucket_server_config`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        # @!attribute [rw] bitbucket_server_config
+        #   @return [::String]
+        #     The full resource name of the bitbucket server config.
+        #     Format:
+        #     `projects/{project}/locations/{location}/bitbucketServerConfigs/{id}`.
+        #
+        #     Note: The following fields are mutually exclusive: `bitbucket_server_config`, `github_enterprise_config`. If a field in that set is populated, all other fields in the set will automatically be cleared.
         class GitFileSource
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -1616,6 +1870,9 @@ module Google
 
             # A GitLab-hosted repo.
             GITLAB = 4
+
+            # A Bitbucket Cloud-hosted repo.
+            BITBUCKET_CLOUD = 5
           end
         end
 
@@ -1666,6 +1923,10 @@ module Google
         #   @return [::Google::Cloud::Build::V1::WebhookConfig]
         #     WebhookConfig describes the configuration of a trigger that
         #     creates a build whenever a webhook is sent to a trigger's webhook URL.
+        # @!attribute [rw] bitbucket_server_trigger_config
+        #   @return [::Google::Cloud::Build::V1::BitbucketServerTriggerConfig]
+        #     BitbucketServerTriggerConfig describes the configuration of a trigger that
+        #     creates a build whenever a Bitbucket Server event is received.
         # @!attribute [rw] autodetect
         #   @return [::Boolean]
         #     Autodetect build configuration.  The following precedence is used (case
@@ -1726,9 +1987,6 @@ module Google
         #     filter and included_files is not empty, then we make sure that at
         #     least one of those files matches a included_files glob. If not,
         #     then we do not trigger a build.
-        # @!attribute [rw] filter
-        #   @return [::String]
-        #     Optional. A Common Expression Language string.
         # @!attribute [rw] source_to_build
         #   @return [::Google::Cloud::Build::V1::GitRepoSource]
         #     The repo and ref of the repository from which to build. This field
@@ -1741,18 +1999,36 @@ module Google
         #   @return [::Google::Cloud::Build::V1::ApprovalConfig]
         #     Configuration for manual approval to start a build invocation of this
         #     BuildTrigger.
+        # @!attribute [rw] filter
+        #   @return [::String]
+        #     A Common Expression Language string.
         # @!attribute [rw] service_account
         #   @return [::String]
         #     The service account used for all user-controlled operations including
         #     UpdateBuildTrigger, RunBuildTrigger, CreateBuild, and CancelBuild.
         #     If no service account is set and the legacy Cloud Build service account
-        #     (`[PROJECT_NUM]@cloudbuild.gserviceaccount.com`) is the default for the
+        #     ([PROJECT_NUM]@cloudbuild.gserviceaccount.com) is the default for the
         #     project then it will be used instead.
         #     Format: `projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT_ID_OR_EMAIL}`
+        # @!attribute [rw] event_type
+        #   @return [::Google::Cloud::Build::V1::EventType]
+        #     EventType allows the user to explicitly set the type of event
+        #     to which this BuildTrigger should respond. This field will be validated
+        #     against the rest of the configuration if it is set.
+        # @!attribute [rw] include_build_logs
+        #   @return [::Google::Cloud::Build::V1::BuildTrigger::IncludeBuildLogs]
+        #     If set to INCLUDE_BUILD_LOGS_WITH_STATUS, log url will be shown on GitHub
+        #     page when build status is final. Setting this field to
+        #     INCLUDE_BUILD_LOGS_WITH_STATUS for non GitHub triggers results in
+        #     INVALID_ARGUMENT error.
         # @!attribute [rw] repository_event_config
         #   @return [::Google::Cloud::Build::V1::RepositoryEventConfig]
         #     The configuration of a trigger that creates a build whenever an event from
         #     Repo API is received.
+        # @!attribute [rw] developer_connect_event_config
+        #   @return [::Google::Cloud::Build::V1::DeveloperConnectEventConfig]
+        #     Optional. The configuration of a trigger that creates a build whenever an
+        #     event from the DeveloperConnect API is received.
         class BuildTrigger
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -1764,6 +2040,15 @@ module Google
           class SubstitutionsEntry
             include ::Google::Protobuf::MessageExts
             extend ::Google::Protobuf::MessageExts::ClassMethods
+          end
+
+          # The options of enabling showing build logs on GitHub.
+          module IncludeBuildLogs
+            # Build logs will not be shown on GitHub.
+            INCLUDE_BUILD_LOGS_UNSPECIFIED = 0
+
+            # Build logs will be shown on GitHub.
+            INCLUDE_BUILD_LOGS_WITH_STATUS = 1
           end
         end
 
@@ -1802,6 +2087,60 @@ module Google
 
             # The SCM repo is GITLAB Enterprise.
             GITLAB_ENTERPRISE = 3
+
+            # The SCM repo is BITBUCKET Data Center.
+            BITBUCKET_DATA_CENTER = 4
+
+            # The SCM repo is BITBUCKET Cloud.
+            BITBUCKET_CLOUD = 5
+          end
+        end
+
+        # The configuration of a trigger that creates a build whenever an event from
+        # the DeveloperConnect API is received.
+        # @!attribute [rw] git_repository_link
+        #   @return [::String]
+        #     Required. The Developer Connect Git repository link, formatted as
+        #     `projects/*/locations/*/connections/*/gitRepositoryLink/*`.
+        # @!attribute [r] git_repository_link_type
+        #   @return [::Google::Cloud::Build::V1::DeveloperConnectEventConfig::GitRepositoryLinkType]
+        #     Output only. The type of DeveloperConnect GitRepositoryLink.
+        # @!attribute [rw] pull_request
+        #   @return [::Google::Cloud::Build::V1::PullRequestFilter]
+        #     Filter to match changes in pull requests.
+        #
+        #     Note: The following fields are mutually exclusive: `pull_request`, `push`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        # @!attribute [rw] push
+        #   @return [::Google::Cloud::Build::V1::PushFilter]
+        #     Filter to match changes in refs like branches and tags.
+        #
+        #     Note: The following fields are mutually exclusive: `push`, `pull_request`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        class DeveloperConnectEventConfig
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+
+          # All possible SCM repo types from DeveloperConnect
+          module GitRepositoryLinkType
+            # If unspecified, GitRepositoryLinkType defaults to GITHUB.
+            GIT_REPOSITORY_LINK_TYPE_UNSPECIFIED = 0
+
+            # The SCM repo is GITHUB.
+            GITHUB = 1
+
+            # The SCM repo is GITHUB_ENTERPRISE.
+            GITHUB_ENTERPRISE = 2
+
+            # The SCM repo is GITLAB.
+            GITLAB = 3
+
+            # The SCM repo is GITLAB_ENTERPRISE.
+            GITLAB_ENTERPRISE = 4
+
+            # The SCM repo is BITBUCKET_DATA_CENTER.
+            BITBUCKET_DATA_CENTER = 5
+
+            # The SCM repo is BITBUCKET_CLOUD.
+            BITBUCKET_CLOUD = 6
           end
         end
 
@@ -1830,6 +2169,12 @@ module Google
         #     filter to match changes in refs like branches, tags.
         #
         #     Note: The following fields are mutually exclusive: `push`, `pull_request`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        # @!attribute [rw] enterprise_config_resource_name
+        #   @return [::String]
+        #     The resource name of the github enterprise config that should be
+        #     applied to this installation.
+        #     For example:
+        #     "projects/\\{$project_id}/locations/\\{$location_id}/githubEnterpriseConfigs/\\{$config_id}"
         class GitHubEventsConfig
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -1901,6 +2246,42 @@ module Google
             # The secret provided in auth_method has been deleted.
             SECRET_DELETED = 2
           end
+        end
+
+        # BitbucketServerTriggerConfig describes the configuration of a trigger that
+        # creates a build whenever a Bitbucket Server event is received.
+        # @!attribute [rw] repo_slug
+        #   @return [::String]
+        #     Required. Slug of the repository.
+        #     A repository slug is a URL-friendly version of a repository name,
+        #     automatically generated by Bitbucket for use in the URL. For example, if
+        #     the repository name is 'test repo', in the URL it would become 'test-repo'
+        #     as in https://mybitbucket.server/projects/TEST/repos/test-repo.
+        # @!attribute [rw] project_key
+        #   @return [::String]
+        #     Required. Key of the project that the repo is in. For example: The key for
+        #     https://mybitbucket.server/projects/TEST/repos/test-repo is "TEST".
+        # @!attribute [rw] pull_request
+        #   @return [::Google::Cloud::Build::V1::PullRequestFilter]
+        #     Filter to match changes in pull requests.
+        #
+        #     Note: The following fields are mutually exclusive: `pull_request`, `push`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        # @!attribute [rw] push
+        #   @return [::Google::Cloud::Build::V1::PushFilter]
+        #     Filter to match changes in refs like branches, tags.
+        #
+        #     Note: The following fields are mutually exclusive: `push`, `pull_request`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        # @!attribute [rw] bitbucket_server_config_resource
+        #   @return [::String]
+        #     Required. The Bitbucket server config resource that this trigger config
+        #     maps to.
+        # @!attribute [r] bitbucket_server_config
+        #   @return [::Google::Cloud::Build::V1::BitbucketServerConfig]
+        #     Output only. The BitbucketServerConfig specified in the
+        #     bitbucket_server_config_resource field.
+        class BitbucketServerTriggerConfig
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
         end
 
         # PullRequestFilter contains filter properties for matching GitHub Pull
@@ -2172,6 +2553,10 @@ module Google
         #     Optional. Option to specify whether structured logging is enabled.
         #
         #     If true, JSON-formatted logs are parsed as structured logs.
+        # @!attribute [rw] pubsub_topic
+        #   @return [::String]
+        #     Optional. Option to specify the Pub/Sub topic to receive build status
+        #     updates.
         # @!attribute [rw] worker_release
         #   @return [::String]
         #     Optional. Option to specify which release or release channel
@@ -2179,6 +2564,12 @@ module Google
         # @!attribute [r] resolved_worker_release
         #   @return [::String]
         #     Output only. Worker release resolved from the release channel.
+        # @!attribute [rw] ranked_machine_series
+        #   @deprecated This field is deprecated and may be removed in the next major version update.
+        #   @return [::Array<::Google::Cloud::Build::V1::MachineSeries>]
+        #     Optional. Deprecated: Use
+        #     {::Google::Cloud::Build::V1::PrivatePoolV1Config::WorkerConfig#ranked_machine_series PrivatePoolV1Config.WorkerConfig.ranked_machine_series}
+        #     instead. This field has no effect.
         class BuildOptions
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -2321,6 +2712,35 @@ module Google
           end
         end
 
+        # RPC request object accepted by the ReceiveWebhook RPC method.
+        # @!attribute [rw] body
+        #   @return [::Google::Api::HttpBody]
+        #     HTTP request body.
+        # @!attribute [rw] webhook_key
+        #   @return [::String]
+        #     For GitHub Enterprise webhooks, this key is used to associate the webhook
+        #     request with the GitHubEnterpriseConfig to use for validation.
+        class WebhookRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # RPC request object accepted by the ReceiveRegionalWebhook RPC method.
+        # @!attribute [rw] location
+        #   @return [::String]
+        #     Required. The location where the webhook should be sent.
+        # @!attribute [rw] body
+        #   @return [::Google::Api::HttpBody]
+        #     HTTP request body.
+        # @!attribute [rw] webhook_key
+        #   @return [::String]
+        #     For GitHub Enterprise webhooks, this key is used to associate the webhook
+        #     request with the GitHubEnterpriseConfig to use for validation.
+        class RegionalWebhookRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
         # ReceiveTriggerWebhookRequest [Experimental] is the request object accepted by
         # the ReceiveTriggerWebhook method.
         # @!attribute [rw] name
@@ -2351,11 +2771,345 @@ module Google
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
 
+        # BitbucketServerConfig represents the configuration for a Bitbucket Server.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Identifier. The resource name for the config.
+        # @!attribute [rw] host_uri
+        #   @return [::String]
+        #     Required. Immutable. The URI of the Bitbucket Server host.
+        #     Once this field has been set, it cannot be changed.
+        #     If you need to change it, please create another BitbucketServerConfig.
+        # @!attribute [rw] secrets
+        #   @return [::Google::Cloud::Build::V1::BitbucketServerSecrets]
+        #     Required. Secret Manager secrets needed by the config.
+        # @!attribute [rw] create_time
+        #   @return [::Google::Protobuf::Timestamp]
+        #     Time when the config was created.
+        # @!attribute [rw] username
+        #   @return [::String]
+        #     Username of the account Cloud Build will use on Bitbucket Server.
+        # @!attribute [r] webhook_key
+        #   @return [::String]
+        #     Output only. UUID included in webhook requests. The UUID is used to look up
+        #     the corresponding config.
+        # @!attribute [rw] api_key
+        #   @return [::String]
+        #     Required. Immutable. API Key that will be attached to webhook.
+        #     Once this field has been set, it cannot be changed.
+        #     If you need to change it, please create another BitbucketServerConfig.
+        # @!attribute [r] connected_repositories
+        #   @return [::Array<::Google::Cloud::Build::V1::BitbucketServerRepositoryId>]
+        #     Output only. Connected Bitbucket Server repositories for this config.
+        # @!attribute [rw] peered_network
+        #   @return [::String]
+        #     Optional. The network to be used when reaching out to the Bitbucket Server
+        #     instance. The VPC network must be enabled for private service connection.
+        #     This should be set if the Bitbucket Server instance is hosted on-premises
+        #     and not reachable by public internet.
+        #     If this field is left empty, no network peering will occur and calls to
+        #     the Bitbucket Server instance will be made over the public internet.
+        #     Must be in the format
+        #     `projects/{project}/global/networks/{network}`, where \\{project}
+        #     is a project number or id and \\{network} is the name of a
+        #     VPC network in the project.
+        # @!attribute [rw] ssl_ca
+        #   @return [::String]
+        #     Optional. SSL certificate to use for requests to Bitbucket Server.
+        #     The format should be PEM format but the extension can be one of .pem, .cer,
+        #     or .crt.
+        # @!attribute [rw] peered_network_ip_range
+        #   @return [::String]
+        #     Immutable. IP range within the peered network. This is specified in CIDR
+        #     notation with a slash and the subnet prefix size. You can optionally
+        #     specify an IP address before the subnet prefix value. e.g. `192.168.0.0/29`
+        #     would specify an IP range starting at 192.168.0.0 with a 29 bit prefix
+        #     size. `/16` would specify a prefix size of 16 bits, with an automatically
+        #     determined IP within the peered VPC. If unspecified, a value of `/24` will
+        #     be used. The field only has an effect if peered_network is set.
+        class BitbucketServerConfig
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # BitbucketServerSecrets represents the secrets in Secret Manager for a
+        # Bitbucket Server.
+        # @!attribute [rw] admin_access_token_version_name
+        #   @return [::String]
+        #     Required. The resource name for the admin access token's secret version.
+        # @!attribute [rw] read_access_token_version_name
+        #   @return [::String]
+        #     Required. The resource name for the read access token's secret version.
+        # @!attribute [rw] webhook_secret_version_name
+        #   @return [::String]
+        #     Required. Immutable. The resource name for the webhook secret's secret
+        #     version. Once this field has been set, it cannot be changed. If you need to
+        #     change it, please create another BitbucketServerConfig.
+        class BitbucketServerSecrets
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # RPC request object accepted by the CreateBitbucketServerConfig RPC method.
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Name of the parent resource.
+        # @!attribute [rw] bitbucket_server_config
+        #   @return [::Google::Cloud::Build::V1::BitbucketServerConfig]
+        #     Required. The Bitbucket Server configuration. Name should not be set.
+        # @!attribute [rw] bitbucket_server_config_id
+        #   @return [::String]
+        #     Optional. The ID to use for the BitbucketServerConfig, which will become
+        #     the final component of the BitbucketServerConfig's resource name.
+        #
+        #     bitbucket_server_config_id must meet the following requirements:
+        #     + They must contain only alphanumeric characters and dashes.
+        #     + They can be 1-64 characters long.
+        #     + They must begin and end with an alphanumeric character.
+        class CreateBitbucketServerConfigRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # RPC request object accepted by the UpdateBitbucketServerConfig RPC method.
+        # @!attribute [rw] bitbucket_server_config
+        #   @return [::Google::Cloud::Build::V1::BitbucketServerConfig]
+        #     Required. The config to update. Name is used to identify the config to
+        #     update.
+        # @!attribute [rw] update_mask
+        #   @return [::Google::Protobuf::FieldMask]
+        #     Update mask for the resource. If this is set, the server will only update
+        #     the fields specified in the field mask. Otherwise, a full update of the
+        #     mutable resource fields will be performed.
+        class UpdateBitbucketServerConfigRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # RPC request object accepted by the GetBitbucketServerConfig RPC method.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The config resource name.
+        class GetBitbucketServerConfigRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # RPC request object accepted by ListBitbucketServerConfigs RPC method.
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Name of the parent resource.
+        # @!attribute [rw] page_size
+        #   @return [::Integer]
+        #     The maximum number of configs to return. The service may return fewer than
+        #     this value.
+        #     If unspecified, at most 50 configs will be returned.
+        #     The maximum value is 1000; values above 1000 will be coerced to 1000.
+        # @!attribute [rw] page_token
+        #   @return [::String]
+        #     A page token, received from a previous `ListBitbucketServerConfigsRequest`
+        #     call. Provide this to retrieve the subsequent page.
+        #
+        #     When paginating, all other parameters provided to
+        #     `ListBitbucketServerConfigsRequest` must match the call that provided the
+        #     page token.
+        class ListBitbucketServerConfigsRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # RPC response object returned by ListBitbucketServerConfigs RPC method.
+        # @!attribute [rw] bitbucket_server_configs
+        #   @return [::Array<::Google::Cloud::Build::V1::BitbucketServerConfig>]
+        #     A list of BitbucketServerConfigs
+        # @!attribute [rw] next_page_token
+        #   @return [::String]
+        #     A token that can be sent as `page_token` to retrieve the next page.
+        #     If this field is omitted, there are no subsequent pages.
+        class ListBitbucketServerConfigsResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # RPC request object accepted by RemoveBitbucketServerConnectedRepository RPC
+        # method.
+        # @!attribute [rw] config
+        #   @return [::String]
+        #     Required. The name of the `BitbucketServerConfig` to remove a connected
+        #     repository. Format:
+        #     `projects/{project}/locations/{location}/bitbucketServerConfigs/{config}`
+        # @!attribute [rw] connected_repository
+        #   @return [::Google::Cloud::Build::V1::BitbucketServerRepositoryId]
+        #     The connected repository to remove.
+        class RemoveBitbucketServerConnectedRepositoryRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # RPC request object accepted by DeleteGitHubEnterpriseConfig RPC method.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     Required. The config resource name.
+        class DeleteBitbucketServerConfigRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # RPC request object accepted by
+        # BatchCreateBitbucketServerConnectedRepositories RPC method.
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     The name of the `BitbucketServerConfig` that added connected repository.
+        #     Format:
+        #     `projects/{project}/locations/{location}/bitbucketServerConfigs/{config}`
+        # @!attribute [rw] requests
+        #   @return [::Array<::Google::Cloud::Build::V1::CreateBitbucketServerConnectedRepositoryRequest>]
+        #     Required. Requests to connect Bitbucket Server repositories.
+        class BatchCreateBitbucketServerConnectedRepositoriesRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Request to connect a repository from a connected Bitbucket Server host.
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. The name of the `BitbucketServerConfig` that added connected
+        #     repository. Format:
+        #     `projects/{project}/locations/{location}/bitbucketServerConfigs/{config}`
+        # @!attribute [rw] bitbucket_server_connected_repository
+        #   @return [::Google::Cloud::Build::V1::BitbucketServerConnectedRepository]
+        #     Required. The Bitbucket Server repository to connect.
+        class CreateBitbucketServerConnectedRepositoryRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Response of BatchCreateBitbucketServerConnectedRepositories RPC method
+        # including all successfully connected Bitbucket Server repositories.
+        # @!attribute [rw] bitbucket_server_connected_repositories
+        #   @return [::Array<::Google::Cloud::Build::V1::BitbucketServerConnectedRepository>]
+        #     The connected Bitbucket Server repositories.
+        class BatchCreateBitbucketServerConnectedRepositoriesResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # / BitbucketServerConnectedRepository represents a connected Bitbucket Server
+        # / repository.
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     The name of the `BitbucketServerConfig` that added connected repository.
+        #     Format:
+        #     `projects/{project}/locations/{location}/bitbucketServerConfigs/{config}`
+        # @!attribute [rw] repo
+        #   @return [::Google::Cloud::Build::V1::BitbucketServerRepositoryId]
+        #     The Bitbucket Server repositories to connect.
+        # @!attribute [r] status
+        #   @return [::Google::Rpc::Status]
+        #     Output only. The status of the repo connection request.
+        class BitbucketServerConnectedRepository
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Metadata for `BatchCreateBitbucketServerConnectedRepositories` operation.
+        # @!attribute [rw] config
+        #   @return [::String]
+        #     The name of the `BitbucketServerConfig` that added connected repositories.
+        #     Format:
+        #     `projects/{project}/locations/{location}/bitbucketServerConfigs/{config}`
+        # @!attribute [rw] create_time
+        #   @return [::Google::Protobuf::Timestamp]
+        #     Time the operation was created.
+        # @!attribute [rw] complete_time
+        #   @return [::Google::Protobuf::Timestamp]
+        #     Time the operation was completed.
+        class BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # BitbucketServerRepositoryId identifies a specific repository hosted on a
+        # Bitbucket Server.
+        # @!attribute [rw] project_key
+        #   @return [::String]
+        #     Required. Identifier for the project storing the repository.
+        # @!attribute [rw] repo_slug
+        #   @return [::String]
+        #     Required. Identifier for the repository.
+        # @!attribute [r] webhook_id
+        #   @return [::Integer]
+        #     Output only. The ID of the webhook that was created for receiving events
+        #     from this repo. We only create and manage a single webhook for each repo.
+        class BitbucketServerRepositoryId
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # BitbucketServerRepository represents a repository hosted on a Bitbucket
+        # Server.
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     The resource name of the repository.
+        # @!attribute [rw] display_name
+        #   @return [::String]
+        #     Display name of the repository.
+        # @!attribute [rw] description
+        #   @return [::String]
+        #     Description of the repository.
+        # @!attribute [rw] browse_uri
+        #   @return [::String]
+        #     Link to the browse repo page on the Bitbucket Server instance.
+        # @!attribute [rw] repo_id
+        #   @return [::Google::Cloud::Build::V1::BitbucketServerRepositoryId]
+        #     Identifier for a repository hosted on a Bitbucket Server.
+        class BitbucketServerRepository
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # RPC request object accepted by ListBitbucketServerRepositories RPC method.
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Required. Name of the parent resource.
+        # @!attribute [rw] page_size
+        #   @return [::Integer]
+        #     The maximum number of configs to return. The service may return fewer than
+        #     this value.
+        #     The maximum value is 1000; values above 1000 will be coerced to 1000.
+        # @!attribute [rw] page_token
+        #   @return [::String]
+        #     A page token, received from a previous
+        #     `ListBitbucketServerRepositoriesRequest` call. Provide this to retrieve
+        #     the subsequent page.
+        #
+        #     When paginating, all other parameters provided to
+        #     `ListBitbucketServerConfigsRequest` must match the call that provided the
+        #     page token.
+        class ListBitbucketServerRepositoriesRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # RPC response object returned by the ListBitbucketServerRepositories RPC
+        # method.
+        # @!attribute [rw] bitbucket_server_repositories
+        #   @return [::Array<::Google::Cloud::Build::V1::BitbucketServerRepository>]
+        #     List of Bitbucket Server repositories.
+        # @!attribute [rw] next_page_token
+        #   @return [::String]
+        #     A token that can be sent as `page_token` to retrieve the next page.
+        #     If this field is omitted, there are no subsequent pages.
+        class ListBitbucketServerRepositoriesResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
         # GitHubEnterpriseConfig represents a configuration for a GitHub Enterprise
         # server.
         # @!attribute [rw] name
         #   @return [::String]
-        #     The full resource name for the GitHubEnterpriseConfig
+        #     Identifier. The full resource name for the GitHubEnterpriseConfig
         #     For example:
         #     "projects/\\{$project_id}/locations/\\{$location_id}/githubEnterpriseConfigs/\\{$config_id}"
         # @!attribute [rw] host_url
@@ -2401,6 +3155,22 @@ module Google
         # GitHubEnterpriseSecrets represents the names of all necessary secrets in
         # Secret Manager for a GitHub Enterprise server.
         # Format is: projects/<project number>/secrets/<secret name>.
+        # @!attribute [rw] private_key_name
+        #   @deprecated This field is deprecated and may be removed in the next major version update.
+        #   @return [::String]
+        #     The resource name for the private key secret.
+        # @!attribute [rw] webhook_secret_name
+        #   @deprecated This field is deprecated and may be removed in the next major version update.
+        #   @return [::String]
+        #     The resource name for the webhook secret in Secret Manager.
+        # @!attribute [rw] oauth_secret_name
+        #   @deprecated This field is deprecated and may be removed in the next major version update.
+        #   @return [::String]
+        #     The resource name for the OAuth secret in Secret Manager.
+        # @!attribute [rw] oauth_client_id_name
+        #   @deprecated This field is deprecated and may be removed in the next major version update.
+        #   @return [::String]
+        #     The resource name for the OAuth client ID secret in Secret Manager.
         # @!attribute [rw] private_key_version_name
         #   @return [::String]
         #     The resource name for the private key secret version.
@@ -2414,6 +3184,111 @@ module Google
         #   @return [::String]
         #     The resource name for the OAuth client ID secret version in Secret Manager.
         class GitHubEnterpriseSecrets
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # RPC request object accepted by CreateGitHubEnterpriseConfig RPC method.
+        # @!attribute [rw] project_id
+        #   @deprecated This field is deprecated and may be removed in the next major version update.
+        #   @return [::String]
+        #     ID of the project.
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Name of the parent project.
+        #     For example: projects/\\{$project_number} or projects/\\{$project_id}
+        # @!attribute [rw] config
+        #   @return [::Google::Cloud::Build::V1::GitHubEnterpriseConfig]
+        #     Required. The GitHubEnterprise configuration. Name should not be set.
+        # @!attribute [rw] ghe_config_id
+        #   @return [::String]
+        #     Optional. The ID to use for the GithubEnterpriseConfig, which will become
+        #     the final component of the GithubEnterpriseConfig's resource name.
+        #
+        #     ghe_config_id must meet the following requirements:
+        #     + They must contain only alphanumeric characters and dashes.
+        #     + They can be 1-64 characters long.
+        #     + They must begin and end with an alphanumeric character
+        class CreateGitHubEnterpriseConfigRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # RPC request object accepted by UpdateGitHubEnterpriseConfigRequest RPC
+        # method.
+        # @!attribute [rw] github_enterprise_config
+        #   @return [::Google::Cloud::Build::V1::GitHubEnterpriseConfig]
+        #     Required. The `GitHubEnterpriseConfig` to update.
+        #     The `name` field is used to identify the `GitHubEnterpriseConfig`
+        #     to be updated.
+        #     Format: "projects/project-1/githubEnterpriseConfigs/id"
+        # @!attribute [rw] update_mask
+        #   @return [::Google::Protobuf::FieldMask]
+        #     Update mask for the resource. If this is set,
+        #     the server will only update the fields specified in the field mask.
+        #     Otherwise, a full update of the mutable resource fields will be performed.
+        class UpdateGitHubEnterpriseConfigRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # RPC request object accepted by GetGitHubEnterpriseConfig RPC method.
+        # @!attribute [rw] project_id
+        #   @deprecated This field is deprecated and may be removed in the next major version update.
+        #   @return [::String]
+        #     ID of the project
+        # @!attribute [rw] config_id
+        #   @deprecated This field is deprecated and may be removed in the next major version update.
+        #   @return [::String]
+        #     Unique identifier of the `GitHubEnterpriseConfig`
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     This field should contain the name of the enterprise config resource.
+        #     For example:
+        #     "projects/\\{$project_id}/locations/\\{$location_id}/githubEnterpriseConfigs/\\{$config_id}"
+        class GetGitHubEnterpriseConfigRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # RPC request object accepted by ListGithubEnterpriseConfigs RPC method.
+        # @!attribute [rw] project_id
+        #   @deprecated This field is deprecated and may be removed in the next major version update.
+        #   @return [::String]
+        #     ID of the project
+        # @!attribute [rw] parent
+        #   @return [::String]
+        #     Name of the parent project.
+        #     For example: projects/\\{$project_number} or projects/\\{$project_id}
+        class ListGithubEnterpriseConfigsRequest
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # RPC response object returned by ListGithubEnterpriseConfigs RPC method.
+        # @!attribute [rw] configs
+        #   @return [::Array<::Google::Cloud::Build::V1::GitHubEnterpriseConfig>]
+        #     A list of GitHubEnterpriseConfigs
+        class ListGithubEnterpriseConfigsResponse
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # RPC request object accepted by DeleteGitHubEnterpriseConfig RPC method.
+        # @!attribute [rw] project_id
+        #   @deprecated This field is deprecated and may be removed in the next major version update.
+        #   @return [::String]
+        #     ID of the project
+        # @!attribute [rw] config_id
+        #   @deprecated This field is deprecated and may be removed in the next major version update.
+        #   @return [::String]
+        #     Unique identifier of the `GitHubEnterpriseConfig`
+        # @!attribute [rw] name
+        #   @return [::String]
+        #     This field should contain the name of the enterprise config resource.
+        #     For example:
+        #     "projects/\\{$project_id}/locations/\\{$location_id}/githubEnterpriseConfigs/\\{$config_id}"
+        class DeleteGitHubEnterpriseConfigRequest
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
@@ -2531,6 +3406,14 @@ module Google
           #     See [Worker pool config
           #     file](https://cloud.google.com/build/docs/private-pools/worker-pool-config-file-schema).
           #     If left blank, Cloud Build will use a sensible default.
+          # @!attribute [rw] ranked_machine_series
+          #   @return [::Array<::Google::Cloud::Build::V1::MachineSeries>]
+          #     Optional. Ranked list (earlier items have higher priority) of Machine
+          #     Series to consider when provisioning worker VMs. The pool's requirements
+          #     will be matched to a [pre-sized machine
+          #     type](/compute/docs/general-purpose-machines)
+          #     which is available in the pool's region. If left blank, Cloud Build will
+          #     use a sensible default.
           # @!attribute [rw] disk_size_gb
           #   @return [::Integer]
           #     Size of the disk attached to the worker, in GB.
@@ -2787,6 +3670,166 @@ module Google
         class DeleteWorkerPoolOperationMetadata
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Metadata for `CreateGithubEnterpriseConfig` operation.
+        # @!attribute [rw] github_enterprise_config
+        #   @return [::String]
+        #     The resource name of the GitHubEnterprise to be created.
+        #     Format:
+        #     `projects/{project}/locations/{location}/githubEnterpriseConfigs/{id}`.
+        # @!attribute [rw] create_time
+        #   @return [::Google::Protobuf::Timestamp]
+        #     Time the operation was created.
+        # @!attribute [rw] complete_time
+        #   @return [::Google::Protobuf::Timestamp]
+        #     Time the operation was completed.
+        class CreateGitHubEnterpriseConfigOperationMetadata
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Metadata for `UpdateGitHubEnterpriseConfig` operation.
+        # @!attribute [rw] github_enterprise_config
+        #   @return [::String]
+        #     The resource name of the GitHubEnterprise to be updated.
+        #     Format:
+        #     `projects/{project}/locations/{location}/githubEnterpriseConfigs/{id}`.
+        # @!attribute [rw] create_time
+        #   @return [::Google::Protobuf::Timestamp]
+        #     Time the operation was created.
+        # @!attribute [rw] complete_time
+        #   @return [::Google::Protobuf::Timestamp]
+        #     Time the operation was completed.
+        class UpdateGitHubEnterpriseConfigOperationMetadata
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Metadata for `DeleteGitHubEnterpriseConfig` operation.
+        # @!attribute [rw] github_enterprise_config
+        #   @return [::String]
+        #     The resource name of the GitHubEnterprise to be deleted.
+        #     Format:
+        #     `projects/{project}/locations/{location}/githubEnterpriseConfigs/{id}`.
+        # @!attribute [rw] create_time
+        #   @return [::Google::Protobuf::Timestamp]
+        #     Time the operation was created.
+        # @!attribute [rw] complete_time
+        #   @return [::Google::Protobuf::Timestamp]
+        #     Time the operation was completed.
+        class DeleteGitHubEnterpriseConfigOperationMetadata
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Metadata for `ProcessAppManifestCallback` operation.
+        # @!attribute [rw] github_enterprise_config
+        #   @return [::String]
+        #     The resource name of the GitHubEnterprise to be created.
+        #     Format:
+        #     `projects/{project}/locations/{location}/githubEnterpriseConfigs/{id}`.
+        # @!attribute [rw] create_time
+        #   @return [::Google::Protobuf::Timestamp]
+        #     Time the operation was created.
+        # @!attribute [rw] complete_time
+        #   @return [::Google::Protobuf::Timestamp]
+        #     Time the operation was completed.
+        class ProcessAppManifestCallbackOperationMetadata
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Metadata for `CreateBitbucketServerConfig` operation.
+        # @!attribute [rw] bitbucket_server_config
+        #   @return [::String]
+        #     The resource name of the BitbucketServerConfig to be created.
+        #     Format:
+        #     `projects/{project}/locations/{location}/bitbucketServerConfigs/{id}`.
+        # @!attribute [rw] create_time
+        #   @return [::Google::Protobuf::Timestamp]
+        #     Time the operation was created.
+        # @!attribute [rw] complete_time
+        #   @return [::Google::Protobuf::Timestamp]
+        #     Time the operation was completed.
+        class CreateBitbucketServerConfigOperationMetadata
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Metadata for `UpdateBitbucketServerConfig` operation.
+        # @!attribute [rw] bitbucket_server_config
+        #   @return [::String]
+        #     The resource name of the BitbucketServerConfig to be updated.
+        #     Format:
+        #     `projects/{project}/locations/{location}/bitbucketServerConfigs/{id}`.
+        # @!attribute [rw] create_time
+        #   @return [::Google::Protobuf::Timestamp]
+        #     Time the operation was created.
+        # @!attribute [rw] complete_time
+        #   @return [::Google::Protobuf::Timestamp]
+        #     Time the operation was completed.
+        class UpdateBitbucketServerConfigOperationMetadata
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Metadata for `DeleteBitbucketServerConfig` operation.
+        # @!attribute [rw] bitbucket_server_config
+        #   @return [::String]
+        #     The resource name of the BitbucketServerConfig to be deleted.
+        #     Format:
+        #     `projects/{project}/locations/{location}/bitbucketServerConfigs/{id}`.
+        # @!attribute [rw] create_time
+        #   @return [::Google::Protobuf::Timestamp]
+        #     Time the operation was created.
+        # @!attribute [rw] complete_time
+        #   @return [::Google::Protobuf::Timestamp]
+        #     Time the operation was completed.
+        class DeleteBitbucketServerConfigOperationMetadata
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # EventType represents the type of event to which
+        # a BuildTrigger responds.
+        module EventType
+          # EVENT_TYPE_UNSPECIFIED event_types are ignored.
+          EVENT_TYPE_UNSPECIFIED = 0
+
+          # REPO corresponds to the supported VCS
+          # integrations.
+          REPO = 1
+
+          # WEBHOOK corresponds to webhook triggers.
+          WEBHOOK = 2
+
+          # PUBSUB corresponds to pubsub triggers.
+          PUBSUB = 3
+
+          # MANUAL corresponds to manual-only invoked
+          # triggers.
+          MANUAL = 4
+        end
+
+        # A collection of VM machine types. Each series includes all machine
+        # generations and processor variants for that machine type. For example,
+        # `MACHINE_SERIES_N` includes N4 (Intel), N4D (AMD), N4A (Axion), and older
+        # generations like N2 and N2D.
+        #
+        # This enum is not frozen; new values may be added in the future.
+        module MachineSeries
+          # Should not be used.
+          MACHINE_SERIES_UNSPECIFIED = 0
+
+          # Cost-optimized machines such as E2.
+          MACHINE_SERIES_E = 1
+
+          # General-purpose machines such as N4.
+          MACHINE_SERIES_N = 2
+
+          # Performance-optimized machines such as C4.
+          MACHINE_SERIES_C = 3
         end
       end
     end

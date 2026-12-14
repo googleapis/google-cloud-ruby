@@ -24,7 +24,7 @@ module Google
     module AgentRegistry
       module V1
         module AgentRegistry
-          # Service for managing Agents, Endpoints, McpServers, Services, and Bindings.
+          # Service for managing Agent Registry resources.
           class Service
 
             include ::GRPC::GenericService
@@ -71,6 +71,70 @@ module Google
             rpc :DeleteBinding, ::Google::Cloud::AgentRegistry::V1::DeleteBindingRequest, ::Google::Longrunning::Operation
             # Fetches available Bindings.
             rpc :FetchAvailableBindings, ::Google::Cloud::AgentRegistry::V1::FetchAvailableBindingsRequest, ::Google::Cloud::AgentRegistry::V1::FetchAvailableBindingsResponse
+            # =========================================================================
+            # # Skills Collection APIs
+            #
+            # Creates a Skill resource container, optionally publishing the initial
+            # SkillRevision inline in a single, atomic CRUD roundtrip.
+            rpc :CreateSkill, ::Google::Cloud::AgentRegistry::V1::CreateSkillRequest, ::Google::Longrunning::Operation
+            # Fetches the active configuration and metadata of a Skill.
+            rpc :GetSkill, ::Google::Cloud::AgentRegistry::V1::GetSkillRequest, ::Google::Cloud::AgentRegistry::V1::Skill
+            # Updates Skill metadata or overrides active pointers/state using REST
+            # standard PATCH.
+            rpc :UpdateSkill, ::Google::Cloud::AgentRegistry::V1::UpdateSkillRequest, ::Google::Longrunning::Operation
+            # Deletes a Skill container along with all its revisions.
+            rpc :DeleteSkill, ::Google::Cloud::AgentRegistry::V1::DeleteSkillRequest, ::Google::Longrunning::Operation
+            # Lists logical Skills available in a project.
+            rpc :ListSkills, ::Google::Cloud::AgentRegistry::V1::ListSkillsRequest, ::Google::Cloud::AgentRegistry::V1::ListSkillsResponse
+            # Custom deep-search method to filter by frontmatter or query SKILL.md text
+            # blobs.
+            rpc :SearchSkills, ::Google::Cloud::AgentRegistry::V1::SearchSkillsRequest, ::Google::Cloud::AgentRegistry::V1::SearchSkillsResponse
+            # Creates a new immutable revision and triggers validation pipelines.
+            rpc :CreateSkillRevision, ::Google::Cloud::AgentRegistry::V1::CreateSkillRevisionRequest, ::Google::Longrunning::Operation
+            # Gets details of a single immutable Revision.
+            rpc :GetSkillRevision, ::Google::Cloud::AgentRegistry::V1::GetSkillRevisionRequest, ::Google::Cloud::AgentRegistry::V1::SkillRevision
+            # Deletes a specific revision (restricted to admins to purge accidentally
+            # committed secrets).
+            rpc :DeleteSkillRevision, ::Google::Cloud::AgentRegistry::V1::DeleteSkillRevisionRequest, ::Google::Longrunning::Operation
+            # Lists all revisions belonging to a parent Skill.
+            rpc :ListSkillRevisions, ::Google::Cloud::AgentRegistry::V1::ListSkillRevisionsRequest, ::Google::Cloud::AgentRegistry::V1::ListSkillRevisionsResponse
+            # Fetches details of a specific Publisher.
+            rpc :GetPublisher, ::Google::Cloud::AgentRegistry::V1::GetPublisherRequest, ::Google::Cloud::AgentRegistry::V1::Publisher
+            # Lists all Publishers in a location.
+            rpc :ListPublishers, ::Google::Cloud::AgentRegistry::V1::ListPublishersRequest, ::Google::Cloud::AgentRegistry::V1::ListPublishersResponse
+            # Gets details of a single AI Application.
+            rpc :GetAiApplication, ::Google::Cloud::AgentRegistry::V1::GetAiApplicationRequest, ::Google::Cloud::AgentRegistry::V1::AiApplication
+            # Lists AI Applications in a given project and location.
+            rpc :ListAiApplications, ::Google::Cloud::AgentRegistry::V1::ListAiApplicationsRequest, ::Google::Cloud::AgentRegistry::V1::ListAiApplicationsResponse
+            # Gets details of a single Agent under an AI Application.
+            rpc :GetAiApplicationAgent, ::Google::Cloud::AgentRegistry::V1::GetAiApplicationAgentRequest, ::Google::Cloud::AgentRegistry::V1::Agent
+            # Lists Agents under an AI Application.
+            rpc :ListAiApplicationAgents, ::Google::Cloud::AgentRegistry::V1::ListAiApplicationAgentsRequest, ::Google::Cloud::AgentRegistry::V1::ListAiApplicationAgentsResponse
+            # Gets details of a single McpServer under an AI Application.
+            rpc :GetAiApplicationMcpServer, ::Google::Cloud::AgentRegistry::V1::GetAiApplicationMcpServerRequest, ::Google::Cloud::AgentRegistry::V1::McpServer
+            # Lists McpServers under an AI Application.
+            rpc :ListAiApplicationMcpServers, ::Google::Cloud::AgentRegistry::V1::ListAiApplicationMcpServersRequest, ::Google::Cloud::AgentRegistry::V1::ListAiApplicationMcpServersResponse
+            # Gets details of a single Finding.
+            rpc :GetFinding, ::Google::Cloud::AgentRegistry::V1::GetFindingRequest, ::Google::Cloud::AgentRegistry::V1::Finding
+            # Lists Findings in a given project and location.
+            rpc :ListFindings, ::Google::Cloud::AgentRegistry::V1::ListFindingsRequest, ::Google::Cloud::AgentRegistry::V1::ListFindingsResponse
+            # Gets details of a single Endpoint under an AI Application.
+            rpc :GetAiApplicationEndpoint, ::Google::Cloud::AgentRegistry::V1::GetAiApplicationEndpointRequest, ::Google::Cloud::AgentRegistry::V1::Endpoint
+            # Lists Endpoints under an AI Application.
+            rpc :ListAiApplicationEndpoints, ::Google::Cloud::AgentRegistry::V1::ListAiApplicationEndpointsRequest, ::Google::Cloud::AgentRegistry::V1::ListAiApplicationEndpointsResponse
+            # =========================================================================
+            # # Skill Encryption Spec Service Methods
+            #
+            # Gets the customer-managed encryption key (CMEK) configuration for Skills in
+            # a specific project and location.
+            rpc :GetSkillEncryptionSpec, ::Google::Cloud::AgentRegistry::V1::GetSkillEncryptionSpecRequest, ::Google::Cloud::AgentRegistry::V1::SkillEncryptionSpec
+            # Updates the customer-managed encryption key (CMEK) configuration for Skills
+            # in a specific project and location.
+            #
+            # This method is only allowed when no Skills exist in the target project and
+            # location. If any Skill already exists in the location, the request fails
+            # with `FAILED_PRECONDITION`.
+            rpc :UpdateSkillEncryptionSpec, ::Google::Cloud::AgentRegistry::V1::UpdateSkillEncryptionSpecRequest, ::Google::Longrunning::Operation
           end
 
           Stub = Service.rpc_stub_class

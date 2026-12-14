@@ -90,16 +90,19 @@ describe Google::Cloud::Bigquery, :bigquery do
   end
 
   it "create a dataset with access rules" do
-    bigquery.create_dataset dataset_with_access_id do |ds|
+    created = bigquery.create_dataset dataset_with_access_id do |ds|
       ds.access do |acl|
-        acl.add_writer_special :all
+        acl.add_writer_special :writers
       end
     end
     fresh = bigquery.dataset dataset_with_access_id
     _(fresh).wont_be :nil?
     _(fresh.access).wont_be :empty?
     _(fresh.access.to_a).must_be_kind_of Array
-    assert fresh.access.writer_special? :all
+    assert fresh.access.writer_special? :writers
+    refute fresh.access.reader_special? :readers
+  ensure
+    created&.delete force: true
   end
 
   it "should run a query" do

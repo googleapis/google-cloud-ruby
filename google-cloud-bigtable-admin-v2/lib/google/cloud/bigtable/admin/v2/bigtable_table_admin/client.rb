@@ -2845,7 +2845,7 @@ module Google
               #   @param options [::Gapic::CallOptions, ::Hash]
               #     Overrides the default settings for this call, e.g, timeout, retries, etc. Optional.
               #
-              # @overload restore_table(parent: nil, table_id: nil, backup: nil)
+              # @overload restore_table(parent: nil, table_id: nil, backup: nil, table: nil, update_mask: nil)
               #   Pass arguments to `restore_table` via keyword arguments. Note that at
               #   least one keyword argument is required. To specify no parameters, or to keep all
               #   the default parameter values, pass an empty Hash as a request object (see above).
@@ -2861,6 +2861,23 @@ module Google
               #   @param backup [::String]
               #     Name of the backup from which to restore.  Values are of the form
               #     `projects/<project>/instances/<instance>/clusters/<cluster>/backups/<backup>`.
+              #   @param table [::Google::Cloud::Bigtable::Admin::V2::Table, ::Hash]
+              #     Optional. Properties of the table to be restored. Only the fields specified
+              #     in update_mask will be used to set the restored table's properties.
+              #   @param update_mask [::Google::Protobuf::FieldMask, ::Hash]
+              #     Optional. The list of fields to set on the new table.
+              #     A mask specifying which fields (e.g. `deletion_protection`) in the `table`
+              #     field should be set. This mask is relative to the `table` field, not
+              #     to the request message. The wildcard (*) path is currently not supported.
+              #     Currently RestoreTable only supports the following fields for modification:
+              #
+              #     * `deletion_protection`: Defaults to `false` if not set.
+              #     * `automated_backup_policy`: Defaults to no automated backup policy if not
+              #     set.
+              #
+              #     Output-only fields in the mask will be ignored. If any other field not
+              #     listed above is included in `update_mask`, it will result in an
+              #     INVALID_ARGUMENT error.
               #
               # @yield [response, operation] Access the result along with the RPC operation
               # @yieldparam response [::Gapic::Operation]

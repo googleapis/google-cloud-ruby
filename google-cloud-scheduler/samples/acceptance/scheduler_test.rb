@@ -29,16 +29,9 @@ class SchedulerSampleServerTest < Minitest::Test
 
   def setup
     @project = ENV["GOOGLE_CLOUD_PROJECT"]
-    @location_id = ENV["LOCATION_ID"] || "us-central1"
-
-    client = Google::Cloud::Scheduler.cloud_scheduler
-    location_path = "projects/#{@project}/locations/#{@location_id}"
-
-    begin
-      client.list_jobs parent: location_path
-    rescue Google::Cloud::Error
-      @location_id = "us-east4"
-    end
+    # The job has an App Engine target, so it must be created in the region of
+    # the test project's App Engine app.
+    @location_id = ENV["SCHEDULER_LOCATION_ID"] || "us-central1"
   end
 
   def test_create_and_delete_a_job

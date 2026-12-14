@@ -104,6 +104,126 @@
               "methods": [
                 "fetch_available_bindings"
               ]
+            },
+            "CreateSkill": {
+              "methods": [
+                "create_skill"
+              ]
+            },
+            "GetSkill": {
+              "methods": [
+                "get_skill"
+              ]
+            },
+            "UpdateSkill": {
+              "methods": [
+                "update_skill"
+              ]
+            },
+            "DeleteSkill": {
+              "methods": [
+                "delete_skill"
+              ]
+            },
+            "ListSkills": {
+              "methods": [
+                "list_skills"
+              ]
+            },
+            "SearchSkills": {
+              "methods": [
+                "search_skills"
+              ]
+            },
+            "CreateSkillRevision": {
+              "methods": [
+                "create_skill_revision"
+              ]
+            },
+            "GetSkillRevision": {
+              "methods": [
+                "get_skill_revision"
+              ]
+            },
+            "DeleteSkillRevision": {
+              "methods": [
+                "delete_skill_revision"
+              ]
+            },
+            "ListSkillRevisions": {
+              "methods": [
+                "list_skill_revisions"
+              ]
+            },
+            "GetPublisher": {
+              "methods": [
+                "get_publisher"
+              ]
+            },
+            "ListPublishers": {
+              "methods": [
+                "list_publishers"
+              ]
+            },
+            "GetAiApplication": {
+              "methods": [
+                "get_ai_application"
+              ]
+            },
+            "ListAiApplications": {
+              "methods": [
+                "list_ai_applications"
+              ]
+            },
+            "GetAiApplicationAgent": {
+              "methods": [
+                "get_ai_application_agent"
+              ]
+            },
+            "ListAiApplicationAgents": {
+              "methods": [
+                "list_ai_application_agents"
+              ]
+            },
+            "GetAiApplicationMcpServer": {
+              "methods": [
+                "get_ai_application_mcp_server"
+              ]
+            },
+            "ListAiApplicationMcpServers": {
+              "methods": [
+                "list_ai_application_mcp_servers"
+              ]
+            },
+            "GetFinding": {
+              "methods": [
+                "get_finding"
+              ]
+            },
+            "ListFindings": {
+              "methods": [
+                "list_findings"
+              ]
+            },
+            "GetAiApplicationEndpoint": {
+              "methods": [
+                "get_ai_application_endpoint"
+              ]
+            },
+            "ListAiApplicationEndpoints": {
+              "methods": [
+                "list_ai_application_endpoints"
+              ]
+            },
+            "GetSkillEncryptionSpec": {
+              "methods": [
+                "get_skill_encryption_spec"
+              ]
+            },
+            "UpdateSkillEncryptionSpec": {
+              "methods": [
+                "update_skill_encryption_spec"
+              ]
             }
           }
         }

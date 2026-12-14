@@ -76,9 +76,26 @@ module Google
         #     Optional. The session id, chosen by the client. This should be an
         #     unguessable string. If the client does not intend to reconnect to this
         #     session, the client may leave session_id unset.
+        # @!attribute [rw] authentication_type
+        #   @return [::Google::Cloud::Sql::V1beta4::StartSession::DatabaseAuthenticationType]
+        #     Optional. Indicates that the database authentication type user is
+        #     requesting. Default is PASSWORD if not set.
         class StartSession
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
+
+          # Indicates the type of database authentication that the user is requesting.
+          module DatabaseAuthenticationType
+            # The database authentication type is unspecified.
+            DATABASE_AUTHENTICATION_TYPE_UNSPECIFIED = 0
+
+            # The database authentication type is password (built-in) or manual IAM
+            # authentication (default option).
+            PASSWORD = 1
+
+            # The database authentication type is auto IAM authentication.
+            AUTO_IAM_AUTHENTICATION = 2
+          end
         end
 
         # Reconnects to an existing session. The client must send this as the first

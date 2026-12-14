@@ -2335,6 +2335,13 @@ module Google
         # steps in [Service Account Authentication](
         # https://cloud.google.com/iam/docs/service-accounts).
         #
+        # **Warning:** By default, this method uses the legacy V2 signing
+        # process (`:v2`), which isn't considered secure and lacks the security
+        # protections of V4 signing. For stronger security, use the
+        # [V4 signing process](https://cloud.google.com/storage/docs/access-control/signed-urls)
+        # (`version: :v4`) instead and migrate any existing V2 signed URL
+        # workflows to V4.
+        #
         # @see https://cloud.google.com/storage/docs/access-control/signed-urls
         #   Signed URLs guide
         # @see https://cloud.google.com/storage/docs/access-control/signed-urls#signing-resumable
@@ -2377,7 +2384,9 @@ module Google
         #   [Service Account Credentials signBlob](https://cloud.google.com/iam/docs/reference/credentials/rest/v1/projects.serviceAccounts/signBlob)
         #   method as shown in the example below.
         # @param [Hash] query Query string parameters to include in the signed
-        #   URL. The given parameters are not verified by the signature.
+        #   URL. Under `:v2` (the default), the given parameters are not
+        #   verified by the signature; under `:v4`, they are included in the
+        #   signature.
         #
         #   Parameters such as `response-content-disposition` and
         #   `response-content-type` can alter the behavior of the response when
@@ -2399,7 +2408,7 @@ module Google
         #   `my-load-balancer-domain.tld`.
         # @param [Symbol, String] version The version of the signed credential
         #   to create. Must be one of `:v2` or `:v4`. The default value is
-        #   `:v2`.
+        #   `:v2`. For stronger security, use `:v4` (see the warning above).
         #
         # @return [String] The signed URL.
         #

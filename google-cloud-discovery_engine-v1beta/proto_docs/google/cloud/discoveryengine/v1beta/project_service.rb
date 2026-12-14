@@ -44,6 +44,29 @@ module Google
         # @!attribute [rw] saas_params
         #   @return [::Google::Cloud::DiscoveryEngine::V1beta::ProvisionProjectRequest::SaasParams]
         #     Optional. Parameters for Agentspace.
+        # @!attribute [rw] provision_intent
+        #   @return [::Google::Cloud::DiscoveryEngine::V1beta::ProvisionProjectRequest::ProvisionIntent]
+        #     Optional. The caller states whether the provisioning is for the new or the
+        #     classic Gemini Enterprise experience.
+        # @!attribute [rw] idp_config
+        #   @return [::Google::Cloud::DiscoveryEngine::V1beta::IdpConfig]
+        #     Optional. The identity provider for this location. When provided, the
+        #     location's {::Google::Cloud::DiscoveryEngine::V1beta::AclConfig AclConfig} is
+        #     set from it as part of provisioning.
+        # @!attribute [rw] pre_provision_mode
+        #   @return [::Boolean]
+        #     Optional. Runs only the common project-level pre-provisioning steps
+        #     (service agents, agent identity pools, project-scoped extension bindings,
+        #     App Hub registry, Sobi agent default identity, and Sobi default Model Armor
+        #     template) without reading or writing the Customer, Collection, or UserStore
+        #     tables, CapabilityConfig, tenant project, default engine, or trial licenses
+        #     when `true`.
+        #
+        #     Assumes no customer exists yet. Customer-level or non-SOBI fields
+        #     (`accept_data_use_terms`, `data_use_terms_version`, `saas_params`,
+        #     `idp_config`, and `PROVISION_INTENT_LEGACY`) are rejected with
+        #     `INVALID_ARGUMENT`, and the returned completed `Operation` has an empty
+        #     response.
         class ProvisionProjectRequest
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -61,6 +84,19 @@ module Google
           class SaasParams
             include ::Google::Protobuf::MessageExts
             extend ::Google::Protobuf::MessageExts::ClassMethods
+          end
+
+          # Which experience the caller is provisioning.
+          module ProvisionIntent
+            # Unspecified.
+            PROVISION_INTENT_UNSPECIFIED = 0
+
+            # The caller is provisioning for the new Gemini Enterprise experience.
+            PROVISION_INTENT_SOBI = 1
+
+            # The caller is provisioning for the classic Gemini Enterprise
+            # experience.
+            PROVISION_INTENT_LEGACY = 2
           end
         end
 

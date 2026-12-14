@@ -591,6 +591,1999 @@ module Google
               end
 
               ##
+              # Obtain high level information and list of Spark Applications corresponding
+              # to a batch
+              #
+              # @overload search_spark_applications(request, options = nil)
+              #   Pass arguments to `search_spark_applications` via a request object, either of type
+              #   {::Google::Cloud::Dataproc::V1::SearchSparkApplicationsRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Dataproc::V1::SearchSparkApplicationsRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload search_spark_applications(parent: nil, page_size: nil, page_token: nil)
+              #   Pass arguments to `search_spark_applications` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param parent [::String]
+              #     Required. The fully qualified name of the batch to retrieve
+              #     in the format
+              #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID"
+              #   @param page_size [::Integer]
+              #     Optional. Maximum number of applications to return in each response.
+              #     The service may return fewer than this.
+              #     The default page size is 10; the maximum page size is 100.
+              #   @param page_token [::String]
+              #     Optional. A page token received from a previous `SearchSparkApplications`
+              #     call. Provide this token to retrieve the subsequent page.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Rest::PagedEnumerable<::Google::Cloud::Dataproc::V1::SparkApplication>]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Rest::PagedEnumerable<::Google::Cloud::Dataproc::V1::SparkApplication>]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/dataproc/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Dataproc::V1::SearchSparkApplicationsRequest.new
+              #
+              #   # Call the search_spark_applications method.
+              #   result = client.search_spark_applications request
+              #
+              #   # The returned object is of type Gapic::PagedEnumerable. You can iterate
+              #   # over elements, and API calls will be issued to fetch pages as needed.
+              #   result.each do |item|
+              #     # Each element is of type ::Google::Cloud::Dataproc::V1::SparkApplication.
+              #     p item
+              #   end
+              #
+              def search_spark_applications request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Dataproc::V1::SearchSparkApplicationsRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.search_spark_applications.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Dataproc::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.search_spark_applications.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.search_spark_applications.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @batch_controller_stub.search_spark_applications request, options do |result, operation|
+                  result = ::Gapic::Rest::PagedEnumerable.new @batch_controller_stub, :search_spark_applications, "spark_applications", request, result, options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Obtain high level information corresponding to a single Spark Application.
+              #
+              # @overload access_spark_application(request, options = nil)
+              #   Pass arguments to `access_spark_application` via a request object, either of type
+              #   {::Google::Cloud::Dataproc::V1::AccessSparkApplicationRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Dataproc::V1::AccessSparkApplicationRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload access_spark_application(name: nil, parent: nil)
+              #   Pass arguments to `access_spark_application` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. The fully qualified name of the spark application to retrieve
+              #     in the format
+              #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+              #   @param parent [::String]
+              #     Required. Parent (Batch) resource reference.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::AccessSparkApplicationResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::AccessSparkApplicationResponse]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/dataproc/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Dataproc::V1::AccessSparkApplicationRequest.new
+              #
+              #   # Call the access_spark_application method.
+              #   result = client.access_spark_application request
+              #
+              #   # The returned object is of type Google::Cloud::Dataproc::V1::AccessSparkApplicationResponse.
+              #   p result
+              #
+              def access_spark_application request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Dataproc::V1::AccessSparkApplicationRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.access_spark_application.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Dataproc::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.access_spark_application.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.access_spark_application.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @batch_controller_stub.access_spark_application request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Obtain list of spark jobs corresponding to a Spark Application.
+              #
+              # @overload search_spark_application_jobs(request, options = nil)
+              #   Pass arguments to `search_spark_application_jobs` via a request object, either of type
+              #   {::Google::Cloud::Dataproc::V1::SearchSparkApplicationJobsRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Dataproc::V1::SearchSparkApplicationJobsRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload search_spark_application_jobs(name: nil, parent: nil, job_status: nil, page_size: nil, page_token: nil)
+              #   Pass arguments to `search_spark_application_jobs` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. The fully qualified name of the spark application to retrieve
+              #     in the format
+              #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+              #   @param parent [::String]
+              #     Required. Parent (Batch) resource reference.
+              #   @param job_status [::Google::Cloud::Dataproc::V1::JobExecutionStatus]
+              #     Optional. List only jobs in the specific state.
+              #   @param page_size [::Integer]
+              #     Optional. Maximum number of jobs to return in each response.
+              #     The service may return fewer than this.
+              #     The default page size is 10; the maximum page size is 100.
+              #   @param page_token [::String]
+              #     Optional. A page token received from a previous SearchSparkApplicationJobs
+              #     call. Provide this token to retrieve the subsequent page.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Rest::PagedEnumerable<::Google::Cloud::Dataproc::V1::JobData>]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Rest::PagedEnumerable<::Google::Cloud::Dataproc::V1::JobData>]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/dataproc/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Dataproc::V1::SearchSparkApplicationJobsRequest.new
+              #
+              #   # Call the search_spark_application_jobs method.
+              #   result = client.search_spark_application_jobs request
+              #
+              #   # The returned object is of type Gapic::PagedEnumerable. You can iterate
+              #   # over elements, and API calls will be issued to fetch pages as needed.
+              #   result.each do |item|
+              #     # Each element is of type ::Google::Cloud::Dataproc::V1::JobData.
+              #     p item
+              #   end
+              #
+              def search_spark_application_jobs request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Dataproc::V1::SearchSparkApplicationJobsRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.search_spark_application_jobs.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Dataproc::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.search_spark_application_jobs.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.search_spark_application_jobs.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @batch_controller_stub.search_spark_application_jobs request, options do |result, operation|
+                  result = ::Gapic::Rest::PagedEnumerable.new @batch_controller_stub, :search_spark_application_jobs, "spark_application_jobs", request, result, options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Obtain data corresponding to a spark job for a Spark Application.
+              #
+              # @overload access_spark_application_job(request, options = nil)
+              #   Pass arguments to `access_spark_application_job` via a request object, either of type
+              #   {::Google::Cloud::Dataproc::V1::AccessSparkApplicationJobRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Dataproc::V1::AccessSparkApplicationJobRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload access_spark_application_job(name: nil, parent: nil, job_id: nil)
+              #   Pass arguments to `access_spark_application_job` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. The fully qualified name of the spark application to retrieve
+              #     in the format
+              #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+              #   @param parent [::String]
+              #     Required. Parent (Batch) resource reference.
+              #   @param job_id [::Integer]
+              #     Required. Job ID to fetch data for.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::AccessSparkApplicationJobResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::AccessSparkApplicationJobResponse]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/dataproc/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Dataproc::V1::AccessSparkApplicationJobRequest.new
+              #
+              #   # Call the access_spark_application_job method.
+              #   result = client.access_spark_application_job request
+              #
+              #   # The returned object is of type Google::Cloud::Dataproc::V1::AccessSparkApplicationJobResponse.
+              #   p result
+              #
+              def access_spark_application_job request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Dataproc::V1::AccessSparkApplicationJobRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.access_spark_application_job.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Dataproc::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.access_spark_application_job.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.access_spark_application_job.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @batch_controller_stub.access_spark_application_job request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Obtain data corresponding to stages for a Spark Application.
+              #
+              # @overload search_spark_application_stages(request, options = nil)
+              #   Pass arguments to `search_spark_application_stages` via a request object, either of type
+              #   {::Google::Cloud::Dataproc::V1::SearchSparkApplicationStagesRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Dataproc::V1::SearchSparkApplicationStagesRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload search_spark_application_stages(name: nil, parent: nil, stage_status: nil, page_size: nil, page_token: nil, summary_metrics_mask: nil)
+              #   Pass arguments to `search_spark_application_stages` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. The fully qualified name of the spark application to retrieve
+              #     in the format
+              #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+              #   @param parent [::String]
+              #     Required. Parent (Batch) resource reference.
+              #   @param stage_status [::Google::Cloud::Dataproc::V1::StageStatus]
+              #     Optional. List only stages in the given state.
+              #   @param page_size [::Integer]
+              #     Optional. Maximum number of stages (paging based on stage_id) to return in
+              #     each response. The service may return fewer than this. The default page
+              #     size is 10; the maximum page size is 100.
+              #   @param page_token [::String]
+              #     Optional. A page token received from a previous
+              #     `SearchSparkApplicationStages` call. Provide this token to retrieve the
+              #     subsequent page.
+              #   @param summary_metrics_mask [::Google::Protobuf::FieldMask, ::Hash]
+              #     Optional. The list of summary metrics fields to include. Empty list will
+              #     default to skip all summary metrics fields. Example, if the response should
+              #     include TaskQuantileMetrics, the request should have
+              #     `task_quantile_metrics` in summary_metrics_mask field
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Rest::PagedEnumerable<::Google::Cloud::Dataproc::V1::StageData>]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Rest::PagedEnumerable<::Google::Cloud::Dataproc::V1::StageData>]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/dataproc/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Dataproc::V1::SearchSparkApplicationStagesRequest.new
+              #
+              #   # Call the search_spark_application_stages method.
+              #   result = client.search_spark_application_stages request
+              #
+              #   # The returned object is of type Gapic::PagedEnumerable. You can iterate
+              #   # over elements, and API calls will be issued to fetch pages as needed.
+              #   result.each do |item|
+              #     # Each element is of type ::Google::Cloud::Dataproc::V1::StageData.
+              #     p item
+              #   end
+              #
+              def search_spark_application_stages request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Dataproc::V1::SearchSparkApplicationStagesRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.search_spark_application_stages.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Dataproc::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.search_spark_application_stages.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.search_spark_application_stages.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @batch_controller_stub.search_spark_application_stages request, options do |result, operation|
+                  result = ::Gapic::Rest::PagedEnumerable.new @batch_controller_stub, :search_spark_application_stages, "spark_application_stages", request, result, options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Obtain data corresponding to a spark stage attempts for a Spark
+              # Application.
+              #
+              # @overload search_spark_application_stage_attempts(request, options = nil)
+              #   Pass arguments to `search_spark_application_stage_attempts` via a request object, either of type
+              #   {::Google::Cloud::Dataproc::V1::SearchSparkApplicationStageAttemptsRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Dataproc::V1::SearchSparkApplicationStageAttemptsRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload search_spark_application_stage_attempts(name: nil, parent: nil, stage_id: nil, page_size: nil, page_token: nil, summary_metrics_mask: nil)
+              #   Pass arguments to `search_spark_application_stage_attempts` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. The fully qualified name of the spark application to retrieve
+              #     in the format
+              #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+              #   @param parent [::String]
+              #     Required. Parent (Batch) resource reference.
+              #   @param stage_id [::Integer]
+              #     Required. Stage ID for which attempts are to be fetched
+              #   @param page_size [::Integer]
+              #     Optional. Maximum number of stage attempts (paging based on
+              #     stage_attempt_id) to return in each response. The service may return fewer
+              #     than this. The default page size is 10; the maximum page size is 100.
+              #   @param page_token [::String]
+              #     Optional. A page token received from a previous
+              #     `SearchSparkApplicationStageAttempts` call. Provide this token to
+              #     retrieve the subsequent page.
+              #   @param summary_metrics_mask [::Google::Protobuf::FieldMask, ::Hash]
+              #     Optional. The list of summary metrics fields to include. Empty list will
+              #     default to skip all summary metrics fields. Example, if the response should
+              #     include TaskQuantileMetrics, the request should have
+              #     `task_quantile_metrics` in summary_metrics_mask field
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Rest::PagedEnumerable<::Google::Cloud::Dataproc::V1::StageData>]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Rest::PagedEnumerable<::Google::Cloud::Dataproc::V1::StageData>]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/dataproc/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Dataproc::V1::SearchSparkApplicationStageAttemptsRequest.new
+              #
+              #   # Call the search_spark_application_stage_attempts method.
+              #   result = client.search_spark_application_stage_attempts request
+              #
+              #   # The returned object is of type Gapic::PagedEnumerable. You can iterate
+              #   # over elements, and API calls will be issued to fetch pages as needed.
+              #   result.each do |item|
+              #     # Each element is of type ::Google::Cloud::Dataproc::V1::StageData.
+              #     p item
+              #   end
+              #
+              def search_spark_application_stage_attempts request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Dataproc::V1::SearchSparkApplicationStageAttemptsRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.search_spark_application_stage_attempts.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Dataproc::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.search_spark_application_stage_attempts.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.search_spark_application_stage_attempts.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @batch_controller_stub.search_spark_application_stage_attempts request, options do |result, operation|
+                  result = ::Gapic::Rest::PagedEnumerable.new @batch_controller_stub, :search_spark_application_stage_attempts, "spark_application_stage_attempts", request, result, options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Obtain data corresponding to a spark stage attempt for a Spark Application.
+              #
+              # @overload access_spark_application_stage_attempt(request, options = nil)
+              #   Pass arguments to `access_spark_application_stage_attempt` via a request object, either of type
+              #   {::Google::Cloud::Dataproc::V1::AccessSparkApplicationStageAttemptRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Dataproc::V1::AccessSparkApplicationStageAttemptRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload access_spark_application_stage_attempt(name: nil, parent: nil, stage_id: nil, stage_attempt_id: nil, summary_metrics_mask: nil)
+              #   Pass arguments to `access_spark_application_stage_attempt` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. The fully qualified name of the spark application to retrieve
+              #     in the format
+              #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+              #   @param parent [::String]
+              #     Required. Parent (Batch) resource reference.
+              #   @param stage_id [::Integer]
+              #     Required. Stage ID
+              #   @param stage_attempt_id [::Integer]
+              #     Required. Stage Attempt ID
+              #   @param summary_metrics_mask [::Google::Protobuf::FieldMask, ::Hash]
+              #     Optional. The list of summary metrics fields to include. Empty list will
+              #     default to skip all summary metrics fields. Example, if the response should
+              #     include TaskQuantileMetrics, the request should have
+              #     `task_quantile_metrics` in summary_metrics_mask field
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::AccessSparkApplicationStageAttemptResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::AccessSparkApplicationStageAttemptResponse]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/dataproc/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Dataproc::V1::AccessSparkApplicationStageAttemptRequest.new
+              #
+              #   # Call the access_spark_application_stage_attempt method.
+              #   result = client.access_spark_application_stage_attempt request
+              #
+              #   # The returned object is of type Google::Cloud::Dataproc::V1::AccessSparkApplicationStageAttemptResponse.
+              #   p result
+              #
+              def access_spark_application_stage_attempt request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Dataproc::V1::AccessSparkApplicationStageAttemptRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.access_spark_application_stage_attempt.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Dataproc::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.access_spark_application_stage_attempt.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.access_spark_application_stage_attempt.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @batch_controller_stub.access_spark_application_stage_attempt request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Obtain data corresponding to tasks for a spark stage attempt for a Spark
+              # Application.
+              #
+              # @overload search_spark_application_stage_attempt_tasks(request, options = nil)
+              #   Pass arguments to `search_spark_application_stage_attempt_tasks` via a request object, either of type
+              #   {::Google::Cloud::Dataproc::V1::SearchSparkApplicationStageAttemptTasksRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Dataproc::V1::SearchSparkApplicationStageAttemptTasksRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload search_spark_application_stage_attempt_tasks(name: nil, parent: nil, stage_id: nil, stage_attempt_id: nil, page_size: nil, page_token: nil)
+              #   Pass arguments to `search_spark_application_stage_attempt_tasks` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. The fully qualified name of the spark application to retrieve
+              #     in the format
+              #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+              #   @param parent [::String]
+              #     Required. Parent (Batch) resource reference.
+              #   @param stage_id [::Integer]
+              #     Required. Stage ID
+              #   @param stage_attempt_id [::Integer]
+              #     Required. Stage Attempt ID
+              #   @param page_size [::Integer]
+              #     Optional. Maximum number of tasks to return in each response.
+              #     The service may return fewer than this.
+              #     The default page size is 10; the maximum page size is 1000.
+              #   @param page_token [::String]
+              #     Optional. A page token received from a previous
+              #     `SearchSparkApplicationStageAttemptTasks` call. Provide this token to
+              #     retrieve the subsequent page.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Rest::PagedEnumerable<::Google::Cloud::Dataproc::V1::TaskData>]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Rest::PagedEnumerable<::Google::Cloud::Dataproc::V1::TaskData>]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/dataproc/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Dataproc::V1::SearchSparkApplicationStageAttemptTasksRequest.new
+              #
+              #   # Call the search_spark_application_stage_attempt_tasks method.
+              #   result = client.search_spark_application_stage_attempt_tasks request
+              #
+              #   # The returned object is of type Gapic::PagedEnumerable. You can iterate
+              #   # over elements, and API calls will be issued to fetch pages as needed.
+              #   result.each do |item|
+              #     # Each element is of type ::Google::Cloud::Dataproc::V1::TaskData.
+              #     p item
+              #   end
+              #
+              def search_spark_application_stage_attempt_tasks request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Dataproc::V1::SearchSparkApplicationStageAttemptTasksRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.search_spark_application_stage_attempt_tasks.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Dataproc::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.search_spark_application_stage_attempt_tasks.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.search_spark_application_stage_attempt_tasks.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @batch_controller_stub.search_spark_application_stage_attempt_tasks request, options do |result, operation|
+                  result = ::Gapic::Rest::PagedEnumerable.new @batch_controller_stub, :search_spark_application_stage_attempt_tasks, "spark_application_stage_attempt_tasks", request, result, options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Obtain data corresponding to executors for a Spark Application.
+              #
+              # @overload search_spark_application_executors(request, options = nil)
+              #   Pass arguments to `search_spark_application_executors` via a request object, either of type
+              #   {::Google::Cloud::Dataproc::V1::SearchSparkApplicationExecutorsRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Dataproc::V1::SearchSparkApplicationExecutorsRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload search_spark_application_executors(name: nil, parent: nil, executor_status: nil, page_size: nil, page_token: nil)
+              #   Pass arguments to `search_spark_application_executors` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. The fully qualified name of the spark application to retrieve
+              #     in the format
+              #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+              #   @param parent [::String]
+              #     Required. Parent (Batch) resource reference.
+              #   @param executor_status [::Google::Cloud::Dataproc::V1::ExecutorStatus]
+              #     Optional. Filter to select whether active/ dead or all executors should be
+              #     selected.
+              #   @param page_size [::Integer]
+              #     Optional. Maximum number of executors to return in each response.
+              #     The service may return fewer than this.
+              #     The default page size is 10; the maximum page size is 100.
+              #   @param page_token [::String]
+              #     Optional. A page token received from a previous
+              #     `SearchSparkApplicationExecutors` call. Provide this token to
+              #     retrieve the subsequent page.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Rest::PagedEnumerable<::Google::Cloud::Dataproc::V1::ExecutorSummary>]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Rest::PagedEnumerable<::Google::Cloud::Dataproc::V1::ExecutorSummary>]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/dataproc/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Dataproc::V1::SearchSparkApplicationExecutorsRequest.new
+              #
+              #   # Call the search_spark_application_executors method.
+              #   result = client.search_spark_application_executors request
+              #
+              #   # The returned object is of type Gapic::PagedEnumerable. You can iterate
+              #   # over elements, and API calls will be issued to fetch pages as needed.
+              #   result.each do |item|
+              #     # Each element is of type ::Google::Cloud::Dataproc::V1::ExecutorSummary.
+              #     p item
+              #   end
+              #
+              def search_spark_application_executors request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Dataproc::V1::SearchSparkApplicationExecutorsRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.search_spark_application_executors.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Dataproc::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.search_spark_application_executors.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.search_spark_application_executors.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @batch_controller_stub.search_spark_application_executors request, options do |result, operation|
+                  result = ::Gapic::Rest::PagedEnumerable.new @batch_controller_stub, :search_spark_application_executors, "spark_application_executors", request, result, options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Obtain executor summary with respect to a spark stage attempt.
+              #
+              # @overload search_spark_application_executor_stage_summary(request, options = nil)
+              #   Pass arguments to `search_spark_application_executor_stage_summary` via a request object, either of type
+              #   {::Google::Cloud::Dataproc::V1::SearchSparkApplicationExecutorStageSummaryRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Dataproc::V1::SearchSparkApplicationExecutorStageSummaryRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload search_spark_application_executor_stage_summary(name: nil, parent: nil, stage_id: nil, stage_attempt_id: nil, page_size: nil, page_token: nil)
+              #   Pass arguments to `search_spark_application_executor_stage_summary` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. The fully qualified name of the spark application to retrieve
+              #     in the format
+              #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+              #   @param parent [::String]
+              #     Required. Parent (Batch) resource reference.
+              #   @param stage_id [::Integer]
+              #     Required. Stage ID
+              #   @param stage_attempt_id [::Integer]
+              #     Required. Stage Attempt ID
+              #   @param page_size [::Integer]
+              #     Optional. Maximum number of executors to return in each response.
+              #     The service may return fewer than this.
+              #     The default page size is 10; the maximum page size is 100.
+              #   @param page_token [::String]
+              #     Optional. A page token received from a previous
+              #     `SearchSparkApplicationExecutorStageSummary` call. Provide this token to
+              #     retrieve the subsequent page.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Rest::PagedEnumerable<::Google::Cloud::Dataproc::V1::ExecutorStageSummary>]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Rest::PagedEnumerable<::Google::Cloud::Dataproc::V1::ExecutorStageSummary>]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/dataproc/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Dataproc::V1::SearchSparkApplicationExecutorStageSummaryRequest.new
+              #
+              #   # Call the search_spark_application_executor_stage_summary method.
+              #   result = client.search_spark_application_executor_stage_summary request
+              #
+              #   # The returned object is of type Gapic::PagedEnumerable. You can iterate
+              #   # over elements, and API calls will be issued to fetch pages as needed.
+              #   result.each do |item|
+              #     # Each element is of type ::Google::Cloud::Dataproc::V1::ExecutorStageSummary.
+              #     p item
+              #   end
+              #
+              def search_spark_application_executor_stage_summary request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Dataproc::V1::SearchSparkApplicationExecutorStageSummaryRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.search_spark_application_executor_stage_summary.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Dataproc::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.search_spark_application_executor_stage_summary.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.search_spark_application_executor_stage_summary.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @batch_controller_stub.search_spark_application_executor_stage_summary request, options do |result, operation|
+                  result = ::Gapic::Rest::PagedEnumerable.new @batch_controller_stub, :search_spark_application_executor_stage_summary, "spark_application_stage_executors", request, result, options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Obtain data corresponding to SQL Queries for a Spark Application.
+              #
+              # @overload search_spark_application_sql_queries(request, options = nil)
+              #   Pass arguments to `search_spark_application_sql_queries` via a request object, either of type
+              #   {::Google::Cloud::Dataproc::V1::SearchSparkApplicationSqlQueriesRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Dataproc::V1::SearchSparkApplicationSqlQueriesRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload search_spark_application_sql_queries(name: nil, parent: nil, details: nil, plan_description: nil, page_size: nil, page_token: nil)
+              #   Pass arguments to `search_spark_application_sql_queries` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. The fully qualified name of the spark application to retrieve
+              #     in the format
+              #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+              #   @param parent [::String]
+              #     Required. Parent (Batch) resource reference.
+              #   @param details [::Boolean]
+              #     Optional. Lists/ hides details of Spark plan nodes. True is set to list and
+              #     false to hide.
+              #   @param plan_description [::Boolean]
+              #     Optional. Enables/ disables physical plan description on demand
+              #   @param page_size [::Integer]
+              #     Optional. Maximum number of queries to return in each response.
+              #     The service may return fewer than this.
+              #     The default page size is 10; the maximum page size is 100.
+              #   @param page_token [::String]
+              #     Optional. A page token received from a previous
+              #     `SearchSparkApplicationSqlQueries` call. Provide this token to
+              #     retrieve the subsequent page.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Rest::PagedEnumerable<::Google::Cloud::Dataproc::V1::SqlExecutionUiData>]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Rest::PagedEnumerable<::Google::Cloud::Dataproc::V1::SqlExecutionUiData>]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/dataproc/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Dataproc::V1::SearchSparkApplicationSqlQueriesRequest.new
+              #
+              #   # Call the search_spark_application_sql_queries method.
+              #   result = client.search_spark_application_sql_queries request
+              #
+              #   # The returned object is of type Gapic::PagedEnumerable. You can iterate
+              #   # over elements, and API calls will be issued to fetch pages as needed.
+              #   result.each do |item|
+              #     # Each element is of type ::Google::Cloud::Dataproc::V1::SqlExecutionUiData.
+              #     p item
+              #   end
+              #
+              def search_spark_application_sql_queries request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Dataproc::V1::SearchSparkApplicationSqlQueriesRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.search_spark_application_sql_queries.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Dataproc::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.search_spark_application_sql_queries.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.search_spark_application_sql_queries.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @batch_controller_stub.search_spark_application_sql_queries request, options do |result, operation|
+                  result = ::Gapic::Rest::PagedEnumerable.new @batch_controller_stub, :search_spark_application_sql_queries, "spark_application_sql_queries", request, result, options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Obtain data corresponding to a particular SQL Query for a Spark
+              # Application.
+              #
+              # @overload access_spark_application_sql_query(request, options = nil)
+              #   Pass arguments to `access_spark_application_sql_query` via a request object, either of type
+              #   {::Google::Cloud::Dataproc::V1::AccessSparkApplicationSqlQueryRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Dataproc::V1::AccessSparkApplicationSqlQueryRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload access_spark_application_sql_query(name: nil, parent: nil, execution_id: nil, details: nil, plan_description: nil)
+              #   Pass arguments to `access_spark_application_sql_query` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. The fully qualified name of the spark application to retrieve
+              #     in the format
+              #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+              #   @param parent [::String]
+              #     Required. Parent (Batch) resource reference.
+              #   @param execution_id [::Integer]
+              #     Required. Execution ID
+              #   @param details [::Boolean]
+              #     Optional. Lists/ hides details of Spark plan nodes. True is set to list and
+              #     false to hide.
+              #   @param plan_description [::Boolean]
+              #     Optional. Enables/ disables physical plan description on demand
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::AccessSparkApplicationSqlQueryResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::AccessSparkApplicationSqlQueryResponse]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/dataproc/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Dataproc::V1::AccessSparkApplicationSqlQueryRequest.new
+              #
+              #   # Call the access_spark_application_sql_query method.
+              #   result = client.access_spark_application_sql_query request
+              #
+              #   # The returned object is of type Google::Cloud::Dataproc::V1::AccessSparkApplicationSqlQueryResponse.
+              #   p result
+              #
+              def access_spark_application_sql_query request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Dataproc::V1::AccessSparkApplicationSqlQueryRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.access_spark_application_sql_query.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Dataproc::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.access_spark_application_sql_query.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.access_spark_application_sql_query.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @batch_controller_stub.access_spark_application_sql_query request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Obtain Spark Plan Graph for a Spark Application SQL execution. Limits
+              # the number of clusters returned as part of the graph to 10000.
+              #
+              # @overload access_spark_application_sql_spark_plan_graph(request, options = nil)
+              #   Pass arguments to `access_spark_application_sql_spark_plan_graph` via a request object, either of type
+              #   {::Google::Cloud::Dataproc::V1::AccessSparkApplicationSqlSparkPlanGraphRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Dataproc::V1::AccessSparkApplicationSqlSparkPlanGraphRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload access_spark_application_sql_spark_plan_graph(name: nil, parent: nil, execution_id: nil)
+              #   Pass arguments to `access_spark_application_sql_spark_plan_graph` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. The fully qualified name of the spark application to retrieve
+              #     in the format
+              #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+              #   @param parent [::String]
+              #     Required. Parent (Batch) resource reference.
+              #   @param execution_id [::Integer]
+              #     Required. Execution ID
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::AccessSparkApplicationSqlSparkPlanGraphResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::AccessSparkApplicationSqlSparkPlanGraphResponse]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/dataproc/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Dataproc::V1::AccessSparkApplicationSqlSparkPlanGraphRequest.new
+              #
+              #   # Call the access_spark_application_sql_spark_plan_graph method.
+              #   result = client.access_spark_application_sql_spark_plan_graph request
+              #
+              #   # The returned object is of type Google::Cloud::Dataproc::V1::AccessSparkApplicationSqlSparkPlanGraphResponse.
+              #   p result
+              #
+              def access_spark_application_sql_spark_plan_graph request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Dataproc::V1::AccessSparkApplicationSqlSparkPlanGraphRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.access_spark_application_sql_spark_plan_graph.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Dataproc::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.access_spark_application_sql_spark_plan_graph.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.access_spark_application_sql_spark_plan_graph.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @batch_controller_stub.access_spark_application_sql_spark_plan_graph request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Obtain RDD operation graph for a Spark Application Stage. Limits
+              # the number of clusters returned as part of the graph to 10000.
+              #
+              # @overload access_spark_application_stage_rdd_operation_graph(request, options = nil)
+              #   Pass arguments to `access_spark_application_stage_rdd_operation_graph` via a request object, either of type
+              #   {::Google::Cloud::Dataproc::V1::AccessSparkApplicationStageRddOperationGraphRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Dataproc::V1::AccessSparkApplicationStageRddOperationGraphRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload access_spark_application_stage_rdd_operation_graph(name: nil, parent: nil, stage_id: nil)
+              #   Pass arguments to `access_spark_application_stage_rdd_operation_graph` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. The fully qualified name of the spark application to retrieve
+              #     in the format
+              #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+              #   @param parent [::String]
+              #     Required. Parent (Batch) resource reference.
+              #   @param stage_id [::Integer]
+              #     Required. Stage ID
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::AccessSparkApplicationStageRddOperationGraphResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::AccessSparkApplicationStageRddOperationGraphResponse]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/dataproc/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Dataproc::V1::AccessSparkApplicationStageRddOperationGraphRequest.new
+              #
+              #   # Call the access_spark_application_stage_rdd_operation_graph method.
+              #   result = client.access_spark_application_stage_rdd_operation_graph request
+              #
+              #   # The returned object is of type Google::Cloud::Dataproc::V1::AccessSparkApplicationStageRddOperationGraphResponse.
+              #   p result
+              #
+              def access_spark_application_stage_rdd_operation_graph request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Dataproc::V1::AccessSparkApplicationStageRddOperationGraphRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.access_spark_application_stage_rdd_operation_graph.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Dataproc::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.access_spark_application_stage_rdd_operation_graph.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.access_spark_application_stage_rdd_operation_graph.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @batch_controller_stub.access_spark_application_stage_rdd_operation_graph request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Obtain environment details for a Spark Application
+              #
+              # @overload access_spark_application_environment_info(request, options = nil)
+              #   Pass arguments to `access_spark_application_environment_info` via a request object, either of type
+              #   {::Google::Cloud::Dataproc::V1::AccessSparkApplicationEnvironmentInfoRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Dataproc::V1::AccessSparkApplicationEnvironmentInfoRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload access_spark_application_environment_info(name: nil, parent: nil)
+              #   Pass arguments to `access_spark_application_environment_info` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. The fully qualified name of the spark application to retrieve
+              #     in the format
+              #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+              #   @param parent [::String]
+              #     Required. Parent (Batch) resource reference.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::AccessSparkApplicationEnvironmentInfoResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::AccessSparkApplicationEnvironmentInfoResponse]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/dataproc/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Dataproc::V1::AccessSparkApplicationEnvironmentInfoRequest.new
+              #
+              #   # Call the access_spark_application_environment_info method.
+              #   result = client.access_spark_application_environment_info request
+              #
+              #   # The returned object is of type Google::Cloud::Dataproc::V1::AccessSparkApplicationEnvironmentInfoResponse.
+              #   p result
+              #
+              def access_spark_application_environment_info request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Dataproc::V1::AccessSparkApplicationEnvironmentInfoRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.access_spark_application_environment_info.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Dataproc::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.access_spark_application_environment_info.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.access_spark_application_environment_info.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @batch_controller_stub.access_spark_application_environment_info request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Obtain summary of Jobs for a Spark Application
+              #
+              # @overload summarize_spark_application_jobs(request, options = nil)
+              #   Pass arguments to `summarize_spark_application_jobs` via a request object, either of type
+              #   {::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationJobsRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationJobsRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload summarize_spark_application_jobs(name: nil, parent: nil)
+              #   Pass arguments to `summarize_spark_application_jobs` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. The fully qualified name of the spark application to retrieve
+              #     in the format
+              #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+              #   @param parent [::String]
+              #     Required. Parent (Batch) resource reference.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationJobsResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationJobsResponse]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/dataproc/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Dataproc::V1::SummarizeSparkApplicationJobsRequest.new
+              #
+              #   # Call the summarize_spark_application_jobs method.
+              #   result = client.summarize_spark_application_jobs request
+              #
+              #   # The returned object is of type Google::Cloud::Dataproc::V1::SummarizeSparkApplicationJobsResponse.
+              #   p result
+              #
+              def summarize_spark_application_jobs request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationJobsRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.summarize_spark_application_jobs.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Dataproc::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.summarize_spark_application_jobs.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.summarize_spark_application_jobs.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @batch_controller_stub.summarize_spark_application_jobs request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Obtain summary of Stages for a Spark Application
+              #
+              # @overload summarize_spark_application_stages(request, options = nil)
+              #   Pass arguments to `summarize_spark_application_stages` via a request object, either of type
+              #   {::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationStagesRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationStagesRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload summarize_spark_application_stages(name: nil, parent: nil)
+              #   Pass arguments to `summarize_spark_application_stages` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. The fully qualified name of the spark application to retrieve
+              #     in the format
+              #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+              #   @param parent [::String]
+              #     Required. Parent (Batch) resource reference.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationStagesResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationStagesResponse]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/dataproc/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Dataproc::V1::SummarizeSparkApplicationStagesRequest.new
+              #
+              #   # Call the summarize_spark_application_stages method.
+              #   result = client.summarize_spark_application_stages request
+              #
+              #   # The returned object is of type Google::Cloud::Dataproc::V1::SummarizeSparkApplicationStagesResponse.
+              #   p result
+              #
+              def summarize_spark_application_stages request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationStagesRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.summarize_spark_application_stages.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Dataproc::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.summarize_spark_application_stages.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.summarize_spark_application_stages.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @batch_controller_stub.summarize_spark_application_stages request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Obtain summary of Tasks for a Spark Application Stage Attempt
+              #
+              # @overload summarize_spark_application_stage_attempt_tasks(request, options = nil)
+              #   Pass arguments to `summarize_spark_application_stage_attempt_tasks` via a request object, either of type
+              #   {::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationStageAttemptTasksRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationStageAttemptTasksRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload summarize_spark_application_stage_attempt_tasks(name: nil, parent: nil, stage_id: nil, stage_attempt_id: nil)
+              #   Pass arguments to `summarize_spark_application_stage_attempt_tasks` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. The fully qualified name of the spark application to retrieve
+              #     in the format
+              #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+              #   @param parent [::String]
+              #     Required. Parent (Batch) resource reference.
+              #   @param stage_id [::Integer]
+              #     Required. Stage ID
+              #   @param stage_attempt_id [::Integer]
+              #     Required. Stage Attempt ID
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationStageAttemptTasksResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationStageAttemptTasksResponse]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/dataproc/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Dataproc::V1::SummarizeSparkApplicationStageAttemptTasksRequest.new
+              #
+              #   # Call the summarize_spark_application_stage_attempt_tasks method.
+              #   result = client.summarize_spark_application_stage_attempt_tasks request
+              #
+              #   # The returned object is of type Google::Cloud::Dataproc::V1::SummarizeSparkApplicationStageAttemptTasksResponse.
+              #   p result
+              #
+              def summarize_spark_application_stage_attempt_tasks request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationStageAttemptTasksRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.summarize_spark_application_stage_attempt_tasks.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Dataproc::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.summarize_spark_application_stage_attempt_tasks.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.summarize_spark_application_stage_attempt_tasks.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @batch_controller_stub.summarize_spark_application_stage_attempt_tasks request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Obtain summary of Executor Summary for a Spark Application
+              #
+              # @overload summarize_spark_application_executors(request, options = nil)
+              #   Pass arguments to `summarize_spark_application_executors` via a request object, either of type
+              #   {::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationExecutorsRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationExecutorsRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload summarize_spark_application_executors(name: nil, parent: nil)
+              #   Pass arguments to `summarize_spark_application_executors` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. The fully qualified name of the spark application to retrieve
+              #     in the format
+              #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+              #   @param parent [::String]
+              #     Required. Parent (Batch) resource reference.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationExecutorsResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationExecutorsResponse]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/dataproc/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Dataproc::V1::SummarizeSparkApplicationExecutorsRequest.new
+              #
+              #   # Call the summarize_spark_application_executors method.
+              #   result = client.summarize_spark_application_executors request
+              #
+              #   # The returned object is of type Google::Cloud::Dataproc::V1::SummarizeSparkApplicationExecutorsResponse.
+              #   p result
+              #
+              def summarize_spark_application_executors request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Dataproc::V1::SummarizeSparkApplicationExecutorsRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.summarize_spark_application_executors.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Dataproc::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.summarize_spark_application_executors.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.summarize_spark_application_executors.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @batch_controller_stub.summarize_spark_application_executors request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Obtain data corresponding to Native SQL Queries for a Spark Application.
+              #
+              # @overload search_spark_application_native_sql_queries(request, options = nil)
+              #   Pass arguments to `search_spark_application_native_sql_queries` via a request object, either of type
+              #   {::Google::Cloud::Dataproc::V1::SearchSparkApplicationNativeSqlQueriesRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Dataproc::V1::SearchSparkApplicationNativeSqlQueriesRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload search_spark_application_native_sql_queries(name: nil, parent: nil, page_size: nil, page_token: nil)
+              #   Pass arguments to `search_spark_application_native_sql_queries` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. The fully qualified name of the spark application to retrieve
+              #     in the format
+              #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+              #   @param parent [::String]
+              #     Required. Parent (Batch) resource reference.
+              #   @param page_size [::Integer]
+              #     Optional. Maximum number of queries to return in each response.
+              #     The service may return fewer than this.
+              #     The default page size is 10; the maximum page size is 100.
+              #   @param page_token [::String]
+              #     Optional. A page token received from a previous
+              #     `SearchSparkApplicationNativeSqlQueries` call. Provide this token to
+              #     retrieve the subsequent page.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Gapic::Rest::PagedEnumerable<::Google::Cloud::Dataproc::V1::NativeSqlExecutionUiData>]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Gapic::Rest::PagedEnumerable<::Google::Cloud::Dataproc::V1::NativeSqlExecutionUiData>]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/dataproc/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Dataproc::V1::SearchSparkApplicationNativeSqlQueriesRequest.new
+              #
+              #   # Call the search_spark_application_native_sql_queries method.
+              #   result = client.search_spark_application_native_sql_queries request
+              #
+              #   # The returned object is of type Gapic::PagedEnumerable. You can iterate
+              #   # over elements, and API calls will be issued to fetch pages as needed.
+              #   result.each do |item|
+              #     # Each element is of type ::Google::Cloud::Dataproc::V1::NativeSqlExecutionUiData.
+              #     p item
+              #   end
+              #
+              def search_spark_application_native_sql_queries request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Dataproc::V1::SearchSparkApplicationNativeSqlQueriesRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.search_spark_application_native_sql_queries.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Dataproc::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.search_spark_application_native_sql_queries.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.search_spark_application_native_sql_queries.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @batch_controller_stub.search_spark_application_native_sql_queries request, options do |result, operation|
+                  result = ::Gapic::Rest::PagedEnumerable.new @batch_controller_stub, :search_spark_application_native_sql_queries, "spark_application_native_sql_queries", request, result, options
+                  yield result, operation if block_given?
+                  throw :response, result
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Obtain data corresponding to a particular Native SQL Query for a Spark
+              # Application.
+              #
+              # @overload access_spark_application_native_sql_query(request, options = nil)
+              #   Pass arguments to `access_spark_application_native_sql_query` via a request object, either of type
+              #   {::Google::Cloud::Dataproc::V1::AccessSparkApplicationNativeSqlQueryRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Dataproc::V1::AccessSparkApplicationNativeSqlQueryRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload access_spark_application_native_sql_query(name: nil, parent: nil, execution_id: nil)
+              #   Pass arguments to `access_spark_application_native_sql_query` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. The fully qualified name of the spark application to retrieve
+              #     in the format
+              #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+              #   @param parent [::String]
+              #     Required. Parent (Batch) resource reference.
+              #   @param execution_id [::Integer]
+              #     Required. Execution ID
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::AccessSparkApplicationNativeSqlQueryResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::AccessSparkApplicationNativeSqlQueryResponse]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/dataproc/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Dataproc::V1::AccessSparkApplicationNativeSqlQueryRequest.new
+              #
+              #   # Call the access_spark_application_native_sql_query method.
+              #   result = client.access_spark_application_native_sql_query request
+              #
+              #   # The returned object is of type Google::Cloud::Dataproc::V1::AccessSparkApplicationNativeSqlQueryResponse.
+              #   p result
+              #
+              def access_spark_application_native_sql_query request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Dataproc::V1::AccessSparkApplicationNativeSqlQueryRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.access_spark_application_native_sql_query.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Dataproc::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.access_spark_application_native_sql_query.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.access_spark_application_native_sql_query.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @batch_controller_stub.access_spark_application_native_sql_query request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
+              # Obtain build data for Native Job
+              #
+              # @overload access_spark_application_native_build_info(request, options = nil)
+              #   Pass arguments to `access_spark_application_native_build_info` via a request object, either of type
+              #   {::Google::Cloud::Dataproc::V1::AccessSparkApplicationNativeBuildInfoRequest} or an equivalent Hash.
+              #
+              #   @param request [::Google::Cloud::Dataproc::V1::AccessSparkApplicationNativeBuildInfoRequest, ::Hash]
+              #     A request object representing the call parameters. Required. To specify no
+              #     parameters, or to keep all the default parameter values, pass an empty Hash.
+              #   @param options [::Gapic::CallOptions, ::Hash]
+              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
+              #
+              # @overload access_spark_application_native_build_info(name: nil, parent: nil)
+              #   Pass arguments to `access_spark_application_native_build_info` via keyword arguments. Note that at
+              #   least one keyword argument is required. To specify no parameters, or to keep all
+              #   the default parameter values, pass an empty Hash as a request object (see above).
+              #
+              #   @param name [::String]
+              #     Required. The fully qualified name of the spark application to retrieve
+              #     in the format
+              #     "projects/PROJECT_ID/locations/DATAPROC_REGION/batches/BATCH_ID/sparkApplications/APPLICATION_ID"
+              #   @param parent [::String]
+              #     Required. Parent (Batch) resource reference.
+              # @yield [result, operation] Access the result along with the TransportOperation object
+              # @yieldparam result [::Google::Cloud::Dataproc::V1::AccessSparkApplicationNativeBuildInfoResponse]
+              # @yieldparam operation [::Gapic::Rest::TransportOperation]
+              #
+              # @return [::Google::Cloud::Dataproc::V1::AccessSparkApplicationNativeBuildInfoResponse]
+              #
+              # @raise [::Google::Cloud::Error] if the REST call is aborted.
+              #
+              # @example Basic example
+              #   require "google/cloud/dataproc/v1"
+              #
+              #   # Create a client object. The client can be reused for multiple calls.
+              #   client = Google::Cloud::Dataproc::V1::BatchController::Rest::Client.new
+              #
+              #   # Create a request. To set request fields, pass in keyword arguments.
+              #   request = Google::Cloud::Dataproc::V1::AccessSparkApplicationNativeBuildInfoRequest.new
+              #
+              #   # Call the access_spark_application_native_build_info method.
+              #   result = client.access_spark_application_native_build_info request
+              #
+              #   # The returned object is of type Google::Cloud::Dataproc::V1::AccessSparkApplicationNativeBuildInfoResponse.
+              #   p result
+              #
+              def access_spark_application_native_build_info request, options = nil
+                raise ::ArgumentError, "request must be provided" if request.nil?
+
+                request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::Dataproc::V1::AccessSparkApplicationNativeBuildInfoRequest
+
+                # Converts hash and nil to an options object
+                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+                # Customize the options with defaults
+                call_metadata = @config.rpcs.access_spark_application_native_build_info.metadata.to_h
+
+                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                  lib_name: @config.lib_name, lib_version: @config.lib_version,
+                  gapic_version: ::Google::Cloud::Dataproc::V1::VERSION,
+                  transports_version_send: [:rest]
+
+                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+                options.apply_defaults timeout:      @config.rpcs.access_spark_application_native_build_info.timeout,
+                                       metadata:     call_metadata,
+                                       retry_policy: @config.rpcs.access_spark_application_native_build_info.retry_policy
+
+                options.apply_defaults timeout:      @config.timeout,
+                                       metadata:     @config.metadata,
+                                       retry_policy: @config.retry_policy
+
+                @batch_controller_stub.access_spark_application_native_build_info request, options do |result, operation|
+                  yield result, operation if block_given?
+                end
+              rescue ::Gapic::Rest::Error => e
+                raise ::Google::Cloud::Error.from_error(e)
+              end
+
+              ##
               # Configuration class for the BatchController REST API.
               #
               # This class represents the configuration for BatchController REST,
@@ -765,6 +2758,116 @@ module Google
                   # @return [::Gapic::Config::Method]
                   #
                   attr_reader :delete_batch
+                  ##
+                  # RPC-specific configuration for `search_spark_applications`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :search_spark_applications
+                  ##
+                  # RPC-specific configuration for `access_spark_application`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :access_spark_application
+                  ##
+                  # RPC-specific configuration for `search_spark_application_jobs`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :search_spark_application_jobs
+                  ##
+                  # RPC-specific configuration for `access_spark_application_job`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :access_spark_application_job
+                  ##
+                  # RPC-specific configuration for `search_spark_application_stages`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :search_spark_application_stages
+                  ##
+                  # RPC-specific configuration for `search_spark_application_stage_attempts`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :search_spark_application_stage_attempts
+                  ##
+                  # RPC-specific configuration for `access_spark_application_stage_attempt`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :access_spark_application_stage_attempt
+                  ##
+                  # RPC-specific configuration for `search_spark_application_stage_attempt_tasks`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :search_spark_application_stage_attempt_tasks
+                  ##
+                  # RPC-specific configuration for `search_spark_application_executors`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :search_spark_application_executors
+                  ##
+                  # RPC-specific configuration for `search_spark_application_executor_stage_summary`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :search_spark_application_executor_stage_summary
+                  ##
+                  # RPC-specific configuration for `search_spark_application_sql_queries`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :search_spark_application_sql_queries
+                  ##
+                  # RPC-specific configuration for `access_spark_application_sql_query`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :access_spark_application_sql_query
+                  ##
+                  # RPC-specific configuration for `access_spark_application_sql_spark_plan_graph`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :access_spark_application_sql_spark_plan_graph
+                  ##
+                  # RPC-specific configuration for `access_spark_application_stage_rdd_operation_graph`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :access_spark_application_stage_rdd_operation_graph
+                  ##
+                  # RPC-specific configuration for `access_spark_application_environment_info`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :access_spark_application_environment_info
+                  ##
+                  # RPC-specific configuration for `summarize_spark_application_jobs`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :summarize_spark_application_jobs
+                  ##
+                  # RPC-specific configuration for `summarize_spark_application_stages`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :summarize_spark_application_stages
+                  ##
+                  # RPC-specific configuration for `summarize_spark_application_stage_attempt_tasks`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :summarize_spark_application_stage_attempt_tasks
+                  ##
+                  # RPC-specific configuration for `summarize_spark_application_executors`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :summarize_spark_application_executors
+                  ##
+                  # RPC-specific configuration for `search_spark_application_native_sql_queries`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :search_spark_application_native_sql_queries
+                  ##
+                  # RPC-specific configuration for `access_spark_application_native_sql_query`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :access_spark_application_native_sql_query
+                  ##
+                  # RPC-specific configuration for `access_spark_application_native_build_info`
+                  # @return [::Gapic::Config::Method]
+                  #
+                  attr_reader :access_spark_application_native_build_info
 
                   # @private
                   def initialize parent_rpcs = nil
@@ -776,6 +2879,50 @@ module Google
                     @list_batches = ::Gapic::Config::Method.new list_batches_config
                     delete_batch_config = parent_rpcs.delete_batch if parent_rpcs.respond_to? :delete_batch
                     @delete_batch = ::Gapic::Config::Method.new delete_batch_config
+                    search_spark_applications_config = parent_rpcs.search_spark_applications if parent_rpcs.respond_to? :search_spark_applications
+                    @search_spark_applications = ::Gapic::Config::Method.new search_spark_applications_config
+                    access_spark_application_config = parent_rpcs.access_spark_application if parent_rpcs.respond_to? :access_spark_application
+                    @access_spark_application = ::Gapic::Config::Method.new access_spark_application_config
+                    search_spark_application_jobs_config = parent_rpcs.search_spark_application_jobs if parent_rpcs.respond_to? :search_spark_application_jobs
+                    @search_spark_application_jobs = ::Gapic::Config::Method.new search_spark_application_jobs_config
+                    access_spark_application_job_config = parent_rpcs.access_spark_application_job if parent_rpcs.respond_to? :access_spark_application_job
+                    @access_spark_application_job = ::Gapic::Config::Method.new access_spark_application_job_config
+                    search_spark_application_stages_config = parent_rpcs.search_spark_application_stages if parent_rpcs.respond_to? :search_spark_application_stages
+                    @search_spark_application_stages = ::Gapic::Config::Method.new search_spark_application_stages_config
+                    search_spark_application_stage_attempts_config = parent_rpcs.search_spark_application_stage_attempts if parent_rpcs.respond_to? :search_spark_application_stage_attempts
+                    @search_spark_application_stage_attempts = ::Gapic::Config::Method.new search_spark_application_stage_attempts_config
+                    access_spark_application_stage_attempt_config = parent_rpcs.access_spark_application_stage_attempt if parent_rpcs.respond_to? :access_spark_application_stage_attempt
+                    @access_spark_application_stage_attempt = ::Gapic::Config::Method.new access_spark_application_stage_attempt_config
+                    search_spark_application_stage_attempt_tasks_config = parent_rpcs.search_spark_application_stage_attempt_tasks if parent_rpcs.respond_to? :search_spark_application_stage_attempt_tasks
+                    @search_spark_application_stage_attempt_tasks = ::Gapic::Config::Method.new search_spark_application_stage_attempt_tasks_config
+                    search_spark_application_executors_config = parent_rpcs.search_spark_application_executors if parent_rpcs.respond_to? :search_spark_application_executors
+                    @search_spark_application_executors = ::Gapic::Config::Method.new search_spark_application_executors_config
+                    search_spark_application_executor_stage_summary_config = parent_rpcs.search_spark_application_executor_stage_summary if parent_rpcs.respond_to? :search_spark_application_executor_stage_summary
+                    @search_spark_application_executor_stage_summary = ::Gapic::Config::Method.new search_spark_application_executor_stage_summary_config
+                    search_spark_application_sql_queries_config = parent_rpcs.search_spark_application_sql_queries if parent_rpcs.respond_to? :search_spark_application_sql_queries
+                    @search_spark_application_sql_queries = ::Gapic::Config::Method.new search_spark_application_sql_queries_config
+                    access_spark_application_sql_query_config = parent_rpcs.access_spark_application_sql_query if parent_rpcs.respond_to? :access_spark_application_sql_query
+                    @access_spark_application_sql_query = ::Gapic::Config::Method.new access_spark_application_sql_query_config
+                    access_spark_application_sql_spark_plan_graph_config = parent_rpcs.access_spark_application_sql_spark_plan_graph if parent_rpcs.respond_to? :access_spark_application_sql_spark_plan_graph
+                    @access_spark_application_sql_spark_plan_graph = ::Gapic::Config::Method.new access_spark_application_sql_spark_plan_graph_config
+                    access_spark_application_stage_rdd_operation_graph_config = parent_rpcs.access_spark_application_stage_rdd_operation_graph if parent_rpcs.respond_to? :access_spark_application_stage_rdd_operation_graph
+                    @access_spark_application_stage_rdd_operation_graph = ::Gapic::Config::Method.new access_spark_application_stage_rdd_operation_graph_config
+                    access_spark_application_environment_info_config = parent_rpcs.access_spark_application_environment_info if parent_rpcs.respond_to? :access_spark_application_environment_info
+                    @access_spark_application_environment_info = ::Gapic::Config::Method.new access_spark_application_environment_info_config
+                    summarize_spark_application_jobs_config = parent_rpcs.summarize_spark_application_jobs if parent_rpcs.respond_to? :summarize_spark_application_jobs
+                    @summarize_spark_application_jobs = ::Gapic::Config::Method.new summarize_spark_application_jobs_config
+                    summarize_spark_application_stages_config = parent_rpcs.summarize_spark_application_stages if parent_rpcs.respond_to? :summarize_spark_application_stages
+                    @summarize_spark_application_stages = ::Gapic::Config::Method.new summarize_spark_application_stages_config
+                    summarize_spark_application_stage_attempt_tasks_config = parent_rpcs.summarize_spark_application_stage_attempt_tasks if parent_rpcs.respond_to? :summarize_spark_application_stage_attempt_tasks
+                    @summarize_spark_application_stage_attempt_tasks = ::Gapic::Config::Method.new summarize_spark_application_stage_attempt_tasks_config
+                    summarize_spark_application_executors_config = parent_rpcs.summarize_spark_application_executors if parent_rpcs.respond_to? :summarize_spark_application_executors
+                    @summarize_spark_application_executors = ::Gapic::Config::Method.new summarize_spark_application_executors_config
+                    search_spark_application_native_sql_queries_config = parent_rpcs.search_spark_application_native_sql_queries if parent_rpcs.respond_to? :search_spark_application_native_sql_queries
+                    @search_spark_application_native_sql_queries = ::Gapic::Config::Method.new search_spark_application_native_sql_queries_config
+                    access_spark_application_native_sql_query_config = parent_rpcs.access_spark_application_native_sql_query if parent_rpcs.respond_to? :access_spark_application_native_sql_query
+                    @access_spark_application_native_sql_query = ::Gapic::Config::Method.new access_spark_application_native_sql_query_config
+                    access_spark_application_native_build_info_config = parent_rpcs.access_spark_application_native_build_info if parent_rpcs.respond_to? :access_spark_application_native_build_info
+                    @access_spark_application_native_build_info = ::Gapic::Config::Method.new access_spark_application_native_build_info_config
 
                     yield self if block_given?
                   end

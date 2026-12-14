@@ -26,6 +26,7 @@ module Google
           # Credentials for the ApiHubCollect API.
           class Credentials < ::Google::Auth::Credentials
             self.scope = [
+              "https://www.googleapis.com/auth/apihub.readwrite",
               "https://www.googleapis.com/auth/cloud-platform"
             ]
             self.env_vars = [
