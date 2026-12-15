@@ -1,27 +1,27 @@
-# -*- ruby -*-
-# encoding: utf-8
-
 require File.expand_path("lib/google/cloud/parallelstore/version", __dir__)
 
 Gem::Specification.new do |gem|
-  gem.name          = "google-cloud-parallelstore"
-  gem.version       = Google::Cloud::Parallelstore::VERSION
+  gem.name = "google-cloud-parallelstore"
+  gem.version = Google::Cloud::Parallelstore::VERSION
+  gem.authors = ["Google LLC"]
+  gem.email = "googleapis-packages@google.com"
+  gem.description =
+    "This gem is obsolete because the related Google backend is turned down. " \
+    "For more information, see https://cloud.google.com/terms/deprecation."
+  gem.summary = "This gem is obsolete because the related backend is turned down."
+  gem.post_install_message = <<~MESSAGE
 
-  gem.authors       = ["Google LLC"]
-  gem.email         = "googleapis-packages@google.com"
-  gem.description   = "Parallelstore is a high performance, managed parallel file service based on DAOS. It delivers up to 6x greater read throughput performance compared to competitive Lustre scratch offerings."
-  gem.summary       = "Parallelstore is a high performance, managed parallel file service based on DAOS. It delivers up to 6x greater read throughput performance compared to competitive Lustre scratch offerings."
-  gem.homepage      = "https://github.com/googleapis/google-cloud-ruby"
-  gem.license       = "Apache-2.0"
+    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    The google-cloud-parallelstore gem is OBSOLETE.
+    For more information, see:
+    https://cloud.google.com/terms/deprecation
+    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-  gem.platform      = Gem::Platform::RUBY
-
-  gem.files         = `git ls-files -- lib/*`.split("\n") +
-                      ["README.md", "AUTHENTICATION.md", "LICENSE.md", ".yardopts"]
+  MESSAGE
+  gem.homepage = "https://github.com/googleapis/google-cloud-ruby"
+  gem.license = "Apache-2.0"
+  gem.platform = Gem::Platform::RUBY
+  gem.files = ["README.md", "LICENSE.md", ".yardopts", "lib/google/cloud/parallelstore/version.rb"]
   gem.require_paths = ["lib"]
-
-  gem.required_ruby_version = ">= 3.2"
-
-  gem.add_dependency "google-cloud-core", "~> 1.6"
-  gem.add_dependency "google-cloud-parallelstore-v1", "~> 1.0"
+  gem.required_ruby_version = ">= 3.0"
 end
