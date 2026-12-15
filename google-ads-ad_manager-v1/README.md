@@ -31,15 +31,15 @@ In order to use this library, you first need to go through the following steps:
 ```ruby
 require "google/ads/ad_manager/v1"
 
-client = ::Google::Ads::AdManager::V1::AdBreakService::Rest::Client.new
-request = ::Google::Ads::AdManager::V1::GetAdBreakRequest.new # (request fields as keyword arguments...)
-response = client.get_ad_break request
+client = ::Google::Ads::AdManager::V1::AdCategoryService::Rest::Client.new
+request = ::Google::Ads::AdManager::V1::GetAdCategoryRequest.new # (request fields as keyword arguments...)
+response = client.get_ad_category request
 ```
 
 View the [Client Library Documentation](https://rubydoc.info/gems/google-ads-ad_manager-v1)
 for class and method documentation.
 
-See also the [Product Documentation](https://developers.google.com/ad-manager/api/beta)
+See also the [Product Documentation](https://developers.google.com/ad-manager/api)
 for general usage information.
 
 ## Debug Logging
@@ -74,7 +74,7 @@ constructing a client object. For example:
 require "google/ads/ad_manager/v1"
 require "logger"
 
-client = ::Google::Ads::AdManager::V1::AdBreakService::Rest::Client.new do |config|
+client = ::Google::Ads::AdManager::V1::AdCategoryService::Rest::Client.new do |config|
   config.logger = Logger.new "my-app.log"
 end
 ```

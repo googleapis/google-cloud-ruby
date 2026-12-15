@@ -306,7 +306,6 @@ module Google
               #     **Filterable fields:**
               #
               #     * `archived`
-              #     * `auctionPriorityEnabled`
               #     * `blockOverrideEnabled`
               #     * `buyerAccountId`
               #     * `buyerPermissionType`
@@ -314,9 +313,10 @@ module Google
               #     * `externalDealId`
               #     * `floorPrice`
               #     * `name`
-              #     * `privateAuctionDealId`
+              #     * `privateAuction`
               #     * `privateAuctionDisplayName`
               #     * `privateAuctionId`
+              #     * `programmaticBuyer`
               #     * `publisherFloorExempt`
               #     * `status`
               #     * `updateTime`

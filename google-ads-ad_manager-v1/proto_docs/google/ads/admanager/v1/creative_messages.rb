@@ -106,8 +106,9 @@ module Google
         #     Note: The following fields are mutually exclusive: `internal_redirect_creative`, `ad_exchange_creative`, `ad_sense_creative`, `aspect_ratio_image_creative`, `audio_creative`, `audio_redirect_creative`, `click_tracking_creative`, `custom_creative`, `html5_creative`, `image_creative`, `image_overlay_creative`, `image_redirect_creative`, `image_redirect_overlay_creative`, `legacy_dfp_creative`, `programmatic_creative`, `rich_media_studio_creative`, `set_top_box_creative`, `template_creative`, `third_party_creative`, `vast_redirect_creative`, `video_creative`, `video_redirect_creative`. If a field in that set is populated, all other fields in the set will automatically be cleared.
         # @!attribute [rw] legacy_dfp_creative
         #   @return [::Google::Ads::AdManager::V1::LegacyDfpCreativeDetails]
-        #     Optional. A Creative that isn't supported by Google DFP, but was migrated
-        #     from DART. Creatives of this type cannot be created or modified.
+        #     Optional. A Creative that is not supported by Google Ad Manager (formerly
+        #     DFP/DART), but was migrated from legacy systems. Creatives of this
+        #     type cannot be created or modified.
         #
         #     Note: The following fields are mutually exclusive: `legacy_dfp_creative`, `ad_exchange_creative`, `ad_sense_creative`, `aspect_ratio_image_creative`, `audio_creative`, `audio_redirect_creative`, `click_tracking_creative`, `custom_creative`, `html5_creative`, `image_creative`, `image_overlay_creative`, `image_redirect_creative`, `image_redirect_overlay_creative`, `internal_redirect_creative`, `programmatic_creative`, `rich_media_studio_creative`, `set_top_box_creative`, `template_creative`, `third_party_creative`, `vast_redirect_creative`, `video_creative`, `video_redirect_creative`. If a field in that set is populated, all other fields in the set will automatically be cleared.
         # @!attribute [rw] programmatic_creative
@@ -306,6 +307,10 @@ module Google
         # @!attribute [rw] vast_info
         #   @return [::Google::Ads::AdManager::V1::VastInfo]
         #     Optional. Fields common to Video Ad Serving Template (VAST) creatives
+        # @!attribute [rw] source_url
+        #   @return [::String]
+        #     Optional. A URL that points to the source media that will be used for
+        #     transcoding.
         class AudioCreativeDetails
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -630,8 +635,9 @@ module Google
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
 
-        # A Creative that isn't supported by Google DFP, but was migrated from DART.
-        # Creatives of this type cannot be created or modified.
+        # A Creative that is not supported by Google Ad Manager (formerly DFP/DART),
+        # but was migrated from legacy systems. Creatives of this type cannot be
+        # created or modified.
         class LegacyDfpCreativeDetails
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -730,6 +736,23 @@ module Google
         # @!attribute [rw] locked_orientation
         #   @return [::Google::Ads::AdManager::V1::CreativeLockedOrientationEnum::CreativeLockedOrientation]
         #     Optional. A locked orientation for this creative to be displayed in.
+        # @!attribute [r] ssl_scan_result
+        #   @return [::Google::Ads::AdManager::V1::CreativeSslScanResultEnum::CreativeSslScanResult]
+        #     Output only. The SSL compatibility scan result of this creative.
+        # @!attribute [rw] ssl_manual_override
+        #   @return [::Google::Ads::AdManager::V1::CreativeSslOverrideEnum::CreativeSslOverride]
+        #     Optional. The manual override for the SSL compatibility of this creative.
+        # @!attribute [rw] creative_template
+        #   @return [::String]
+        #     Required. Immutable. The resource name of the
+        #     {::Google::Ads::AdManager::V1::CreativeTemplate CreativeTemplate} that this
+        #     creative is created from. Format:
+        #     `networks/{network_code}/creativeTemplates/{creative_template_id}`
+        # @!attribute [r] native_eligible
+        #   @return [::Boolean]
+        #     Output only. Whether this template creative is eligible for native
+        #     adserving. This value is based on the
+        #     {::Google::Ads::AdManager::V1::CreativeTemplate CreativeTemplate}.
         # @!attribute [rw] destination_url
         #   @return [::String]
         #     Optional. The URL that the user is directed to if they click on the
@@ -739,6 +762,15 @@ module Google
         #   @return [::Google::Ads::AdManager::V1::CreativeDestinationUrlTypeEnum::CreativeDestinationUrlType]
         #     Optional. The action that should be performed if the user clicks on the
         #     creative. This attribute defaults to `CLICK_TO_WEB`.
+        # @!attribute [r] safe_frame_compatible
+        #   @return [::Boolean]
+        #     Output only. Whether the {::Google::Ads::AdManager::V1::Creative Creative} is
+        #     compatible for SafeFrame rendering. This value is based on the
+        #     {::Google::Ads::AdManager::V1::CreativeTemplate CreativeTemplate}.
+        # @!attribute [rw] creative_template_variable_values
+        #   @return [::Array<::Google::Ads::AdManager::V1::CreativeTemplateVariableValue>]
+        #     Optional. The values of the variables in the
+        #     {::Google::Ads::AdManager::V1::CreativeTemplate CreativeTemplate}.
         class TemplateCreativeDetails
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -836,6 +868,10 @@ module Google
         # @!attribute [rw] vast_info
         #   @return [::Google::Ads::AdManager::V1::VastInfo]
         #     Optional. Fields common to Video Ad Serving Template (VAST) creatives
+        # @!attribute [rw] source_url
+        #   @return [::String]
+        #     Optional. A URL that points to the source media that will be used for
+        #     transcoding.
         class VideoCreativeDetails
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -902,6 +938,36 @@ module Google
         #     Optional. The companion creatives that are associated with this creative.
         #     Format: "networks/\\{network_code}/creatives/\\{creative_id}"
         class VastInfo
+          include ::Google::Protobuf::MessageExts
+          extend ::Google::Protobuf::MessageExts::ClassMethods
+        end
+
+        # Represents a value for a variable in a creative template.
+        # @!attribute [rw] string_value
+        #   @return [::String]
+        #     Optional. The string value of the variable, used for string and list
+        #     variables.
+        #
+        #     Note: The following fields are mutually exclusive: `string_value`, `long_value`, `url_value`, `creative_asset`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        # @!attribute [rw] long_value
+        #   @return [::Integer]
+        #     Optional. The long value of the variable.
+        #
+        #     Note: The following fields are mutually exclusive: `long_value`, `string_value`, `url_value`, `creative_asset`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        # @!attribute [rw] url_value
+        #   @return [::String]
+        #     Optional. The URL value of the variable.
+        #
+        #     Note: The following fields are mutually exclusive: `url_value`, `string_value`, `long_value`, `creative_asset`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        # @!attribute [rw] creative_asset
+        #   @return [::Google::Ads::AdManager::V1::CreativeAsset]
+        #     Optional. The asset value of the variable.
+        #
+        #     Note: The following fields are mutually exclusive: `creative_asset`, `string_value`, `long_value`, `url_value`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        # @!attribute [rw] unique_name
+        #   @return [::String]
+        #     Required. The unique name of the variable.
+        class CreativeTemplateVariableValue
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end

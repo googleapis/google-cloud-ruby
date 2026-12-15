@@ -4,11 +4,12 @@
 
 require 'google/protobuf'
 
+require 'google/ads/admanager/v1/ad_category_enums_pb'
 require 'google/api/field_behavior_pb'
 require 'google/api/resource_pb'
 
 
-descriptor_data = "\n2google/ads/admanager/v1/ad_category_messages.proto\x12\x17google.ads.admanager.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\"\x98\x01\n\nAdCategory\x12\x12\n\x04name\x18\x01 \x01(\tB\x04\xe2\x41\x01\x08:v\xea\x41s\n#admanager.googleapis.com/AdCategory\x12\x32networks/{network_code}/adCategories/{ad_category}*\x0c\x61\x64\x43\x61tegories2\nadCategoryB\xcb\x01\n\x1b\x63om.google.ads.admanager.v1B\x17\x41\x64\x43\x61tegoryMessagesProtoP\x01Z@google.golang.org/genproto/googleapis/ads/admanager/v1;admanager\xaa\x02\x17Google.Ads.AdManager.V1\xca\x02\x17Google\\Ads\\AdManager\\V1\xea\x02\x1aGoogle::Ads::AdManager::V1b\x06proto3"
+descriptor_data = "\n2google/ads/admanager/v1/ad_category_messages.proto\x12\x17google.ads.admanager.v1\x1a/google/ads/admanager/v1/ad_category_enums.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\"\xb6\x03\n\nAdCategory\x12\x12\n\x04name\x18\x01 \x01(\tB\x04\xe2\x41\x01\x08\x12\x1f\n\x0c\x64isplay_name\x18\x03 \x01(\tB\x04\xe2\x41\x01\x03H\x00\x88\x01\x01\x12\x41\n\x06parent\x18\x05 \x01(\tB,\xe2\x41\x01\x03\xfa\x41%\n#admanager.googleapis.com/AdCategoryH\x01\x88\x01\x01\x12>\n\x08\x63hildren\x18\x06 \x03(\tB,\xe2\x41\x01\x03\xfa\x41%\n#admanager.googleapis.com/AdCategory\x12S\n\x04type\x18\x07 \x01(\x0e\x32:.google.ads.admanager.v1.AdCategoryTypeEnum.AdCategoryTypeB\x04\xe2\x41\x01\x03H\x02\x88\x01\x01:v\xea\x41s\n#admanager.googleapis.com/AdCategory\x12\x32networks/{network_code}/adCategories/{ad_category}*\x0c\x61\x64\x43\x61tegories2\nadCategoryB\x0f\n\r_display_nameB\t\n\x07_parentB\x07\n\x05_typeB\xcb\x01\n\x1b\x63om.google.ads.admanager.v1B\x17\x41\x64\x43\x61tegoryMessagesProtoP\x01Z@google.golang.org/genproto/googleapis/ads/admanager/v1;admanager\xaa\x02\x17Google.Ads.AdManager.V1\xca\x02\x17Google\\Ads\\AdManager\\V1\xea\x02\x1aGoogle::Ads::AdManager::V1b\x06proto3"
 
 pool = ::Google::Protobuf::DescriptorPool.generated_pool
 pool.add_serialized_file(descriptor_data)

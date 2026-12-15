@@ -59,6 +59,23 @@ module Google
             end
 
             ##
+            # Create a fully-qualified AudienceSegmentCategory resource string.
+            #
+            # The resource will be in the following format:
+            #
+            # `networks/{network_code}/audienceSegmentCategories/{audience_segment_category}`
+            #
+            # @param network_code [String]
+            # @param audience_segment_category [String]
+            #
+            # @return [::String]
+            def audience_segment_category_path network_code:, audience_segment_category:
+              raise ::ArgumentError, "network_code cannot contain /" if network_code.to_s.include? "/"
+
+              "networks/#{network_code}/audienceSegmentCategories/#{audience_segment_category}"
+            end
+
+            ##
             # Create a fully-qualified CmsMetadataValue resource string.
             #
             # The resource will be in the following format:

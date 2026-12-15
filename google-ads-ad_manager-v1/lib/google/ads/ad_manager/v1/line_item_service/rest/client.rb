@@ -911,7 +911,7 @@ module Google
               #   @param options [::Gapic::CallOptions, ::Hash]
               #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
               #
-              # @overload batch_resume_line_items(parent: nil, names: nil)
+              # @overload batch_resume_line_items(parent: nil, names: nil, allow_overbook: nil)
               #   Pass arguments to `batch_resume_line_items` via keyword arguments. Note that at
               #   least one keyword argument is required. To specify no parameters, or to keep all
               #   the default parameter values, pass an empty Hash as a request object (see above).
@@ -922,6 +922,8 @@ module Google
               #   @param names [::Array<::String>]
               #     Required. The names of the `LineItem` objects to resume.
               #     Format: `networks/{network_code}/lineItems/{line_item}`
+              #   @param allow_overbook [::Boolean]
+              #     Optional. Whether to allow overbooking when resuming line items.
               # @yield [result, operation] Access the result along with the TransportOperation object
               # @yieldparam result [::Google::Ads::AdManager::V1::BatchResumeLineItemsResponse]
               # @yieldparam operation [::Gapic::Rest::TransportOperation]
@@ -974,88 +976,6 @@ module Google
                                        retry_policy: @config.retry_policy
 
                 @line_item_service_stub.batch_resume_line_items request, options do |result, operation|
-                  yield result, operation if block_given?
-                end
-              rescue ::Gapic::Rest::Error => e
-                raise ::Google::Cloud::Error.from_error(e)
-              end
-
-              ##
-              # Batch resumes and overbooks `LineItem` objects.
-              #
-              # @overload batch_resume_and_overbook_line_items(request, options = nil)
-              #   Pass arguments to `batch_resume_and_overbook_line_items` via a request object, either of type
-              #   {::Google::Ads::AdManager::V1::BatchResumeAndOverbookLineItemsRequest} or an equivalent Hash.
-              #
-              #   @param request [::Google::Ads::AdManager::V1::BatchResumeAndOverbookLineItemsRequest, ::Hash]
-              #     A request object representing the call parameters. Required. To specify no
-              #     parameters, or to keep all the default parameter values, pass an empty Hash.
-              #   @param options [::Gapic::CallOptions, ::Hash]
-              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
-              #
-              # @overload batch_resume_and_overbook_line_items(parent: nil, names: nil)
-              #   Pass arguments to `batch_resume_and_overbook_line_items` via keyword arguments. Note that at
-              #   least one keyword argument is required. To specify no parameters, or to keep all
-              #   the default parameter values, pass an empty Hash as a request object (see above).
-              #
-              #   @param parent [::String]
-              #     Required. The parent resource where `LineItems` will be updated.
-              #     Format: `networks/{network_code}`
-              #   @param names [::Array<::String>]
-              #     Required. The names of the `LineItem` objects to resume and overbook.
-              #     Format: `networks/{network_code}/lineItems/{line_item}`
-              # @yield [result, operation] Access the result along with the TransportOperation object
-              # @yieldparam result [::Google::Ads::AdManager::V1::BatchResumeAndOverbookLineItemsResponse]
-              # @yieldparam operation [::Gapic::Rest::TransportOperation]
-              #
-              # @return [::Google::Ads::AdManager::V1::BatchResumeAndOverbookLineItemsResponse]
-              #
-              # @raise [::Google::Cloud::Error] if the REST call is aborted.
-              #
-              # @example Basic example
-              #   require "google/ads/ad_manager/v1"
-              #
-              #   # Create a client object. The client can be reused for multiple calls.
-              #   client = Google::Ads::AdManager::V1::LineItemService::Rest::Client.new
-              #
-              #   # Create a request. To set request fields, pass in keyword arguments.
-              #   request = Google::Ads::AdManager::V1::BatchResumeAndOverbookLineItemsRequest.new
-              #
-              #   # Call the batch_resume_and_overbook_line_items method.
-              #   result = client.batch_resume_and_overbook_line_items request
-              #
-              #   # The returned object is of type Google::Ads::AdManager::V1::BatchResumeAndOverbookLineItemsResponse.
-              #   p result
-              #
-              def batch_resume_and_overbook_line_items request, options = nil
-                raise ::ArgumentError, "request must be provided" if request.nil?
-
-                request = ::Gapic::Protobuf.coerce request, to: ::Google::Ads::AdManager::V1::BatchResumeAndOverbookLineItemsRequest
-
-                # Converts hash and nil to an options object
-                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
-
-                # Customize the options with defaults
-                call_metadata = @config.rpcs.batch_resume_and_overbook_line_items.metadata.to_h
-
-                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
-                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
-                  lib_name: @config.lib_name, lib_version: @config.lib_version,
-                  gapic_version: ::Google::Ads::AdManager::V1::VERSION,
-                  transports_version_send: [:rest]
-
-                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
-                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
-
-                options.apply_defaults timeout:      @config.rpcs.batch_resume_and_overbook_line_items.timeout,
-                                       metadata:     call_metadata,
-                                       retry_policy: @config.rpcs.batch_resume_and_overbook_line_items.retry_policy
-
-                options.apply_defaults timeout:      @config.timeout,
-                                       metadata:     @config.metadata,
-                                       retry_policy: @config.retry_policy
-
-                @line_item_service_stub.batch_resume_and_overbook_line_items request, options do |result, operation|
                   yield result, operation if block_given?
                 end
               rescue ::Gapic::Rest::Error => e
@@ -1157,7 +1077,7 @@ module Google
               #   @param options [::Gapic::CallOptions, ::Hash]
               #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
               #
-              # @overload batch_reserve_line_items(parent: nil, names: nil)
+              # @overload batch_reserve_line_items(parent: nil, names: nil, allow_overbook: nil)
               #   Pass arguments to `batch_reserve_line_items` via keyword arguments. Note that at
               #   least one keyword argument is required. To specify no parameters, or to keep all
               #   the default parameter values, pass an empty Hash as a request object (see above).
@@ -1168,6 +1088,8 @@ module Google
               #   @param names [::Array<::String>]
               #     Required. The names of the `LineItem` objects to reserve.
               #     Format: `networks/{network_code}/lineItems/{line_item}`
+              #   @param allow_overbook [::Boolean]
+              #     Optional. Whether to allow overbooking when reserving inventory.
               # @yield [result, operation] Access the result along with the TransportOperation object
               # @yieldparam result [::Google::Ads::AdManager::V1::BatchReserveLineItemsResponse]
               # @yieldparam operation [::Gapic::Rest::TransportOperation]
@@ -1220,88 +1142,6 @@ module Google
                                        retry_policy: @config.retry_policy
 
                 @line_item_service_stub.batch_reserve_line_items request, options do |result, operation|
-                  yield result, operation if block_given?
-                end
-              rescue ::Gapic::Rest::Error => e
-                raise ::Google::Cloud::Error.from_error(e)
-              end
-
-              ##
-              # Batch reserves and overbooks `LineItem` objects.
-              #
-              # @overload batch_reserve_and_overbook_line_items(request, options = nil)
-              #   Pass arguments to `batch_reserve_and_overbook_line_items` via a request object, either of type
-              #   {::Google::Ads::AdManager::V1::BatchReserveAndOverbookLineItemsRequest} or an equivalent Hash.
-              #
-              #   @param request [::Google::Ads::AdManager::V1::BatchReserveAndOverbookLineItemsRequest, ::Hash]
-              #     A request object representing the call parameters. Required. To specify no
-              #     parameters, or to keep all the default parameter values, pass an empty Hash.
-              #   @param options [::Gapic::CallOptions, ::Hash]
-              #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
-              #
-              # @overload batch_reserve_and_overbook_line_items(parent: nil, names: nil)
-              #   Pass arguments to `batch_reserve_and_overbook_line_items` via keyword arguments. Note that at
-              #   least one keyword argument is required. To specify no parameters, or to keep all
-              #   the default parameter values, pass an empty Hash as a request object (see above).
-              #
-              #   @param parent [::String]
-              #     Required. The parent resource where `LineItems` will be updated.
-              #     Format: `networks/{network_code}`
-              #   @param names [::Array<::String>]
-              #     Required. The names of the `LineItem` objects to reserve and overbook.
-              #     Format: `networks/{network_code}/lineItems/{line_item}`
-              # @yield [result, operation] Access the result along with the TransportOperation object
-              # @yieldparam result [::Google::Ads::AdManager::V1::BatchReserveAndOverbookLineItemsResponse]
-              # @yieldparam operation [::Gapic::Rest::TransportOperation]
-              #
-              # @return [::Google::Ads::AdManager::V1::BatchReserveAndOverbookLineItemsResponse]
-              #
-              # @raise [::Google::Cloud::Error] if the REST call is aborted.
-              #
-              # @example Basic example
-              #   require "google/ads/ad_manager/v1"
-              #
-              #   # Create a client object. The client can be reused for multiple calls.
-              #   client = Google::Ads::AdManager::V1::LineItemService::Rest::Client.new
-              #
-              #   # Create a request. To set request fields, pass in keyword arguments.
-              #   request = Google::Ads::AdManager::V1::BatchReserveAndOverbookLineItemsRequest.new
-              #
-              #   # Call the batch_reserve_and_overbook_line_items method.
-              #   result = client.batch_reserve_and_overbook_line_items request
-              #
-              #   # The returned object is of type Google::Ads::AdManager::V1::BatchReserveAndOverbookLineItemsResponse.
-              #   p result
-              #
-              def batch_reserve_and_overbook_line_items request, options = nil
-                raise ::ArgumentError, "request must be provided" if request.nil?
-
-                request = ::Gapic::Protobuf.coerce request, to: ::Google::Ads::AdManager::V1::BatchReserveAndOverbookLineItemsRequest
-
-                # Converts hash and nil to an options object
-                options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
-
-                # Customize the options with defaults
-                call_metadata = @config.rpcs.batch_reserve_and_overbook_line_items.metadata.to_h
-
-                # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
-                call_metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
-                  lib_name: @config.lib_name, lib_version: @config.lib_version,
-                  gapic_version: ::Google::Ads::AdManager::V1::VERSION,
-                  transports_version_send: [:rest]
-
-                call_metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
-                call_metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
-
-                options.apply_defaults timeout:      @config.rpcs.batch_reserve_and_overbook_line_items.timeout,
-                                       metadata:     call_metadata,
-                                       retry_policy: @config.rpcs.batch_reserve_and_overbook_line_items.retry_policy
-
-                options.apply_defaults timeout:      @config.timeout,
-                                       metadata:     @config.metadata,
-                                       retry_policy: @config.retry_policy
-
-                @line_item_service_stub.batch_reserve_and_overbook_line_items request, options do |result, operation|
                   yield result, operation if block_given?
                 end
               rescue ::Gapic::Rest::Error => e
@@ -1748,11 +1588,6 @@ module Google
                   #
                   attr_reader :batch_resume_line_items
                   ##
-                  # RPC-specific configuration for `batch_resume_and_overbook_line_items`
-                  # @return [::Gapic::Config::Method]
-                  #
-                  attr_reader :batch_resume_and_overbook_line_items
-                  ##
                   # RPC-specific configuration for `batch_delete_line_items`
                   # @return [::Gapic::Config::Method]
                   #
@@ -1762,11 +1597,6 @@ module Google
                   # @return [::Gapic::Config::Method]
                   #
                   attr_reader :batch_reserve_line_items
-                  ##
-                  # RPC-specific configuration for `batch_reserve_and_overbook_line_items`
-                  # @return [::Gapic::Config::Method]
-                  #
-                  attr_reader :batch_reserve_and_overbook_line_items
                   ##
                   # RPC-specific configuration for `batch_release_line_items`
                   # @return [::Gapic::Config::Method]
@@ -1803,14 +1633,10 @@ module Google
                     @batch_pause_line_items = ::Gapic::Config::Method.new batch_pause_line_items_config
                     batch_resume_line_items_config = parent_rpcs.batch_resume_line_items if parent_rpcs.respond_to? :batch_resume_line_items
                     @batch_resume_line_items = ::Gapic::Config::Method.new batch_resume_line_items_config
-                    batch_resume_and_overbook_line_items_config = parent_rpcs.batch_resume_and_overbook_line_items if parent_rpcs.respond_to? :batch_resume_and_overbook_line_items
-                    @batch_resume_and_overbook_line_items = ::Gapic::Config::Method.new batch_resume_and_overbook_line_items_config
                     batch_delete_line_items_config = parent_rpcs.batch_delete_line_items if parent_rpcs.respond_to? :batch_delete_line_items
                     @batch_delete_line_items = ::Gapic::Config::Method.new batch_delete_line_items_config
                     batch_reserve_line_items_config = parent_rpcs.batch_reserve_line_items if parent_rpcs.respond_to? :batch_reserve_line_items
                     @batch_reserve_line_items = ::Gapic::Config::Method.new batch_reserve_line_items_config
-                    batch_reserve_and_overbook_line_items_config = parent_rpcs.batch_reserve_and_overbook_line_items if parent_rpcs.respond_to? :batch_reserve_and_overbook_line_items
-                    @batch_reserve_and_overbook_line_items = ::Gapic::Config::Method.new batch_reserve_and_overbook_line_items_config
                     batch_release_line_items_config = parent_rpcs.batch_release_line_items if parent_rpcs.respond_to? :batch_release_line_items
                     @batch_release_line_items = ::Gapic::Config::Method.new batch_release_line_items_config
                     batch_archive_line_items_config = parent_rpcs.batch_archive_line_items if parent_rpcs.respond_to? :batch_archive_line_items

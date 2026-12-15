@@ -40,13 +40,23 @@ class Google::Ads::AdManager::ClientConstructionMinitest < Minitest::Test
     end
   end
 
-  def test_ad_break_service_rest
-    skip unless Google::Ads::AdManager.ad_break_service_available?
+  def test_ad_category_service_rest
+    skip unless Google::Ads::AdManager.ad_category_service_available?
     Gapic::Rest::ClientStub.stub :new, DummyStub.new do
-      client = Google::Ads::AdManager.ad_break_service do |config|
+      client = Google::Ads::AdManager.ad_category_service do |config|
         config.credentials = :dummy_credentials
       end
-      assert_kind_of Google::Ads::AdManager::V1::AdBreakService::Rest::Client, client
+      assert_kind_of Google::Ads::AdManager::V1::AdCategoryService::Rest::Client, client
+    end
+  end
+
+  def test_ad_product_service_rest
+    skip unless Google::Ads::AdManager.ad_product_service_available?
+    Gapic::Rest::ClientStub.stub :new, DummyStub.new do
+      client = Google::Ads::AdManager.ad_product_service do |config|
+        config.credentials = :dummy_credentials
+      end
+      assert_kind_of Google::Ads::AdManager::V1::AdProductService::Rest::Client, client
     end
   end
 
@@ -127,6 +137,16 @@ class Google::Ads::AdManager::ClientConstructionMinitest < Minitest::Test
         config.credentials = :dummy_credentials
       end
       assert_kind_of Google::Ads::AdManager::V1::BandwidthGroupService::Rest::Client, client
+    end
+  end
+
+  def test_bidder_service_rest
+    skip unless Google::Ads::AdManager.bidder_service_available?
+    Gapic::Rest::ClientStub.stub :new, DummyStub.new do
+      client = Google::Ads::AdManager.bidder_service do |config|
+        config.credentials = :dummy_credentials
+      end
+      assert_kind_of Google::Ads::AdManager::V1::BidderService::Rest::Client, client
     end
   end
 
@@ -400,6 +420,26 @@ class Google::Ads::AdManager::ClientConstructionMinitest < Minitest::Test
     end
   end
 
+  def test_exchange_advertiser_service_rest
+    skip unless Google::Ads::AdManager.exchange_advertiser_service_available?
+    Gapic::Rest::ClientStub.stub :new, DummyStub.new do
+      client = Google::Ads::AdManager.exchange_advertiser_service do |config|
+        config.credentials = :dummy_credentials
+      end
+      assert_kind_of Google::Ads::AdManager::V1::ExchangeAdvertiserService::Rest::Client, client
+    end
+  end
+
+  def test_exchange_brand_service_rest
+    skip unless Google::Ads::AdManager.exchange_brand_service_available?
+    Gapic::Rest::ClientStub.stub :new, DummyStub.new do
+      client = Google::Ads::AdManager.exchange_brand_service do |config|
+        config.credentials = :dummy_credentials
+      end
+      assert_kind_of Google::Ads::AdManager::V1::ExchangeBrandService::Rest::Client, client
+    end
+  end
+
   def test_forecast_adjustment_service_rest
     skip unless Google::Ads::AdManager.forecast_adjustment_service_available?
     Gapic::Rest::ClientStub.stub :new, DummyStub.new do
@@ -600,6 +640,16 @@ class Google::Ads::AdManager::ClientConstructionMinitest < Minitest::Test
     end
   end
 
+  def test_pricing_rule_service_rest
+    skip unless Google::Ads::AdManager.pricing_rule_service_available?
+    Gapic::Rest::ClientStub.stub :new, DummyStub.new do
+      client = Google::Ads::AdManager.pricing_rule_service do |config|
+        config.credentials = :dummy_credentials
+      end
+      assert_kind_of Google::Ads::AdManager::V1::PricingRuleService::Rest::Client, client
+    end
+  end
+
   def test_private_auction_deal_service_rest
     skip unless Google::Ads::AdManager.private_auction_deal_service_available?
     Gapic::Rest::ClientStub.stub :new, DummyStub.new do
@@ -627,6 +677,16 @@ class Google::Ads::AdManager::ClientConstructionMinitest < Minitest::Test
         config.credentials = :dummy_credentials
       end
       assert_kind_of Google::Ads::AdManager::V1::ProgrammaticBuyerService::Rest::Client, client
+    end
+  end
+
+  def test_proposal_line_item_service_rest
+    skip unless Google::Ads::AdManager.proposal_line_item_service_available?
+    Gapic::Rest::ClientStub.stub :new, DummyStub.new do
+      client = Google::Ads::AdManager.proposal_line_item_service do |config|
+        config.credentials = :dummy_credentials
+      end
+      assert_kind_of Google::Ads::AdManager::V1::ProposalLineItemService::Rest::Client, client
     end
   end
 

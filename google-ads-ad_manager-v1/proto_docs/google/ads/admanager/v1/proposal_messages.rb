@@ -43,19 +43,23 @@ module Google
         #     Output only. The time at which the {::Google::Ads::AdManager::V1::Order Order}
         #     and {::Google::Ads::AdManager::V1::LineItem LineItems} associated with the
         #     Proposal are eligible to begin serving. This attribute is derived from the
-        #     [ProposalLineItem][] with the earliest
-        #     [startTime][ProposalLineItem.start_time]. This attribute will be empty if
-        #     this Proposal has no associated [ProposalLineItems][ProposalLineItem] or if
-        #     none of its [ProposalLineItems][ProposalLineItem] have a start time.
+        #     {::Google::Ads::AdManager::V1::ProposalLineItem ProposalLineItem} with the
+        #     earliest {::Google::Ads::AdManager::V1::ProposalLineItem#start_time startTime}.
+        #     This attribute will be empty if this Proposal has no associated
+        #     {::Google::Ads::AdManager::V1::ProposalLineItem ProposalLineItems} or if none of
+        #     its {::Google::Ads::AdManager::V1::ProposalLineItem ProposalLineItems} have a
+        #     start time.
         # @!attribute [r] end_time
         #   @return [::Google::Protobuf::Timestamp]
         #     Output only. The time at which the {::Google::Ads::AdManager::V1::Order Order}
         #     and {::Google::Ads::AdManager::V1::LineItem LineItems} associated with the
         #     Proposal stop serving. This attribute is derived from the
-        #     [ProposalLineItem][] with the latest [endTime][ProposalLineItem.end_time].
-        #     This attribute will be empty if this Proposal has no associated
-        #     [ProposalLineItems][ProposalLineItem] or if none of its
-        #     [ProposalLineItems][ProposalLineItem] have an end time.
+        #     {::Google::Ads::AdManager::V1::ProposalLineItem ProposalLineItem} with the
+        #     latest {::Google::Ads::AdManager::V1::ProposalLineItem#end_time endTime}. This
+        #     attribute will be empty if this Proposal has no associated
+        #     {::Google::Ads::AdManager::V1::ProposalLineItem ProposalLineItems} or if none of
+        #     its {::Google::Ads::AdManager::V1::ProposalLineItem ProposalLineItems} have an
+        #     end time.
         # @!attribute [r] archived
         #   @return [::Boolean]
         #     Output only. Whether the Proposal is archived or not.
@@ -264,9 +268,9 @@ module Google
         #     from Marketplace. If the buyer updates the Proposal while this is open for
         #     local editing, Google will set
         #     {::Google::Ads::AdManager::V1::ProposalMarketplaceInfo#new_version_from_buyer newVersionFromBuyer}
-        #     to `true`. You will then need to call
-        #     {::Google::Ads::AdManager::V1::ProposalService::Rest::Client#batch_discard_draft_proposals ProposalService.BatchDiscardDraftProposals}
-        #     to revert your edits to get the buyer's latest changes.
+        #     to `true`. To revert your local edits and get the buyer's latest changes,
+        #     call
+        #     {::Google::Ads::AdManager::V1::ProposalService::Rest::Client#batch_discard_draft_proposals ProposalService.BatchDiscardDraftProposals}.
         # @!attribute [r] negotiation_status
         #   @return [::Google::Ads::AdManager::V1::ProposalNegotiationStatusEnum::ProposalNegotiationStatus]
         #     Output only. The negotiation status of the Proposal.
@@ -281,14 +285,21 @@ module Google
         #     {::Google::Ads::AdManager::V1::ProposalMarketplaceInfo#draft_proposal draftProposal}
         #     is `true`).
         # @!attribute [rw] buyer_account_id
+        #   @deprecated This field is deprecated and may be removed in the next major version update.
         #   @return [::Integer]
-        #     Required. The account ID of the buyer that this Proposal is being
-        #     negotiated with.
+        #     Optional. Deprecated: The account ID of the buyer that this Proposal is
+        #     being negotiated with.
         # @!attribute [r] partner_client_id
         #   @return [::String]
         #     Output only. The ID used to represent the Display & Video 360 client buyer
         #     partner ID (if Display & Video 360) or the Authorized Buyers client buyer
         #     account ID.
+        # @!attribute [rw] programmatic_buyer
+        #   @return [::String]
+        #     Optional. The resource name of the
+        #     {::Google::Ads::AdManager::V1::ProgrammaticBuyer ProgrammaticBuyer} that this
+        #     Proposal is being negotiated with. Format:
+        #     `networks/{network_code}/programmaticBuyers/{buyer_account_id}`
         class ProposalMarketplaceInfo
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods

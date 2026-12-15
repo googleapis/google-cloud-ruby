@@ -531,6 +531,7 @@ class ::Google::Ads::AdManager::V1::LineItemService::Rest::ClientTest < Minitest
     # Create request parameters for a unary method.
     parent = "hello world"
     names = ["hello world"]
+    allow_overbook = true
 
     batch_resume_line_items_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
       assert options.metadata.key? :"x-goog-api-client"
@@ -546,87 +547,32 @@ class ::Google::Ads::AdManager::V1::LineItemService::Rest::ClientTest < Minitest
         end
 
         # Use hash object
-        c.batch_resume_line_items({ parent: parent, names: names }) do |_result, response|
+        c.batch_resume_line_items({ parent: parent, names: names, allow_overbook: allow_overbook }) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use named arguments
-        c.batch_resume_line_items parent: parent, names: names do |_result, response|
+        c.batch_resume_line_items parent: parent, names: names, allow_overbook: allow_overbook do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use protobuf object
-        c.batch_resume_line_items ::Google::Ads::AdManager::V1::BatchResumeLineItemsRequest.new(parent: parent, names: names) do |_result, response|
+        c.batch_resume_line_items ::Google::Ads::AdManager::V1::BatchResumeLineItemsRequest.new(parent: parent, names: names, allow_overbook: allow_overbook) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use hash object with options
-        c.batch_resume_line_items({ parent: parent, names: names }, call_options) do |_result, response|
+        c.batch_resume_line_items({ parent: parent, names: names, allow_overbook: allow_overbook }, call_options) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use protobuf object with options
-        c.batch_resume_line_items(::Google::Ads::AdManager::V1::BatchResumeLineItemsRequest.new(parent: parent, names: names), call_options) do |_result, response|
+        c.batch_resume_line_items(::Google::Ads::AdManager::V1::BatchResumeLineItemsRequest.new(parent: parent, names: names, allow_overbook: allow_overbook), call_options) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Verify method calls
         assert_equal 5, batch_resume_line_items_client_stub.call_count
-      end
-    end
-  end
-
-  def test_batch_resume_and_overbook_line_items
-    # Create test objects.
-    client_result = ::Google::Ads::AdManager::V1::BatchResumeAndOverbookLineItemsResponse.new
-    http_response = OpenStruct.new body: client_result.to_json
-
-    call_options = {}
-
-    # Create request parameters for a unary method.
-    parent = "hello world"
-    names = ["hello world"]
-
-    batch_resume_and_overbook_line_items_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
-      assert options.metadata.key? :"x-goog-api-client"
-      assert options.metadata[:"x-goog-api-client"].include? "rest"
-      refute options.metadata[:"x-goog-api-client"].include? "grpc"
-    end
-
-    ::Google::Ads::AdManager::V1::LineItemService::Rest::ServiceStub.stub :transcode_batch_resume_and_overbook_line_items_request, ["", "", {}] do
-      Gapic::Rest::ClientStub.stub :new, batch_resume_and_overbook_line_items_client_stub do
-        # Create client
-        c = ::Google::Ads::AdManager::V1::LineItemService::Rest::Client.new do |config|
-          config.credentials = :dummy_value
-        end
-
-        # Use hash object
-        c.batch_resume_and_overbook_line_items({ parent: parent, names: names }) do |_result, response|
-          assert_equal http_response, response.underlying_op
-        end
-
-        # Use named arguments
-        c.batch_resume_and_overbook_line_items parent: parent, names: names do |_result, response|
-          assert_equal http_response, response.underlying_op
-        end
-
-        # Use protobuf object
-        c.batch_resume_and_overbook_line_items ::Google::Ads::AdManager::V1::BatchResumeAndOverbookLineItemsRequest.new(parent: parent, names: names) do |_result, response|
-          assert_equal http_response, response.underlying_op
-        end
-
-        # Use hash object with options
-        c.batch_resume_and_overbook_line_items({ parent: parent, names: names }, call_options) do |_result, response|
-          assert_equal http_response, response.underlying_op
-        end
-
-        # Use protobuf object with options
-        c.batch_resume_and_overbook_line_items(::Google::Ads::AdManager::V1::BatchResumeAndOverbookLineItemsRequest.new(parent: parent, names: names), call_options) do |_result, response|
-          assert_equal http_response, response.underlying_op
-        end
-
-        # Verify method calls
-        assert_equal 5, batch_resume_and_overbook_line_items_client_stub.call_count
       end
     end
   end
@@ -696,6 +642,7 @@ class ::Google::Ads::AdManager::V1::LineItemService::Rest::ClientTest < Minitest
     # Create request parameters for a unary method.
     parent = "hello world"
     names = ["hello world"]
+    allow_overbook = true
 
     batch_reserve_line_items_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
       assert options.metadata.key? :"x-goog-api-client"
@@ -711,87 +658,32 @@ class ::Google::Ads::AdManager::V1::LineItemService::Rest::ClientTest < Minitest
         end
 
         # Use hash object
-        c.batch_reserve_line_items({ parent: parent, names: names }) do |_result, response|
+        c.batch_reserve_line_items({ parent: parent, names: names, allow_overbook: allow_overbook }) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use named arguments
-        c.batch_reserve_line_items parent: parent, names: names do |_result, response|
+        c.batch_reserve_line_items parent: parent, names: names, allow_overbook: allow_overbook do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use protobuf object
-        c.batch_reserve_line_items ::Google::Ads::AdManager::V1::BatchReserveLineItemsRequest.new(parent: parent, names: names) do |_result, response|
+        c.batch_reserve_line_items ::Google::Ads::AdManager::V1::BatchReserveLineItemsRequest.new(parent: parent, names: names, allow_overbook: allow_overbook) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use hash object with options
-        c.batch_reserve_line_items({ parent: parent, names: names }, call_options) do |_result, response|
+        c.batch_reserve_line_items({ parent: parent, names: names, allow_overbook: allow_overbook }, call_options) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use protobuf object with options
-        c.batch_reserve_line_items(::Google::Ads::AdManager::V1::BatchReserveLineItemsRequest.new(parent: parent, names: names), call_options) do |_result, response|
+        c.batch_reserve_line_items(::Google::Ads::AdManager::V1::BatchReserveLineItemsRequest.new(parent: parent, names: names, allow_overbook: allow_overbook), call_options) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Verify method calls
         assert_equal 5, batch_reserve_line_items_client_stub.call_count
-      end
-    end
-  end
-
-  def test_batch_reserve_and_overbook_line_items
-    # Create test objects.
-    client_result = ::Google::Ads::AdManager::V1::BatchReserveAndOverbookLineItemsResponse.new
-    http_response = OpenStruct.new body: client_result.to_json
-
-    call_options = {}
-
-    # Create request parameters for a unary method.
-    parent = "hello world"
-    names = ["hello world"]
-
-    batch_reserve_and_overbook_line_items_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
-      assert options.metadata.key? :"x-goog-api-client"
-      assert options.metadata[:"x-goog-api-client"].include? "rest"
-      refute options.metadata[:"x-goog-api-client"].include? "grpc"
-    end
-
-    ::Google::Ads::AdManager::V1::LineItemService::Rest::ServiceStub.stub :transcode_batch_reserve_and_overbook_line_items_request, ["", "", {}] do
-      Gapic::Rest::ClientStub.stub :new, batch_reserve_and_overbook_line_items_client_stub do
-        # Create client
-        c = ::Google::Ads::AdManager::V1::LineItemService::Rest::Client.new do |config|
-          config.credentials = :dummy_value
-        end
-
-        # Use hash object
-        c.batch_reserve_and_overbook_line_items({ parent: parent, names: names }) do |_result, response|
-          assert_equal http_response, response.underlying_op
-        end
-
-        # Use named arguments
-        c.batch_reserve_and_overbook_line_items parent: parent, names: names do |_result, response|
-          assert_equal http_response, response.underlying_op
-        end
-
-        # Use protobuf object
-        c.batch_reserve_and_overbook_line_items ::Google::Ads::AdManager::V1::BatchReserveAndOverbookLineItemsRequest.new(parent: parent, names: names) do |_result, response|
-          assert_equal http_response, response.underlying_op
-        end
-
-        # Use hash object with options
-        c.batch_reserve_and_overbook_line_items({ parent: parent, names: names }, call_options) do |_result, response|
-          assert_equal http_response, response.underlying_op
-        end
-
-        # Use protobuf object with options
-        c.batch_reserve_and_overbook_line_items(::Google::Ads::AdManager::V1::BatchReserveAndOverbookLineItemsRequest.new(parent: parent, names: names), call_options) do |_result, response|
-          assert_equal http_response, response.underlying_op
-        end
-
-        # Verify method calls
-        assert_equal 5, batch_reserve_and_overbook_line_items_client_stub.call_count
       end
     end
   end

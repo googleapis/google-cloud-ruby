@@ -25,29 +25,30 @@ module Google
         # {::Google::Cloud::StorageInsights::V1::StorageInsights::Client#list_report_configs `ListReportConfigs`}
         # @!attribute [rw] parent
         #   @return [::String]
-        #     Required. Parent value for ListReportConfigsRequest
+        #     Required. Parent value for `ListReportConfigsRequest`
         # @!attribute [rw] page_size
         #   @return [::Integer]
-        #     Requested page size. Server may return fewer items than requested.
-        #     If unspecified, server will pick an appropriate default.
+        #     Optional. Requested page size. Server may return fewer items than
+        #     requested. If unspecified, the server picks the default value.
         # @!attribute [rw] page_token
         #   @return [::String]
-        #     A token identifying a page of results the server should return.
+        #     Optional. A token identifying a page of results the server should return.
         # @!attribute [rw] filter
         #   @return [::String]
-        #     Filtering results
+        #     Optional. Filtering results
         # @!attribute [rw] order_by
         #   @return [::String]
-        #     Hint for how to order the results
+        #     Optional. Hint for how to order the results
         class ListReportConfigsRequest
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
 
-        # Message for response to listing ReportConfigs
+        # Response message for
+        # {::Google::Cloud::StorageInsights::V1::StorageInsights::Client#list_report_configs `ListReportConfigs`}
         # @!attribute [rw] report_configs
         #   @return [::Array<::Google::Cloud::StorageInsights::V1::ReportConfig>]
-        #     The list of ReportConfig
+        #     The list of `ReportConfig`
         # @!attribute [rw] next_page_token
         #   @return [::String]
         #     A token identifying a page of results the server should return.
@@ -59,7 +60,8 @@ module Google
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
 
-        # Message for getting a ReportConfig
+        # Request message for
+        # {::Google::Cloud::StorageInsights::V1::StorageInsights::Client#get_report_config `GetReportConfig`}
         # @!attribute [rw] name
         #   @return [::String]
         #     Required. Name of the resource
@@ -68,7 +70,8 @@ module Google
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
 
-        # Message for creating a ReportConfig
+        # Request message for
+        # {::Google::Cloud::StorageInsights::V1::StorageInsights::Client#create_report_config `CreateReportConfig`}
         # @!attribute [rw] parent
         #   @return [::String]
         #     Required. Value for parent.
@@ -77,126 +80,125 @@ module Google
         #     Required. The resource being created
         # @!attribute [rw] request_id
         #   @return [::String]
-        #     Optional. An optional request ID to identify requests. Specify a unique
-        #     request ID so that if you must retry your request, the server will know to
-        #     ignore the request if it has already been completed. The server will
-        #     guarantee that for at least 60 minutes since the first request.
+        #     Optional. A unique identifier for your request.
+        #     Specify the request ID if you need to retry the request.
+        #     If you retry the request with the same ID within 60 minutes, the server
+        #     ignores the request if it has already completed the original request.
         #
-        #     For example, consider a situation where you make an initial request and
-        #     the request times out. If you make the request again with the same request
-        #     ID, the server can check if original operation with the same request ID
-        #     was received, and if so, will ignore the second request. This prevents
-        #     clients from accidentally creating duplicate commitments.
+        #     For example, if your initial request times out and you retry the request
+        #     using the same request ID, the server recognizes the original request and
+        #     does not process the new request.
         #
-        #     The request ID must be a valid UUID with the exception that zero UUID is
-        #     not supported (00000000-0000-0000-0000-000000000000).
+        #     The request ID must be a valid UUID and cannot be a zero UUID
+        #     (00000000-0000-0000-0000-000000000000).
         class CreateReportConfigRequest
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
 
-        # Message for updating a ReportConfig
+        # Request message for
+        # {::Google::Cloud::StorageInsights::V1::StorageInsights::Client#update_report_config `UpdateReportConfig`}
         # @!attribute [rw] update_mask
         #   @return [::Google::Protobuf::FieldMask]
-        #     Required. Field mask is used to specify the fields to be overwritten in the
-        #     ReportConfig resource by the update.
-        #     The fields specified in the update_mask are relative to the resource, not
-        #     the full request. A field will be overwritten if it is in the mask. If the
-        #     user does not provide a mask then all fields will be overwritten.
+        #     Required. A mask specifying a list of fields to be updated in the
+        #     [`ReportConfig`][StorageInsights.UpdateReportConfigRequest.ReportConfig]
+        #     resource.
+        #     The fields specified in the `update_mask` are relative to the resource, not
+        #     the full request. A field is overwritten if it is in the mask. The
+        #     `update_mask` is required.
         # @!attribute [rw] report_config
         #   @return [::Google::Cloud::StorageInsights::V1::ReportConfig]
         #     Required. The resource being updated
         # @!attribute [rw] request_id
         #   @return [::String]
-        #     Optional. An optional request ID to identify requests. Specify a unique
-        #     request ID so that if you must retry your request, the server will know to
-        #     ignore the request if it has already been completed. The server will
-        #     guarantee that for at least 60 minutes since the first request.
+        #     Optional. A unique identifier for your request.
+        #     Specify the request ID if you need to retry the request.
+        #     If you retry the request with the same ID within 60 minutes, the server
+        #     ignores the request if it has already completed the original request.
         #
-        #     For example, consider a situation where you make an initial request and
-        #     the request times out. If you make the request again with the same request
-        #     ID, the server can check if original operation with the same request ID
-        #     was received, and if so, will ignore the second request. This prevents
-        #     clients from accidentally creating duplicate commitments.
+        #     For example, if your initial request times out and you retry the request
+        #     using the same request ID, the server recognizes the original request and
+        #     does not process the new request.
         #
-        #     The request ID must be a valid UUID with the exception that zero UUID is
-        #     not supported (00000000-0000-0000-0000-000000000000).
+        #     The request ID must be a valid UUID and cannot be a zero UUID
+        #     (00000000-0000-0000-0000-000000000000).
         class UpdateReportConfigRequest
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
 
-        # Message for deleting a ReportConfig
+        # Request message for
+        # {::Google::Cloud::StorageInsights::V1::StorageInsights::Client#delete_report_config `DeleteReportConfig`}
         # @!attribute [rw] name
         #   @return [::String]
         #     Required. Name of the resource
         # @!attribute [rw] force
         #   @return [::Boolean]
-        #     Optional. If set, all ReportDetails for this ReportConfig will be deleted.
+        #     Optional. If set, all the inventory report details associated with this
+        #     report configuration are deleted.
         # @!attribute [rw] request_id
         #   @return [::String]
-        #     Optional. An optional request ID to identify requests. Specify a unique
-        #     request ID so that if you must retry your request, the server will know to
-        #     ignore the request if it has already been completed. The server will
-        #     guarantee that for at least 60 minutes after the first request.
+        #     Optional. A unique identifier for your request.
+        #     Specify the request ID if you need to retry the request.
+        #     If you retry the request with the same ID within 60 minutes, the server
+        #     ignores the request if it has already completed the original request.
         #
-        #     For example, consider a situation where you make an initial request and
-        #     the request times out. If you make the request again with the same request
-        #     ID, the server can check if original operation with the same request ID
-        #     was received, and if so, will ignore the second request. This prevents
-        #     clients from accidentally creating duplicate commitments.
+        #     For example, if your initial request times out and you retry the request
+        #     using the same request ID, the server recognizes the original request and
+        #     does not process the new request.
         #
-        #     The request ID must be a valid UUID with the exception that zero UUID is
-        #     not supported (00000000-0000-0000-0000-000000000000).
+        #     The request ID must be a valid UUID and cannot be a zero UUID
+        #     (00000000-0000-0000-0000-000000000000).
         class DeleteReportConfigRequest
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
 
-        # Message describing ReportDetail object. ReportDetail represents metadata of
-        # generated reports for a ReportConfig.
-        # Next ID: 10
+        # Message describing the `ReportDetail` object. `ReportDetail` represents the
+        # metadata of the generated inventory report for a report configuration.
         # @!attribute [rw] name
         #   @return [::String]
-        #     Name of resource. It will be of form
-        #     projects/<project>/locations/<location>/reportConfigs/<report-config-id>/reportDetails/<report-detail-id>.
-        # @!attribute [rw] snapshot_time
+        #     Identifier. Name of resource.
+        #     Format:
+        #     `projects/{project_number}/locations/{location}/reportConfigs/{report-config-id}/reportDetails/{report-detail-id}`.
+        # @!attribute [r] snapshot_time
         #   @return [::Google::Protobuf::Timestamp]
-        #     The snapshot time.
-        #     All the report data is referenced at this point of time.
-        # @!attribute [rw] report_path_prefix
+        #     Output only. The snapshot time.
+        #     All the inventory report data is referenced at this point of time.
+        # @!attribute [r] report_path_prefix
         #   @return [::String]
-        #     Prefix of the object name of each report's shard. This will have full
-        #     prefix except the "extension" and "shard_id".
-        #     For example, if the `destination_path` is
-        #     `{{report-config-id}}/dt={{datetime}}`, the shard object name would be
+        #     Output only. Prefix of the object name of each report's shard. This has the
+        #     full prefix except the `extension` and `shard_id`. For example, if the
+        #     `destination_path` is
+        #     `{report-config-id}/dt={datetime}`, then the shard object name is
         #     `gs://my-insights/1A34-F2E456-12B456-1C3D/dt=2022-05-20T06:35/1A34-F2E456-12B456-1C3D_2022-05-20T06:35_5.csv`
-        #     and the value of `report_path_prefix` field would be
+        #     and the value of `reportPathPrefix` field is
         #     `gs://my-insights/1A34-F2E456-12B456-1C3D/dt=2022-05-20T06:35/1A34-F2E456-12B456-1C3D_2022-05-20T06:35_`.
-        # @!attribute [rw] shards_count
+        # @!attribute [r] shards_count
         #   @return [::Integer]
-        #     Total shards generated for the report.
-        # @!attribute [rw] status
+        #     Output only. Total shards generated for the inventory report.
+        # @!attribute [r] status
         #   @return [::Google::Rpc::Status]
-        #     Status of the ReportDetail.
-        # @!attribute [rw] labels
+        #     Output only. Status of the inventory report.
+        # @!attribute [r] labels
         #   @return [::Google::Protobuf::Map{::String => ::String}]
-        #     Labels as key value pairs
-        # @!attribute [rw] target_datetime
+        #     Output only. Labels as key value pairs
+        # @!attribute [r] target_datetime
         #   @return [::Google::Type::DateTime]
-        #     The date for which report is generated. The time part of target_datetime
-        #     will be zero till we support multiple reports per day.
-        # @!attribute [rw] report_metrics
+        #     Output only. The date and time of the inventory report generation. This
+        #     field is auto-populated. The time part of `target_datetime` is always `0`.
+        # @!attribute [r] report_metrics
         #   @return [::Google::Cloud::StorageInsights::V1::ReportDetail::Metrics]
-        #     Metrics of the report.
+        #     Output only. Metrics of the inventory report.
         class ReportDetail
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
 
-          # Different metrics associated with the generated report.
-          # @!attribute [rw] processed_records_count
+          # Metrics associated with the generated report.
+          # @!attribute [r] processed_records_count
           #   @return [::Integer]
-          #     Count of Cloud Storage objects which are part of the report.
+          #     Output only. Count of Cloud Storage objects that are part of the
+          #     inventory report.
           class Metrics
             include ::Google::Protobuf::MessageExts
             extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -212,32 +214,34 @@ module Google
           end
         end
 
-        # Message for requesting list of ReportDetails
+        # Request message for
+        # {::Google::Cloud::StorageInsights::V1::StorageInsights::Client#list_report_details `ListReportDetails`}.
         # @!attribute [rw] parent
         #   @return [::String]
-        #     Required. Parent value for ListReportDetailsRequest
+        #     Required. Parent value for `ListReportDetailsRequest`
         # @!attribute [rw] page_size
         #   @return [::Integer]
-        #     Requested page size. Server may return fewer items than requested.
-        #     If unspecified, server will pick an appropriate default.
+        #     Optional. Requested page size. The server might return fewer items than
+        #     requested. If unspecified, the server picks the default value.
         # @!attribute [rw] page_token
         #   @return [::String]
-        #     A token identifying a page of results the server should return.
+        #     Optional. A token identifying a page of results the server should return.
         # @!attribute [rw] filter
         #   @return [::String]
-        #     Filtering results
+        #     Optional. Filtering results
         # @!attribute [rw] order_by
         #   @return [::String]
-        #     Hint for how to order the results
+        #     Optional. Hint for how to order the results
         class ListReportDetailsRequest
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
 
-        # Message for response to listing ReportDetails
+        # Response message for
+        # {::Google::Cloud::StorageInsights::V1::StorageInsights::Client#list_report_details `ListReportDetails`}.
         # @!attribute [rw] report_details
         #   @return [::Array<::Google::Cloud::StorageInsights::V1::ReportDetail>]
-        #     The list of ReportDetail
+        #     The list of `ReportDetail`
         # @!attribute [rw] next_page_token
         #   @return [::String]
         #     A token identifying a page of results the server should return.
@@ -249,7 +253,8 @@ module Google
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
 
-        # Message for getting a ReportDetail
+        # Request message for
+        # {::Google::Cloud::StorageInsights::V1::StorageInsights::Client#get_report_detail `GetReportDetail`}.
         # @!attribute [rw] name
         #   @return [::String]
         #     Required. Name of the resource
@@ -261,10 +266,10 @@ module Google
         # Represents the metadata of the long-running operation.
         # @!attribute [r] create_time
         #   @return [::Google::Protobuf::Timestamp]
-        #     Output only. The time the operation was created.
+        #     Output only. Operation create time.
         # @!attribute [r] end_time
         #   @return [::Google::Protobuf::Timestamp]
-        #     Output only. The time the operation finished running.
+        #     Output only. Operation end time.
         # @!attribute [r] target
         #   @return [::String]
         #     Output only. Server-defined resource path for the target of the operation.
@@ -278,7 +283,7 @@ module Google
         #   @return [::Boolean]
         #     Output only. Identifies whether the user has requested cancellation
         #     of the operation. Operations that have been cancelled successfully
-        #     have [Operation.error][] value with a
+        #     have an [Operation.error][] value with a
         #     {::Google::Rpc::Status#code google.rpc.Status.code} of 1, corresponding to
         #     `Code.CANCELLED`.
         # @!attribute [r] api_version
@@ -289,117 +294,117 @@ module Google
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
 
-        # ReportConfig Resource:
+        # `FrequencyOptions` resource
         #
-        # Options to setup frequency of report generation.
+        # Frequency configuration for inventory report generation.
         # @!attribute [rw] frequency
         #   @return [::Google::Cloud::StorageInsights::V1::FrequencyOptions::Frequency]
-        #     Frequency of report generation.
+        #     Optional. Frequency of inventory report generation.
         # @!attribute [rw] start_date
         #   @return [::Google::Type::Date]
-        #     The date from which report generation should start.
-        #     UTC time zone.
+        #     Optional. The UTC date to start generating inventory reports. For
+        #     example,`{"day": 15, "month": 8, "year": 2022}`.
         # @!attribute [rw] end_date
         #   @return [::Google::Type::Date]
-        #     The date on which report generation should stop (Inclusive).
-        #     UTC time zone.
+        #     Optional. The UTC date to stop generating inventory reports. For
+        #     example,`{"day": 15, "month": 8, "year": 2022}`.
         class FrequencyOptions
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
 
-          # This ENUM specifies possible frequencies of report generation.
+          # The frequency at which the inventory reports are generated. Values are
+          # `FREQUENCY_UNSPECIFIED`, `DAILY` or `WEEKLY`.
           module Frequency
             # Unspecified.
             FREQUENCY_UNSPECIFIED = 0
 
-            # Report will be generated daily.
+            # Inventory report is generated daily.
             DAILY = 1
 
-            # Report will be generated weekly.
+            # Inventory report is generated weekly.
             WEEKLY = 2
           end
         end
 
-        # Options to configure CSV formatted reports.
+        # Options to configure inventory reports in CSV format.
         # @!attribute [rw] record_separator
         #   @return [::String]
-        #     Record separator characters in CSV.
+        #     Optional. Record separator characters in CSV.
         # @!attribute [rw] delimiter
         #   @return [::String]
-        #     Delimiter characters in CSV.
+        #     Optional. Delimiter characters in CSV.
         # @!attribute [rw] header_required
         #   @return [::Boolean]
-        #     If set, will include a header row in the CSV report.
+        #     Optional. If set, includes a header row in the CSV report.
         class CSVOptions
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
 
-        # Options to configure Parquet formatted reports.
+        # Options to configure inventory reports in Parquet format.
         class ParquetOptions
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
 
-        # Options to filter data on storage systems.
-        # Next ID: 2
+        # Filters buckets to generate inventory reports for Cloud Storage.
         # @!attribute [rw] bucket
         #   @return [::String]
-        #     Bucket for which the report will be generated.
+        #     Optional. Bucket for which the inventory report is generated.
         class CloudStorageFilters
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
 
-        # Options to store reports in storage systems.
-        # Next ID: 3
+        # Options to store inventory reports in Cloud Storage.
         # @!attribute [rw] bucket
         #   @return [::String]
-        #     Destination bucket.
+        #     Optional. The destination bucket for the inventory reports.
         # @!attribute [rw] destination_path
         #   @return [::String]
-        #     Destination path is the path in the bucket where the report should be
-        #     generated.
+        #     Optional. The destination path within the bucket where the inventory
+        #     reports are stored.
         class CloudStorageDestinationOptions
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
 
-        # Report specification for exporting object metadata.
-        # Next ID: 4
+        # Options for including metadata in an inventory report.
         # @!attribute [rw] metadata_fields
         #   @return [::Array<::String>]
-        #     Metadata fields to be included in the report.
+        #     Optional. The metadata fields included in an inventory report.
         # @!attribute [rw] storage_filters
         #   @return [::Google::Cloud::StorageInsights::V1::CloudStorageFilters]
-        #     Cloud Storage as the storage system.
+        #     Filters buckets to generate inventory reports for Cloud Storage.
         # @!attribute [rw] storage_destination_options
         #   @return [::Google::Cloud::StorageInsights::V1::CloudStorageDestinationOptions]
-        #     Cloud Storage as the storage system.
+        #     Options to store reports in Cloud Storage.
         class ObjectMetadataReportOptions
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
 
-        # Message describing ReportConfig object. ReportConfig is the configuration to
-        # generate reports.
-        # See
-        # https://cloud.google.com/storage/docs/insights/using-inventory-reports#create-config-rest
-        # for more details on how to set various fields.
-        # Next ID: 12
+        # Message describing the `ReportConfig` object. `ReportConfig` is the
+        # configuration used to generate inventory reports. For information about
+        # how to set various fields, see [Create an inventory report
+        # configuration](https://cloud.google.com/storage/docs/insights/using-inventory-reports#create-report-config).
         # @!attribute [rw] name
         #   @return [::String]
-        #     name of resource. It will be of form
-        #     projects/<project>/locations/<location>/reportConfigs/<report-config-id>.
+        #     Identifier. Name of resource.
+        #
+        #     Format:
+        #     `projects/{project_id}/locations/{location}/reportConfigs/{report-config-id}`.
         # @!attribute [r] create_time
         #   @return [::Google::Protobuf::Timestamp]
-        #     Output only. [Output only] Create time stamp
+        #     Output only. The UTC time at which the inventory report configuration was
+        #     created. This is auto-populated.
         # @!attribute [r] update_time
         #   @return [::Google::Protobuf::Timestamp]
-        #     Output only. [Output only] Update time stamp
+        #     Output only. The UTC time at which the inventory report configuration was
+        #     updated. This is auto-populated.
         # @!attribute [rw] frequency_options
         #   @return [::Google::Cloud::StorageInsights::V1::FrequencyOptions]
-        #     The frequency of report generation.
+        #     Optional. The frequency of the inventory report generation.
         # @!attribute [rw] csv_options
         #   @return [::Google::Cloud::StorageInsights::V1::CSVOptions]
         #     Options for CSV formatted reports.
@@ -412,14 +417,14 @@ module Google
         #     Note: The following fields are mutually exclusive: `parquet_options`, `csv_options`. If a field in that set is populated, all other fields in the set will automatically be cleared.
         # @!attribute [rw] object_metadata_report_options
         #   @return [::Google::Cloud::StorageInsights::V1::ObjectMetadataReportOptions]
-        #     Report for exporting object metadata.
+        #     Options for including object metadata in an inventory report.
         # @!attribute [rw] labels
         #   @return [::Google::Protobuf::Map{::String => ::String}]
-        #     Labels as key value pairs
+        #     Optional. Labels as key value pairs
         # @!attribute [rw] display_name
         #   @return [::String]
-        #     User provided display name which can be empty and limited to 256 characters
-        #     that is editable.
+        #     Optional. User provided display name that can be empty and limited to 256
+        #     characters that is editable..
         class ReportConfig
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -441,7 +446,7 @@ module Google
         #     Output only. Name of the identity.
         # @!attribute [rw] type
         #   @return [::Google::Cloud::StorageInsights::V1::Identity::IdentityType]
-        #     Type of identity to use for the datasetConfig.
+        #     Optional. Type of identity to use for the datasetConfig.
         class Identity
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -475,7 +480,7 @@ module Google
         #     updated. This is auto-populated.
         # @!attribute [rw] labels
         #   @return [::Google::Protobuf::Map{::String => ::String}]
-        #     Labels as key value pairs
+        #     Optional. Labels as key value pairs
         # @!attribute [r] uid
         #   @return [::String]
         #     Output only. System generated unique identifier for the resource.
@@ -517,20 +522,28 @@ module Google
         #     Note: The following fields are mutually exclusive: `cloud_storage_object_path`, `source_projects`, `source_folders`, `organization_scope`. If a field in that set is populated, all other fields in the set will automatically be cleared.
         # @!attribute [rw] include_cloud_storage_locations
         #   @return [::Google::Cloud::StorageInsights::V1::DatasetConfig::CloudStorageLocations]
+        #     Cloud Storage locations to include in the dataset.
+        #
         #     Note: The following fields are mutually exclusive: `include_cloud_storage_locations`, `exclude_cloud_storage_locations`. If a field in that set is populated, all other fields in the set will automatically be cleared.
         # @!attribute [rw] exclude_cloud_storage_locations
         #   @return [::Google::Cloud::StorageInsights::V1::DatasetConfig::CloudStorageLocations]
+        #     Cloud Storage locations to exclude from the dataset.
+        #
         #     Note: The following fields are mutually exclusive: `exclude_cloud_storage_locations`, `include_cloud_storage_locations`. If a field in that set is populated, all other fields in the set will automatically be cleared.
         # @!attribute [rw] include_cloud_storage_buckets
         #   @return [::Google::Cloud::StorageInsights::V1::DatasetConfig::CloudStorageBuckets]
+        #     Cloud Storage buckets to include in the dataset.
+        #
         #     Note: The following fields are mutually exclusive: `include_cloud_storage_buckets`, `exclude_cloud_storage_buckets`. If a field in that set is populated, all other fields in the set will automatically be cleared.
         # @!attribute [rw] exclude_cloud_storage_buckets
         #   @return [::Google::Cloud::StorageInsights::V1::DatasetConfig::CloudStorageBuckets]
+        #     Cloud Storage buckets to exclude from the dataset.
+        #
         #     Note: The following fields are mutually exclusive: `exclude_cloud_storage_buckets`, `include_cloud_storage_buckets`. If a field in that set is populated, all other fields in the set will automatically be cleared.
         # @!attribute [rw] include_newly_created_buckets
         #   @return [::Boolean]
-        #     If set to `true`, the request includes all the newly created buckets in the
-        #     dataset that meet the inclusion and exclusion rules.
+        #     Optional. If set to `true`, the request includes all the newly created
+        #     buckets in the dataset that meet the inclusion and exclusion rules.
         # @!attribute [rw] skip_verification_and_ingest
         #   @deprecated This field is deprecated and may be removed in the next major version update.
         #   @return [::Boolean]
@@ -540,13 +553,18 @@ module Google
         #     to modify the field after data ingestion starts results in an error.
         # @!attribute [rw] retention_period_days
         #   @return [::Integer]
-        #     Number of days of history that must be retained.
-        # @!attribute [rw] link
+        #     Optional. Number of days of history that must be retained.
+        # @!attribute [rw] activity_data_retention_period_days
+        #   @return [::Integer]
+        #     Optional. When set, overrides the retention period for activity data.
+        #     Otherwise, the `retention_period_days` value is used for activity data as
+        #     well.
+        # @!attribute [r] link
         #   @return [::Google::Cloud::StorageInsights::V1::DatasetConfig::Link]
-        #     Details of the linked dataset.
+        #     Output only. Details of the linked dataset.
         # @!attribute [rw] identity
         #   @return [::Google::Cloud::StorageInsights::V1::Identity]
-        #     Identity used by this `datasetConfig`.
+        #     Optional. Identity used by this `datasetConfig`.
         # @!attribute [r] status
         #   @return [::Google::Rpc::Status]
         #     Output only. Status of the `datasetConfig`.
@@ -565,6 +583,7 @@ module Google
           # Collection of project numbers
           # @!attribute [rw] project_numbers
           #   @return [::Array<::Integer>]
+          #     Optional. The list of project numbers to include in the dataset.
           class SourceProjects
             include ::Google::Protobuf::MessageExts
             extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -582,6 +601,7 @@ module Google
           # Collection of Cloud Storage locations.
           # @!attribute [rw] locations
           #   @return [::Array<::String>]
+          #     Optional. The list of Cloud Storage locations.
           class CloudStorageLocations
             include ::Google::Protobuf::MessageExts
             extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -590,6 +610,7 @@ module Google
           # Collection of Cloud Storage buckets.
           # @!attribute [rw] cloud_storage_buckets
           #   @return [::Array<::Google::Cloud::StorageInsights::V1::DatasetConfig::CloudStorageBuckets::CloudStorageBucket>]
+          #     Optional. The list of Cloud Storage buckets.
           class CloudStorageBuckets
             include ::Google::Protobuf::MessageExts
             extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -757,17 +778,17 @@ module Google
         #     Required. Parent value for ListDatasetConfigsRequest
         # @!attribute [rw] page_size
         #   @return [::Integer]
-        #     Requested page size. Server might return fewer items than requested.
-        #     If unspecified, server picks an appropriate default.
+        #     Optional. Requested page size. Server might return fewer items than
+        #     requested. If unspecified, server picks an appropriate default.
         # @!attribute [rw] page_token
         #   @return [::String]
-        #     A token identifying a page of results the server should return.
+        #     Optional. A token identifying a page of results the server should return.
         # @!attribute [rw] filter
         #   @return [::String]
-        #     Filtering results
+        #     Optional. Filtering results
         # @!attribute [rw] order_by
         #   @return [::String]
-        #     Hint for how to order the results
+        #     Optional. Hint for how to order the results
         class ListDatasetConfigsRequest
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods

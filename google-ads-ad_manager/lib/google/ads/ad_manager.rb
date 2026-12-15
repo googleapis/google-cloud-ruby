@@ -28,52 +28,52 @@ module Google
   module Ads
     module AdManager
       ##
-      # Create a new client object for AdBreakService.
+      # Create a new client object for AdCategoryService.
       #
       # By default, this returns an instance of
-      # [Google::Ads::AdManager::V1::AdBreakService::Rest::Client](https://rubydoc.info/gems/google-ads-ad_manager-v1/Google/Ads/AdManager/V1/AdBreakService/Rest/Client)
+      # [Google::Ads::AdManager::V1::AdCategoryService::Rest::Client](https://rubydoc.info/gems/google-ads-ad_manager-v1/Google/Ads/AdManager/V1/AdCategoryService/Rest/Client)
       # for a REST client for version V1 of the API.
       # However, you can specify a different API version by passing it in the
-      # `version` parameter. If the AdBreakService service is
+      # `version` parameter. If the AdCategoryService service is
       # supported by that API version, and the corresponding gem is available, the
       # appropriate versioned client will be returned.
       #
       # Raises an exception if the currently installed versioned client gem for the
-      # given API version does not support the AdBreakService service.
+      # given API version does not support the AdCategoryService service.
       # You can determine whether the method will succeed by calling
-      # {Google::Ads::AdManager.ad_break_service_available?}.
+      # {Google::Ads::AdManager.ad_category_service_available?}.
       #
-      # ## About AdBreakService
+      # ## About AdCategoryService
       #
-      # Provides methods for handling `AdBreak` objects.
+      # Provides methods for reading `AdCategory` objects.
       #
       # @param version [::String, ::Symbol] The API version to connect to. Optional.
       #   Defaults to `:v1`.
       # @return [::Object] A client object for the specified version.
       #
-      def self.ad_break_service version: :v1, &block
+      def self.ad_category_service version: :v1, &block
         require "google/ads/ad_manager/#{version.to_s.downcase}"
 
         package_name = Google::Ads::AdManager
                        .constants
                        .select { |sym| sym.to_s.downcase == version.to_s.downcase.tr("_", "") }
                        .first
-        service_module = Google::Ads::AdManager.const_get(package_name).const_get(:AdBreakService)
+        service_module = Google::Ads::AdManager.const_get(package_name).const_get(:AdCategoryService)
         service_module.const_get(:Rest).const_get(:Client).new(&block)
       end
 
       ##
-      # Determines whether the AdBreakService service is supported by the current client.
-      # If true, you can retrieve a client object by calling {Google::Ads::AdManager.ad_break_service}.
+      # Determines whether the AdCategoryService service is supported by the current client.
+      # If true, you can retrieve a client object by calling {Google::Ads::AdManager.ad_category_service}.
       # If false, that method will raise an exception. This could happen if the given
-      # API version does not exist or does not support the AdBreakService service,
-      # or if the versioned client gem needs an update to support the AdBreakService service.
+      # API version does not exist or does not support the AdCategoryService service,
+      # or if the versioned client gem needs an update to support the AdCategoryService service.
       #
       # @param version [::String, ::Symbol] The API version to connect to. Optional.
       #   Defaults to `:v1`.
       # @return [boolean] Whether the service is available.
       #
-      def self.ad_break_service_available? version: :v1
+      def self.ad_category_service_available? version: :v1
         require "google/ads/ad_manager/#{version.to_s.downcase}"
         package_name = Google::Ads::AdManager
                        .constants
@@ -81,8 +81,71 @@ module Google
                        .first
         return false unless package_name
         service_module = Google::Ads::AdManager.const_get package_name
-        return false unless service_module.const_defined? :AdBreakService
-        service_module = service_module.const_get :AdBreakService
+        return false unless service_module.const_defined? :AdCategoryService
+        service_module = service_module.const_get :AdCategoryService
+        return false unless service_module.const_defined? :Rest
+        service_module = service_module.const_get :Rest
+        service_module.const_defined? :Client
+      rescue ::LoadError
+        false
+      end
+
+      ##
+      # Create a new client object for AdProductService.
+      #
+      # By default, this returns an instance of
+      # [Google::Ads::AdManager::V1::AdProductService::Rest::Client](https://rubydoc.info/gems/google-ads-ad_manager-v1/Google/Ads/AdManager/V1/AdProductService/Rest/Client)
+      # for a REST client for version V1 of the API.
+      # However, you can specify a different API version by passing it in the
+      # `version` parameter. If the AdProductService service is
+      # supported by that API version, and the corresponding gem is available, the
+      # appropriate versioned client will be returned.
+      #
+      # Raises an exception if the currently installed versioned client gem for the
+      # given API version does not support the AdProductService service.
+      # You can determine whether the method will succeed by calling
+      # {Google::Ads::AdManager.ad_product_service_available?}.
+      #
+      # ## About AdProductService
+      #
+      # Provides methods for handling `AdProduct` objects.
+      #
+      # @param version [::String, ::Symbol] The API version to connect to. Optional.
+      #   Defaults to `:v1`.
+      # @return [::Object] A client object for the specified version.
+      #
+      def self.ad_product_service version: :v1, &block
+        require "google/ads/ad_manager/#{version.to_s.downcase}"
+
+        package_name = Google::Ads::AdManager
+                       .constants
+                       .select { |sym| sym.to_s.downcase == version.to_s.downcase.tr("_", "") }
+                       .first
+        service_module = Google::Ads::AdManager.const_get(package_name).const_get(:AdProductService)
+        service_module.const_get(:Rest).const_get(:Client).new(&block)
+      end
+
+      ##
+      # Determines whether the AdProductService service is supported by the current client.
+      # If true, you can retrieve a client object by calling {Google::Ads::AdManager.ad_product_service}.
+      # If false, that method will raise an exception. This could happen if the given
+      # API version does not exist or does not support the AdProductService service,
+      # or if the versioned client gem needs an update to support the AdProductService service.
+      #
+      # @param version [::String, ::Symbol] The API version to connect to. Optional.
+      #   Defaults to `:v1`.
+      # @return [boolean] Whether the service is available.
+      #
+      def self.ad_product_service_available? version: :v1
+        require "google/ads/ad_manager/#{version.to_s.downcase}"
+        package_name = Google::Ads::AdManager
+                       .constants
+                       .select { |sym| sym.to_s.downcase == version.to_s.downcase.tr("_", "") }
+                       .first
+        return false unless package_name
+        service_module = Google::Ads::AdManager.const_get package_name
+        return false unless service_module.const_defined? :AdProductService
+        service_module = service_module.const_get :AdProductService
         return false unless service_module.const_defined? :Rest
         service_module = service_module.const_get :Rest
         service_module.const_defined? :Client
@@ -587,6 +650,69 @@ module Google
         service_module = Google::Ads::AdManager.const_get package_name
         return false unless service_module.const_defined? :BandwidthGroupService
         service_module = service_module.const_get :BandwidthGroupService
+        return false unless service_module.const_defined? :Rest
+        service_module = service_module.const_get :Rest
+        service_module.const_defined? :Client
+      rescue ::LoadError
+        false
+      end
+
+      ##
+      # Create a new client object for BidderService.
+      #
+      # By default, this returns an instance of
+      # [Google::Ads::AdManager::V1::BidderService::Rest::Client](https://rubydoc.info/gems/google-ads-ad_manager-v1/Google/Ads/AdManager/V1/BidderService/Rest/Client)
+      # for a REST client for version V1 of the API.
+      # However, you can specify a different API version by passing it in the
+      # `version` parameter. If the BidderService service is
+      # supported by that API version, and the corresponding gem is available, the
+      # appropriate versioned client will be returned.
+      #
+      # Raises an exception if the currently installed versioned client gem for the
+      # given API version does not support the BidderService service.
+      # You can determine whether the method will succeed by calling
+      # {Google::Ads::AdManager.bidder_service_available?}.
+      #
+      # ## About BidderService
+      #
+      # Provides methods for handling `Bidder` objects.
+      #
+      # @param version [::String, ::Symbol] The API version to connect to. Optional.
+      #   Defaults to `:v1`.
+      # @return [::Object] A client object for the specified version.
+      #
+      def self.bidder_service version: :v1, &block
+        require "google/ads/ad_manager/#{version.to_s.downcase}"
+
+        package_name = Google::Ads::AdManager
+                       .constants
+                       .select { |sym| sym.to_s.downcase == version.to_s.downcase.tr("_", "") }
+                       .first
+        service_module = Google::Ads::AdManager.const_get(package_name).const_get(:BidderService)
+        service_module.const_get(:Rest).const_get(:Client).new(&block)
+      end
+
+      ##
+      # Determines whether the BidderService service is supported by the current client.
+      # If true, you can retrieve a client object by calling {Google::Ads::AdManager.bidder_service}.
+      # If false, that method will raise an exception. This could happen if the given
+      # API version does not exist or does not support the BidderService service,
+      # or if the versioned client gem needs an update to support the BidderService service.
+      #
+      # @param version [::String, ::Symbol] The API version to connect to. Optional.
+      #   Defaults to `:v1`.
+      # @return [boolean] Whether the service is available.
+      #
+      def self.bidder_service_available? version: :v1
+        require "google/ads/ad_manager/#{version.to_s.downcase}"
+        package_name = Google::Ads::AdManager
+                       .constants
+                       .select { |sym| sym.to_s.downcase == version.to_s.downcase.tr("_", "") }
+                       .first
+        return false unless package_name
+        service_module = Google::Ads::AdManager.const_get package_name
+        return false unless service_module.const_defined? :BidderService
+        service_module = service_module.const_get :BidderService
         return false unless service_module.const_defined? :Rest
         service_module = service_module.const_get :Rest
         service_module.const_defined? :Client
@@ -2298,6 +2424,132 @@ module Google
       end
 
       ##
+      # Create a new client object for ExchangeAdvertiserService.
+      #
+      # By default, this returns an instance of
+      # [Google::Ads::AdManager::V1::ExchangeAdvertiserService::Rest::Client](https://rubydoc.info/gems/google-ads-ad_manager-v1/Google/Ads/AdManager/V1/ExchangeAdvertiserService/Rest/Client)
+      # for a REST client for version V1 of the API.
+      # However, you can specify a different API version by passing it in the
+      # `version` parameter. If the ExchangeAdvertiserService service is
+      # supported by that API version, and the corresponding gem is available, the
+      # appropriate versioned client will be returned.
+      #
+      # Raises an exception if the currently installed versioned client gem for the
+      # given API version does not support the ExchangeAdvertiserService service.
+      # You can determine whether the method will succeed by calling
+      # {Google::Ads::AdManager.exchange_advertiser_service_available?}.
+      #
+      # ## About ExchangeAdvertiserService
+      #
+      # Provides methods for handling `ExchangeAdvertiser` objects.
+      #
+      # @param version [::String, ::Symbol] The API version to connect to. Optional.
+      #   Defaults to `:v1`.
+      # @return [::Object] A client object for the specified version.
+      #
+      def self.exchange_advertiser_service version: :v1, &block
+        require "google/ads/ad_manager/#{version.to_s.downcase}"
+
+        package_name = Google::Ads::AdManager
+                       .constants
+                       .select { |sym| sym.to_s.downcase == version.to_s.downcase.tr("_", "") }
+                       .first
+        service_module = Google::Ads::AdManager.const_get(package_name).const_get(:ExchangeAdvertiserService)
+        service_module.const_get(:Rest).const_get(:Client).new(&block)
+      end
+
+      ##
+      # Determines whether the ExchangeAdvertiserService service is supported by the current client.
+      # If true, you can retrieve a client object by calling {Google::Ads::AdManager.exchange_advertiser_service}.
+      # If false, that method will raise an exception. This could happen if the given
+      # API version does not exist or does not support the ExchangeAdvertiserService service,
+      # or if the versioned client gem needs an update to support the ExchangeAdvertiserService service.
+      #
+      # @param version [::String, ::Symbol] The API version to connect to. Optional.
+      #   Defaults to `:v1`.
+      # @return [boolean] Whether the service is available.
+      #
+      def self.exchange_advertiser_service_available? version: :v1
+        require "google/ads/ad_manager/#{version.to_s.downcase}"
+        package_name = Google::Ads::AdManager
+                       .constants
+                       .select { |sym| sym.to_s.downcase == version.to_s.downcase.tr("_", "") }
+                       .first
+        return false unless package_name
+        service_module = Google::Ads::AdManager.const_get package_name
+        return false unless service_module.const_defined? :ExchangeAdvertiserService
+        service_module = service_module.const_get :ExchangeAdvertiserService
+        return false unless service_module.const_defined? :Rest
+        service_module = service_module.const_get :Rest
+        service_module.const_defined? :Client
+      rescue ::LoadError
+        false
+      end
+
+      ##
+      # Create a new client object for ExchangeBrandService.
+      #
+      # By default, this returns an instance of
+      # [Google::Ads::AdManager::V1::ExchangeBrandService::Rest::Client](https://rubydoc.info/gems/google-ads-ad_manager-v1/Google/Ads/AdManager/V1/ExchangeBrandService/Rest/Client)
+      # for a REST client for version V1 of the API.
+      # However, you can specify a different API version by passing it in the
+      # `version` parameter. If the ExchangeBrandService service is
+      # supported by that API version, and the corresponding gem is available, the
+      # appropriate versioned client will be returned.
+      #
+      # Raises an exception if the currently installed versioned client gem for the
+      # given API version does not support the ExchangeBrandService service.
+      # You can determine whether the method will succeed by calling
+      # {Google::Ads::AdManager.exchange_brand_service_available?}.
+      #
+      # ## About ExchangeBrandService
+      #
+      # Provides methods for handling `ExchangeBrand` objects.
+      #
+      # @param version [::String, ::Symbol] The API version to connect to. Optional.
+      #   Defaults to `:v1`.
+      # @return [::Object] A client object for the specified version.
+      #
+      def self.exchange_brand_service version: :v1, &block
+        require "google/ads/ad_manager/#{version.to_s.downcase}"
+
+        package_name = Google::Ads::AdManager
+                       .constants
+                       .select { |sym| sym.to_s.downcase == version.to_s.downcase.tr("_", "") }
+                       .first
+        service_module = Google::Ads::AdManager.const_get(package_name).const_get(:ExchangeBrandService)
+        service_module.const_get(:Rest).const_get(:Client).new(&block)
+      end
+
+      ##
+      # Determines whether the ExchangeBrandService service is supported by the current client.
+      # If true, you can retrieve a client object by calling {Google::Ads::AdManager.exchange_brand_service}.
+      # If false, that method will raise an exception. This could happen if the given
+      # API version does not exist or does not support the ExchangeBrandService service,
+      # or if the versioned client gem needs an update to support the ExchangeBrandService service.
+      #
+      # @param version [::String, ::Symbol] The API version to connect to. Optional.
+      #   Defaults to `:v1`.
+      # @return [boolean] Whether the service is available.
+      #
+      def self.exchange_brand_service_available? version: :v1
+        require "google/ads/ad_manager/#{version.to_s.downcase}"
+        package_name = Google::Ads::AdManager
+                       .constants
+                       .select { |sym| sym.to_s.downcase == version.to_s.downcase.tr("_", "") }
+                       .first
+        return false unless package_name
+        service_module = Google::Ads::AdManager.const_get package_name
+        return false unless service_module.const_defined? :ExchangeBrandService
+        service_module = service_module.const_get :ExchangeBrandService
+        return false unless service_module.const_defined? :Rest
+        service_module = service_module.const_get :Rest
+        service_module.const_defined? :Client
+      rescue ::LoadError
+        false
+      end
+
+      ##
       # Create a new client object for ForecastAdjustmentService.
       #
       # By default, this returns an instance of
@@ -3559,6 +3811,69 @@ module Google
       end
 
       ##
+      # Create a new client object for PricingRuleService.
+      #
+      # By default, this returns an instance of
+      # [Google::Ads::AdManager::V1::PricingRuleService::Rest::Client](https://rubydoc.info/gems/google-ads-ad_manager-v1/Google/Ads/AdManager/V1/PricingRuleService/Rest/Client)
+      # for a REST client for version V1 of the API.
+      # However, you can specify a different API version by passing it in the
+      # `version` parameter. If the PricingRuleService service is
+      # supported by that API version, and the corresponding gem is available, the
+      # appropriate versioned client will be returned.
+      #
+      # Raises an exception if the currently installed versioned client gem for the
+      # given API version does not support the PricingRuleService service.
+      # You can determine whether the method will succeed by calling
+      # {Google::Ads::AdManager.pricing_rule_service_available?}.
+      #
+      # ## About PricingRuleService
+      #
+      # Provides methods for handling `PricingRule` objects.
+      #
+      # @param version [::String, ::Symbol] The API version to connect to. Optional.
+      #   Defaults to `:v1`.
+      # @return [::Object] A client object for the specified version.
+      #
+      def self.pricing_rule_service version: :v1, &block
+        require "google/ads/ad_manager/#{version.to_s.downcase}"
+
+        package_name = Google::Ads::AdManager
+                       .constants
+                       .select { |sym| sym.to_s.downcase == version.to_s.downcase.tr("_", "") }
+                       .first
+        service_module = Google::Ads::AdManager.const_get(package_name).const_get(:PricingRuleService)
+        service_module.const_get(:Rest).const_get(:Client).new(&block)
+      end
+
+      ##
+      # Determines whether the PricingRuleService service is supported by the current client.
+      # If true, you can retrieve a client object by calling {Google::Ads::AdManager.pricing_rule_service}.
+      # If false, that method will raise an exception. This could happen if the given
+      # API version does not exist or does not support the PricingRuleService service,
+      # or if the versioned client gem needs an update to support the PricingRuleService service.
+      #
+      # @param version [::String, ::Symbol] The API version to connect to. Optional.
+      #   Defaults to `:v1`.
+      # @return [boolean] Whether the service is available.
+      #
+      def self.pricing_rule_service_available? version: :v1
+        require "google/ads/ad_manager/#{version.to_s.downcase}"
+        package_name = Google::Ads::AdManager
+                       .constants
+                       .select { |sym| sym.to_s.downcase == version.to_s.downcase.tr("_", "") }
+                       .first
+        return false unless package_name
+        service_module = Google::Ads::AdManager.const_get package_name
+        return false unless service_module.const_defined? :PricingRuleService
+        service_module = service_module.const_get :PricingRuleService
+        return false unless service_module.const_defined? :Rest
+        service_module = service_module.const_get :Rest
+        service_module.const_defined? :Client
+      rescue ::LoadError
+        false
+      end
+
+      ##
       # Create a new client object for PrivateAuctionDealService.
       #
       # By default, this returns an instance of
@@ -3740,6 +4055,69 @@ module Google
         service_module = Google::Ads::AdManager.const_get package_name
         return false unless service_module.const_defined? :ProgrammaticBuyerService
         service_module = service_module.const_get :ProgrammaticBuyerService
+        return false unless service_module.const_defined? :Rest
+        service_module = service_module.const_get :Rest
+        service_module.const_defined? :Client
+      rescue ::LoadError
+        false
+      end
+
+      ##
+      # Create a new client object for ProposalLineItemService.
+      #
+      # By default, this returns an instance of
+      # [Google::Ads::AdManager::V1::ProposalLineItemService::Rest::Client](https://rubydoc.info/gems/google-ads-ad_manager-v1/Google/Ads/AdManager/V1/ProposalLineItemService/Rest/Client)
+      # for a REST client for version V1 of the API.
+      # However, you can specify a different API version by passing it in the
+      # `version` parameter. If the ProposalLineItemService service is
+      # supported by that API version, and the corresponding gem is available, the
+      # appropriate versioned client will be returned.
+      #
+      # Raises an exception if the currently installed versioned client gem for the
+      # given API version does not support the ProposalLineItemService service.
+      # You can determine whether the method will succeed by calling
+      # {Google::Ads::AdManager.proposal_line_item_service_available?}.
+      #
+      # ## About ProposalLineItemService
+      #
+      # Provides methods for handling `ProposalLineItem` objects.
+      #
+      # @param version [::String, ::Symbol] The API version to connect to. Optional.
+      #   Defaults to `:v1`.
+      # @return [::Object] A client object for the specified version.
+      #
+      def self.proposal_line_item_service version: :v1, &block
+        require "google/ads/ad_manager/#{version.to_s.downcase}"
+
+        package_name = Google::Ads::AdManager
+                       .constants
+                       .select { |sym| sym.to_s.downcase == version.to_s.downcase.tr("_", "") }
+                       .first
+        service_module = Google::Ads::AdManager.const_get(package_name).const_get(:ProposalLineItemService)
+        service_module.const_get(:Rest).const_get(:Client).new(&block)
+      end
+
+      ##
+      # Determines whether the ProposalLineItemService service is supported by the current client.
+      # If true, you can retrieve a client object by calling {Google::Ads::AdManager.proposal_line_item_service}.
+      # If false, that method will raise an exception. This could happen if the given
+      # API version does not exist or does not support the ProposalLineItemService service,
+      # or if the versioned client gem needs an update to support the ProposalLineItemService service.
+      #
+      # @param version [::String, ::Symbol] The API version to connect to. Optional.
+      #   Defaults to `:v1`.
+      # @return [boolean] Whether the service is available.
+      #
+      def self.proposal_line_item_service_available? version: :v1
+        require "google/ads/ad_manager/#{version.to_s.downcase}"
+        package_name = Google::Ads::AdManager
+                       .constants
+                       .select { |sym| sym.to_s.downcase == version.to_s.downcase.tr("_", "") }
+                       .first
+        return false unless package_name
+        service_module = Google::Ads::AdManager.const_get package_name
+        return false unless service_module.const_defined? :ProposalLineItemService
+        service_module = service_module.const_get :ProposalLineItemService
         return false unless service_module.const_defined? :Rest
         service_module = service_module.const_get :Rest
         service_module.const_defined? :Client

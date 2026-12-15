@@ -697,7 +697,7 @@ class ::Google::Ads::AdManager::V1::ProposalService::Rest::ClientTest < Minitest
     # Create request parameters for a unary method.
     parent = "hello world"
     names = ["hello world"]
-    overbooking_allowed = true
+    allow_overbook = true
 
     batch_request_buyer_accept_proposals_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
       assert options.metadata.key? :"x-goog-api-client"
@@ -713,27 +713,27 @@ class ::Google::Ads::AdManager::V1::ProposalService::Rest::ClientTest < Minitest
         end
 
         # Use hash object
-        c.batch_request_buyer_accept_proposals({ parent: parent, names: names, overbooking_allowed: overbooking_allowed }) do |_result, response|
+        c.batch_request_buyer_accept_proposals({ parent: parent, names: names, allow_overbook: allow_overbook }) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use named arguments
-        c.batch_request_buyer_accept_proposals parent: parent, names: names, overbooking_allowed: overbooking_allowed do |_result, response|
+        c.batch_request_buyer_accept_proposals parent: parent, names: names, allow_overbook: allow_overbook do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use protobuf object
-        c.batch_request_buyer_accept_proposals ::Google::Ads::AdManager::V1::BatchRequestBuyerAcceptProposalsRequest.new(parent: parent, names: names, overbooking_allowed: overbooking_allowed) do |_result, response|
+        c.batch_request_buyer_accept_proposals ::Google::Ads::AdManager::V1::BatchRequestBuyerAcceptProposalsRequest.new(parent: parent, names: names, allow_overbook: allow_overbook) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use hash object with options
-        c.batch_request_buyer_accept_proposals({ parent: parent, names: names, overbooking_allowed: overbooking_allowed }, call_options) do |_result, response|
+        c.batch_request_buyer_accept_proposals({ parent: parent, names: names, allow_overbook: allow_overbook }, call_options) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use protobuf object with options
-        c.batch_request_buyer_accept_proposals(::Google::Ads::AdManager::V1::BatchRequestBuyerAcceptProposalsRequest.new(parent: parent, names: names, overbooking_allowed: overbooking_allowed), call_options) do |_result, response|
+        c.batch_request_buyer_accept_proposals(::Google::Ads::AdManager::V1::BatchRequestBuyerAcceptProposalsRequest.new(parent: parent, names: names, allow_overbook: allow_overbook), call_options) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
@@ -753,7 +753,7 @@ class ::Google::Ads::AdManager::V1::ProposalService::Rest::ClientTest < Minitest
     # Create request parameters for a unary method.
     parent = "hello world"
     names = ["hello world"]
-    overbooking_allowed = true
+    allow_overbook = true
 
     batch_reserve_proposals_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
       assert options.metadata.key? :"x-goog-api-client"
@@ -769,27 +769,27 @@ class ::Google::Ads::AdManager::V1::ProposalService::Rest::ClientTest < Minitest
         end
 
         # Use hash object
-        c.batch_reserve_proposals({ parent: parent, names: names, overbooking_allowed: overbooking_allowed }) do |_result, response|
+        c.batch_reserve_proposals({ parent: parent, names: names, allow_overbook: allow_overbook }) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use named arguments
-        c.batch_reserve_proposals parent: parent, names: names, overbooking_allowed: overbooking_allowed do |_result, response|
+        c.batch_reserve_proposals parent: parent, names: names, allow_overbook: allow_overbook do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use protobuf object
-        c.batch_reserve_proposals ::Google::Ads::AdManager::V1::BatchReserveProposalsRequest.new(parent: parent, names: names, overbooking_allowed: overbooking_allowed) do |_result, response|
+        c.batch_reserve_proposals ::Google::Ads::AdManager::V1::BatchReserveProposalsRequest.new(parent: parent, names: names, allow_overbook: allow_overbook) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use hash object with options
-        c.batch_reserve_proposals({ parent: parent, names: names, overbooking_allowed: overbooking_allowed }, call_options) do |_result, response|
+        c.batch_reserve_proposals({ parent: parent, names: names, allow_overbook: allow_overbook }, call_options) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use protobuf object with options
-        c.batch_reserve_proposals(::Google::Ads::AdManager::V1::BatchReserveProposalsRequest.new(parent: parent, names: names, overbooking_allowed: overbooking_allowed), call_options) do |_result, response|
+        c.batch_reserve_proposals(::Google::Ads::AdManager::V1::BatchReserveProposalsRequest.new(parent: parent, names: names, allow_overbook: allow_overbook), call_options) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 

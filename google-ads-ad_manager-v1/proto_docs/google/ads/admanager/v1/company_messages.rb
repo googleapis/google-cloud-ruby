@@ -27,10 +27,6 @@ module Google
         #     Identifier. The resource name of the
         #     {::Google::Ads::AdManager::V1::Company Company}. Format:
         #     `networks/{network_code}/companies/{company_id}`
-        # @!attribute [r] company_id
-        #   @deprecated This field is deprecated and may be removed in the next major version update.
-        #   @return [::Integer]
-        #     Output only. Deprecated: {::Google::Ads::AdManager::V1::Company Company} ID.
         # @!attribute [rw] display_name
         #   @return [::String]
         #     Required. The display name of the

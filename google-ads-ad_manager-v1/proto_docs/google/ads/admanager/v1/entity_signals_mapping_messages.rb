@@ -22,24 +22,6 @@ module Google
     module AdManager
       module V1
         # The `EntitySignalsMapping` resource.
-        # @!attribute [rw] audience_segment_id
-        #   @deprecated This field is deprecated and may be removed in the next major version update.
-        #   @return [::Integer]
-        #     Deprecated: ID of an AudienceSegment that this mapping belongs to.
-        #
-        #     Note: The following fields are mutually exclusive: `audience_segment_id`, `content_bundle_id`, `custom_targeting_value_id`. If a field in that set is populated, all other fields in the set will automatically be cleared.
-        # @!attribute [rw] content_bundle_id
-        #   @deprecated This field is deprecated and may be removed in the next major version update.
-        #   @return [::Integer]
-        #     Deprecated: ID of a ContentBundle that this mapping belongs to.
-        #
-        #     Note: The following fields are mutually exclusive: `content_bundle_id`, `audience_segment_id`, `custom_targeting_value_id`. If a field in that set is populated, all other fields in the set will automatically be cleared.
-        # @!attribute [rw] custom_targeting_value_id
-        #   @deprecated This field is deprecated and may be removed in the next major version update.
-        #   @return [::Integer]
-        #     Deprecated: ID of a CustomTargetingValue that this mapping belongs to.
-        #
-        #     Note: The following fields are mutually exclusive: `custom_targeting_value_id`, `audience_segment_id`, `content_bundle_id`. If a field in that set is populated, all other fields in the set will automatically be cleared.
         # @!attribute [rw] audience_segment
         #   @return [::String]
         #     The resource name of an
@@ -69,15 +51,6 @@ module Google
         #     Identifier. The resource name of the `EntitySignalsMapping`.
         #     Format:
         #     `networks/{network_code}/entitySignalsMappings/{entity_signals_mapping_id}`
-        # @!attribute [r] entity_signals_mapping_id
-        #   @deprecated This field is deprecated and may be removed in the next major version update.
-        #   @return [::Integer]
-        #     Output only. Deprecated: `EntitySignalsMapping` ID.
-        # @!attribute [rw] taxonomy_category_ids
-        #   @deprecated This field is deprecated and may be removed in the next major version update.
-        #   @return [::Array<::Integer>]
-        #     Optional. Deprecated: The IDs of the categories that are associated with
-        #     the referencing entity.
         # @!attribute [rw] taxonomy_categories
         #   @return [::Array<::String>]
         #     Optional. The resource names of the

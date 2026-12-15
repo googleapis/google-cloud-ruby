@@ -17,7 +17,7 @@ themselves can be found in the client library documentation for the versioned
 client gems:
 [google-ads-ad_manager-v1](https://rubydoc.info/gems/google-ads-ad_manager-v1).
 
-See also the [Product Documentation](https://developers.google.com/ad-manager/api/beta)
+See also the [Product Documentation](https://developers.google.com/ad-manager/api)
 for more usage information.
 
 ## Quick Start
@@ -36,9 +36,9 @@ In order to use this library, you first need to go through the following steps:
 ```ruby
 require "google/ads/ad_manager"
 
-client = Google::Ads::AdManager.ad_break_service
-request = ::Google::Ads::AdManager::V1::GetAdBreakRequest.new # (request fields as keyword arguments...)
-response = client.get_ad_break request
+client = Google::Ads::AdManager.ad_category_service
+request = ::Google::Ads::AdManager::V1::GetAdCategoryRequest.new # (request fields as keyword arguments...)
+response = client.get_ad_category request
 ```
 
 ## Debug Logging

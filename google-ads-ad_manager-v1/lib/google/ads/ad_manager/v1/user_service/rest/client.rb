@@ -312,7 +312,6 @@ module Google
               #     * `name`
               #     * `role`
               #     * `serviceAccount`
-              #     * `userId`
               #   @param order_by [::String]
               #     Optional. Expression to specify sorting order.
               #     See syntax details at
@@ -570,6 +569,7 @@ module Google
               #     Required. Format: `networks/{network_code}`
               #   @param names [::Array<::String>]
               #     Required. The resource names of the `User` objects to activate.
+              #     Format: `networks/{network_code}/users/{user_id}`
               # @yield [result, operation] Access the result along with the TransportOperation object
               # @yieldparam result [::Google::Ads::AdManager::V1::BatchActivateUsersResponse]
               # @yieldparam operation [::Gapic::Rest::TransportOperation]
@@ -650,6 +650,7 @@ module Google
               #     Required. Format: `networks/{network_code}`
               #   @param names [::Array<::String>]
               #     Required. The resource names of the `User` objects to deactivate.
+              #     Format: `networks/{network_code}/users/{user_id}`
               # @yield [result, operation] Access the result along with the TransportOperation object
               # @yieldparam result [::Google::Ads::AdManager::V1::BatchDeactivateUsersResponse]
               # @yieldparam operation [::Gapic::Rest::TransportOperation]

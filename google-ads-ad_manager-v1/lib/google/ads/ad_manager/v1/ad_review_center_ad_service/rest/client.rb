@@ -203,7 +203,7 @@ module Google
               #   @param options [::Gapic::CallOptions, ::Hash]
               #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
               #
-              # @overload search_ad_review_center_ads(status: nil, manual_review_status: nil, parent: nil, page_size: nil, page_token: nil, ad_review_center_ad_id: nil, date_time_range: nil, search_text: nil, buyer_account_id: nil, ad_response_id: nil, advertiser_display_names: nil, language_codes: nil, region_codes: nil, ad_types: nil, advertiser_apps: nil, publisher_domains: nil, new_in_last_days: nil, label_ids: nil)
+              # @overload search_ad_review_center_ads(status: nil, manual_review_status: nil, parent: nil, page_size: nil, page_token: nil, ad_review_center_ad_id: nil, ad_review_center_ads: nil, date_time_range: nil, search_text: nil, buyer_account_id: nil, programmatic_buyers: nil, ad_response_id: nil, advertiser_display_names: nil, language_codes: nil, region_codes: nil, ad_types: nil, advertiser_apps: nil, publisher_domains: nil, new_in_last_days: nil, label_ids: nil)
               #   Pass arguments to `search_ad_review_center_ads` via keyword arguments. Note that at
               #   least one keyword argument is required. To specify no parameters, or to keep all
               #   the default parameter values, pass an empty Hash as a request object (see above).
@@ -245,8 +245,15 @@ module Google
               #     Optional. The page token to fetch the next page of AdReviewCenterAds. This
               #     is the value returned from a previous Search request, or empty.
               #   @param ad_review_center_ad_id [::Array<::String>]
-              #     Optional. Only return ads with the given AdReviewCenterAd IDs. If provided,
-              #     no other filter can be set (other than page size and page token).
+              #     Optional. Deprecated: Use `ad_review_center_ads` instead.
+              #     Only return ads with the given AdReviewCenterAd IDs. If provided, no other
+              #     filter can be set (other than page size and page token).
+              #   @param ad_review_center_ads [::Array<::String>]
+              #     Optional. Only return ads with the given
+              #     {::Google::Ads::AdManager::V1::AdReviewCenterAd AdReviewCenterAd} instances. If
+              #     provided, no other filter can be set (other than page size and page token).
+              #     Format:
+              #     `networks/{network_code}/webProperties/{web_property_code}/adReviewCenterAds/{ad_review_center_ad_id}`
               #   @param date_time_range [::Google::Type::Interval, ::Hash]
               #     Optional. If provided, only return ads that served within the given date
               #     range (inclusive). The date range must be within the last 30 days. If not
@@ -258,9 +265,15 @@ module Google
               #     AND. For example, ['car', 'blue'] will match ads that contain both "car"
               #     and "blue", but not an ad that only contains "car".
               #   @param buyer_account_id [::Array<::Integer>]
+              #     Optional. Deprecated: Use `programmatic_buyers` instead.
+              #     If provided, restrict the search to creatives belonging to one of the given
+              #     Adx buyer account IDs. Only applicable to RTB creatives. Adx buyer account
+              #     IDs can be found using the `ProgrammaticBuyerService`.
+              #   @param programmatic_buyers [::Array<::String>]
               #     Optional. If provided, restrict the search to creatives belonging to one of
-              #     the given Adx buyer account IDs. Only applicable to RTB creatives. Adx
-              #     buyer account IDs can be found using the `ProgrammaticBuyerService`.
+              #     the given {::Google::Ads::AdManager::V1::ProgrammaticBuyer ProgrammaticBuyer}
+              #     instances. Only applicable to RTB creatives. Format:
+              #     `networks/{network_code}/programmaticBuyers/{programmatic_buyer_id}`
               #   @param ad_response_id [::Array<::String>]
               #     Optional. If provided, only return ads with the given ad response IDs.
               #     This filter is exclusive and cannot be combined with any other filters.

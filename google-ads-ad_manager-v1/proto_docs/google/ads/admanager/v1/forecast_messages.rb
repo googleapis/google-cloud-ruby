@@ -146,7 +146,8 @@ module Google
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
 
-        # The forecast of delivery for a list of [ProposalLineItem][] or
+        # The forecast of delivery for a list of
+        # {::Google::Ads::AdManager::V1::ProposalLineItem ProposalLineItem} or
         # {::Google::Ads::AdManager::V1::LineItem LineItem} objects to be reserved at the
         # same time.
         # @!attribute [rw] line_item_delivery_forecasts
@@ -331,7 +332,8 @@ module Google
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
 
-        # The forecasted delivery of a [ProposalLineItem][] or
+        # The forecasted delivery of a
+        # {::Google::Ads::AdManager::V1::ProposalLineItem ProposalLineItem} or
         # {::Google::Ads::AdManager::V1::LineItem LineItem}.
         # @!attribute [rw] line_item
         #   @return [::String]
@@ -403,12 +405,22 @@ module Google
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
 
-        # A {::Google::Ads::AdManager::V1::LineItem LineItem} or [ProposalLineItem][] to be
-        # forecasted along with an optional override advertiser.
+        # A {::Google::Ads::AdManager::V1::LineItem LineItem} or
+        # {::Google::Ads::AdManager::V1::ProposalLineItem ProposalLineItem} to be forecasted
+        # along with an optional override advertiser.
         # @!attribute [rw] line_item
         #   @return [::Google::Ads::AdManager::V1::LineItem]
         #     Optional. The {::Google::Ads::AdManager::V1::LineItem LineItem} to be
         #     forecasted.
+        #
+        #     Note: The following fields are mutually exclusive: `line_item`, `proposal_line_item`. If a field in that set is populated, all other fields in the set will automatically be cleared.
+        # @!attribute [rw] proposal_line_item
+        #   @return [::Google::Ads::AdManager::V1::ProposalLineItem]
+        #     Optional. The
+        #     {::Google::Ads::AdManager::V1::ProposalLineItem ProposalLineItem} to be
+        #     forecasted.
+        #
+        #     Note: The following fields are mutually exclusive: `proposal_line_item`, `line_item`. If a field in that set is populated, all other fields in the set will automatically be cleared.
         # @!attribute [rw] advertiser
         #   @return [::String]
         #     Optional. The resource name of the advertiser

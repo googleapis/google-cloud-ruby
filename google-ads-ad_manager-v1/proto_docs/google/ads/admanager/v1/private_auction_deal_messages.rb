@@ -27,21 +27,32 @@ module Google
         #     Identifier. The resource name of the `PrivateAuctionDeal`.
         #     Format:
         #     `networks/{network_code}/privateAuctionDeals/{private_auction_deal_id}`
-        # @!attribute [r] private_auction_deal_id
+        # @!attribute [rw] private_auction_id
         #   @deprecated This field is deprecated and may be removed in the next major version update.
         #   @return [::Integer]
-        #     Output only. Deprecated: `PrivateAuctionDeal` ID.
-        # @!attribute [rw] private_auction_id
-        #   @return [::Integer]
-        #     Immutable. The ID of the
+        #     Immutable. Deprecated: The ID of the
         #     {::Google::Ads::AdManager::V1::PrivateAuction PrivateAuction}.
+        # @!attribute [rw] private_auction
+        #   @return [::String]
+        #     Immutable. The resource name of the
+        #     {::Google::Ads::AdManager::V1::PrivateAuction PrivateAuction}. Format:
+        #     `networks/{network_code}/privateAuctions/{private_auction_id}`
         # @!attribute [r] private_auction_display_name
         #   @return [::String]
         #     Output only. The display name of the
         #     {::Google::Ads::AdManager::V1::PrivateAuction PrivateAuction}.
         # @!attribute [rw] buyer_account_id
+        #   @deprecated This field is deprecated and may be removed in the next major version update.
         #   @return [::Integer]
-        #     Immutable. The account ID of the buyer of the `PrivateAuctionDeal`.
+        #     Immutable. Deprecated: The account ID of the buyer of the
+        #     `PrivateAuctionDeal`.
+        # @!attribute [rw] programmatic_buyer
+        #   @return [::String]
+        #     Immutable. The resource name of the buyer
+        #     {::Google::Ads::AdManager::V1::ProgrammaticBuyer ProgrammaticBuyer} of the
+        #     `PrivateAuctionDeal`.
+        #     Format:
+        #     `networks/{network_code}/programmaticBuyers/{buyer_account_id}`
         # @!attribute [r] external_deal_id
         #   @return [::Integer]
         #     Output only. The external ID of the `PrivateAuctionDeal`.
@@ -66,9 +77,6 @@ module Google
         # @!attribute [r] status
         #   @return [::Google::Ads::AdManager::V1::PrivateMarketplaceDealStatusEnum::PrivateMarketplaceDealStatus]
         #     Output only. The status of the `PrivateAuctionDeal`.
-        # @!attribute [rw] auction_priority_enabled
-        #   @return [::Boolean]
-        #     Optional. Whether the deal is enabled with priority over open auction.
         # @!attribute [rw] block_override_enabled
         #   @return [::Boolean]
         #     Optional. Whether the deal has block override enabled.

@@ -272,6 +272,48 @@ module Google
             #   - `https://www.googleapis.com/auth/chat.messages.readonly`
             #   - `https://www.googleapis.com/auth/chat.messages`
             rpc :SearchMessages, ::Google::Apps::Chat::V1::SearchMessagesRequest, ::Google::Apps::Chat::V1::SearchMessagesResponse
+            # Initiates a new stream message in a Google Chat space.
+            #
+            # Requires [app
+            # authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+            # with the authorization scope:
+            #
+            #   - `https://www.googleapis.com/auth/chat.bot`
+            rpc :CreateStreamMessage, ::Google::Apps::Chat::V1::CreateStreamMessageRequest, ::Google::Apps::Chat::V1::StreamMessage
+            # Appends content chunks to an existing stream message in a Google Chat
+            # space.
+            #
+            # Requires [app
+            # authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+            # with the authorization scope:
+            #
+            #   - `https://www.googleapis.com/auth/chat.bot`
+            rpc :AppendStreamMessageContent, ::Google::Apps::Chat::V1::AppendStreamMessageContentRequest, ::Google::Apps::Chat::V1::StreamMessage
+            # Updates fields in an active stream message in a Google Chat space.
+            #
+            # Requires [app
+            # authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+            # with the authorization scope:
+            #
+            #   - `https://www.googleapis.com/auth/chat.bot`
+            rpc :UpdateStreamMessage, ::Google::Apps::Chat::V1::UpdateStreamMessageRequest, ::Google::Apps::Chat::V1::StreamMessage
+            # Commits an active stream message into a finalized message in a Google Chat
+            # space.
+            #
+            # Requires [app
+            # authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+            # with the authorization scope:
+            #
+            #   - `https://www.googleapis.com/auth/chat.bot`
+            rpc :CommitStreamMessage, ::Google::Apps::Chat::V1::CommitStreamMessageRequest, ::Google::Apps::Chat::V1::CommitStreamMessageResponse
+            # Deletes an active stream message in a Google Chat space.
+            #
+            # Requires [app
+            # authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+            # with the authorization scope:
+            #
+            #   - `https://www.googleapis.com/auth/chat.bot`
+            rpc :DeleteStreamMessage, ::Google::Apps::Chat::V1::DeleteStreamMessageRequest, ::Google::Protobuf::Empty
             # Gets the metadata of a message attachment. The attachment data is fetched
             # using the [media
             # API](https://developers.google.com/workspace/chat/api/reference/rest/v1/media/download).
@@ -290,14 +332,26 @@ module Google
             # [Upload media as a file
             # attachment](https://developers.google.com/workspace/chat/upload-media-attachments).
             #
-            # Requires user
-            # [authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
-            # with one of the following [authorization
-            # scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+            # Supports the following types of
+            # [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
             #
-            #   - `https://www.googleapis.com/auth/chat.messages.create`
-            #   - `https://www.googleapis.com/auth/chat.messages`
-            #   - `https://www.googleapis.com/auth/chat.import` (import mode spaces only)
+            # - [App
+            # authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+            # with the authorization scope:
+            #     - `https://www.googleapis.com/auth/chat.bot`
+            # - [User
+            # authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+            # with one of the following authorization scopes:
+            #     - `https://www.googleapis.com/auth/chat.messages.create`
+            #     - `https://www.googleapis.com/auth/chat.messages`
+            #     - `https://www.googleapis.com/auth/chat.import` (import mode spaces
+            #     only)
+            #
+            # App authentication is only supported for private apps, which are Chat apps
+            # that aren't published publicly to the Google Workspace Marketplace and are
+            # only available to a single Google Workspace organization. Private apps can
+            # only upload attachments to spaces and direct messages that belong to that
+            # organization and don't allow external users.
             #
             # You can upload attachments up to 200 MB. Certain file types aren't
             # supported. For details, see [File types blocked by Google
@@ -912,6 +966,45 @@ module Google
             #   - `https://www.googleapis.com/auth/chat.users.readstate.readonly`
             #   - `https://www.googleapis.com/auth/chat.users.readstate`
             rpc :GetThreadReadState, ::Google::Apps::Chat::V1::GetThreadReadStateRequest, ::Google::Apps::Chat::V1::ThreadReadState
+            # Gets details about a thread in a 1:1 App DM space.
+            #
+            # Supports the following types of
+            # [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+            #
+            # - [App
+            # authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+            # with the authorization scope:
+            #     - `https://www.googleapis.com/auth/chat.bot`
+            #
+            # Only supported in 1:1 App DM spaces. Calls in other space types or using
+            # user authentication will return an error.
+            rpc :GetThread, ::Google::Apps::Chat::V1::GetThreadRequest, ::Google::Apps::Chat::V1::Thread
+            # Updates a thread in a 1:1 App DM space.
+            #
+            # Supports the following types of
+            # [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+            #
+            # - [App
+            # authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+            # with the authorization scope:
+            #     - `https://www.googleapis.com/auth/chat.bot`
+            #
+            # Only supported in 1:1 App DM spaces. Calls in other space types or using
+            # user authentication will return an error.
+            rpc :UpdateThread, ::Google::Apps::Chat::V1::UpdateThreadRequest, ::Google::Apps::Chat::V1::Thread
+            # Lists threads in a 1:1 App DM space.
+            #
+            # Supports the following types of
+            # [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+            #
+            # - [App
+            # authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+            # with the authorization scope:
+            #     - `https://www.googleapis.com/auth/chat.bot`
+            #
+            # Only supported in 1:1 App DM spaces. Calls in other space types or using
+            # user authentication will return an error.
+            rpc :ListThreads, ::Google::Apps::Chat::V1::ListThreadsRequest, ::Google::Apps::Chat::V1::ListThreadsResponse
             # Returns availability information for a human user in Google Chat. For
             # example, this can be used to check if a user is online or away, or to
             # retrieve their custom status message.

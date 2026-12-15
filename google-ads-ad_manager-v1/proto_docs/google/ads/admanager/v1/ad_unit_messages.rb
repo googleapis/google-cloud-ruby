@@ -26,10 +26,6 @@ module Google
         #   @return [::String]
         #     Identifier. The resource name of the AdUnit.
         #     Format: `networks/{network_code}/adUnits/{ad_unit_id}`
-        # @!attribute [r] ad_unit_id
-        #   @deprecated This field is deprecated and may be removed in the next major version update.
-        #   @return [::Integer]
-        #     Output only. Deprecated: AdUnit ID.
         # @!attribute [rw] parent_ad_unit
         #   @return [::String]
         #     Required. Immutable. The AdUnit's parent. Every ad unit has a parent except
@@ -137,6 +133,10 @@ module Google
         #   @return [::Google::Ads::AdManager::V1::RefreshRateTypeEnum::RefreshRateType]
         #     Optional. Non-empty default. Defines the type of refresh rate control for
         #     this ad unit. This field defaults to `DISABLED`.
+        # @!attribute [rw] ctv_application
+        #   @return [::String]
+        #     Optional. The CTV application that this ad unit is associated with.
+        #     Format: `networks/{network_code}/applications/{application_id}`
         class AdUnit
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods

@@ -27,10 +27,6 @@ module Google
         #     Identifier. The resource name of the `CustomTargetingKey`.
         #     Format:
         #     `networks/{network_code}/customTargetingKeys/{custom_targeting_key_id}`
-        # @!attribute [r] custom_targeting_key_id
-        #   @deprecated This field is deprecated and may be removed in the next major version update.
-        #   @return [::Integer]
-        #     Output only. Deprecated: `CustomTargetingKey` ID.
         # @!attribute [rw] ad_tag_name
         #   @return [::String]
         #     Immutable. Name of the key. Keys can contain up to 10 characters each. You

@@ -312,7 +312,7 @@ module Google
         #   @return [::Array<::String>]
         #     Required. The resource names of the Proposals to request buyer accept.
         #     Format: `networks/{network_code}/proposals/{proposal_id}`
-        # @!attribute [rw] overbooking_allowed
+        # @!attribute [rw] allow_overbook
         #   @return [::Boolean]
         #     Optional. Whether to allow overbooking when requesting buyer acceptance.
         class BatchRequestBuyerAcceptProposalsRequest
@@ -335,7 +335,7 @@ module Google
         #   @return [::Array<::String>]
         #     Required. The resource names of the Proposals to reserve.
         #     Format: `networks/{network_code}/proposals/{proposal_id}`
-        # @!attribute [rw] overbooking_allowed
+        # @!attribute [rw] allow_overbook
         #   @return [::Boolean]
         #     Optional. Whether to allow overbooking when reserving inventory.
         class BatchReserveProposalsRequest

@@ -50,6 +50,31 @@
                 "search_messages"
               ]
             },
+            "CreateStreamMessage": {
+              "methods": [
+                "create_stream_message"
+              ]
+            },
+            "AppendStreamMessageContent": {
+              "methods": [
+                "append_stream_message_content"
+              ]
+            },
+            "UpdateStreamMessage": {
+              "methods": [
+                "update_stream_message"
+              ]
+            },
+            "CommitStreamMessage": {
+              "methods": [
+                "commit_stream_message"
+              ]
+            },
+            "DeleteStreamMessage": {
+              "methods": [
+                "delete_stream_message"
+              ]
+            },
             "GetAttachment": {
               "methods": [
                 "get_attachment"
@@ -193,6 +218,21 @@
             "GetThreadReadState": {
               "methods": [
                 "get_thread_read_state"
+              ]
+            },
+            "GetThread": {
+              "methods": [
+                "get_thread"
+              ]
+            },
+            "UpdateThread": {
+              "methods": [
+                "update_thread"
+              ]
+            },
+            "ListThreads": {
+              "methods": [
+                "list_threads"
               ]
             },
             "GetAvailability": {

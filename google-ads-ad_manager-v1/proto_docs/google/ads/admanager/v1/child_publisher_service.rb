@@ -217,7 +217,7 @@ module Google
         #     Required. Resource name of the
         #     {::Google::Ads::AdManager::V1::ChildPublisher ChildPublisher} whose agreement is
         #     being renegotiated. Format:
-        #     `networks/{network_code}/childPublisher/{child_publisher_id}`
+        #     `networks/{network_code}/childPublishers/{child_publisher_id}`
         # @!attribute [rw] display_name
         #   @return [::String]
         #     Optional. The display name to set for the
@@ -295,7 +295,7 @@ module Google
         #     Required. Resource names of the
         #     {::Google::Ads::AdManager::V1::ChildPublisher ChildPublishers} that should be
         #     resent invitation emails. Format:
-        #     `networks/{network_code}/childPublisher/{child_publisher_id}`
+        #     `networks/{network_code}/childPublishers/{child_publisher_id}`
         class BatchResendChildPublisherInvitationEmailsRequest
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -315,7 +315,7 @@ module Google
         #   @return [::Array<::String>]
         #     Required. Resource names of the
         #     {::Google::Ads::AdManager::V1::ChildPublisher ChildPublishers} to withdraw.
-        #     Format: `networks/{network_code}/childPublisher/{child_publisher_id}`
+        #     Format: `networks/{network_code}/childPublishers/{child_publisher_id}`
         class BatchWithdrawChildPublishersRequest
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -323,26 +323,6 @@ module Google
 
         # Response message for `BatchWithdrawChildPublishers` method.
         class BatchWithdrawChildPublishersResponse
-          include ::Google::Protobuf::MessageExts
-          extend ::Google::Protobuf::MessageExts::ClassMethods
-        end
-
-        # Request message for `BatchRejectChildPublishers` method.
-        # @!attribute [rw] parent
-        #   @return [::String]
-        #     Required. Format: `networks/{network_code}`
-        # @!attribute [rw] names
-        #   @return [::Array<::String>]
-        #     Required. Resource names of the
-        #     {::Google::Ads::AdManager::V1::ChildPublisher ChildPublishers} to reject.
-        #     Format: `networks/{network_code}/childPublisher/{child_publisher_id}`
-        class BatchRejectChildPublishersRequest
-          include ::Google::Protobuf::MessageExts
-          extend ::Google::Protobuf::MessageExts::ClassMethods
-        end
-
-        # Response message for `BatchRejectChildPublishers` method.
-        class BatchRejectChildPublishersResponse
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end

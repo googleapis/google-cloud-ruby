@@ -28,10 +28,12 @@ module Google
         #   @return [::Google::Ads::AdManager::V1::ThirdPartyDataDeclarationTypeEnum::ThirdPartyDataDeclarationType]
         #     Optional. The declaration about third party data usage on the associated
         #     entity.
-        # @!attribute [rw] third_party_companies
+        # @!attribute [rw] rich_media_ads_companies
         #   @return [::Array<::String>]
-        #     Optional. A list of ThirdPartyCompanies associated with this entity.
-        #     Format: "networks/\\{network_code}/thirdPartyCompanies/\\{third_party_company}"
+        #     Optional. A list of
+        #     {::Google::Ads::AdManager::V1::RichMediaAdsCompany RichMediaAdsCompany}
+        #     resources associated with this entity. Format:
+        #     `networks/{network_code}/richMediaAdsCompanies/{rich_media_ads_company}`
         class ThirdPartyDataDeclaration
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods

@@ -262,6 +262,23 @@ module Google
             end
 
             ##
+            # Create a fully-qualified StreamMessage resource string.
+            #
+            # The resource will be in the following format:
+            #
+            # `spaces/{space}/streamMessages/{stream_message}`
+            #
+            # @param space [String]
+            # @param stream_message [String]
+            #
+            # @return [::String]
+            def stream_message_path space:, stream_message:
+              raise ::ArgumentError, "space cannot contain /" if space.to_s.include? "/"
+
+              "spaces/#{space}/streamMessages/#{stream_message}"
+            end
+
+            ##
             # Create a fully-qualified Thread resource string.
             #
             # The resource will be in the following format:

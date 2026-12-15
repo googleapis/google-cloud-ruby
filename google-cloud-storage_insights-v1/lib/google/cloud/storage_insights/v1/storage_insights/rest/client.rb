@@ -260,7 +260,8 @@ module Google
               # Service calls
 
               ##
-              # Lists ReportConfigs in a given project and location.
+              # Lists the inventory report configurations in a given project for a given
+              # location.
               #
               # @overload list_report_configs(request, options = nil)
               #   Pass arguments to `list_report_configs` via a request object, either of type
@@ -278,16 +279,16 @@ module Google
               #   the default parameter values, pass an empty Hash as a request object (see above).
               #
               #   @param parent [::String]
-              #     Required. Parent value for ListReportConfigsRequest
+              #     Required. Parent value for `ListReportConfigsRequest`
               #   @param page_size [::Integer]
-              #     Requested page size. Server may return fewer items than requested.
-              #     If unspecified, server will pick an appropriate default.
+              #     Optional. Requested page size. Server may return fewer items than
+              #     requested. If unspecified, the server picks the default value.
               #   @param page_token [::String]
-              #     A token identifying a page of results the server should return.
+              #     Optional. A token identifying a page of results the server should return.
               #   @param filter [::String]
-              #     Filtering results
+              #     Optional. Filtering results
               #   @param order_by [::String]
-              #     Hint for how to order the results
+              #     Optional. Hint for how to order the results
               # @yield [result, operation] Access the result along with the TransportOperation object
               # @yieldparam result [::Gapic::Rest::PagedEnumerable<::Google::Cloud::StorageInsights::V1::ReportConfig>]
               # @yieldparam operation [::Gapic::Rest::TransportOperation]
@@ -353,7 +354,8 @@ module Google
               end
 
               ##
-              # Gets details of a single ReportConfig.
+              # Gets the inventory report configuration in a given project for a given
+              # location.
               #
               # @overload get_report_config(request, options = nil)
               #   Pass arguments to `get_report_config` via a request object, either of type
@@ -431,7 +433,8 @@ module Google
               end
 
               ##
-              # Creates a new ReportConfig in a given project and location.
+              # Creates a new inventory report configuration in a given project for a given
+              # location.
               #
               # @overload create_report_config(request, options = nil)
               #   Pass arguments to `create_report_config` via a request object, either of type
@@ -453,19 +456,17 @@ module Google
               #   @param report_config [::Google::Cloud::StorageInsights::V1::ReportConfig, ::Hash]
               #     Required. The resource being created
               #   @param request_id [::String]
-              #     Optional. An optional request ID to identify requests. Specify a unique
-              #     request ID so that if you must retry your request, the server will know to
-              #     ignore the request if it has already been completed. The server will
-              #     guarantee that for at least 60 minutes since the first request.
+              #     Optional. A unique identifier for your request.
+              #     Specify the request ID if you need to retry the request.
+              #     If you retry the request with the same ID within 60 minutes, the server
+              #     ignores the request if it has already completed the original request.
               #
-              #     For example, consider a situation where you make an initial request and
-              #     the request times out. If you make the request again with the same request
-              #     ID, the server can check if original operation with the same request ID
-              #     was received, and if so, will ignore the second request. This prevents
-              #     clients from accidentally creating duplicate commitments.
+              #     For example, if your initial request times out and you retry the request
+              #     using the same request ID, the server recognizes the original request and
+              #     does not process the new request.
               #
-              #     The request ID must be a valid UUID with the exception that zero UUID is
-              #     not supported (00000000-0000-0000-0000-000000000000).
+              #     The request ID must be a valid UUID and cannot be a zero UUID
+              #     (00000000-0000-0000-0000-000000000000).
               # @yield [result, operation] Access the result along with the TransportOperation object
               # @yieldparam result [::Google::Cloud::StorageInsights::V1::ReportConfig]
               # @yieldparam operation [::Gapic::Rest::TransportOperation]
@@ -525,7 +526,8 @@ module Google
               end
 
               ##
-              # Updates the parameters of a single ReportConfig.
+              # Updates an existing inventory report configuration in a given project for a
+              # given location.
               #
               # @overload update_report_config(request, options = nil)
               #   Pass arguments to `update_report_config` via a request object, either of type
@@ -543,27 +545,26 @@ module Google
               #   the default parameter values, pass an empty Hash as a request object (see above).
               #
               #   @param update_mask [::Google::Protobuf::FieldMask, ::Hash]
-              #     Required. Field mask is used to specify the fields to be overwritten in the
-              #     ReportConfig resource by the update.
-              #     The fields specified in the update_mask are relative to the resource, not
-              #     the full request. A field will be overwritten if it is in the mask. If the
-              #     user does not provide a mask then all fields will be overwritten.
+              #     Required. A mask specifying a list of fields to be updated in the
+              #     [`ReportConfig`][StorageInsights.UpdateReportConfigRequest.ReportConfig]
+              #     resource.
+              #     The fields specified in the `update_mask` are relative to the resource, not
+              #     the full request. A field is overwritten if it is in the mask. The
+              #     `update_mask` is required.
               #   @param report_config [::Google::Cloud::StorageInsights::V1::ReportConfig, ::Hash]
               #     Required. The resource being updated
               #   @param request_id [::String]
-              #     Optional. An optional request ID to identify requests. Specify a unique
-              #     request ID so that if you must retry your request, the server will know to
-              #     ignore the request if it has already been completed. The server will
-              #     guarantee that for at least 60 minutes since the first request.
+              #     Optional. A unique identifier for your request.
+              #     Specify the request ID if you need to retry the request.
+              #     If you retry the request with the same ID within 60 minutes, the server
+              #     ignores the request if it has already completed the original request.
               #
-              #     For example, consider a situation where you make an initial request and
-              #     the request times out. If you make the request again with the same request
-              #     ID, the server can check if original operation with the same request ID
-              #     was received, and if so, will ignore the second request. This prevents
-              #     clients from accidentally creating duplicate commitments.
+              #     For example, if your initial request times out and you retry the request
+              #     using the same request ID, the server recognizes the original request and
+              #     does not process the new request.
               #
-              #     The request ID must be a valid UUID with the exception that zero UUID is
-              #     not supported (00000000-0000-0000-0000-000000000000).
+              #     The request ID must be a valid UUID and cannot be a zero UUID
+              #     (00000000-0000-0000-0000-000000000000).
               # @yield [result, operation] Access the result along with the TransportOperation object
               # @yieldparam result [::Google::Cloud::StorageInsights::V1::ReportConfig]
               # @yieldparam operation [::Gapic::Rest::TransportOperation]
@@ -623,7 +624,8 @@ module Google
               end
 
               ##
-              # Deletes a single ReportConfig.
+              # Deletes an existing inventory report configuration in a given project for a
+              # given location.
               #
               # @overload delete_report_config(request, options = nil)
               #   Pass arguments to `delete_report_config` via a request object, either of type
@@ -643,21 +645,20 @@ module Google
               #   @param name [::String]
               #     Required. Name of the resource
               #   @param force [::Boolean]
-              #     Optional. If set, all ReportDetails for this ReportConfig will be deleted.
+              #     Optional. If set, all the inventory report details associated with this
+              #     report configuration are deleted.
               #   @param request_id [::String]
-              #     Optional. An optional request ID to identify requests. Specify a unique
-              #     request ID so that if you must retry your request, the server will know to
-              #     ignore the request if it has already been completed. The server will
-              #     guarantee that for at least 60 minutes after the first request.
+              #     Optional. A unique identifier for your request.
+              #     Specify the request ID if you need to retry the request.
+              #     If you retry the request with the same ID within 60 minutes, the server
+              #     ignores the request if it has already completed the original request.
               #
-              #     For example, consider a situation where you make an initial request and
-              #     the request times out. If you make the request again with the same request
-              #     ID, the server can check if original operation with the same request ID
-              #     was received, and if so, will ignore the second request. This prevents
-              #     clients from accidentally creating duplicate commitments.
+              #     For example, if your initial request times out and you retry the request
+              #     using the same request ID, the server recognizes the original request and
+              #     does not process the new request.
               #
-              #     The request ID must be a valid UUID with the exception that zero UUID is
-              #     not supported (00000000-0000-0000-0000-000000000000).
+              #     The request ID must be a valid UUID and cannot be a zero UUID
+              #     (00000000-0000-0000-0000-000000000000).
               # @yield [result, operation] Access the result along with the TransportOperation object
               # @yieldparam result [::Google::Protobuf::Empty]
               # @yieldparam operation [::Gapic::Rest::TransportOperation]
@@ -717,7 +718,7 @@ module Google
               end
 
               ##
-              # Lists ReportDetails in a given project and location.
+              # Lists the inventory reports in a given project for a given location.
               #
               # @overload list_report_details(request, options = nil)
               #   Pass arguments to `list_report_details` via a request object, either of type
@@ -735,16 +736,16 @@ module Google
               #   the default parameter values, pass an empty Hash as a request object (see above).
               #
               #   @param parent [::String]
-              #     Required. Parent value for ListReportDetailsRequest
+              #     Required. Parent value for `ListReportDetailsRequest`
               #   @param page_size [::Integer]
-              #     Requested page size. Server may return fewer items than requested.
-              #     If unspecified, server will pick an appropriate default.
+              #     Optional. Requested page size. The server might return fewer items than
+              #     requested. If unspecified, the server picks the default value.
               #   @param page_token [::String]
-              #     A token identifying a page of results the server should return.
+              #     Optional. A token identifying a page of results the server should return.
               #   @param filter [::String]
-              #     Filtering results
+              #     Optional. Filtering results
               #   @param order_by [::String]
-              #     Hint for how to order the results
+              #     Optional. Hint for how to order the results
               # @yield [result, operation] Access the result along with the TransportOperation object
               # @yieldparam result [::Gapic::Rest::PagedEnumerable<::Google::Cloud::StorageInsights::V1::ReportDetail>]
               # @yieldparam operation [::Gapic::Rest::TransportOperation]
@@ -810,7 +811,7 @@ module Google
               end
 
               ##
-              # Gets details of a single ReportDetail.
+              # Gets an existing inventory report in a given project for a given location.
               #
               # @overload get_report_detail(request, options = nil)
               #   Pass arguments to `get_report_detail` via a request object, either of type
@@ -908,14 +909,14 @@ module Google
               #   @param parent [::String]
               #     Required. Parent value for ListDatasetConfigsRequest
               #   @param page_size [::Integer]
-              #     Requested page size. Server might return fewer items than requested.
-              #     If unspecified, server picks an appropriate default.
+              #     Optional. Requested page size. Server might return fewer items than
+              #     requested. If unspecified, server picks an appropriate default.
               #   @param page_token [::String]
-              #     A token identifying a page of results the server should return.
+              #     Optional. A token identifying a page of results the server should return.
               #   @param filter [::String]
-              #     Filtering results
+              #     Optional. Filtering results
               #   @param order_by [::String]
-              #     Hint for how to order the results
+              #     Optional. Hint for how to order the results
               # @yield [result, operation] Access the result along with the TransportOperation object
               # @yieldparam result [::Gapic::Rest::PagedEnumerable<::Google::Cloud::StorageInsights::V1::DatasetConfig>]
               # @yieldparam operation [::Gapic::Rest::TransportOperation]

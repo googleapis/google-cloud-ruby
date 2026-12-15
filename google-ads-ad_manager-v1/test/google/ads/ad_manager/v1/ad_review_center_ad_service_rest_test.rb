@@ -91,9 +91,11 @@ class ::Google::Ads::AdManager::V1::AdReviewCenterAdService::Rest::ClientTest < 
     page_size = 42
     page_token = "hello world"
     ad_review_center_ad_id = ["hello world"]
+    ad_review_center_ads = ["hello world"]
     date_time_range = {}
     search_text = ["hello world"]
     buyer_account_id = [42]
+    programmatic_buyers = ["hello world"]
     ad_response_id = ["hello world"]
     advertiser_display_names = ["hello world"]
     language_codes = ["hello world"]
@@ -118,27 +120,27 @@ class ::Google::Ads::AdManager::V1::AdReviewCenterAdService::Rest::ClientTest < 
         end
 
         # Use hash object
-        c.search_ad_review_center_ads({ status: status, parent: parent, page_size: page_size, page_token: page_token, ad_review_center_ad_id: ad_review_center_ad_id, date_time_range: date_time_range, search_text: search_text, buyer_account_id: buyer_account_id, ad_response_id: ad_response_id, advertiser_display_names: advertiser_display_names, language_codes: language_codes, region_codes: region_codes, ad_types: ad_types, advertiser_apps: advertiser_apps, publisher_domains: publisher_domains, new_in_last_days: new_in_last_days, label_ids: label_ids }) do |_result, response|
+        c.search_ad_review_center_ads({ status: status, parent: parent, page_size: page_size, page_token: page_token, ad_review_center_ad_id: ad_review_center_ad_id, ad_review_center_ads: ad_review_center_ads, date_time_range: date_time_range, search_text: search_text, buyer_account_id: buyer_account_id, programmatic_buyers: programmatic_buyers, ad_response_id: ad_response_id, advertiser_display_names: advertiser_display_names, language_codes: language_codes, region_codes: region_codes, ad_types: ad_types, advertiser_apps: advertiser_apps, publisher_domains: publisher_domains, new_in_last_days: new_in_last_days, label_ids: label_ids }) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use named arguments
-        c.search_ad_review_center_ads status: status, parent: parent, page_size: page_size, page_token: page_token, ad_review_center_ad_id: ad_review_center_ad_id, date_time_range: date_time_range, search_text: search_text, buyer_account_id: buyer_account_id, ad_response_id: ad_response_id, advertiser_display_names: advertiser_display_names, language_codes: language_codes, region_codes: region_codes, ad_types: ad_types, advertiser_apps: advertiser_apps, publisher_domains: publisher_domains, new_in_last_days: new_in_last_days, label_ids: label_ids do |_result, response|
+        c.search_ad_review_center_ads status: status, parent: parent, page_size: page_size, page_token: page_token, ad_review_center_ad_id: ad_review_center_ad_id, ad_review_center_ads: ad_review_center_ads, date_time_range: date_time_range, search_text: search_text, buyer_account_id: buyer_account_id, programmatic_buyers: programmatic_buyers, ad_response_id: ad_response_id, advertiser_display_names: advertiser_display_names, language_codes: language_codes, region_codes: region_codes, ad_types: ad_types, advertiser_apps: advertiser_apps, publisher_domains: publisher_domains, new_in_last_days: new_in_last_days, label_ids: label_ids do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use protobuf object
-        c.search_ad_review_center_ads ::Google::Ads::AdManager::V1::SearchAdReviewCenterAdsRequest.new(status: status, parent: parent, page_size: page_size, page_token: page_token, ad_review_center_ad_id: ad_review_center_ad_id, date_time_range: date_time_range, search_text: search_text, buyer_account_id: buyer_account_id, ad_response_id: ad_response_id, advertiser_display_names: advertiser_display_names, language_codes: language_codes, region_codes: region_codes, ad_types: ad_types, advertiser_apps: advertiser_apps, publisher_domains: publisher_domains, new_in_last_days: new_in_last_days, label_ids: label_ids) do |_result, response|
+        c.search_ad_review_center_ads ::Google::Ads::AdManager::V1::SearchAdReviewCenterAdsRequest.new(status: status, parent: parent, page_size: page_size, page_token: page_token, ad_review_center_ad_id: ad_review_center_ad_id, ad_review_center_ads: ad_review_center_ads, date_time_range: date_time_range, search_text: search_text, buyer_account_id: buyer_account_id, programmatic_buyers: programmatic_buyers, ad_response_id: ad_response_id, advertiser_display_names: advertiser_display_names, language_codes: language_codes, region_codes: region_codes, ad_types: ad_types, advertiser_apps: advertiser_apps, publisher_domains: publisher_domains, new_in_last_days: new_in_last_days, label_ids: label_ids) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use hash object with options
-        c.search_ad_review_center_ads({ status: status, parent: parent, page_size: page_size, page_token: page_token, ad_review_center_ad_id: ad_review_center_ad_id, date_time_range: date_time_range, search_text: search_text, buyer_account_id: buyer_account_id, ad_response_id: ad_response_id, advertiser_display_names: advertiser_display_names, language_codes: language_codes, region_codes: region_codes, ad_types: ad_types, advertiser_apps: advertiser_apps, publisher_domains: publisher_domains, new_in_last_days: new_in_last_days, label_ids: label_ids }, call_options) do |_result, response|
+        c.search_ad_review_center_ads({ status: status, parent: parent, page_size: page_size, page_token: page_token, ad_review_center_ad_id: ad_review_center_ad_id, ad_review_center_ads: ad_review_center_ads, date_time_range: date_time_range, search_text: search_text, buyer_account_id: buyer_account_id, programmatic_buyers: programmatic_buyers, ad_response_id: ad_response_id, advertiser_display_names: advertiser_display_names, language_codes: language_codes, region_codes: region_codes, ad_types: ad_types, advertiser_apps: advertiser_apps, publisher_domains: publisher_domains, new_in_last_days: new_in_last_days, label_ids: label_ids }, call_options) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
         # Use protobuf object with options
-        c.search_ad_review_center_ads(::Google::Ads::AdManager::V1::SearchAdReviewCenterAdsRequest.new(status: status, parent: parent, page_size: page_size, page_token: page_token, ad_review_center_ad_id: ad_review_center_ad_id, date_time_range: date_time_range, search_text: search_text, buyer_account_id: buyer_account_id, ad_response_id: ad_response_id, advertiser_display_names: advertiser_display_names, language_codes: language_codes, region_codes: region_codes, ad_types: ad_types, advertiser_apps: advertiser_apps, publisher_domains: publisher_domains, new_in_last_days: new_in_last_days, label_ids: label_ids), call_options) do |_result, response|
+        c.search_ad_review_center_ads(::Google::Ads::AdManager::V1::SearchAdReviewCenterAdsRequest.new(status: status, parent: parent, page_size: page_size, page_token: page_token, ad_review_center_ad_id: ad_review_center_ad_id, ad_review_center_ads: ad_review_center_ads, date_time_range: date_time_range, search_text: search_text, buyer_account_id: buyer_account_id, programmatic_buyers: programmatic_buyers, ad_response_id: ad_response_id, advertiser_display_names: advertiser_display_names, language_codes: language_codes, region_codes: region_codes, ad_types: ad_types, advertiser_apps: advertiser_apps, publisher_domains: publisher_domains, new_in_last_days: new_in_last_days, label_ids: label_ids), call_options) do |_result, response|
           assert_equal http_response, response.underlying_op
         end
 
