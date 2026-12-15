@@ -1080,6 +1080,7 @@ module Google
         def retry? query_params
           query_params.any? { |_key, val| !val.nil? }
         end
+
         def valid_endpoint_uri? uri, url
           uri.is_a?(URI::HTTP) && !uri.host.to_s.empty? && (1..65_535).cover?(uri.port) &&
             !url.match?(%r{\A[^/]*//[^/?#]*@}) && uri.query.nil? && uri.fragment.nil?
