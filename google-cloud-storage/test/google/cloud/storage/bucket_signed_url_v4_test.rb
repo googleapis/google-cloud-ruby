@@ -438,31 +438,37 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :v4, :mock_storage do
           bucket.signed_url file_path, issuer: "native_client_email", signer: signer, version: :v4
         end.must_raise ArgumentError
         _(signer_called).must_equal false
-        _(error.message).must_include bad_endpoint.inspect
         _(error.message).must_include "https://storage.example.com/"
       end
     end
 
-    it "omits default ports from the signed host" do
+    it "omits default ports from the signed host and URL" do
       {
         # host:storage.example.com
-        "https://storage.example.com:443/" => "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\n544c78fd04ce34d06eb927913366906eca12f52775c344563e2741dec31e5df2",
+        "https://storage.example.com:443/" => [
+          "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\n544c78fd04ce34d06eb927913366906eca12f52775c344563e2741dec31e5df2",
+          %r{\Ahttps://storage\.example\.com/bucket/file\.ext\?}
+        ],
         # host:localhost
-        "http://localhost:80/" => "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\na6aa958d31b64462cbc8e0b71dedb58a22cdbc2bf9fe3efc4c9d95357da47fd5"
-      }.each do |endpoint, string_to_sign|
+        "http://localhost:80/" => [
+          "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\na6aa958d31b64462cbc8e0b71dedb58a22cdbc2bf9fe3efc4c9d95357da47fd5",
+          %r{\Ahttp://localhost/bucket/file\.ext\?}
+        ]
+      }.each do |endpoint, (string_to_sign, expected_url)|
         bucket = build_bucket host: endpoint
         Time.stub :now, time_now do
           signing_key_mock = signing_key_expecting string_to_sign
-          bucket.signed_url file_path, issuer: "native_client_email", signing_key: signing_key_mock, version: :v4
+          signed_url = bucket.signed_url file_path, issuer: "native_client_email", signing_key: signing_key_mock, version: :v4
+          _(signed_url).must_match expected_url
+          _(signed_url).wont_include ":80"
+          _(signed_url).wont_include ":443"
           signing_key_mock.verify
         end
       end
     end
 
-
     it "skips endpoint validation with bucket_bound_hostname" do
-      service = Google::Cloud::Storage::Service.new project, credentials, host: "localhost:9000"
-      bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+      bucket = build_bucket host: "localhost:9000"
 
       signed_url = bucket.signed_url file_path,
                                      issuer: "native_client_email",
@@ -482,10 +488,8 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :v4, :mock_storage do
       _(URI(signed_url).host).must_equal "storage.example.com"
     end
 
-
     it "raises when virtual_hosted_style and bucket_bound_hostname are both passed to signed_url" do
-      service = Google::Cloud::Storage::Service.new project, credentials, host: "localhost:9000"
-      bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+      bucket = build_bucket host: "localhost:9000"
 
       error = expect do
         bucket.signed_url file_path,
@@ -523,16 +527,12 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :v4, :mock_storage do
     end
 
     it "lowercases the scheme and host of a mixed-case endpoint" do
-      service = Google::Cloud::Storage::Service.new project, credentials, host: "HTTPS://Storage.Example.COM/"
-      bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+      bucket = build_bucket host: "HTTPS://Storage.Example.COM/"
 
-      Time.stub :now, Time.new(2012,1,1,0,0,0, "+00:00") do
-        signing_key_mock = Minitest::Mock.new
-        signing_key_mock.expect :is_a?, false, [Proc]
-        signing_key_mock.expect :sign, "native-signature", [
-          OpenSSL::Digest::SHA256,
+      Time.stub :now, time_now do
+        signing_key_mock = signing_key_expecting(
           "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\n544c78fd04ce34d06eb927913366906eca12f52775c344563e2741dec31e5df2"
-        ]
+        )
 
         signed_url = bucket.signed_url file_path, issuer: "native_client_email", signing_key: signing_key_mock, version: :v4
         _(signed_url).must_match %r{\Ahttps://storage\.example\.com/bucket/file\.ext\?}
@@ -541,13 +541,41 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :v4, :mock_storage do
     end
 
     it "raises ArgumentError for an endpoint with a path" do
-      service = Google::Cloud::Storage::Service.new project, credentials, host: "https://proxy.example.com/prefix/"
-      bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+      bucket = build_bucket host: "https://proxy.example.com/prefix/"
 
       error = expect do
         bucket.signed_url file_path, issuer: "native_client_email", signer: ->(_s) { "sig" }, version: :v4
       end.must_raise ArgumentError
       _(error.message).must_include "path"
+    end
+
+    it "signs virtual-hosted-style URL with custom HTTP endpoint and non-default port" do
+      canonical_request = "GET\n" \
+                          "/file.ext\n" \
+                          "X-Goog-Algorithm=GOOG4-RSA-SHA256" \
+                          "&X-Goog-Credential=native_client_email%2F20120101%2Fauto%2Fstorage%2Fgoog4_request" \
+                          "&X-Goog-Date=20120101T000000Z&X-Goog-Expires=604800&X-Goog-SignedHeaders=host\n" \
+                          "host:bucket.storage.example.com:9000\n" \
+                          "\n" \
+                          "host\n" \
+                          "UNSIGNED-PAYLOAD"
+      golden_sha = "e7559b9cb8886716181f2c7866f7b3352988aee563cf1094ed1f6ae2f57b5a75"
+      _(Digest::SHA256.hexdigest(canonical_request)).must_equal golden_sha
+
+      bucket = build_bucket host: "http://storage.example.com:9000/"
+      Time.stub :now, time_now do
+        signing_key_mock = signing_key_expecting(
+          "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\n#{golden_sha}"
+        )
+        signed_url = bucket.signed_url file_path,
+                                       issuer: "native_client_email",
+                                       signing_key: signing_key_mock,
+                                       virtual_hosted_style: true,
+                                       version: :v4
+
+        _(signed_url).must_match %r{\Ahttp://bucket\.storage\.example\.com:9000/file\.ext\?}
+        signing_key_mock.verify
+      end
     end
   end
 

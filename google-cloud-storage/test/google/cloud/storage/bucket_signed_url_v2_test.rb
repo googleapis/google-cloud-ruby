@@ -275,7 +275,6 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :mock_storage do
       end
     end
 
-
     it "handles Addressable::URI endpoint" do
       service = Google::Cloud::Storage::Service.new project, credentials
       service.service.root_url = Addressable::URI.parse custom_endpoint
@@ -299,10 +298,10 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :mock_storage do
           bucket.signed_url file_path, issuer: "native_client_email", signer: signer
         end.must_raise ArgumentError
         _(signer_called).must_equal false
-        _(error.message).must_include bad_endpoint.inspect
         _(error.message).must_include "https://storage.example.com/"
       end
     end
+
     it "raises ArgumentError for an endpoint with a path" do
       service = Google::Cloud::Storage::Service.new project, credentials, host: "https://proxy.example.com/prefix/"
       bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service

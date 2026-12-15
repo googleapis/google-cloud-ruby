@@ -237,6 +237,28 @@ describe Google::Cloud::Storage::Project, :signed_url, :v2, :mock_storage do
     end
   end
 
+  describe "Supports custom endpoint" do
+    it "returns signed_url with custom universe_domain" do
+      service = Google::Cloud::Storage::Service.new project, credentials, universe_domain: "mydomain1.com"
+      custom_storage = Google::Cloud::Storage::Project.new service
+
+      signed_url = custom_storage.signed_url bucket_name, file_path,
+                                             issuer: "native_client_email",
+                                             signer: ->(_s) { "sig" }
+      _(signed_url).must_match %r{\Ahttps://storage\.mydomain1\.com/bucket/file\.ext\?}
+    end
+
+    it "returns signed_url with custom endpoint" do
+      service = Google::Cloud::Storage::Service.new project, credentials, host: "https://storage.mydomain1.com/"
+      custom_storage = Google::Cloud::Storage::Project.new service
+
+      signed_url = custom_storage.signed_url bucket_name, file_path,
+                                             issuer: "native_client_email",
+                                             signer: ->(_s) { "sig" }
+      _(signed_url).must_match %r{\Ahttps://storage\.mydomain1\.com/bucket/file\.ext\?}
+    end
+  end
+
   class PoisonSigningKey
     def sign kind, sig
       raise "The wrong signing_key was used"

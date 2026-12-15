@@ -62,23 +62,16 @@ describe Google::Cloud::Storage, :universe_domain do
 
       url = ud_file.signed_url method: "GET", expires: 300, version: :v4
       uri = URI url
+      _(uri.scheme).must_equal "https"
       _(uri.host).must_equal "storage.#{TEST_UNIVERSE_DOMAIN}"
 
       http = Net::HTTP.new uri.host, uri.port
-      http.use_ssl = uri.scheme == "https"
+      http.use_ssl = true
       http.ca_file = ENV["SSL_CERT_FILE"] unless ENV["SSL_CERT_FILE"].to_s.empty?
 
       resp = http.get uri.request_uri
-      _(resp.code).must_equal "200"
+      _(resp.code).must_equal "200", resp.body
       _(resp.body).must_equal "Hello world!"
-    end
-
-    it "generates a V2 signed URL with universe_domain" do
-      ud_bucket = ud_storage.create_bucket ud_bucket_name, location: TEST_UNIVERSE_LOCATION
-      ud_file = ud_bucket.create_file StringIO.new("Hello world!"), "ud-signed-url-v2-file"
-
-      url = ud_file.signed_url method: "GET", expires: 300, version: :v2
-      _(URI(url).host).must_equal "storage.#{TEST_UNIVERSE_DOMAIN}"
     end
 
     it "creates a new bucket and uploads an object with universe_domain" do

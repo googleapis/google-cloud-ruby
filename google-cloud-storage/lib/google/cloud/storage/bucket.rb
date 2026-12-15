@@ -2408,6 +2408,9 @@ module Google
         #   are missing. Service account credentials are acquired by following the
         #   steps in [Service Account Authentication](
         #   https://cloud.google.com/iam/docs/service-accounts).
+        # @raise [ArgumentError] If the configured endpoint is not a valid
+        #   `http`/`https` URL, or contains a path. Not checked for V4 signing
+        #   when `bucket_bound_hostname` is given.
         #
         # @example
         #   require "google/cloud/storage"
