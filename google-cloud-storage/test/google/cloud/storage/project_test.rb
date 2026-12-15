@@ -147,7 +147,6 @@ describe Google::Cloud::Storage::Project, :mock_storage do
                                                     universe_domain: "mydomain1.com"
       _(service.root_url).must_equal "https://storage.example.com/"
     end
-
   end
 
   describe "Service#validated_endpoint" do
@@ -199,10 +198,20 @@ describe Google::Cloud::Storage::Project, :mock_storage do
       end
     end
 
-    it "omits default ports :80 and :443 from the returned host" do
+    it "omits default ports :80 and :443 from the returned URL and host" do
       {
-        "http://localhost:80/" => ["http://localhost:80", "localhost"],
-        "https://storage.example.com:443/" => ["https://storage.example.com:443", "storage.example.com"]
+        "http://localhost:80/" => ["http://localhost", "localhost"],
+        "https://storage.example.com:443/" => ["https://storage.example.com", "storage.example.com"]
+      }.each do |endpoint, expected|
+        service = Google::Cloud::Storage::Service.new "my-project", default_credentials, host: endpoint
+        _(service.validated_endpoint).must_equal expected
+      end
+    end
+
+    it "normalizes empty and leading-zero ports" do
+      {
+        "https://storage.example.com:/" => ["https://storage.example.com", "storage.example.com"],
+        "http://localhost:09000/" => ["http://localhost:9000", "localhost:9000"]
       }.each do |endpoint, expected|
         service = Google::Cloud::Storage::Service.new "my-project", default_credentials, host: endpoint
         _(service.validated_endpoint).must_equal expected
@@ -215,14 +224,20 @@ describe Google::Cloud::Storage::Project, :mock_storage do
       _(service.validated_endpoint).must_equal ["https://storage.example.com:8443", "storage.example.com:8443"]
     end
 
-
     [
       "",
       "storage.example.com/",
       "localhost:9000",
       "ftp://example.com/",
+      "https://bad host/",
+      "https:foo",
+      "https://",
+      "mailto:foo",
       "https://user:pass@storage.example.com/",
       "https://user@storage.example.com/",
+      "https://@storage.example.com/",
+      "https://storage.example.com:0/",
+      "https://storage.example.com:65536/",
       "https://storage.example.com/?foo=bar",
       "https://storage.example.com/?",
       "https://storage.example.com/#frag",
@@ -231,10 +246,29 @@ describe Google::Cloud::Storage::Project, :mock_storage do
       it "rejects invalid endpoint #{bad_endpoint.inspect}" do
         service = Google::Cloud::Storage::Service.new "my-project", default_credentials, host: bad_endpoint
         error = expect { service.validated_endpoint }.must_raise ArgumentError
-        _(error.message).must_include bad_endpoint.inspect
         _(error.message).must_include "no userinfo, query, or fragment"
         _(error.message).must_include "https://storage.example.com/"
       end
+    end
+
+    it "does not echo sensitive endpoint components in error messages" do
+      service = Google::Cloud::Storage::Service.new(
+        "my-project",
+        default_credentials,
+        host: "https://alice:s3cret@storage.example.com/?token=abc123#xyz789"
+      )
+      error = expect { service.validated_endpoint }.must_raise ArgumentError
+      %w[alice s3cret token abc123 xyz789].each do |sensitive|
+        _(error.message).wont_include sensitive
+      end
+
+      path_service = Google::Cloud::Storage::Service.new(
+        "my-project",
+        default_credentials,
+        host: "https://proxy.example.com/secret-prefix/"
+      )
+      path_error = expect { path_service.validated_endpoint allow_path: false }.must_raise ArgumentError
+      _(path_error.message).wont_include "secret-prefix"
     end
   end
 
