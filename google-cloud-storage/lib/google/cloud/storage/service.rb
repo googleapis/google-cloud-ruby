@@ -51,32 +51,32 @@ module Google
         end
 
         # @private
-        # Parses the configured endpoint. Returns the endpoint without
-        # trailing slashes and its host (with the port when it isn't the
-        # scheme's default), with the scheme and host lowercased. Raises
-        # ArgumentError if the endpoint is not an HTTP/HTTPS URL with a host,
-        # if it contains userinfo, a query, or a fragment, or, when
-        # `allow_path` is false, if it contains a path.
+        # Parses and normalizes the configured endpoint. Returns the base URL
+        # (rebuilt with the scheme and host lowercased, trailing slashes
+        # stripped, and the port omitted when it is the scheme's default) and
+        # its host (with the port when it is not the scheme's default). Raises
+        # ArgumentError if the endpoint is not an HTTP/HTTPS URL with a host
+        # and valid port, if it contains userinfo, a query, or a fragment, or,
+        # when `allow_path` is false, if it contains a path.
         def validated_endpoint allow_path: true
           url = root_url
           uri = begin
             URI url
-          rescue URI::InvalidURIError
+          rescue URI::Error
             nil
           end
-          unless valid_endpoint_uri? uri
-            raise ArgumentError, "Invalid endpoint #{url.inspect}: a full URL with an http/https scheme and " \
-                                 "host and no userinfo, query, or fragment, such as " \
-                                 "\"https://storage.example.com/\", is required"
+          unless valid_endpoint_uri? uri, url
+            raise ArgumentError, "Invalid endpoint: a full URL with an http/https scheme and host and no " \
+                                 "userinfo, query, or fragment, such as \"https://storage.example.com/\", " \
+                                 "is required"
           end
-          base_url = url.sub(%r{/+\z}, "").sub(%r{\A[^/]+//[^/]+}, &:downcase)
-          if !allow_path && base_url != base_url[%r{\A[^/]+//[^/]+}]
-            raise ArgumentError, "Invalid endpoint #{url.inspect}: signed URLs do not support an endpoint " \
-                                 "with a path"
+          path = uri.path.sub %r{/+\z}, ""
+          if !allow_path && !path.empty?
+            raise ArgumentError, "Invalid endpoint: signed URLs do not support an endpoint with a path"
           end
           host = uri.host.downcase
-          host = "#{host}:#{uri.port}" if uri.port && uri.port != uri.default_port
-          [base_url, host]
+          host = "#{host}:#{uri.port}" unless uri.port == uri.default_port
+          ["#{uri.scheme}://#{host}#{path}", host]
         end
 
         ##
@@ -1081,9 +1081,9 @@ module Google
           query_params.any? { |_key, val| !val.nil? }
         end
 
-        def valid_endpoint_uri? uri
-          uri.is_a?(URI::HTTP) && !uri.host.nil? && !uri.host.empty? &&
-            uri.userinfo.nil? && uri.query.nil? && uri.fragment.nil?
+        def valid_endpoint_uri? uri, url
+          uri.is_a?(URI::HTTP) && !uri.host.to_s.empty? && (1..65_535).cover?(uri.port) &&
+            !url.match?(%r{\A[^/]*//[^/?#]*@}) && uri.query.nil? && uri.fragment.nil?
         end
       end
     end

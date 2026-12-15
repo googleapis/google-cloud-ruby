@@ -117,7 +117,6 @@ describe Google::Cloud::Storage::Bucket, :generate_signed_post_policy_v4, :mock_
         bucket.generate_signed_post_policy_v4 file_path, issuer: "native_client_email", signer: failing_signer
       end.must_raise ArgumentError
       _(signer_called).must_equal false
-      _(error.message).must_include bad_endpoint.inspect
       _(error.message).must_include "https://storage.example.com/"
     end
   end

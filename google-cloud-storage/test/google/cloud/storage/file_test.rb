@@ -1713,7 +1713,6 @@ describe Google::Cloud::Storage::File, :mock_storage do
         custom_file = build_file service
 
         error = expect { custom_file.public_url }.must_raise ArgumentError
-        _(error.message).must_include bad_endpoint.inspect
         _(error.message).must_include "https://storage.example.com/"
       end
     end

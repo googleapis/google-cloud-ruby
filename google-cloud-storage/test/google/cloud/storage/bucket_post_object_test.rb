@@ -174,7 +174,6 @@ describe Google::Cloud::Storage::Bucket, :post_object, :mock_storage do
           custom_bucket.post_object file_path, issuer: "native_client_email", signer: failing_signer
         end.must_raise ArgumentError
         _(signer_called).must_equal false
-        _(error.message).must_include bad_endpoint.inspect
         _(error.message).must_include "https://storage.example.com/"
       end
     end
