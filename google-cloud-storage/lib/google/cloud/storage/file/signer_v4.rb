@@ -339,9 +339,8 @@ module Google
           # The external url to the file.
           def post_object_ext_url scheme, virtual_hosted_style, bucket_bound_hostname
             if virtual_hosted_style
-              parts = @service.validated_endpoint.first.split "//"
-              parts[1] = "#{@bucket_name}.#{parts[1]}/"
-              parts.join "//"
+              scheme_part, rest = @service.validated_endpoint.first.split "//", 2
+              "#{scheme_part}//#{@bucket_name}.#{rest}/"
             elsif bucket_bound_hostname
               raise ArgumentError, "scheme is required" unless scheme
               URI "#{scheme.to_s.downcase}://#{bucket_bound_hostname}/"

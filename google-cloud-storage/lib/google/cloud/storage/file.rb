@@ -1703,8 +1703,7 @@ module Google
         # @param [String, Symbol] protocol The protocol to use for the URL.
         #   Optional. When omitted, the scheme of the configured endpoint is
         #   used (`https` for the default endpoint and for `universe_domain`
-        #   endpoints). Pass `protocol: :https` to always force HTTPS, which
-        #   matches the previous default behavior.
+        #   endpoints). Pass `protocol: :https` to always force HTTPS.
         #
         # @return [String]
         #
@@ -1729,10 +1728,10 @@ module Google
         #   file = bucket.file "avatars/heidi/400x400.png"
         #   public_url = file.public_url protocol: "http"
         #
-        # @example Always force HTTPS (previous default behavior):
+        # @example Force HTTPS on a client with an HTTP endpoint:
         #   require "google/cloud/storage"
         #
-        #   storage = Google::Cloud::Storage.new
+        #   storage = Google::Cloud::Storage.new endpoint: "http://storage.example.com/"
         #
         #   bucket = storage.bucket "my-todo-app"
         #   file = bucket.file "avatars/heidi/400x400.png"

@@ -90,6 +90,31 @@ describe Google::Cloud::Storage::Bucket, :generate_signed_post_policy_v4, :mock_
     _(vhost_post.url).must_equal "http://#{bucket_name}.localhost:9000/"
   end
 
+  it "respects custom endpoint with port and path prefix" do
+    service = Google::Cloud::Storage::Service.new project, credentials, host: "https://proxy.example.com:8443/prefix/"
+    bucket = build_bucket service
+
+    path_post = bucket.generate_signed_post_policy_v4 file_path, issuer: "native_client_email", signer: signer
+    _(path_post.url).must_equal "https://proxy.example.com:8443/prefix/#{bucket_name}/"
+
+    vhost_post = bucket.generate_signed_post_policy_v4 file_path,
+                                                       issuer: "native_client_email",
+                                                       signer: signer,
+                                                       virtual_hosted_style: true
+    _(vhost_post.url).must_equal "https://#{bucket_name}.proxy.example.com:8443/prefix/"
+  end
+
+  it "preserves double slashes in endpoint path for virtual-hosted-style URLs" do
+    service = Google::Cloud::Storage::Service.new project, credentials, host: "https://proxy.example.com/a//b/"
+    bucket = build_bucket service
+
+    vhost_post = bucket.generate_signed_post_policy_v4 file_path,
+                                                       issuer: "native_client_email",
+                                                       signer: signer,
+                                                       virtual_hosted_style: true
+    _(vhost_post.url).must_equal "https://#{bucket_name}.proxy.example.com/a//b/"
+  end
+
   it "prefers bucket_bound_hostname and scheme over custom endpoint" do
     service = Google::Cloud::Storage::Service.new project, credentials, universe_domain: custom_universe_domain
     bucket = build_bucket service
@@ -104,20 +129,25 @@ describe Google::Cloud::Storage::Bucket, :generate_signed_post_policy_v4, :mock_
 
 
   ["storage.example.com/", "localhost:9000", "", "ftp://example.com/"].each do |bad_endpoint|
-    it "raises ArgumentError without calling signer for an invalid endpoint (#{bad_endpoint.inspect})" do
-      service = Google::Cloud::Storage::Service.new project, credentials, host: bad_endpoint
-      bucket = build_bucket service
-      signer_called = false
-      failing_signer = lambda do |_s|
-        signer_called = true
-        "sig"
-      end
+    [false, true].each do |virtual_hosted_style|
+      it "raises ArgumentError without calling signer for an invalid endpoint (#{bad_endpoint.inspect}, virtual_hosted_style: #{virtual_hosted_style})" do
+        service = Google::Cloud::Storage::Service.new project, credentials, host: bad_endpoint
+        bucket = build_bucket service
+        signer_called = false
+        failing_signer = lambda do |_s|
+          signer_called = true
+          "sig"
+        end
 
-      error = expect do
-        bucket.generate_signed_post_policy_v4 file_path, issuer: "native_client_email", signer: failing_signer
-      end.must_raise ArgumentError
-      _(signer_called).must_equal false
-      _(error.message).must_include "https://storage.example.com/"
+        error = expect do
+          bucket.generate_signed_post_policy_v4 file_path,
+                                               issuer: "native_client_email",
+                                               signer: failing_signer,
+                                               virtual_hosted_style: virtual_hosted_style
+        end.must_raise ArgumentError
+        _(signer_called).must_equal false
+        _(error.message).must_include "https://storage.example.com/"
+      end
     end
   end
 end

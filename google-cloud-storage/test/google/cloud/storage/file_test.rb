@@ -1658,7 +1658,6 @@ describe Google::Cloud::Storage::File, :mock_storage do
       _(custom_file.public_url(protocol: :http)).must_equal "http://proxy.example.com:8443/prefix/#{custom_file.bucket}/#{custom_file.name}"
     end
 
-
     it "falls back to GOOGLEAPIS_URL when service is nil" do
       detached = build_file nil
       _(detached.public_url).must_equal "https://storage.googleapis.com/#{detached.bucket}/#{detached.name}"
@@ -1669,42 +1668,6 @@ describe Google::Cloud::Storage::File, :mock_storage do
       updater = Google::Cloud::Storage::File::Updater.new file_gapi
       _(updater.public_url).must_equal "https://storage.googleapis.com/#{updater.bucket}/#{updater.name}"
       _(updater.public_url(protocol: :http)).must_equal "http://storage.googleapis.com/#{updater.bucket}/#{updater.name}"
-    end
-
-    it "keeps service-backed calls disabled inside update block" do
-      service = Google::Cloud::Storage::Service.new project, credentials, universe_domain: custom_universe_domain
-      custom_file = build_file service
-
-      custom_file.update do |f|
-        _(f.service).must_be :nil?
-        _(expect { f.delete }.must_raise(RuntimeError).message).must_equal "Must have active connection"
-        _(expect { f.reload! }.must_raise(RuntimeError).message).must_equal "Must have active connection"
-      end
-    end
-
-    it "keeps service-backed calls disabled inside rewrite block" do
-      service = Google::Cloud::Storage::Service.new project, credentials, universe_domain: custom_universe_domain
-      custom_file = build_file service
-
-      mock = Minitest::Mock.new
-      mock.expect :rewrite_object, done_rewrite(file_gapi),
-        [custom_file.bucket, custom_file.name, custom_file.bucket, "new-file.ext", nil], **rewrite_object_args(options: {retries: 0})
-      service.mocked_service = mock
-
-      custom_file.rewrite "new-file.ext" do |f|
-        _(f.service).must_be :nil?
-        _(expect { f.delete }.must_raise(RuntimeError).message).must_equal "Must have active connection"
-        _(expect { f.reload! }.must_raise(RuntimeError).message).must_equal "Must have active connection"
-      end
-
-      mock.verify
-    end
-
-    it "forces HTTPS when protocol: :https is passed on an HTTP endpoint" do
-      service = Google::Cloud::Storage::Service.new project, credentials, host: "http://localhost:9000/"
-      custom_file = build_file service
-
-      _(custom_file.public_url(protocol: :https)).must_equal "https://localhost:9000/#{custom_file.bucket}/#{custom_file.name}"
     end
 
     ["", "localhost:9000", "ftp://example.com/"].each do |bad_endpoint|

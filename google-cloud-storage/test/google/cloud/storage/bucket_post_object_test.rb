@@ -159,6 +159,14 @@ describe Google::Cloud::Storage::Bucket, :post_object, :mock_storage do
       _(signed_post.url).must_equal "http://localhost:9000"
     end
 
+    it "returns post_object url for custom endpoint with port and path prefix" do
+      service = Google::Cloud::Storage::Service.new project, credentials, host: "https://proxy.example.com:8443/prefix/"
+      custom_bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
+
+      signed_post = custom_bucket.post_object file_path, issuer: "native_client_email", signer: signer
+      _(signed_post.url).must_equal "https://proxy.example.com:8443/prefix"
+    end
+
 
     ["storage.example.com/", "localhost:9000", "", "ftp://example.com/"].each do |bad_endpoint|
       it "raises ArgumentError without calling signer for an invalid endpoint (#{bad_endpoint.inspect})" do
