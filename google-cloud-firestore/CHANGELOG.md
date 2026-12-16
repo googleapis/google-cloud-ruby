@@ -1,5 +1,11 @@
 # Release History
 
+### 3.4.0 (2026-12-16)
+
+#### Features
+
+* support universe_domain and default endpoint to nil ([#36776](https://github.com/googleapis/google-cloud-ruby/issues/36776)) 
+
 ### 3.3.0 (2026-10-29)
 
 #### Features
