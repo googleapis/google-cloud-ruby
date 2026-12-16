@@ -1126,20 +1126,27 @@ describe Google::Cloud::Storage::Project, :mock_storage do
 
   it "paginates buckets with next? and next and return_partial_success set" do
     mock = Minitest::Mock.new
-    mock.expect :list_buckets, list_buckets_gapi(3, "next_page_token"), [project], prefix: nil, page_token: nil, max_results: nil, user_project: nil, soft_deleted: nil, return_partial_success: true, projection: nil, options: {}
-    mock.expect :list_buckets, list_buckets_gapi(2), [project], prefix: nil, page_token: "next_page_token", max_results: nil, user_project: nil, soft_deleted: nil, return_partial_success: true, projection: nil, options: {}
+    mock.expect :list_buckets, list_unreachable_buckets_gapi(3, "next_page_token", nil, ["projects/_/buckets/bucket1"]), [project], prefix: nil, page_token: nil, max_results: nil, user_project: nil, soft_deleted: nil, return_partial_success: true, projection: nil, options: {}
+    mock.expect :list_buckets, list_unreachable_buckets_gapi(2, "second_page_token", nil, ["projects/_/buckets/bucket2"]), [project], prefix: nil, page_token: "next_page_token", max_results: nil, user_project: nil, soft_deleted: nil, return_partial_success: true, projection: nil, options: {}
+    mock.expect :list_buckets, list_unreachable_buckets_gapi(1, nil, nil, ["projects/_/buckets/bucket3"]), [project], prefix: nil, page_token: "second_page_token", max_results: nil, user_project: nil, soft_deleted: nil, return_partial_success: true, projection: nil, options: {}
 
     storage.service.mocked_service = mock
 
     first_buckets = storage.buckets return_partial_success: true
     second_buckets = first_buckets.next
+    third_buckets = second_buckets.next
 
     mock.verify
 
     _(first_buckets.count).must_equal 3
     _(first_buckets.next?).must_equal true
+    _(first_buckets.unreachable).must_equal ["projects/_/buckets/bucket1"]
     _(second_buckets.count).must_equal 2
-    _(second_buckets.next?).must_equal false
+    _(second_buckets.next?).must_equal true
+    _(second_buckets.unreachable).must_equal ["projects/_/buckets/bucket2"]
+    _(third_buckets.count).must_equal 1
+    _(third_buckets.next?).must_equal false
+    _(third_buckets.unreachable).must_equal ["projects/_/buckets/bucket3"]
   end
 
   it "Lists the unreachable buckets if return_partial_success is true" do
