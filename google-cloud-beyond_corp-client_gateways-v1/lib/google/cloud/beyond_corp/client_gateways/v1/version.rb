@@ -22,7 +22,7 @@ module Google
     module BeyondCorp
       module ClientGateways
         module V1
-          VERSION = "0.15.0"
+          VERSION = "1.0.0"
         end
       end
     end
