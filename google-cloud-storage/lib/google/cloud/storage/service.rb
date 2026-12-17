@@ -66,8 +66,8 @@ module Google
             nil
           end
           unless valid_endpoint_uri? uri, url
-            raise ArgumentError, "Invalid endpoint: a full URL with an http/https scheme and host and no " \
-                                 "userinfo, query, or fragment, such as \"https://storage.example.com/\", " \
+            raise ArgumentError, "Invalid endpoint: a full URL with an http/https scheme and host, a valid port, " \
+                                 "and no userinfo, query, or fragment, such as \"https://storage.example.com/\", " \
                                  "is required"
           end
           path = uri.path.sub %r{/+\z}, ""
@@ -1081,6 +1081,7 @@ module Google
           query_params.any? { |_key, val| !val.nil? }
         end
 
+        # Check raw url for @ because URI#userinfo returns nil for a bare @ (e.g. https://@storage.example.com/).
         def valid_endpoint_uri? uri, url
           uri.is_a?(URI::HTTP) && !uri.host.to_s.empty? && (1..65_535).cover?(uri.port) &&
             !url.match?(%r{\A[^/]*//[^/?#]*@}) && uri.query.nil? && uri.fragment.nil?
