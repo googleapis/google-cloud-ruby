@@ -167,7 +167,6 @@ describe Google::Cloud::Storage::Bucket, :post_object, :mock_storage do
       _(signed_post.url).must_equal "https://proxy.example.com:8443/prefix"
     end
 
-
     ["storage.example.com/", "localhost:9000", "", "ftp://example.com/"].each do |bad_endpoint|
       it "raises ArgumentError without calling signer for an invalid endpoint (#{bad_endpoint.inspect})" do
         service = Google::Cloud::Storage::Service.new project, credentials, host: bad_endpoint

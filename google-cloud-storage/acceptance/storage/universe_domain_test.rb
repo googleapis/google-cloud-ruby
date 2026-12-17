@@ -94,6 +94,7 @@ describe Google::Cloud::Storage, :universe_domain do
       _(post_object.url).must_equal "https://storage.#{TEST_UNIVERSE_DOMAIN}/#{ud_bucket_name}/"
 
       uri = URI.parse post_object.url
+      _(uri.scheme).must_equal "https"
       response = Tempfile.open ["ud-post-v4", ".txt"] do |tmpfile|
         tmpfile.binmode
         tmpfile.write payload
@@ -104,7 +105,7 @@ describe Google::Cloud::Storage, :universe_domain do
           form_data.push ["file", io]
 
           http = Net::HTTP.new uri.host, uri.port
-          http.use_ssl = uri.scheme == "https"
+          http.use_ssl = true
           http.ca_file = ENV["SSL_CERT_FILE"] unless ENV["SSL_CERT_FILE"].to_s.empty?
           request = Net::HTTP::Post.new uri.request_uri
           request.set_form form_data, "multipart/form-data"
@@ -112,7 +113,7 @@ describe Google::Cloud::Storage, :universe_domain do
         end
       end
 
-      _(response.code).must_equal "204"
+      _(response.code).must_equal "204", response.body
       uploaded = ud_bucket.file ud_file_name
       _(uploaded).wont_be :nil?
       downloaded = uploaded.download StringIO.new
@@ -133,6 +134,7 @@ describe Google::Cloud::Storage, :universe_domain do
       _(post_object.url).must_equal "https://storage.#{TEST_UNIVERSE_DOMAIN}"
 
       uri = URI.parse post_object.url
+      _(uri.scheme).must_equal "https"
       response = Tempfile.open ["ud-post-v2", ".txt"] do |tmpfile|
         tmpfile.binmode
         tmpfile.write payload
@@ -148,7 +150,7 @@ describe Google::Cloud::Storage, :universe_domain do
           ]
 
           http = Net::HTTP.new uri.host, uri.port
-          http.use_ssl = uri.scheme == "https"
+          http.use_ssl = true
           http.ca_file = ENV["SSL_CERT_FILE"] unless ENV["SSL_CERT_FILE"].to_s.empty?
           request = Net::HTTP::Post.new uri.request_uri
           request.set_form form_data, "multipart/form-data"
@@ -156,7 +158,7 @@ describe Google::Cloud::Storage, :universe_domain do
         end
       end
 
-      _(response.code).must_equal "204"
+      _(response.code).must_equal "204", response.body
       uploaded = ud_bucket.file ud_file_name
       _(uploaded).wont_be :nil?
       downloaded = uploaded.download StringIO.new

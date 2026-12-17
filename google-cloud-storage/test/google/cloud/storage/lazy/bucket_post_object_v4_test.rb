@@ -100,5 +100,4 @@ describe Google::Cloud::Storage::Bucket, :generate_signed_post_policy_v4, :lazy,
                                                  bucket_bound_hostname: "cdn.example.com"
     _(post.url).must_equal "http://cdn.example.com/"
   end
-
 end

@@ -157,6 +157,5 @@ describe Google::Cloud::Storage::Bucket, :post_object, :lazy, :mock_storage do
       signed_post = custom_bucket.post_object file_path, issuer: "native_client_email", signer: signer
       _(signed_post.url).must_equal "http://localhost:9000"
     end
-
   end
 end

@@ -930,7 +930,6 @@ describe Google::Cloud::Storage::File, :lazy, :mock_storage do
       _(custom_file.public_url(protocol: :http)).must_equal "http://proxy.example.com:8443/prefix/#{custom_file.bucket}/#{custom_file.name}"
     end
 
-
     it "falls back to GOOGLEAPIS_URL when service is nil" do
       detached = build_file nil
       _(detached.public_url).must_equal "https://storage.googleapis.com/#{detached.bucket}/#{detached.name}"

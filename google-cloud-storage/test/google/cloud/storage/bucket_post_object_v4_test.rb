@@ -127,7 +127,6 @@ describe Google::Cloud::Storage::Bucket, :generate_signed_post_policy_v4, :mock_
     _(post.url).must_equal "http://cdn.example.com/"
   end
 
-
   ["storage.example.com/", "localhost:9000", "", "ftp://example.com/"].each do |bad_endpoint|
     [false, true].each do |virtual_hosted_style|
       it "raises ArgumentError without calling signer for an invalid endpoint (#{bad_endpoint.inspect}, virtual_hosted_style: #{virtual_hosted_style})" do
@@ -141,9 +140,9 @@ describe Google::Cloud::Storage::Bucket, :generate_signed_post_policy_v4, :mock_
 
         error = expect do
           bucket.generate_signed_post_policy_v4 file_path,
-                                               issuer: "native_client_email",
-                                               signer: failing_signer,
-                                               virtual_hosted_style: virtual_hosted_style
+                                                issuer: "native_client_email",
+                                                signer: failing_signer,
+                                                virtual_hosted_style: virtual_hosted_style
         end.must_raise ArgumentError
         _(signer_called).must_equal false
         _(error.message).must_include "https://storage.example.com/"

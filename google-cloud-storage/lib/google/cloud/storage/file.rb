@@ -1692,10 +1692,11 @@ module Google
         # {Bucket::DefaultAcl#public!}) To share a file that is not public see
         # {#signed_url}.
         #
-        # The host is taken from the client's configured `endpoint`, or from
-        # its `universe_domain` when no endpoint is set. Clients configured
-        # with a private, Private Service Connect, or emulator endpoint
-        # therefore get URLs on that host.
+        # The scheme, host, port (if non-default), and any path prefix are taken
+        # from the client's configured `endpoint`, or from its `universe_domain`
+        # when no endpoint is set; `protocol`, if given, overrides the scheme.
+        # Clients configured with a private, Private Service Connect, or
+        # emulator endpoint therefore get URLs on that endpoint.
         #
         # @see https://cloud.google.com/storage/docs/access-public-data
         #   Accessing Public Data
