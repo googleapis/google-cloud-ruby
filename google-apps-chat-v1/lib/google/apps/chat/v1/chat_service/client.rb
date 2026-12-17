@@ -111,6 +111,31 @@ module Google
                   initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
                 }
 
+                default_config.rpcs.create_stream_message.timeout = 30.0
+                default_config.rpcs.create_stream_message.retry_policy = {
+                  initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                }
+
+                default_config.rpcs.append_stream_message_content.timeout = 30.0
+                default_config.rpcs.append_stream_message_content.retry_policy = {
+                  initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                }
+
+                default_config.rpcs.update_stream_message.timeout = 30.0
+                default_config.rpcs.update_stream_message.retry_policy = {
+                  initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                }
+
+                default_config.rpcs.commit_stream_message.timeout = 30.0
+                default_config.rpcs.commit_stream_message.retry_policy = {
+                  initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                }
+
+                default_config.rpcs.delete_stream_message.timeout = 30.0
+                default_config.rpcs.delete_stream_message.retry_policy = {
+                  initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                }
+
                 default_config.rpcs.get_attachment.timeout = 30.0
                 default_config.rpcs.get_attachment.retry_policy = {
                   initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
@@ -238,6 +263,21 @@ module Google
 
                 default_config.rpcs.get_thread_read_state.timeout = 30.0
                 default_config.rpcs.get_thread_read_state.retry_policy = {
+                  initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                }
+
+                default_config.rpcs.get_thread.timeout = 30.0
+                default_config.rpcs.get_thread.retry_policy = {
+                  initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                }
+
+                default_config.rpcs.update_thread.timeout = 30.0
+                default_config.rpcs.update_thread.retry_policy = {
+                  initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                }
+
+                default_config.rpcs.list_threads.timeout = 30.0
+                default_config.rpcs.list_threads.retry_policy = {
                   initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
                 }
 
@@ -1826,6 +1866,493 @@ module Google
             end
 
             ##
+            # Initiates a new stream message in a Google Chat space.
+            #
+            # Requires [app
+            # authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+            # with the authorization scope:
+            #
+            #   - `https://www.googleapis.com/auth/chat.bot`
+            #
+            # @overload create_stream_message(request, options = nil)
+            #   Pass arguments to `create_stream_message` via a request object, either of type
+            #   {::Google::Apps::Chat::V1::CreateStreamMessageRequest} or an equivalent Hash.
+            #
+            #   @param request [::Google::Apps::Chat::V1::CreateStreamMessageRequest, ::Hash]
+            #     A request object representing the call parameters. Required. To specify no
+            #     parameters, or to keep all the default parameter values, pass an empty Hash.
+            #   @param options [::Gapic::CallOptions, ::Hash]
+            #     Overrides the default settings for this call, e.g, timeout, retries, etc. Optional.
+            #
+            # @overload create_stream_message(parent: nil, stream_message: nil)
+            #   Pass arguments to `create_stream_message` via keyword arguments. Note that at
+            #   least one keyword argument is required. To specify no parameters, or to keep all
+            #   the default parameter values, pass an empty Hash as a request object (see above).
+            #
+            #   @param parent [::String]
+            #     Required. The resource name of the space where the stream message will be
+            #     created.
+            #     Format: `spaces/{space}`
+            #   @param stream_message [::Google::Apps::Chat::V1::StreamMessage, ::Hash]
+            #     Required. The stream message to create.
+            #
+            # @yield [response, operation] Access the result along with the RPC operation
+            # @yieldparam response [::Google::Apps::Chat::V1::StreamMessage]
+            # @yieldparam operation [::GRPC::ActiveCall::Operation]
+            #
+            # @return [::Google::Apps::Chat::V1::StreamMessage]
+            #
+            # @raise [::Google::Cloud::Error] if the RPC is aborted.
+            #
+            # @example Basic example
+            #   require "google/apps/chat/v1"
+            #
+            #   # Create a client object. The client can be reused for multiple calls.
+            #   client = Google::Apps::Chat::V1::ChatService::Client.new
+            #
+            #   # Create a request. To set request fields, pass in keyword arguments.
+            #   request = Google::Apps::Chat::V1::CreateStreamMessageRequest.new
+            #
+            #   # Call the create_stream_message method.
+            #   result = client.create_stream_message request
+            #
+            #   # The returned object is of type Google::Apps::Chat::V1::StreamMessage.
+            #   p result
+            #
+            def create_stream_message request, options = nil
+              raise ::ArgumentError, "request must be provided" if request.nil?
+
+              request = ::Gapic::Protobuf.coerce request, to: ::Google::Apps::Chat::V1::CreateStreamMessageRequest
+
+              # Converts hash and nil to an options object
+              options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+              # Customize the options with defaults
+              metadata = @config.rpcs.create_stream_message.metadata.to_h
+
+              # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+              metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                lib_name: @config.lib_name, lib_version: @config.lib_version,
+                gapic_version: ::Google::Apps::Chat::V1::VERSION
+              metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+              metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+              header_params = {}
+              if request.parent
+                header_params["parent"] = request.parent
+              end
+
+              request_params_header = header_params.map { |k, v| "#{k}=#{v}" }.join("&")
+              metadata[:"x-goog-request-params"] ||= request_params_header
+
+              options.apply_defaults timeout:      @config.rpcs.create_stream_message.timeout,
+                                     metadata:     metadata,
+                                     retry_policy: @config.rpcs.create_stream_message.retry_policy
+
+              options.apply_defaults timeout:      @config.timeout,
+                                     metadata:     @config.metadata,
+                                     retry_policy: @config.retry_policy
+
+              @chat_service_stub.call_rpc :create_stream_message, request, options: options do |response, operation|
+                yield response, operation if block_given?
+              end
+            rescue ::GRPC::BadStatus => e
+              raise ::Google::Cloud::Error.from_error(e)
+            end
+
+            ##
+            # Appends content chunks to an existing stream message in a Google Chat
+            # space.
+            #
+            # Requires [app
+            # authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+            # with the authorization scope:
+            #
+            #   - `https://www.googleapis.com/auth/chat.bot`
+            #
+            # @overload append_stream_message_content(request, options = nil)
+            #   Pass arguments to `append_stream_message_content` via a request object, either of type
+            #   {::Google::Apps::Chat::V1::AppendStreamMessageContentRequest} or an equivalent Hash.
+            #
+            #   @param request [::Google::Apps::Chat::V1::AppendStreamMessageContentRequest, ::Hash]
+            #     A request object representing the call parameters. Required. To specify no
+            #     parameters, or to keep all the default parameter values, pass an empty Hash.
+            #   @param options [::Gapic::CallOptions, ::Hash]
+            #     Overrides the default settings for this call, e.g, timeout, retries, etc. Optional.
+            #
+            # @overload append_stream_message_content(name: nil, chunk_token: nil, progress_text: nil, stream_content_chunks: nil)
+            #   Pass arguments to `append_stream_message_content` via keyword arguments. Note that at
+            #   least one keyword argument is required. To specify no parameters, or to keep all
+            #   the default parameter values, pass an empty Hash as a request object (see above).
+            #
+            #   @param name [::String]
+            #     Required. The resource name of the stream message to append content to.
+            #     Format: `spaces/{space}/streamMessages/{stream_message}`
+            #   @param chunk_token [::String]
+            #     Required. Token for appending the next chunk of content, obtained from the
+            #     `next_chunk_token` field of the previous stream response.
+            #   @param progress_text [::String]
+            #     Optional. Updated plain-text progress status for the stream message.
+            #     Maximum length is 250 characters. If omitted or empty, the existing
+            #     `progress_text` is preserved.
+            #   @param stream_content_chunks [::Array<::Google::Apps::Chat::V1::StreamContentChunk, ::Hash>]
+            #     Required. A list of chunks to append to the message.
+            #
+            # @yield [response, operation] Access the result along with the RPC operation
+            # @yieldparam response [::Google::Apps::Chat::V1::StreamMessage]
+            # @yieldparam operation [::GRPC::ActiveCall::Operation]
+            #
+            # @return [::Google::Apps::Chat::V1::StreamMessage]
+            #
+            # @raise [::Google::Cloud::Error] if the RPC is aborted.
+            #
+            # @example Basic example
+            #   require "google/apps/chat/v1"
+            #
+            #   # Create a client object. The client can be reused for multiple calls.
+            #   client = Google::Apps::Chat::V1::ChatService::Client.new
+            #
+            #   # Create a request. To set request fields, pass in keyword arguments.
+            #   request = Google::Apps::Chat::V1::AppendStreamMessageContentRequest.new
+            #
+            #   # Call the append_stream_message_content method.
+            #   result = client.append_stream_message_content request
+            #
+            #   # The returned object is of type Google::Apps::Chat::V1::StreamMessage.
+            #   p result
+            #
+            def append_stream_message_content request, options = nil
+              raise ::ArgumentError, "request must be provided" if request.nil?
+
+              request = ::Gapic::Protobuf.coerce request, to: ::Google::Apps::Chat::V1::AppendStreamMessageContentRequest
+
+              # Converts hash and nil to an options object
+              options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+              # Customize the options with defaults
+              metadata = @config.rpcs.append_stream_message_content.metadata.to_h
+
+              # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+              metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                lib_name: @config.lib_name, lib_version: @config.lib_version,
+                gapic_version: ::Google::Apps::Chat::V1::VERSION
+              metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+              metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+              header_params = {}
+              if request.name
+                header_params["name"] = request.name
+              end
+
+              request_params_header = header_params.map { |k, v| "#{k}=#{v}" }.join("&")
+              metadata[:"x-goog-request-params"] ||= request_params_header
+
+              options.apply_defaults timeout:      @config.rpcs.append_stream_message_content.timeout,
+                                     metadata:     metadata,
+                                     retry_policy: @config.rpcs.append_stream_message_content.retry_policy
+
+              options.apply_defaults timeout:      @config.timeout,
+                                     metadata:     @config.metadata,
+                                     retry_policy: @config.retry_policy
+
+              @chat_service_stub.call_rpc :append_stream_message_content, request, options: options do |response, operation|
+                yield response, operation if block_given?
+              end
+            rescue ::GRPC::BadStatus => e
+              raise ::Google::Cloud::Error.from_error(e)
+            end
+
+            ##
+            # Updates fields in an active stream message in a Google Chat space.
+            #
+            # Requires [app
+            # authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+            # with the authorization scope:
+            #
+            #   - `https://www.googleapis.com/auth/chat.bot`
+            #
+            # @overload update_stream_message(request, options = nil)
+            #   Pass arguments to `update_stream_message` via a request object, either of type
+            #   {::Google::Apps::Chat::V1::UpdateStreamMessageRequest} or an equivalent Hash.
+            #
+            #   @param request [::Google::Apps::Chat::V1::UpdateStreamMessageRequest, ::Hash]
+            #     A request object representing the call parameters. Required. To specify no
+            #     parameters, or to keep all the default parameter values, pass an empty Hash.
+            #   @param options [::Gapic::CallOptions, ::Hash]
+            #     Overrides the default settings for this call, e.g, timeout, retries, etc. Optional.
+            #
+            # @overload update_stream_message(stream_message: nil, update_mask: nil)
+            #   Pass arguments to `update_stream_message` via keyword arguments. Note that at
+            #   least one keyword argument is required. To specify no parameters, or to keep all
+            #   the default parameter values, pass an empty Hash as a request object (see above).
+            #
+            #   @param stream_message [::Google::Apps::Chat::V1::StreamMessage, ::Hash]
+            #     Required. The stream message with fields to update, including the latest
+            #     `next_chunk_token`.
+            #   @param update_mask [::Google::Protobuf::FieldMask, ::Hash]
+            #     Required. The field paths to update. Separate multiple values with commas.
+            #
+            #     Currently supported field paths:
+            #
+            #     - `progress_text`
+            #
+            #     - `stream_content_chunks`
+            #
+            # @yield [response, operation] Access the result along with the RPC operation
+            # @yieldparam response [::Google::Apps::Chat::V1::StreamMessage]
+            # @yieldparam operation [::GRPC::ActiveCall::Operation]
+            #
+            # @return [::Google::Apps::Chat::V1::StreamMessage]
+            #
+            # @raise [::Google::Cloud::Error] if the RPC is aborted.
+            #
+            # @example Basic example
+            #   require "google/apps/chat/v1"
+            #
+            #   # Create a client object. The client can be reused for multiple calls.
+            #   client = Google::Apps::Chat::V1::ChatService::Client.new
+            #
+            #   # Create a request. To set request fields, pass in keyword arguments.
+            #   request = Google::Apps::Chat::V1::UpdateStreamMessageRequest.new
+            #
+            #   # Call the update_stream_message method.
+            #   result = client.update_stream_message request
+            #
+            #   # The returned object is of type Google::Apps::Chat::V1::StreamMessage.
+            #   p result
+            #
+            def update_stream_message request, options = nil
+              raise ::ArgumentError, "request must be provided" if request.nil?
+
+              request = ::Gapic::Protobuf.coerce request, to: ::Google::Apps::Chat::V1::UpdateStreamMessageRequest
+
+              # Converts hash and nil to an options object
+              options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+              # Customize the options with defaults
+              metadata = @config.rpcs.update_stream_message.metadata.to_h
+
+              # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+              metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                lib_name: @config.lib_name, lib_version: @config.lib_version,
+                gapic_version: ::Google::Apps::Chat::V1::VERSION
+              metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+              metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+              header_params = {}
+              if request.stream_message&.name
+                header_params["stream_message.name"] = request.stream_message.name
+              end
+
+              request_params_header = header_params.map { |k, v| "#{k}=#{v}" }.join("&")
+              metadata[:"x-goog-request-params"] ||= request_params_header
+
+              options.apply_defaults timeout:      @config.rpcs.update_stream_message.timeout,
+                                     metadata:     metadata,
+                                     retry_policy: @config.rpcs.update_stream_message.retry_policy
+
+              options.apply_defaults timeout:      @config.timeout,
+                                     metadata:     @config.metadata,
+                                     retry_policy: @config.retry_policy
+
+              @chat_service_stub.call_rpc :update_stream_message, request, options: options do |response, operation|
+                yield response, operation if block_given?
+              end
+            rescue ::GRPC::BadStatus => e
+              raise ::Google::Cloud::Error.from_error(e)
+            end
+
+            ##
+            # Commits an active stream message into a finalized message in a Google Chat
+            # space.
+            #
+            # Requires [app
+            # authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+            # with the authorization scope:
+            #
+            #   - `https://www.googleapis.com/auth/chat.bot`
+            #
+            # @overload commit_stream_message(request, options = nil)
+            #   Pass arguments to `commit_stream_message` via a request object, either of type
+            #   {::Google::Apps::Chat::V1::CommitStreamMessageRequest} or an equivalent Hash.
+            #
+            #   @param request [::Google::Apps::Chat::V1::CommitStreamMessageRequest, ::Hash]
+            #     A request object representing the call parameters. Required. To specify no
+            #     parameters, or to keep all the default parameter values, pass an empty Hash.
+            #   @param options [::Gapic::CallOptions, ::Hash]
+            #     Overrides the default settings for this call, e.g, timeout, retries, etc. Optional.
+            #
+            # @overload commit_stream_message(name: nil, chunk_token: nil, stream_content_chunks: nil)
+            #   Pass arguments to `commit_stream_message` via keyword arguments. Note that at
+            #   least one keyword argument is required. To specify no parameters, or to keep all
+            #   the default parameter values, pass an empty Hash as a request object (see above).
+            #
+            #   @param name [::String]
+            #     Required. The resource name of the stream message to commit.
+            #     Format: `spaces/{space}/streamMessages/{stream_message}`
+            #   @param chunk_token [::String]
+            #     Required. Token for committing the stream message, obtained from the
+            #     `next_chunk_token` field of the previous stream response.
+            #   @param stream_content_chunks [::Array<::Google::Apps::Chat::V1::StreamContentChunk, ::Hash>]
+            #     Optional. Any final chunks to append before finalizing the message.
+            #
+            # @yield [response, operation] Access the result along with the RPC operation
+            # @yieldparam response [::Google::Apps::Chat::V1::CommitStreamMessageResponse]
+            # @yieldparam operation [::GRPC::ActiveCall::Operation]
+            #
+            # @return [::Google::Apps::Chat::V1::CommitStreamMessageResponse]
+            #
+            # @raise [::Google::Cloud::Error] if the RPC is aborted.
+            #
+            # @example Basic example
+            #   require "google/apps/chat/v1"
+            #
+            #   # Create a client object. The client can be reused for multiple calls.
+            #   client = Google::Apps::Chat::V1::ChatService::Client.new
+            #
+            #   # Create a request. To set request fields, pass in keyword arguments.
+            #   request = Google::Apps::Chat::V1::CommitStreamMessageRequest.new
+            #
+            #   # Call the commit_stream_message method.
+            #   result = client.commit_stream_message request
+            #
+            #   # The returned object is of type Google::Apps::Chat::V1::CommitStreamMessageResponse.
+            #   p result
+            #
+            def commit_stream_message request, options = nil
+              raise ::ArgumentError, "request must be provided" if request.nil?
+
+              request = ::Gapic::Protobuf.coerce request, to: ::Google::Apps::Chat::V1::CommitStreamMessageRequest
+
+              # Converts hash and nil to an options object
+              options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+              # Customize the options with defaults
+              metadata = @config.rpcs.commit_stream_message.metadata.to_h
+
+              # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+              metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                lib_name: @config.lib_name, lib_version: @config.lib_version,
+                gapic_version: ::Google::Apps::Chat::V1::VERSION
+              metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+              metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+              header_params = {}
+              if request.name
+                header_params["name"] = request.name
+              end
+
+              request_params_header = header_params.map { |k, v| "#{k}=#{v}" }.join("&")
+              metadata[:"x-goog-request-params"] ||= request_params_header
+
+              options.apply_defaults timeout:      @config.rpcs.commit_stream_message.timeout,
+                                     metadata:     metadata,
+                                     retry_policy: @config.rpcs.commit_stream_message.retry_policy
+
+              options.apply_defaults timeout:      @config.timeout,
+                                     metadata:     @config.metadata,
+                                     retry_policy: @config.retry_policy
+
+              @chat_service_stub.call_rpc :commit_stream_message, request, options: options do |response, operation|
+                yield response, operation if block_given?
+              end
+            rescue ::GRPC::BadStatus => e
+              raise ::Google::Cloud::Error.from_error(e)
+            end
+
+            ##
+            # Deletes an active stream message in a Google Chat space.
+            #
+            # Requires [app
+            # authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+            # with the authorization scope:
+            #
+            #   - `https://www.googleapis.com/auth/chat.bot`
+            #
+            # @overload delete_stream_message(request, options = nil)
+            #   Pass arguments to `delete_stream_message` via a request object, either of type
+            #   {::Google::Apps::Chat::V1::DeleteStreamMessageRequest} or an equivalent Hash.
+            #
+            #   @param request [::Google::Apps::Chat::V1::DeleteStreamMessageRequest, ::Hash]
+            #     A request object representing the call parameters. Required. To specify no
+            #     parameters, or to keep all the default parameter values, pass an empty Hash.
+            #   @param options [::Gapic::CallOptions, ::Hash]
+            #     Overrides the default settings for this call, e.g, timeout, retries, etc. Optional.
+            #
+            # @overload delete_stream_message(name: nil)
+            #   Pass arguments to `delete_stream_message` via keyword arguments. Note that at
+            #   least one keyword argument is required. To specify no parameters, or to keep all
+            #   the default parameter values, pass an empty Hash as a request object (see above).
+            #
+            #   @param name [::String]
+            #     Required. The resource name of the stream message to delete.
+            #     Format: `spaces/{space}/streamMessages/{stream_message}`
+            #
+            # @yield [response, operation] Access the result along with the RPC operation
+            # @yieldparam response [::Google::Protobuf::Empty]
+            # @yieldparam operation [::GRPC::ActiveCall::Operation]
+            #
+            # @return [::Google::Protobuf::Empty]
+            #
+            # @raise [::Google::Cloud::Error] if the RPC is aborted.
+            #
+            # @example Basic example
+            #   require "google/apps/chat/v1"
+            #
+            #   # Create a client object. The client can be reused for multiple calls.
+            #   client = Google::Apps::Chat::V1::ChatService::Client.new
+            #
+            #   # Create a request. To set request fields, pass in keyword arguments.
+            #   request = Google::Apps::Chat::V1::DeleteStreamMessageRequest.new
+            #
+            #   # Call the delete_stream_message method.
+            #   result = client.delete_stream_message request
+            #
+            #   # The returned object is of type Google::Protobuf::Empty.
+            #   p result
+            #
+            def delete_stream_message request, options = nil
+              raise ::ArgumentError, "request must be provided" if request.nil?
+
+              request = ::Gapic::Protobuf.coerce request, to: ::Google::Apps::Chat::V1::DeleteStreamMessageRequest
+
+              # Converts hash and nil to an options object
+              options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+              # Customize the options with defaults
+              metadata = @config.rpcs.delete_stream_message.metadata.to_h
+
+              # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+              metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                lib_name: @config.lib_name, lib_version: @config.lib_version,
+                gapic_version: ::Google::Apps::Chat::V1::VERSION
+              metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+              metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+              header_params = {}
+              if request.name
+                header_params["name"] = request.name
+              end
+
+              request_params_header = header_params.map { |k, v| "#{k}=#{v}" }.join("&")
+              metadata[:"x-goog-request-params"] ||= request_params_header
+
+              options.apply_defaults timeout:      @config.rpcs.delete_stream_message.timeout,
+                                     metadata:     metadata,
+                                     retry_policy: @config.rpcs.delete_stream_message.retry_policy
+
+              options.apply_defaults timeout:      @config.timeout,
+                                     metadata:     @config.metadata,
+                                     retry_policy: @config.retry_policy
+
+              @chat_service_stub.call_rpc :delete_stream_message, request, options: options do |response, operation|
+                yield response, operation if block_given?
+              end
+            rescue ::GRPC::BadStatus => e
+              raise ::Google::Cloud::Error.from_error(e)
+            end
+
+            ##
             # Gets the metadata of a message attachment. The attachment data is fetched
             # using the [media
             # API](https://developers.google.com/workspace/chat/api/reference/rest/v1/media/download).
@@ -1928,14 +2455,26 @@ module Google
             # [Upload media as a file
             # attachment](https://developers.google.com/workspace/chat/upload-media-attachments).
             #
-            # Requires user
-            # [authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
-            # with one of the following [authorization
-            # scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+            # Supports the following types of
+            # [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
             #
-            #   - `https://www.googleapis.com/auth/chat.messages.create`
-            #   - `https://www.googleapis.com/auth/chat.messages`
-            #   - `https://www.googleapis.com/auth/chat.import` (import mode spaces only)
+            # - [App
+            # authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+            # with the authorization scope:
+            #     - `https://www.googleapis.com/auth/chat.bot`
+            # - [User
+            # authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+            # with one of the following authorization scopes:
+            #     - `https://www.googleapis.com/auth/chat.messages.create`
+            #     - `https://www.googleapis.com/auth/chat.messages`
+            #     - `https://www.googleapis.com/auth/chat.import` (import mode spaces
+            #     only)
+            #
+            # App authentication is only supported for private apps, which are Chat apps
+            # that aren't published publicly to the Google Workspace Marketplace and are
+            # only available to a single Google Workspace organization. Private apps can
+            # only upload attachments to spaces and direct messages that belong to that
+            # organization and don't allow external users.
             #
             # You can upload attachments up to 200 MB. Certain file types aren't
             # supported. For details, see [File types blocked by Google
@@ -5622,6 +6161,320 @@ module Google
             end
 
             ##
+            # Gets details about a thread in a 1:1 App DM space.
+            #
+            # Supports the following types of
+            # [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+            #
+            # - [App
+            # authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+            # with the authorization scope:
+            #     - `https://www.googleapis.com/auth/chat.bot`
+            #
+            # Only supported in 1:1 App DM spaces. Calls in other space types or using
+            # user authentication will return an error.
+            #
+            # @overload get_thread(request, options = nil)
+            #   Pass arguments to `get_thread` via a request object, either of type
+            #   {::Google::Apps::Chat::V1::GetThreadRequest} or an equivalent Hash.
+            #
+            #   @param request [::Google::Apps::Chat::V1::GetThreadRequest, ::Hash]
+            #     A request object representing the call parameters. Required. To specify no
+            #     parameters, or to keep all the default parameter values, pass an empty Hash.
+            #   @param options [::Gapic::CallOptions, ::Hash]
+            #     Overrides the default settings for this call, e.g, timeout, retries, etc. Optional.
+            #
+            # @overload get_thread(name: nil)
+            #   Pass arguments to `get_thread` via keyword arguments. Note that at
+            #   least one keyword argument is required. To specify no parameters, or to keep all
+            #   the default parameter values, pass an empty Hash as a request object (see above).
+            #
+            #   @param name [::String]
+            #     Required. Resource name of the thread to retrieve.
+            #
+            #     Format: `spaces/{space}/threads/{thread}`
+            #
+            # @yield [response, operation] Access the result along with the RPC operation
+            # @yieldparam response [::Google::Apps::Chat::V1::Thread]
+            # @yieldparam operation [::GRPC::ActiveCall::Operation]
+            #
+            # @return [::Google::Apps::Chat::V1::Thread]
+            #
+            # @raise [::Google::Cloud::Error] if the RPC is aborted.
+            #
+            # @example Basic example
+            #   require "google/apps/chat/v1"
+            #
+            #   # Create a client object. The client can be reused for multiple calls.
+            #   client = Google::Apps::Chat::V1::ChatService::Client.new
+            #
+            #   # Create a request. To set request fields, pass in keyword arguments.
+            #   request = Google::Apps::Chat::V1::GetThreadRequest.new
+            #
+            #   # Call the get_thread method.
+            #   result = client.get_thread request
+            #
+            #   # The returned object is of type Google::Apps::Chat::V1::Thread.
+            #   p result
+            #
+            def get_thread request, options = nil
+              raise ::ArgumentError, "request must be provided" if request.nil?
+
+              request = ::Gapic::Protobuf.coerce request, to: ::Google::Apps::Chat::V1::GetThreadRequest
+
+              # Converts hash and nil to an options object
+              options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+              # Customize the options with defaults
+              metadata = @config.rpcs.get_thread.metadata.to_h
+
+              # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+              metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                lib_name: @config.lib_name, lib_version: @config.lib_version,
+                gapic_version: ::Google::Apps::Chat::V1::VERSION
+              metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+              metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+              header_params = {}
+              if request.name
+                header_params["name"] = request.name
+              end
+
+              request_params_header = header_params.map { |k, v| "#{k}=#{v}" }.join("&")
+              metadata[:"x-goog-request-params"] ||= request_params_header
+
+              options.apply_defaults timeout:      @config.rpcs.get_thread.timeout,
+                                     metadata:     metadata,
+                                     retry_policy: @config.rpcs.get_thread.retry_policy
+
+              options.apply_defaults timeout:      @config.timeout,
+                                     metadata:     @config.metadata,
+                                     retry_policy: @config.retry_policy
+
+              @chat_service_stub.call_rpc :get_thread, request, options: options do |response, operation|
+                yield response, operation if block_given?
+              end
+            rescue ::GRPC::BadStatus => e
+              raise ::Google::Cloud::Error.from_error(e)
+            end
+
+            ##
+            # Updates a thread in a 1:1 App DM space.
+            #
+            # Supports the following types of
+            # [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+            #
+            # - [App
+            # authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+            # with the authorization scope:
+            #     - `https://www.googleapis.com/auth/chat.bot`
+            #
+            # Only supported in 1:1 App DM spaces. Calls in other space types or using
+            # user authentication will return an error.
+            #
+            # @overload update_thread(request, options = nil)
+            #   Pass arguments to `update_thread` via a request object, either of type
+            #   {::Google::Apps::Chat::V1::UpdateThreadRequest} or an equivalent Hash.
+            #
+            #   @param request [::Google::Apps::Chat::V1::UpdateThreadRequest, ::Hash]
+            #     A request object representing the call parameters. Required. To specify no
+            #     parameters, or to keep all the default parameter values, pass an empty Hash.
+            #   @param options [::Gapic::CallOptions, ::Hash]
+            #     Overrides the default settings for this call, e.g, timeout, retries, etc. Optional.
+            #
+            # @overload update_thread(thread: nil, update_mask: nil)
+            #   Pass arguments to `update_thread` via keyword arguments. Note that at
+            #   least one keyword argument is required. To specify no parameters, or to keep all
+            #   the default parameter values, pass an empty Hash as a request object (see above).
+            #
+            #   @param thread [::Google::Apps::Chat::V1::Thread, ::Hash]
+            #     Required. The thread with updated fields.
+            #   @param update_mask [::Google::Protobuf::FieldMask, ::Hash]
+            #     Required. The list of fields to update. Specifying `*` or `thread_metadata`
+            #     replaces all `thread_metadata` fields, so the request must include both
+            #     `title` and `icon`. To update a single field, specify
+            #     `thread_metadata.title` or `thread_metadata.icon`.
+            #
+            #     Currently supported field paths:
+            #     - `thread_metadata`
+            #     - `thread_metadata.title`
+            #     - `thread_metadata.icon`
+            #
+            # @yield [response, operation] Access the result along with the RPC operation
+            # @yieldparam response [::Google::Apps::Chat::V1::Thread]
+            # @yieldparam operation [::GRPC::ActiveCall::Operation]
+            #
+            # @return [::Google::Apps::Chat::V1::Thread]
+            #
+            # @raise [::Google::Cloud::Error] if the RPC is aborted.
+            #
+            # @example Basic example
+            #   require "google/apps/chat/v1"
+            #
+            #   # Create a client object. The client can be reused for multiple calls.
+            #   client = Google::Apps::Chat::V1::ChatService::Client.new
+            #
+            #   # Create a request. To set request fields, pass in keyword arguments.
+            #   request = Google::Apps::Chat::V1::UpdateThreadRequest.new
+            #
+            #   # Call the update_thread method.
+            #   result = client.update_thread request
+            #
+            #   # The returned object is of type Google::Apps::Chat::V1::Thread.
+            #   p result
+            #
+            def update_thread request, options = nil
+              raise ::ArgumentError, "request must be provided" if request.nil?
+
+              request = ::Gapic::Protobuf.coerce request, to: ::Google::Apps::Chat::V1::UpdateThreadRequest
+
+              # Converts hash and nil to an options object
+              options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+              # Customize the options with defaults
+              metadata = @config.rpcs.update_thread.metadata.to_h
+
+              # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+              metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                lib_name: @config.lib_name, lib_version: @config.lib_version,
+                gapic_version: ::Google::Apps::Chat::V1::VERSION
+              metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+              metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+              header_params = {}
+              if request.thread&.name
+                header_params["thread.name"] = request.thread.name
+              end
+
+              request_params_header = header_params.map { |k, v| "#{k}=#{v}" }.join("&")
+              metadata[:"x-goog-request-params"] ||= request_params_header
+
+              options.apply_defaults timeout:      @config.rpcs.update_thread.timeout,
+                                     metadata:     metadata,
+                                     retry_policy: @config.rpcs.update_thread.retry_policy
+
+              options.apply_defaults timeout:      @config.timeout,
+                                     metadata:     @config.metadata,
+                                     retry_policy: @config.retry_policy
+
+              @chat_service_stub.call_rpc :update_thread, request, options: options do |response, operation|
+                yield response, operation if block_given?
+              end
+            rescue ::GRPC::BadStatus => e
+              raise ::Google::Cloud::Error.from_error(e)
+            end
+
+            ##
+            # Lists threads in a 1:1 App DM space.
+            #
+            # Supports the following types of
+            # [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+            #
+            # - [App
+            # authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+            # with the authorization scope:
+            #     - `https://www.googleapis.com/auth/chat.bot`
+            #
+            # Only supported in 1:1 App DM spaces. Calls in other space types or using
+            # user authentication will return an error.
+            #
+            # @overload list_threads(request, options = nil)
+            #   Pass arguments to `list_threads` via a request object, either of type
+            #   {::Google::Apps::Chat::V1::ListThreadsRequest} or an equivalent Hash.
+            #
+            #   @param request [::Google::Apps::Chat::V1::ListThreadsRequest, ::Hash]
+            #     A request object representing the call parameters. Required. To specify no
+            #     parameters, or to keep all the default parameter values, pass an empty Hash.
+            #   @param options [::Gapic::CallOptions, ::Hash]
+            #     Overrides the default settings for this call, e.g, timeout, retries, etc. Optional.
+            #
+            # @overload list_threads(parent: nil, page_size: nil, page_token: nil)
+            #   Pass arguments to `list_threads` via keyword arguments. Note that at
+            #   least one keyword argument is required. To specify no parameters, or to keep all
+            #   the default parameter values, pass an empty Hash as a request object (see above).
+            #
+            #   @param parent [::String]
+            #     Required. The resource name of the space to list threads from.
+            #     Format: `spaces/{space}`
+            #   @param page_size [::Integer]
+            #     Optional. The maximum number of threads to return. The service may return
+            #     fewer than this value. If unspecified, at most 50 threads will be returned.
+            #     The maximum value is 1000; values above 1000 will be coerced to 1000.
+            #   @param page_token [::String]
+            #     Optional. A page token received from a previous `ListThreads` call. Provide
+            #     this to retrieve the subsequent page.
+            #
+            # @yield [response, operation] Access the result along with the RPC operation
+            # @yieldparam response [::Gapic::PagedEnumerable<::Google::Apps::Chat::V1::Thread>]
+            # @yieldparam operation [::GRPC::ActiveCall::Operation]
+            #
+            # @return [::Gapic::PagedEnumerable<::Google::Apps::Chat::V1::Thread>]
+            #
+            # @raise [::Google::Cloud::Error] if the RPC is aborted.
+            #
+            # @example Basic example
+            #   require "google/apps/chat/v1"
+            #
+            #   # Create a client object. The client can be reused for multiple calls.
+            #   client = Google::Apps::Chat::V1::ChatService::Client.new
+            #
+            #   # Create a request. To set request fields, pass in keyword arguments.
+            #   request = Google::Apps::Chat::V1::ListThreadsRequest.new
+            #
+            #   # Call the list_threads method.
+            #   result = client.list_threads request
+            #
+            #   # The returned object is of type Gapic::PagedEnumerable. You can iterate
+            #   # over elements, and API calls will be issued to fetch pages as needed.
+            #   result.each do |item|
+            #     # Each element is of type ::Google::Apps::Chat::V1::Thread.
+            #     p item
+            #   end
+            #
+            def list_threads request, options = nil
+              raise ::ArgumentError, "request must be provided" if request.nil?
+
+              request = ::Gapic::Protobuf.coerce request, to: ::Google::Apps::Chat::V1::ListThreadsRequest
+
+              # Converts hash and nil to an options object
+              options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+              # Customize the options with defaults
+              metadata = @config.rpcs.list_threads.metadata.to_h
+
+              # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+              metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                lib_name: @config.lib_name, lib_version: @config.lib_version,
+                gapic_version: ::Google::Apps::Chat::V1::VERSION
+              metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+              metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+              header_params = {}
+              if request.parent
+                header_params["parent"] = request.parent
+              end
+
+              request_params_header = header_params.map { |k, v| "#{k}=#{v}" }.join("&")
+              metadata[:"x-goog-request-params"] ||= request_params_header
+
+              options.apply_defaults timeout:      @config.rpcs.list_threads.timeout,
+                                     metadata:     metadata,
+                                     retry_policy: @config.rpcs.list_threads.retry_policy
+
+              options.apply_defaults timeout:      @config.timeout,
+                                     metadata:     @config.metadata,
+                                     retry_policy: @config.retry_policy
+
+              @chat_service_stub.call_rpc :list_threads, request, options: options do |response, operation|
+                response = ::Gapic::PagedEnumerable.new @chat_service_stub, :list_threads, request, response, operation, options
+                yield response, operation if block_given?
+                throw :response, response
+              end
+            rescue ::GRPC::BadStatus => e
+              raise ::Google::Cloud::Error.from_error(e)
+            end
+
+            ##
             # Returns availability information for a human user in Google Chat. For
             # example, this can be used to check if a user is online or away, or to
             # retrieve their custom status message.
@@ -7794,6 +8647,31 @@ module Google
                 #
                 attr_reader :search_messages
                 ##
+                # RPC-specific configuration for `create_stream_message`
+                # @return [::Gapic::Config::Method]
+                #
+                attr_reader :create_stream_message
+                ##
+                # RPC-specific configuration for `append_stream_message_content`
+                # @return [::Gapic::Config::Method]
+                #
+                attr_reader :append_stream_message_content
+                ##
+                # RPC-specific configuration for `update_stream_message`
+                # @return [::Gapic::Config::Method]
+                #
+                attr_reader :update_stream_message
+                ##
+                # RPC-specific configuration for `commit_stream_message`
+                # @return [::Gapic::Config::Method]
+                #
+                attr_reader :commit_stream_message
+                ##
+                # RPC-specific configuration for `delete_stream_message`
+                # @return [::Gapic::Config::Method]
+                #
+                attr_reader :delete_stream_message
+                ##
                 # RPC-specific configuration for `get_attachment`
                 # @return [::Gapic::Config::Method]
                 #
@@ -7939,6 +8817,21 @@ module Google
                 #
                 attr_reader :get_thread_read_state
                 ##
+                # RPC-specific configuration for `get_thread`
+                # @return [::Gapic::Config::Method]
+                #
+                attr_reader :get_thread
+                ##
+                # RPC-specific configuration for `update_thread`
+                # @return [::Gapic::Config::Method]
+                #
+                attr_reader :update_thread
+                ##
+                # RPC-specific configuration for `list_threads`
+                # @return [::Gapic::Config::Method]
+                #
+                attr_reader :list_threads
+                ##
                 # RPC-specific configuration for `get_availability`
                 # @return [::Gapic::Config::Method]
                 #
@@ -8042,6 +8935,16 @@ module Google
                   @delete_message = ::Gapic::Config::Method.new delete_message_config
                   search_messages_config = parent_rpcs.search_messages if parent_rpcs.respond_to? :search_messages
                   @search_messages = ::Gapic::Config::Method.new search_messages_config
+                  create_stream_message_config = parent_rpcs.create_stream_message if parent_rpcs.respond_to? :create_stream_message
+                  @create_stream_message = ::Gapic::Config::Method.new create_stream_message_config
+                  append_stream_message_content_config = parent_rpcs.append_stream_message_content if parent_rpcs.respond_to? :append_stream_message_content
+                  @append_stream_message_content = ::Gapic::Config::Method.new append_stream_message_content_config
+                  update_stream_message_config = parent_rpcs.update_stream_message if parent_rpcs.respond_to? :update_stream_message
+                  @update_stream_message = ::Gapic::Config::Method.new update_stream_message_config
+                  commit_stream_message_config = parent_rpcs.commit_stream_message if parent_rpcs.respond_to? :commit_stream_message
+                  @commit_stream_message = ::Gapic::Config::Method.new commit_stream_message_config
+                  delete_stream_message_config = parent_rpcs.delete_stream_message if parent_rpcs.respond_to? :delete_stream_message
+                  @delete_stream_message = ::Gapic::Config::Method.new delete_stream_message_config
                   get_attachment_config = parent_rpcs.get_attachment if parent_rpcs.respond_to? :get_attachment
                   @get_attachment = ::Gapic::Config::Method.new get_attachment_config
                   upload_attachment_config = parent_rpcs.upload_attachment if parent_rpcs.respond_to? :upload_attachment
@@ -8100,6 +9003,12 @@ module Google
                   @update_thread_read_state = ::Gapic::Config::Method.new update_thread_read_state_config
                   get_thread_read_state_config = parent_rpcs.get_thread_read_state if parent_rpcs.respond_to? :get_thread_read_state
                   @get_thread_read_state = ::Gapic::Config::Method.new get_thread_read_state_config
+                  get_thread_config = parent_rpcs.get_thread if parent_rpcs.respond_to? :get_thread
+                  @get_thread = ::Gapic::Config::Method.new get_thread_config
+                  update_thread_config = parent_rpcs.update_thread if parent_rpcs.respond_to? :update_thread
+                  @update_thread = ::Gapic::Config::Method.new update_thread_config
+                  list_threads_config = parent_rpcs.list_threads if parent_rpcs.respond_to? :list_threads
+                  @list_threads = ::Gapic::Config::Method.new list_threads_config
                   get_availability_config = parent_rpcs.get_availability if parent_rpcs.respond_to? :get_availability
                   @get_availability = ::Gapic::Config::Method.new get_availability_config
                   mark_as_active_config = parent_rpcs.mark_as_active if parent_rpcs.respond_to? :mark_as_active

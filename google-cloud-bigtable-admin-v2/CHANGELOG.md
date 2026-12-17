@@ -1,5 +1,17 @@
 # Release History
 
+### 1.27.0 (2026-12-16)
+
+#### Features
+
+* update API sources and regenerate ([#36830](https://github.com/googleapis/google-cloud-ruby/issues/36830)) 
+
+### 1.26.0 (2026-12-09)
+
+#### Features
+
+* update API sources and regenerate ([#36813](https://github.com/googleapis/google-cloud-ruby/issues/36813)) 
+
 ### 1.25.0 (2026-12-03)
 
 #### Features

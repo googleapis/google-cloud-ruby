@@ -26,10 +26,6 @@ module Google
         #   @return [::String]
         #     Identifier. The resource name of the `CustomField`.
         #     Format: `networks/{network_code}/customFields/{custom_field}`
-        # @!attribute [r] custom_field_id
-        #   @deprecated This field is deprecated and may be removed in the next major version update.
-        #   @return [::Integer]
-        #     Output only. Deprecated: Unique ID of the CustomField.
         # @!attribute [rw] display_name
         #   @return [::String]
         #     Required. Name of the CustomField. The max length is 127 characters.

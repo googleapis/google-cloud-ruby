@@ -262,6 +262,9 @@ module Google
         #   @return [::Array<::String>]
         #     Required. The names of the `LineItem` objects to resume.
         #     Format: `networks/{network_code}/lineItems/{line_item}`
+        # @!attribute [rw] allow_overbook
+        #   @return [::Boolean]
+        #     Optional. Whether to allow overbooking when resuming line items.
         class BatchResumeLineItemsRequest
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -269,26 +272,6 @@ module Google
 
         # Response object for `BatchResumeLineItems` method.
         class BatchResumeLineItemsResponse
-          include ::Google::Protobuf::MessageExts
-          extend ::Google::Protobuf::MessageExts::ClassMethods
-        end
-
-        # Request object for `BatchResumeAndOverbookLineItems` method.
-        # @!attribute [rw] parent
-        #   @return [::String]
-        #     Required. The parent resource where `LineItems` will be updated.
-        #     Format: `networks/{network_code}`
-        # @!attribute [rw] names
-        #   @return [::Array<::String>]
-        #     Required. The names of the `LineItem` objects to resume and overbook.
-        #     Format: `networks/{network_code}/lineItems/{line_item}`
-        class BatchResumeAndOverbookLineItemsRequest
-          include ::Google::Protobuf::MessageExts
-          extend ::Google::Protobuf::MessageExts::ClassMethods
-        end
-
-        # Response object for `BatchResumeAndOverbookLineItems` method.
-        class BatchResumeAndOverbookLineItemsResponse
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end
@@ -316,6 +299,9 @@ module Google
         #   @return [::Array<::String>]
         #     Required. The names of the `LineItem` objects to reserve.
         #     Format: `networks/{network_code}/lineItems/{line_item}`
+        # @!attribute [rw] allow_overbook
+        #   @return [::Boolean]
+        #     Optional. Whether to allow overbooking when reserving inventory.
         class BatchReserveLineItemsRequest
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
@@ -323,26 +309,6 @@ module Google
 
         # Response object for `BatchReserveLineItems` method.
         class BatchReserveLineItemsResponse
-          include ::Google::Protobuf::MessageExts
-          extend ::Google::Protobuf::MessageExts::ClassMethods
-        end
-
-        # Request object for `BatchReserveAndOverbookLineItems` method.
-        # @!attribute [rw] parent
-        #   @return [::String]
-        #     Required. The parent resource where `LineItems` will be updated.
-        #     Format: `networks/{network_code}`
-        # @!attribute [rw] names
-        #   @return [::Array<::String>]
-        #     Required. The names of the `LineItem` objects to reserve and overbook.
-        #     Format: `networks/{network_code}/lineItems/{line_item}`
-        class BatchReserveAndOverbookLineItemsRequest
-          include ::Google::Protobuf::MessageExts
-          extend ::Google::Protobuf::MessageExts::ClassMethods
-        end
-
-        # Response object for `BatchReserveAndOverbookLineItems` method.
-        class BatchReserveAndOverbookLineItemsResponse
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
         end

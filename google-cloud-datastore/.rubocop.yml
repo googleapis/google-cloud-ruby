@@ -12,6 +12,9 @@ AllCops:
 Style/Documentation:
   Enabled: false
 
+Metrics/BlockLength:
+  Exclude:
+    - "lib/google-cloud-datastore.rb"
 Metrics/ClassLength:
   Enabled: false
 Metrics/CyclomaticComplexity:

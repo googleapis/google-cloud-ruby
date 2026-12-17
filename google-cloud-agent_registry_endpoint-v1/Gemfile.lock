@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    google-cloud-agent_registry_endpoint-v1 (0.0.1)
+    google-cloud-agent_registry_endpoint-v1 (0.1.0)
       gapic-common (~> 1.6)
       google-cloud-agent_registry-v1 (> 0.0, < 2.a)
       google-cloud-errors (~> 1.0)
@@ -27,7 +27,7 @@ GEM
       net-http (~> 0.5)
     faraday-retry (2.4.0)
       faraday (~> 2.0)
-    gapic-common (1.6.1)
+    gapic-common (1.6.2)
       faraday (>= 1.9, < 3.a)
       faraday-retry (>= 1.0, < 3.a)
       google-cloud-env (~> 2.2)
@@ -37,17 +37,27 @@ GEM
       googleapis-common-protos-types (~> 1.15)
       googleauth (~> 1.12)
       grpc (>= 1.84.1, < 2.a)
-    google-cloud-agent_registry-v1 (0.4.0)
+    google-cloud-agent_registry-v1 (0.5.0)
+      gapic-common (~> 1.6)
+      google-cloud-app_hub-v1 (> 0.0, < 2.a)
+      google-cloud-errors (~> 1.0)
+      google-cloud-location (~> 1.0)
+    google-cloud-app_hub-v1 (1.11.0)
       gapic-common (~> 1.6)
       google-cloud-errors (~> 1.0)
       google-cloud-location (~> 1.0)
-    google-cloud-env (2.4.1)
+      google-iam-v1 (~> 1.3)
+    google-cloud-env (2.4.3)
       base64 (~> 0.2)
       faraday (>= 1.0, < 3.a)
     google-cloud-errors (1.7.1)
     google-cloud-location (1.6.0)
       gapic-common (~> 1.6)
       google-cloud-errors (~> 1.0)
+    google-iam-v1 (1.10.0)
+      gapic-common (~> 1.6)
+      google-cloud-errors (~> 1.0)
+      grpc-google-iam-v1 (~> 1.11)
     google-logging-utils (0.2.2)
     google-protobuf (4.36.2)
       bigdecimal
@@ -84,7 +94,7 @@ GEM
       grpc (>= 1.84.1, < 2.a)
     googleapis-common-protos-types (1.25.0)
       google-protobuf (~> 4.26)
-    googleauth (1.17.8)
+    googleauth (1.17.10)
       faraday (>= 1.0, < 3.a)
       google-cloud-env (~> 2.2)
       google-logging-utils (~> 0.1)
@@ -119,6 +129,10 @@ GEM
     grpc (1.86.0-x86_64-linux-musl)
       google-protobuf (>= 3.25, < 5.0)
       googleapis-common-protos-types (~> 1.0)
+    grpc-google-iam-v1 (1.14.0)
+      google-protobuf (>= 3.18, < 5.a)
+      googleapis-common-protos (~> 1.9)
+      grpc (>= 1.84.1, < 2.a)
     io-console (0.9.5)
     irb (1.19.0)
       pp (>= 0.6.0)
@@ -126,7 +140,7 @@ GEM
       rdoc (>= 4.0.0)
       reline (>= 0.4.2)
     json (3.2.0)
-    jwt (3.3.2)
+    jwt (3.4.0)
       base64
     language_server-protocol (3.17.0.6)
     lint_roller (1.1.0)
@@ -151,7 +165,7 @@ GEM
       timeout
     os (1.1.4)
     ostruct (0.5.5)
-    parallel (2.3.0)
+    parallel (1.28.0)
     parser (3.3.14.0)
       ast (~> 2.4.1)
       racc
@@ -164,7 +178,7 @@ GEM
     racc (1.8.1)
     rainbow (3.1.1)
     rake (13.4.2)
-    rbs (4.2.0)
+    rbs (4.1.3)
       logger
       prism (>= 1.6.0)
       tsort
@@ -244,12 +258,14 @@ CHECKSUMS
   faraday (2.15.1) sha256=8708154deda739c5e86cc42b74960e23e8491fce0eba9e11639a6a34b1ac288f
   faraday-net_http (3.5.0) sha256=2e7094c34e38754ee048cc3df47376f8657005d9375f8473bce1c3b526a22e36
   faraday-retry (2.4.0) sha256=7b79c48fb7e56526faf247b12d94a680071ff40c9fda7cf1ec1549439ad11ebe
-  gapic-common (1.6.1) sha256=b4d5c2b1a68f30bb316581e447678377972773ce44d3f5959580b1df075a801e
-  google-cloud-agent_registry-v1 (0.4.0) sha256=5c4c3ed8e9712432eae771456cc7c7d7e911afd4fb37c561f42980a6507b1260
-  google-cloud-agent_registry_endpoint-v1 (0.0.1)
-  google-cloud-env (2.4.1) sha256=987cc58afc50ce2903128ab4dcd442159be4457246b8137e41d49d5c3fc590dd
+  gapic-common (1.6.2) sha256=f53bfdb8a50d318b5cf419a14f2fb689eb204b8c39b7241cc53b44e5ac83ee17
+  google-cloud-agent_registry-v1 (0.5.0) sha256=72fd328f201d5a8de0419575d3298cccddab6d9b24b70a03fbf29af6c13d121b
+  google-cloud-agent_registry_endpoint-v1 (0.1.0)
+  google-cloud-app_hub-v1 (1.11.0) sha256=f0c7dad27150d4ad0697375c526a2c73b9b915a3e09586bcaebf74a9fdaa23b1
+  google-cloud-env (2.4.3) sha256=e135d0701a6c9b8622e966a2ac98c55907819ef7be5196aa192e1836bf2d699a
   google-cloud-errors (1.7.1) sha256=818bcf30998d10f28f30532a2595b49438cb7abf42f6ac495843078839987207
   google-cloud-location (1.6.0) sha256=d1fba7ea7534c15b042048e16ffeece250effa894d0d4c74e3b0a182360a827c
+  google-iam-v1 (1.10.0) sha256=fa66feba4a77512ea0fed351ce5a97e880df9cc54726cfd5cb4068b9ceb301cc
   google-logging-utils (0.2.2) sha256=ad2436ef22e918e2b1c3ad2bbaf5949f42f5389d49fd37e41b43bbdd3068e27c
   google-protobuf (4.36.2) sha256=2f8daff50ae14aad36ab0ccdcf284065fa71d726c444efe114e6db82ffe62494
   google-protobuf (4.36.2-aarch64-linux-gnu) sha256=c3279ec6eaa59f6ed6276eda2a33cffb4306471183ab79a332e698b8564f5169
@@ -263,7 +279,7 @@ CHECKSUMS
   google-style (1.32.1) sha256=715b65a1169761c131f4c08592ea7b6e73f8f8ae7217be110e937e7361f9ec6a
   googleapis-common-protos (1.11.0) sha256=fe3ceefd26c9a74a3036b632cb3af05d8a368de7b74636bc5cbe05423246acf3
   googleapis-common-protos-types (1.25.0) sha256=3eac7998e9e52f506d5a68d944284b8d2f6d65d744ab92a0cdd269198a009d15
-  googleauth (1.17.8) sha256=75d81e82150b4407176790d917a19026d6380e08bc1a37707965007664313f82
+  googleauth (1.17.10) sha256=c5b546ae7de156e32d6bc7830505c4fa7ccdad11c65ecf078d617f6c30f047b9
   grpc (1.86.0) sha256=cb71692a66c10086ba6909ee910620aa9154cf38352a9b03585f748234a1e8ee
   grpc (1.86.0-aarch64-linux-gnu) sha256=cae79eb3f728b4ecdbdec8662ee425852f9bafe8ee96c3b2f65be3fc40762b93
   grpc (1.86.0-aarch64-linux-musl) sha256=8247d355ae1b78af5fa8094b6068e1fbd60a0c75495003c06826aaeb5c3c5fda
@@ -273,10 +289,11 @@ CHECKSUMS
   grpc (1.86.0-x86_64-darwin) sha256=6491bb7918c8719f13e5c807666a4a7a4f8a8d320130f5ebd0566a76585044ef
   grpc (1.86.0-x86_64-linux-gnu) sha256=b6089aa9c38370f36ace6350fb80ca71659ad730badbdd9d1b09d34d20a2aaba
   grpc (1.86.0-x86_64-linux-musl) sha256=d8db1c9b485ca5e9fe93b75a46e7f133c309c1fc93c4ed9885f9a89438eb5d14
+  grpc-google-iam-v1 (1.14.0) sha256=4fe4779ed03392e4e53ad6c1a8c9ce7a5253e2eb00f955d14c644d89ea4332ee
   io-console (0.9.5) sha256=83dd9bbf4c4680416629245b39cd4212eb5f4d9a4ea91804870c1f6b846414d5
   irb (1.19.0) sha256=55ee56acbdd6c9fe06a2e6909f46a24e5c41f45f16906bab04e8049cf46f1d27
   json (3.2.0) sha256=4a4e222a9ee6ffb296ab3171b6b39d85fec83afc4e7b57eee17edf68c74aec87
-  jwt (3.3.2) sha256=8240002e6f9a68fd5b9a05ed5cc1493ac90bfdcfd8ff10faa3831f67f7fb60ad
+  jwt (3.4.0) sha256=e1a3211c224b2b7927c5ef8c7324721b03c45681fdbeb9fd0ce37543b777ab66
   language_server-protocol (3.17.0.6) sha256=5ef2c0c138f8267e1bc631d3328347d354f96724b0af22f2c79516120443b7f0
   lint_roller (1.1.0) sha256=2c0c845b632a7d172cb849cc90c1bce937a28c5c8ccccb50dfd46a485003cc87
   logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
@@ -289,7 +306,7 @@ CHECKSUMS
   net-protocol (0.4.0) sha256=f9f90c8c6f64794a45160bf422177a336db12809de3beeeaa26b88fcd2e8c853
   os (1.1.4) sha256=57816d6a334e7bd6aed048f4b0308226c5fb027433b67d90a9ab435f35108d3f
   ostruct (0.5.5) sha256=bc73d0e10f85ca2afdddc7eb79b3132bee622e2281db4e6e033a4cbf7d845efb
-  parallel (2.3.0) sha256=f75a3e904101ce6a1ccb6b8dc800cbafd42166d83330192438dcf29395167a6f
+  parallel (1.28.0) sha256=33e6de1484baf2524792d178b0913fc8eb94c628d6cfe45599ad4458c638c970
   parser (3.3.14.0) sha256=62f8f76af7b919425ee2d811880e9dcb8011ab40bfd59970dfb583141697e58f
   pp (0.6.4) sha256=dfcb0fce700c41456265922884f9fe195d7fbb0674a3578e6c0f69588e82b570
   prettyprint (0.2.1) sha256=d555d57ea6d7cf001d4774b693546a6bd88bec1e778ddffb5c60b68ceec4b7d4
@@ -299,7 +316,7 @@ CHECKSUMS
   racc (1.8.1) sha256=4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f
   rainbow (3.1.1) sha256=039491aa3a89f42efa1d6dec2fc4e62ede96eb6acd95e52f1ad581182b79bc6a
   rake (13.4.2) sha256=cb825b2bd5f1f8e91ca37bddb4b9aaf345551b4731da62949be002fa89283701
-  rbs (4.2.0) sha256=51f7b886dcc05bc09e10b901daa6a81829f6adc03101d6ca9ea4aac6103e0674
+  rbs (4.1.3) sha256=0c4474a9751cdc14364bfad0b3e53678323bbdc2c31683b0445932867dbab8c4
   rdoc (8.1.0) sha256=befc37880a5cfd36dcb176c748b5fd5ee39dd3536a75e81824e4972ce230f60a
   redcarpet (3.6.1) sha256=d444910e6aa55480c6bcdc0cdb057626e8a32c054c29e793fa642ba2f155f445
   regexp_parser (2.13.4) sha256=1d0547814f57e6f00946957bd0ca201bc42f42cfb08eee89df60998aedcd8a3b

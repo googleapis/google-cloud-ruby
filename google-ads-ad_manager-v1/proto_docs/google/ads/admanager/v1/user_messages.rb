@@ -26,10 +26,6 @@ module Google
         #   @return [::String]
         #     Identifier. The resource name of the User.
         #     Format: `networks/{network_code}/users/{user_id}`
-        # @!attribute [r] user_id
-        #   @deprecated This field is deprecated and may be removed in the next major version update.
-        #   @return [::Integer]
-        #     Output only. Deprecated: `User` ID.
         # @!attribute [rw] display_name
         #   @return [::String]
         #     Required. The name of the User. It has a maximum length of 128 characters.
@@ -60,9 +56,25 @@ module Google
         #     then defaults to using the Network's timezone. This setting only affects
         #     the UI for this user and does not affect the timezone of any dates and
         #     times returned in API responses.
+        # @!attribute [rw] team_associations
+        #   @return [::Array<::Google::Ads::AdManager::V1::User::TeamAssociation>]
+        #     Optional. The teams that the User is associated with.
         class User
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods
+
+          # Represents a User's association with a Team.
+          # @!attribute [rw] team
+          #   @return [::String]
+          #     Required. The resource name of the Team that the User is associated with.
+          #     Format: "networks/\\{network_code}/teams/\\{team}"
+          # @!attribute [rw] overridden_team_access_type
+          #   @return [::Google::Ads::AdManager::V1::TeamAccessTypeEnum::TeamAccessType]
+          #     Optional. The overridden team access type for the User.
+          class TeamAssociation
+            include ::Google::Protobuf::MessageExts
+            extend ::Google::Protobuf::MessageExts::ClassMethods
+          end
         end
       end
     end

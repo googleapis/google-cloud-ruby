@@ -1691,6 +1691,40 @@
         }
       }
     },
+    "SemanticGovernancePolicyService": {
+      "clients": {
+        "grpc": {
+          "libraryClient": "::Google::Cloud::AIPlatform::V1::SemanticGovernancePolicyService::Client",
+          "rpcs": {
+            "CreateSemanticGovernancePolicy": {
+              "methods": [
+                "create_semantic_governance_policy"
+              ]
+            },
+            "GetSemanticGovernancePolicy": {
+              "methods": [
+                "get_semantic_governance_policy"
+              ]
+            },
+            "ListSemanticGovernancePolicies": {
+              "methods": [
+                "list_semantic_governance_policies"
+              ]
+            },
+            "UpdateSemanticGovernancePolicy": {
+              "methods": [
+                "update_semantic_governance_policy"
+              ]
+            },
+            "DeleteSemanticGovernancePolicy": {
+              "methods": [
+                "delete_semantic_governance_policy"
+              ]
+            }
+          }
+        }
+      }
+    },
     "SessionService": {
       "clients": {
         "grpc": {

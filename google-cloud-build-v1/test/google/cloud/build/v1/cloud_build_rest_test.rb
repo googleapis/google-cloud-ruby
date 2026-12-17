@@ -754,6 +754,172 @@ class ::Google::Cloud::Build::V1::CloudBuild::Rest::ClientTest < Minitest::Test
     end
   end
 
+  def test_receive_git_hub_dot_com_webhook
+    # Create test objects.
+    client_result = ::Google::Protobuf::Empty.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    body = {}
+    webhook_key = "hello world"
+
+    receive_git_hub_dot_com_webhook_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Build::V1::CloudBuild::Rest::ServiceStub.stub :transcode_receive_git_hub_dot_com_webhook_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, receive_git_hub_dot_com_webhook_client_stub do
+        # Create client
+        c = ::Google::Cloud::Build::V1::CloudBuild::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.receive_git_hub_dot_com_webhook({ body: body, webhook_key: webhook_key }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.receive_git_hub_dot_com_webhook body: body, webhook_key: webhook_key do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.receive_git_hub_dot_com_webhook ::Google::Cloud::Build::V1::WebhookRequest.new(body: body, webhook_key: webhook_key) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.receive_git_hub_dot_com_webhook({ body: body, webhook_key: webhook_key }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.receive_git_hub_dot_com_webhook(::Google::Cloud::Build::V1::WebhookRequest.new(body: body, webhook_key: webhook_key), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, receive_git_hub_dot_com_webhook_client_stub.call_count
+      end
+    end
+  end
+
+  def test_receive_regional_webhook
+    # Create test objects.
+    client_result = ::Google::Protobuf::Empty.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    location = "hello world"
+    body = {}
+    webhook_key = "hello world"
+
+    receive_regional_webhook_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Build::V1::CloudBuild::Rest::ServiceStub.stub :transcode_receive_regional_webhook_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, receive_regional_webhook_client_stub do
+        # Create client
+        c = ::Google::Cloud::Build::V1::CloudBuild::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.receive_regional_webhook({ location: location, body: body, webhook_key: webhook_key }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.receive_regional_webhook location: location, body: body, webhook_key: webhook_key do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.receive_regional_webhook ::Google::Cloud::Build::V1::RegionalWebhookRequest.new(location: location, body: body, webhook_key: webhook_key) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.receive_regional_webhook({ location: location, body: body, webhook_key: webhook_key }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.receive_regional_webhook(::Google::Cloud::Build::V1::RegionalWebhookRequest.new(location: location, body: body, webhook_key: webhook_key), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, receive_regional_webhook_client_stub.call_count
+      end
+    end
+  end
+
+  def test_receive_webhook
+    # Create test objects.
+    client_result = ::Google::Protobuf::Empty.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    body = {}
+    webhook_key = "hello world"
+
+    receive_webhook_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Build::V1::CloudBuild::Rest::ServiceStub.stub :transcode_receive_webhook_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, receive_webhook_client_stub do
+        # Create client
+        c = ::Google::Cloud::Build::V1::CloudBuild::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.receive_webhook({ body: body, webhook_key: webhook_key }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.receive_webhook body: body, webhook_key: webhook_key do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.receive_webhook ::Google::Cloud::Build::V1::WebhookRequest.new(body: body, webhook_key: webhook_key) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.receive_webhook({ body: body, webhook_key: webhook_key }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.receive_webhook(::Google::Cloud::Build::V1::WebhookRequest.new(body: body, webhook_key: webhook_key), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, receive_webhook_client_stub.call_count
+      end
+    end
+  end
+
   def test_receive_trigger_webhook
     # Create test objects.
     client_result = ::Google::Cloud::Build::V1::ReceiveTriggerWebhookResponse.new
@@ -808,6 +974,726 @@ class ::Google::Cloud::Build::V1::CloudBuild::Rest::ClientTest < Minitest::Test
 
         # Verify method calls
         assert_equal 5, receive_trigger_webhook_client_stub.call_count
+      end
+    end
+  end
+
+  def test_create_bitbucket_server_config
+    # Create test objects.
+    client_result = ::Google::Longrunning::Operation.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    parent = "hello world"
+    bitbucket_server_config = {}
+    bitbucket_server_config_id = "hello world"
+
+    create_bitbucket_server_config_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Build::V1::CloudBuild::Rest::ServiceStub.stub :transcode_create_bitbucket_server_config_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, create_bitbucket_server_config_client_stub do
+        # Create client
+        c = ::Google::Cloud::Build::V1::CloudBuild::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.create_bitbucket_server_config({ parent: parent, bitbucket_server_config: bitbucket_server_config, bitbucket_server_config_id: bitbucket_server_config_id }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.create_bitbucket_server_config parent: parent, bitbucket_server_config: bitbucket_server_config, bitbucket_server_config_id: bitbucket_server_config_id do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.create_bitbucket_server_config ::Google::Cloud::Build::V1::CreateBitbucketServerConfigRequest.new(parent: parent, bitbucket_server_config: bitbucket_server_config, bitbucket_server_config_id: bitbucket_server_config_id) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.create_bitbucket_server_config({ parent: parent, bitbucket_server_config: bitbucket_server_config, bitbucket_server_config_id: bitbucket_server_config_id }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.create_bitbucket_server_config(::Google::Cloud::Build::V1::CreateBitbucketServerConfigRequest.new(parent: parent, bitbucket_server_config: bitbucket_server_config, bitbucket_server_config_id: bitbucket_server_config_id), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, create_bitbucket_server_config_client_stub.call_count
+      end
+    end
+  end
+
+  def test_update_bitbucket_server_config
+    # Create test objects.
+    client_result = ::Google::Longrunning::Operation.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    bitbucket_server_config = {}
+    update_mask = {}
+
+    update_bitbucket_server_config_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Build::V1::CloudBuild::Rest::ServiceStub.stub :transcode_update_bitbucket_server_config_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, update_bitbucket_server_config_client_stub do
+        # Create client
+        c = ::Google::Cloud::Build::V1::CloudBuild::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.update_bitbucket_server_config({ bitbucket_server_config: bitbucket_server_config, update_mask: update_mask }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.update_bitbucket_server_config bitbucket_server_config: bitbucket_server_config, update_mask: update_mask do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.update_bitbucket_server_config ::Google::Cloud::Build::V1::UpdateBitbucketServerConfigRequest.new(bitbucket_server_config: bitbucket_server_config, update_mask: update_mask) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.update_bitbucket_server_config({ bitbucket_server_config: bitbucket_server_config, update_mask: update_mask }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.update_bitbucket_server_config(::Google::Cloud::Build::V1::UpdateBitbucketServerConfigRequest.new(bitbucket_server_config: bitbucket_server_config, update_mask: update_mask), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, update_bitbucket_server_config_client_stub.call_count
+      end
+    end
+  end
+
+  def test_get_bitbucket_server_config
+    # Create test objects.
+    client_result = ::Google::Cloud::Build::V1::BitbucketServerConfig.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+
+    get_bitbucket_server_config_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Build::V1::CloudBuild::Rest::ServiceStub.stub :transcode_get_bitbucket_server_config_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, get_bitbucket_server_config_client_stub do
+        # Create client
+        c = ::Google::Cloud::Build::V1::CloudBuild::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.get_bitbucket_server_config({ name: name }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.get_bitbucket_server_config name: name do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.get_bitbucket_server_config ::Google::Cloud::Build::V1::GetBitbucketServerConfigRequest.new(name: name) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.get_bitbucket_server_config({ name: name }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.get_bitbucket_server_config(::Google::Cloud::Build::V1::GetBitbucketServerConfigRequest.new(name: name), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, get_bitbucket_server_config_client_stub.call_count
+      end
+    end
+  end
+
+  def test_list_bitbucket_server_configs
+    # Create test objects.
+    client_result = ::Google::Cloud::Build::V1::ListBitbucketServerConfigsResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    parent = "hello world"
+    page_size = 42
+    page_token = "hello world"
+
+    list_bitbucket_server_configs_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Build::V1::CloudBuild::Rest::ServiceStub.stub :transcode_list_bitbucket_server_configs_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, list_bitbucket_server_configs_client_stub do
+        # Create client
+        c = ::Google::Cloud::Build::V1::CloudBuild::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.list_bitbucket_server_configs({ parent: parent, page_size: page_size, page_token: page_token }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.list_bitbucket_server_configs parent: parent, page_size: page_size, page_token: page_token do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.list_bitbucket_server_configs ::Google::Cloud::Build::V1::ListBitbucketServerConfigsRequest.new(parent: parent, page_size: page_size, page_token: page_token) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.list_bitbucket_server_configs({ parent: parent, page_size: page_size, page_token: page_token }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.list_bitbucket_server_configs(::Google::Cloud::Build::V1::ListBitbucketServerConfigsRequest.new(parent: parent, page_size: page_size, page_token: page_token), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, list_bitbucket_server_configs_client_stub.call_count
+      end
+    end
+  end
+
+  def test_delete_bitbucket_server_config
+    # Create test objects.
+    client_result = ::Google::Longrunning::Operation.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+
+    delete_bitbucket_server_config_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Build::V1::CloudBuild::Rest::ServiceStub.stub :transcode_delete_bitbucket_server_config_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, delete_bitbucket_server_config_client_stub do
+        # Create client
+        c = ::Google::Cloud::Build::V1::CloudBuild::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.delete_bitbucket_server_config({ name: name }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.delete_bitbucket_server_config name: name do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.delete_bitbucket_server_config ::Google::Cloud::Build::V1::DeleteBitbucketServerConfigRequest.new(name: name) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.delete_bitbucket_server_config({ name: name }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.delete_bitbucket_server_config(::Google::Cloud::Build::V1::DeleteBitbucketServerConfigRequest.new(name: name), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, delete_bitbucket_server_config_client_stub.call_count
+      end
+    end
+  end
+
+  def test_list_bitbucket_server_repositories
+    # Create test objects.
+    client_result = ::Google::Cloud::Build::V1::ListBitbucketServerRepositoriesResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    parent = "hello world"
+    page_size = 42
+    page_token = "hello world"
+
+    list_bitbucket_server_repositories_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Build::V1::CloudBuild::Rest::ServiceStub.stub :transcode_list_bitbucket_server_repositories_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, list_bitbucket_server_repositories_client_stub do
+        # Create client
+        c = ::Google::Cloud::Build::V1::CloudBuild::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.list_bitbucket_server_repositories({ parent: parent, page_size: page_size, page_token: page_token }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.list_bitbucket_server_repositories parent: parent, page_size: page_size, page_token: page_token do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.list_bitbucket_server_repositories ::Google::Cloud::Build::V1::ListBitbucketServerRepositoriesRequest.new(parent: parent, page_size: page_size, page_token: page_token) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.list_bitbucket_server_repositories({ parent: parent, page_size: page_size, page_token: page_token }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.list_bitbucket_server_repositories(::Google::Cloud::Build::V1::ListBitbucketServerRepositoriesRequest.new(parent: parent, page_size: page_size, page_token: page_token), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, list_bitbucket_server_repositories_client_stub.call_count
+      end
+    end
+  end
+
+  def test_remove_bitbucket_server_connected_repository
+    # Create test objects.
+    client_result = ::Google::Protobuf::Empty.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    config = "hello world"
+    connected_repository = {}
+
+    remove_bitbucket_server_connected_repository_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Build::V1::CloudBuild::Rest::ServiceStub.stub :transcode_remove_bitbucket_server_connected_repository_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, remove_bitbucket_server_connected_repository_client_stub do
+        # Create client
+        c = ::Google::Cloud::Build::V1::CloudBuild::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.remove_bitbucket_server_connected_repository({ config: config, connected_repository: connected_repository }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.remove_bitbucket_server_connected_repository config: config, connected_repository: connected_repository do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.remove_bitbucket_server_connected_repository ::Google::Cloud::Build::V1::RemoveBitbucketServerConnectedRepositoryRequest.new(config: config, connected_repository: connected_repository) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.remove_bitbucket_server_connected_repository({ config: config, connected_repository: connected_repository }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.remove_bitbucket_server_connected_repository(::Google::Cloud::Build::V1::RemoveBitbucketServerConnectedRepositoryRequest.new(config: config, connected_repository: connected_repository), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, remove_bitbucket_server_connected_repository_client_stub.call_count
+      end
+    end
+  end
+
+  def test_batch_create_bitbucket_server_connected_repositories
+    # Create test objects.
+    client_result = ::Google::Longrunning::Operation.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    parent = "hello world"
+    requests = [{}]
+
+    batch_create_bitbucket_server_connected_repositories_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Build::V1::CloudBuild::Rest::ServiceStub.stub :transcode_batch_create_bitbucket_server_connected_repositories_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, batch_create_bitbucket_server_connected_repositories_client_stub do
+        # Create client
+        c = ::Google::Cloud::Build::V1::CloudBuild::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.batch_create_bitbucket_server_connected_repositories({ parent: parent, requests: requests }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.batch_create_bitbucket_server_connected_repositories parent: parent, requests: requests do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.batch_create_bitbucket_server_connected_repositories ::Google::Cloud::Build::V1::BatchCreateBitbucketServerConnectedRepositoriesRequest.new(parent: parent, requests: requests) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.batch_create_bitbucket_server_connected_repositories({ parent: parent, requests: requests }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.batch_create_bitbucket_server_connected_repositories(::Google::Cloud::Build::V1::BatchCreateBitbucketServerConnectedRepositoriesRequest.new(parent: parent, requests: requests), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, batch_create_bitbucket_server_connected_repositories_client_stub.call_count
+      end
+    end
+  end
+
+  def test_create_git_hub_enterprise_config
+    # Create test objects.
+    client_result = ::Google::Longrunning::Operation.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    project_id = "hello world"
+    parent = "hello world"
+    config = {}
+    ghe_config_id = "hello world"
+
+    create_git_hub_enterprise_config_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Build::V1::CloudBuild::Rest::ServiceStub.stub :transcode_create_git_hub_enterprise_config_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, create_git_hub_enterprise_config_client_stub do
+        # Create client
+        c = ::Google::Cloud::Build::V1::CloudBuild::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.create_git_hub_enterprise_config({ project_id: project_id, parent: parent, config: config, ghe_config_id: ghe_config_id }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.create_git_hub_enterprise_config project_id: project_id, parent: parent, config: config, ghe_config_id: ghe_config_id do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.create_git_hub_enterprise_config ::Google::Cloud::Build::V1::CreateGitHubEnterpriseConfigRequest.new(project_id: project_id, parent: parent, config: config, ghe_config_id: ghe_config_id) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.create_git_hub_enterprise_config({ project_id: project_id, parent: parent, config: config, ghe_config_id: ghe_config_id }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.create_git_hub_enterprise_config(::Google::Cloud::Build::V1::CreateGitHubEnterpriseConfigRequest.new(project_id: project_id, parent: parent, config: config, ghe_config_id: ghe_config_id), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, create_git_hub_enterprise_config_client_stub.call_count
+      end
+    end
+  end
+
+  def test_update_git_hub_enterprise_config
+    # Create test objects.
+    client_result = ::Google::Longrunning::Operation.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    github_enterprise_config = {}
+    update_mask = {}
+
+    update_git_hub_enterprise_config_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Build::V1::CloudBuild::Rest::ServiceStub.stub :transcode_update_git_hub_enterprise_config_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, update_git_hub_enterprise_config_client_stub do
+        # Create client
+        c = ::Google::Cloud::Build::V1::CloudBuild::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.update_git_hub_enterprise_config({ github_enterprise_config: github_enterprise_config, update_mask: update_mask }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.update_git_hub_enterprise_config github_enterprise_config: github_enterprise_config, update_mask: update_mask do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.update_git_hub_enterprise_config ::Google::Cloud::Build::V1::UpdateGitHubEnterpriseConfigRequest.new(github_enterprise_config: github_enterprise_config, update_mask: update_mask) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.update_git_hub_enterprise_config({ github_enterprise_config: github_enterprise_config, update_mask: update_mask }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.update_git_hub_enterprise_config(::Google::Cloud::Build::V1::UpdateGitHubEnterpriseConfigRequest.new(github_enterprise_config: github_enterprise_config, update_mask: update_mask), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, update_git_hub_enterprise_config_client_stub.call_count
+      end
+    end
+  end
+
+  def test_get_git_hub_enterprise_config
+    # Create test objects.
+    client_result = ::Google::Cloud::Build::V1::GitHubEnterpriseConfig.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    project_id = "hello world"
+    config_id = "hello world"
+    name = "hello world"
+
+    get_git_hub_enterprise_config_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Build::V1::CloudBuild::Rest::ServiceStub.stub :transcode_get_git_hub_enterprise_config_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, get_git_hub_enterprise_config_client_stub do
+        # Create client
+        c = ::Google::Cloud::Build::V1::CloudBuild::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.get_git_hub_enterprise_config({ project_id: project_id, config_id: config_id, name: name }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.get_git_hub_enterprise_config project_id: project_id, config_id: config_id, name: name do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.get_git_hub_enterprise_config ::Google::Cloud::Build::V1::GetGitHubEnterpriseConfigRequest.new(project_id: project_id, config_id: config_id, name: name) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.get_git_hub_enterprise_config({ project_id: project_id, config_id: config_id, name: name }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.get_git_hub_enterprise_config(::Google::Cloud::Build::V1::GetGitHubEnterpriseConfigRequest.new(project_id: project_id, config_id: config_id, name: name), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, get_git_hub_enterprise_config_client_stub.call_count
+      end
+    end
+  end
+
+  def test_list_git_hub_enterprise_configs
+    # Create test objects.
+    client_result = ::Google::Cloud::Build::V1::ListGithubEnterpriseConfigsResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    project_id = "hello world"
+    parent = "hello world"
+
+    list_git_hub_enterprise_configs_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Build::V1::CloudBuild::Rest::ServiceStub.stub :transcode_list_git_hub_enterprise_configs_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, list_git_hub_enterprise_configs_client_stub do
+        # Create client
+        c = ::Google::Cloud::Build::V1::CloudBuild::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.list_git_hub_enterprise_configs({ project_id: project_id, parent: parent }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.list_git_hub_enterprise_configs project_id: project_id, parent: parent do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.list_git_hub_enterprise_configs ::Google::Cloud::Build::V1::ListGithubEnterpriseConfigsRequest.new(project_id: project_id, parent: parent) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.list_git_hub_enterprise_configs({ project_id: project_id, parent: parent }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.list_git_hub_enterprise_configs(::Google::Cloud::Build::V1::ListGithubEnterpriseConfigsRequest.new(project_id: project_id, parent: parent), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, list_git_hub_enterprise_configs_client_stub.call_count
+      end
+    end
+  end
+
+  def test_delete_git_hub_enterprise_config
+    # Create test objects.
+    client_result = ::Google::Longrunning::Operation.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    project_id = "hello world"
+    config_id = "hello world"
+    name = "hello world"
+
+    delete_git_hub_enterprise_config_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::Build::V1::CloudBuild::Rest::ServiceStub.stub :transcode_delete_git_hub_enterprise_config_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, delete_git_hub_enterprise_config_client_stub do
+        # Create client
+        c = ::Google::Cloud::Build::V1::CloudBuild::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.delete_git_hub_enterprise_config({ project_id: project_id, config_id: config_id, name: name }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.delete_git_hub_enterprise_config project_id: project_id, config_id: config_id, name: name do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.delete_git_hub_enterprise_config ::Google::Cloud::Build::V1::DeleteGitHubEnterpriseConfigRequest.new(project_id: project_id, config_id: config_id, name: name) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.delete_git_hub_enterprise_config({ project_id: project_id, config_id: config_id, name: name }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.delete_git_hub_enterprise_config(::Google::Cloud::Build::V1::DeleteGitHubEnterpriseConfigRequest.new(project_id: project_id, config_id: config_id, name: name), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, delete_git_hub_enterprise_config_client_stub.call_count
       end
     end
   end

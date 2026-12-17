@@ -21,8 +21,16 @@ describe Google::Cloud do
       "https://www.googleapis.com/auth/datastore"
     ]
   end
-  let(:default_host) { "firestore.googleapis.com" }
+
   describe "#firestore" do
+    before do
+      Google::Cloud.configure.reset!
+    end
+
+    after do
+      Google::Cloud.configure.reset!
+    end
+
     it "calls out to Google::Cloud.firestore" do
       gcloud = Google::Cloud.new
       stubbed_firestore = ->(project, keyfile, scope: nil, timeout: nil, host: nil, database_id: "(default)", transport: nil){
@@ -70,6 +78,24 @@ describe Google::Cloud do
         _(project).must_equal "firestore-project-object-scoped"
       end
     end
+
+    it "uses firestore config for endpoint and universe_domain" do
+      custom_universe = "myuniverse.com"
+      custom_endpoint = "custom.example.com"
+      creds = FirestoreTestHelpers.build_firestore_credentials project_id: "project-id", universe_domain: custom_universe
+
+      Google::Cloud::Firestore.configure do |config|
+        config.endpoint = custom_endpoint
+        config.universe_domain = custom_universe
+      end
+
+      ENV.stub :[], nil do
+        gcloud = Google::Cloud.new "project-id", creds
+        firestore = gcloud.firestore
+        _(firestore.universe_domain).must_equal custom_universe
+        _(firestore.service.host).must_equal custom_endpoint
+      end
+    end
   end
 
   describe ".firestore" do
@@ -82,6 +108,14 @@ describe Google::Cloud do
     end
     let(:found_credentials) { "{}" }
 
+    before do
+      Google::Cloud.configure.reset!
+    end
+
+    after do
+      Google::Cloud.configure.reset!
+    end
+
     it "gets defaults for project_id and keyfile" do
       # Clear all environment variables
       ENV.stub :[], nil do
@@ -93,6 +127,8 @@ describe Google::Cloud do
             _(firestore.project_id).must_equal "project-id"
             _(firestore.database_id).must_equal "(default)"
             _(firestore.service.credentials).must_equal default_credentials
+            _(firestore.service.host).must_be :nil?
+            _(firestore.universe_domain).must_equal "googleapis.com"
           end
         end
       end
@@ -104,12 +140,13 @@ describe Google::Cloud do
         _(scope).must_equal default_scope
         "firestore-credentials"
       }
-      stubbed_service = ->(project, credentials, timeout: nil, host: nil, database: "(default)", transport: :grpc) {
+      stubbed_service = ->(project, credentials, timeout: nil, host: nil, database: "(default)", transport: :grpc, universe_domain: nil) {
         _(project).must_equal "project-id"
         _(credentials).must_equal "firestore-credentials"
         _(timeout).must_be :nil?
-        _(host).must_equal default_host
+        _(host).must_be :nil?
         _(database).must_equal "(default)"
+        _(universe_domain).must_be :nil?
         OpenStruct.new project: project, database: database
       }
 
@@ -130,6 +167,23 @@ describe Google::Cloud do
         end
       end
     end
+
+    it "uses firestore config for endpoint and universe_domain" do
+      custom_universe = "myuniverse.com"
+      custom_endpoint = "custom.example.com"
+      creds = FirestoreTestHelpers.build_firestore_credentials project_id: "project-id", universe_domain: custom_universe
+
+      Google::Cloud::Firestore.configure do |config|
+        config.endpoint = custom_endpoint
+        config.universe_domain = custom_universe
+      end
+
+      ENV.stub :[], nil do
+        firestore = Google::Cloud.firestore "project-id", creds
+        _(firestore.universe_domain).must_equal custom_universe
+        _(firestore.service.host).must_equal custom_endpoint
+      end
+    end
   end
 
   describe "Firestore.new" do
@@ -142,6 +196,14 @@ describe Google::Cloud do
     end
     let(:found_credentials) { "{}" }
 
+    before do
+      Google::Cloud.configure.reset!
+    end
+
+    after do
+      Google::Cloud.configure.reset!
+    end
+
     it "gets defaults for project_id and keyfile" do
       # Clear all environment variables
       ENV.stub :[], nil do
@@ -153,6 +215,8 @@ describe Google::Cloud do
             _(firestore.project_id).must_equal "project-id"
             _(firestore.database_id).must_equal "(default)"
             _(firestore.service.credentials).must_equal default_credentials
+            _(firestore.service.host).must_be :nil?
+            _(firestore.universe_domain).must_equal "googleapis.com"
           end
         end
       end
@@ -164,12 +228,13 @@ describe Google::Cloud do
         _(scope).must_equal default_scope
         "firestore-credentials"
       }
-      stubbed_service = ->(project, credentials, timeout: nil, host: nil, database: "(default)", transport: :grpc) {
+      stubbed_service = ->(project, credentials, timeout: nil, host: nil, database: "(default)", transport: :grpc, universe_domain: nil) {
         _(project).must_equal "project-id"
         _(credentials).must_equal "firestore-credentials"
         _(timeout).must_be :nil?
-        _(host).must_equal default_host
+        _(host).must_be :nil?
         _(database).must_equal "(default)"
+        _(universe_domain).must_be :nil?
         OpenStruct.new project: project, database: database
       }
 
@@ -197,12 +262,13 @@ describe Google::Cloud do
         _(scope).must_equal default_scope
         "firestore-credentials"
       }
-      stubbed_service = ->(project, credentials, timeout: nil, host: nil, database: "(default)", transport: :grpc) {
+      stubbed_service = ->(project, credentials, timeout: nil, host: nil, database: "(default)", transport: :grpc, universe_domain: nil) {
         _(project).must_equal "project-id"
         _(credentials).must_equal "firestore-credentials"
         _(timeout).must_be :nil?
-        _(host).must_equal default_host
+        _(host).must_be :nil?
         _(database).must_equal "(default)"
+        _(universe_domain).must_be :nil?
         OpenStruct.new project: project, database: database
       }
 
@@ -226,11 +292,12 @@ describe Google::Cloud do
 
     it "uses provided endpoint" do
       endpoint = "firestore-endpoint2.example.com"
-      stubbed_service = ->(project, credentials, timeout: nil, host: nil, database: "(default)", transport: :grpc) {
+      stubbed_service = ->(project, credentials, timeout: nil, host: nil, database: "(default)", transport: :grpc, universe_domain: nil) {
         _(project).must_equal "project-id"
         _(credentials).must_equal default_credentials
         _(timeout).must_be :nil?
         _(host).must_equal endpoint
+        _(universe_domain).must_be :nil?
         OpenStruct.new project: project, database: database
       }
 
@@ -244,6 +311,58 @@ describe Google::Cloud do
           _(firestore.service).must_be_kind_of OpenStruct
         end
       end
+    end
+
+    it "uses provided universe_domain" do
+      custom_universe = "myuniverse.com"
+      stubbed_service = ->(project, credentials, timeout: nil, host: nil, database: "(default)", transport: :grpc, universe_domain: nil) {
+        _(project).must_equal "project-id"
+        _(credentials).must_equal default_credentials
+        _(timeout).must_be :nil?
+        _(host).must_be :nil?
+        _(universe_domain).must_equal custom_universe
+        OpenStruct.new project: project, database: database, universe_domain: custom_universe
+      }
+
+      # Clear all environment variables
+      ENV.stub :[], nil do
+        Google::Cloud::Firestore::Service.stub :new, stubbed_service do
+          firestore = Google::Cloud::Firestore.new project: "project-id",
+                                                   credentials: default_credentials,
+                                                   universe_domain: custom_universe
+          _(firestore).must_be_kind_of Google::Cloud::Firestore::Client
+          _(firestore.project_id).must_equal "project-id"
+          _(firestore.database_id).must_equal "(default)"
+          _(firestore.universe_domain).must_equal custom_universe
+          _(firestore.service).must_be_kind_of OpenStruct
+        end
+      end
+    end
+
+    it "does not emit stderr warnings from Google::Cloud.configure during Firestore.new" do
+      default_creds = FirestoreTestHelpers.build_firestore_credentials project_id: "project-id", universe_domain: "googleapis.com"
+      custom_universe = "myuniverse.com"
+      custom_creds = FirestoreTestHelpers.build_firestore_credentials project_id: "project-id", universe_domain: custom_universe
+      original_stderr = $stderr
+      captured_stderr = StringIO.new
+      $stderr = captured_stderr
+
+      ENV.stub :[], nil do
+        default_firestore = Google::Cloud::Firestore.new project_id: "project-id", credentials: default_creds
+        _(default_firestore.universe_domain).must_equal "googleapis.com"
+        _(default_firestore.service.universe_domain).must_equal "googleapis.com"
+        _(default_firestore.service.firestore.universe_domain).must_equal "googleapis.com"
+
+        Google::Cloud::Firestore.configure.universe_domain = custom_universe
+        custom_firestore = Google::Cloud::Firestore.new project_id: "project-id", credentials: custom_creds
+        _(custom_firestore.universe_domain).must_equal custom_universe
+        _(custom_firestore.service.universe_domain).must_equal custom_universe
+        _(custom_firestore.service.firestore.universe_domain).must_equal custom_universe
+      end
+
+      _(captured_stderr.string).must_be_empty
+    ensure
+      $stderr = original_stderr
     end
 
     it "uses FIRESTORE_EMULATOR_HOST environment variable" do
@@ -281,18 +400,33 @@ describe Google::Cloud do
       end
     end
 
+    it "passes universe_domain when emulator_host is set" do
+      emulator_host = "localhost:4567"
+      custom_universe = "myuniverse.com"
+      ENV.stub :[], nil do
+        Google::Cloud.stub :env, OpenStruct.new(project_id: "project-id") do
+          firestore = Google::Cloud::Firestore.new emulator_host: emulator_host, universe_domain: custom_universe
+          _(firestore).must_be_kind_of Google::Cloud::Firestore::Client
+          _(firestore.service.credentials).must_equal :this_channel_is_insecure
+          _(firestore.service.host).must_equal emulator_host
+          _(firestore.universe_domain).must_equal custom_universe
+        end
+      end
+    end
+
     it "gets project_id from credentials" do
       stubbed_credentials = ->(keyfile, scope: nil) {
         _(keyfile).must_equal "path/to/keyfile.json"
         _(scope).must_equal default_scope
         OpenStruct.new project_id: "project-id"
       }
-      stubbed_service = ->(project, credentials, timeout: nil, host: nil, database: "(default)", transport: :grpc) {
+      stubbed_service = ->(project, credentials, timeout: nil, host: nil, database: "(default)", transport: :grpc, universe_domain: nil) {
         _(project).must_equal "project-id"
         _(credentials).must_be_kind_of OpenStruct
         _(credentials.project_id).must_equal "project-id"
         _(timeout).must_be :nil?
-        _(host).must_equal default_host
+        _(host).must_be :nil?
+        _(universe_domain).must_be :nil?
         OpenStruct.new project: project, database: database
       }
       empty_env = OpenStruct.new
@@ -321,8 +455,25 @@ describe Google::Cloud do
   describe "Firestore.configure" do
     let(:found_credentials) { "{}" }
 
+    before do
+      Google::Cloud.configure.reset!
+    end
+
     after do
       Google::Cloud.configure.reset!
+    end
+
+    it "defaults endpoint and universe_domain to nil without stderr warnings" do
+      original_stderr = $stderr
+      captured_stderr = StringIO.new
+      $stderr = captured_stderr
+
+      _(Google::Cloud::Firestore.configure.endpoint).must_be :nil?
+      _(Google::Cloud::Firestore.configure.universe_domain).must_be :nil?
+
+      _(captured_stderr.string).must_be_empty
+    ensure
+      $stderr = original_stderr
     end
 
     it "uses shared config for project and keyfile" do
@@ -331,12 +482,13 @@ describe Google::Cloud do
         _(scope).must_equal default_scope
         "firestore-credentials"
       }
-      stubbed_service = ->(project, credentials, timeout: nil, host: nil, database: "(default)", transport: :grpc) {
+      stubbed_service = ->(project, credentials, timeout: nil, host: nil, database: "(default)", transport: :grpc, universe_domain: nil) {
         _(project).must_equal "project-id"
         _(credentials).must_equal "firestore-credentials"
         _(timeout).must_be :nil?
-        _(host).must_equal default_host
+        _(host).must_be :nil?
         _(database).must_equal "(default)"
+        _(universe_domain).must_be :nil?
         OpenStruct.new project: project, database: database
       }
 
@@ -369,12 +521,13 @@ describe Google::Cloud do
         _(scope).must_equal default_scope
         "firestore-credentials"
       }
-      stubbed_service = ->(project, credentials, timeout: nil, host: nil, database: "(default)", transport: :grpc) {
+      stubbed_service = ->(project, credentials, timeout: nil, host: nil, database: "(default)", transport: :grpc, universe_domain: nil) {
         _(project).must_equal "project-id"
         _(credentials).must_equal "firestore-credentials"
         _(timeout).must_be :nil?
-        _(host).must_equal default_host
+        _(host).must_be :nil?
         _(database).must_equal "(default)"
+        _(universe_domain).must_be :nil?
         OpenStruct.new project: project, database: database
       }
 
@@ -407,11 +560,12 @@ describe Google::Cloud do
         _(scope).must_equal default_scope
         "firestore-credentials"
       }
-      stubbed_service = ->(project, credentials, timeout: nil, host: nil, database: "(default)", transport: :grpc) {
+      stubbed_service = ->(project, credentials, timeout: nil, host: nil, database: "(default)", transport: :grpc, universe_domain: nil) {
         _(project).must_equal "project-id"
         _(credentials).must_equal "firestore-credentials"
         _(timeout).must_equal 42
-        _(host).must_equal default_host
+        _(host).must_be :nil?
+        _(universe_domain).must_be :nil?
         OpenStruct.new project: project
       }
 
@@ -445,11 +599,12 @@ describe Google::Cloud do
         _(scope).must_equal default_scope
         "firestore-credentials"
       }
-      stubbed_service = ->(project, credentials, timeout: nil, host: nil, database: "(default)", transport: :grpc) {
+      stubbed_service = ->(project, credentials, timeout: nil, host: nil, database: "(default)", transport: :grpc, universe_domain: nil) {
         _(project).must_equal "project-id"
         _(credentials).must_equal "firestore-credentials"
         _(timeout).must_equal 42
-        _(host).must_equal default_host
+        _(host).must_be :nil?
+        _(universe_domain).must_be :nil?
         OpenStruct.new project: project
       }
 
@@ -483,11 +638,12 @@ describe Google::Cloud do
         _(scope).must_equal default_scope
         "firestore-credentials"
       }
-      stubbed_service = ->(project, credentials, timeout: nil, host: nil, database: "(default)", transport: :grpc) {
+      stubbed_service = ->(project, credentials, timeout: nil, host: nil, database: "(default)", transport: :grpc, universe_domain: nil) {
         _(project).must_equal "project-id"
         _(credentials).must_equal "firestore-credentials"
         _(timeout).must_be :nil?
         _(host).must_equal "firestore-endpoint2.example.com"
+        _(universe_domain).must_be :nil?
         OpenStruct.new project: project
       }
 
@@ -507,6 +663,47 @@ describe Google::Cloud do
                 firestore = Google::Cloud::Firestore.new
                 _(firestore).must_be_kind_of Google::Cloud::Firestore::Client
                 _(firestore.project_id).must_equal "project-id"
+                _(firestore.service).must_be_kind_of OpenStruct
+              end
+            end
+          end
+        end
+      end
+    end
+
+    it "uses firestore config for universe_domain" do
+      custom_universe = "myuniverse.com"
+      stubbed_credentials = ->(keyfile, scope: nil) {
+        _(keyfile).must_equal "path/to/keyfile.json"
+        _(scope).must_equal default_scope
+        "firestore-credentials"
+      }
+      stubbed_service = ->(project, credentials, timeout: nil, host: nil, database: "(default)", transport: :grpc, universe_domain: nil) {
+        _(project).must_equal "project-id"
+        _(credentials).must_equal "firestore-credentials"
+        _(timeout).must_be :nil?
+        _(host).must_be :nil?
+        _(universe_domain).must_equal custom_universe
+        OpenStruct.new project: project, database: database, universe_domain: custom_universe
+      }
+
+      # Clear all environment variables
+      ENV.stub :[], nil do
+        # Set new configuration
+        Google::Cloud::Firestore.configure do |config|
+          config.project_id = "project-id"
+          config.credentials = "path/to/keyfile.json"
+          config.universe_domain = custom_universe
+        end
+
+        File.stub :file?, true, ["path/to/keyfile.json"] do
+          File.stub :read, found_credentials, ["path/to/keyfile.json"] do
+            Google::Cloud::Firestore::Credentials.stub :new, stubbed_credentials do
+              Google::Cloud::Firestore::Service.stub :new, stubbed_service do
+                firestore = Google::Cloud::Firestore.new
+                _(firestore).must_be_kind_of Google::Cloud::Firestore::Client
+                _(firestore.project_id).must_equal "project-id"
+                _(firestore.universe_domain).must_equal custom_universe
                 _(firestore.service).must_be_kind_of OpenStruct
               end
             end

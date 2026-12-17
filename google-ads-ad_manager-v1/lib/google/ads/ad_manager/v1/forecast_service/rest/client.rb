@@ -177,7 +177,8 @@ module Google
               # Service calls
 
               ##
-              # Gets the availability forecast for a [ProposalLineItem][] or
+              # Gets the availability forecast for a
+              # {::Google::Ads::AdManager::V1::ProposalLineItem ProposalLineItem} or
               # {::Google::Ads::AdManager::V1::LineItem LineItem}. An availability forecast
               # reports the maximum number of available units that the line item can book,
               # and the total number of units matching the line item's targeting.

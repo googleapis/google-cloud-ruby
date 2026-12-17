@@ -105,12 +105,18 @@ module Google
         #     `CdnSecurityPolicyOriginForwarding.CONVENTIONAL`, and will be set to null
         #     otherwise.
         # @!attribute [rw] keyset
+        #   @deprecated This field is deprecated and may be removed in the next major version update.
         #   @return [::String]
-        #     Optional. The name of the EdgeCacheKeyset on the Media CDN config that will
-        #     be used to validate signed requests from DAI to ingest content.
+        #     Optional. Deprecated: Cloud Media CDN is no longer supported.
+        #
+        #     The name of the EdgeCacheKeyset on the Media CDN config that will be used
+        #     to validate signed requests from DAI to ingest content.
         # @!attribute [rw] signed_request_expiration_ttl
+        #   @deprecated This field is deprecated and may be removed in the next major version update.
         #   @return [::Google::Protobuf::Duration]
-        #     Optional. The duration for which a request signed with a short token
+        #     Optional. Deprecated: Cloud Media CDN is no longer supported.
+        #
+        #     The duration for which a request signed with a short token
         #     will be valid. Only required if `signedRequestMaximumExpirationTtl` has
         #     been set in the Media CDN config.
         class CdnSecurityPolicy

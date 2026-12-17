@@ -12,11 +12,11 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 language: ruby
-version: v0.54.0
+version: v0.58.0
 sources:
   googleapis:
-    commit: ad02046fb8ecad59334ba319a12ea454e6907483
-    sha256: 8085c9c4a6f17000d349ca16a700d77673fa7bcf6a98a4d33a8f624db13e8359
+    commit: 6567f8c52f3efe3d02fa971c9233c2a0c7fca190
+    sha256: 19fd3405575e113d85af9be4d38d3aed20f9bbd9b67a965f6695b4c6744e4239
 tools:
   gem:
     - name: gapic-generator-cloud
@@ -30,14 +30,14 @@ tools:
     sha256: b24b53f87c151bfd48b112fe4c3a6e6574e5198874f38036aff41df3456b8caf
 libraries:
   - name: google-ads-ad_manager
-    version: 5.6.0
+    version: 5.7.0
     apis:
       - path: google/ads/admanager/v1
     ruby:
       wrapper_of:
         - v1:2.0
   - name: google-ads-ad_manager-v1
-    version: 5.7.0
+    version: 5.8.0
     apis:
       - path: google/ads/admanager/v1
   - name: google-ads-data_manager
@@ -106,7 +106,7 @@ libraries:
       wrapper_of:
         - v1:0.0
   - name: google-apps-chat-v1
-    version: 0.35.0
+    version: 0.36.0
     apis:
       - path: google/chat/v1
         ruby:
@@ -199,7 +199,7 @@ libraries:
           ruby_cloud_opts:
             ruby-cloud-extra-dependencies: google-cloud-agent_registry-v1=>0.0+<2.a
   - name: google-cloud-ai_platform
-    version: 2.6.0
+    version: 2.7.0
     apis:
       - path: google/cloud/aiplatform/v1
         ruby:
@@ -215,7 +215,7 @@ libraries:
       wrapper_of:
         - v1:1.0
   - name: google-cloud-ai_platform-v1
-    version: 1.52.0
+    version: 1.53.0
     apis:
       - path: google/cloud/aiplatform/v1
         ruby:
@@ -508,61 +508,9 @@ libraries:
       wrapper_of:
         - v1:1.0
   - name: google-cloud-batch-v1
-    version: 1.12.0
+    version: 1.13.0
     apis:
       - path: google/cloud/batch/v1
-  - name: google-cloud-beyond_corp
-    version: 1.8.0
-    apis:
-      - path: google/cloud/beyondcorp/appconnections/v1
-        ruby:
-          ruby_cloud_opts:
-            ruby-cloud-gem-name: google-cloud-beyond_corp-app_connections
-            ruby-cloud-wrapper-of: v1:0.4
-      - path: google/cloud/beyondcorp/appconnectors/v1
-        ruby:
-          ruby_cloud_opts:
-            ruby-cloud-gem-name: google-cloud-beyond_corp-app_connectors
-            ruby-cloud-wrapper-of: v1:0.4
-      - path: google/cloud/beyondcorp/appgateways/v1
-        ruby:
-          ruby_cloud_opts:
-            ruby-cloud-gem-name: google-cloud-beyond_corp-app_gateways
-            ruby-cloud-wrapper-of: v1:0.4
-      - path: google/cloud/beyondcorp/clientgateways/v1
-        ruby:
-          ruby_cloud_opts:
-            ruby-cloud-gem-name: google-cloud-beyond_corp-client_gateways
-            ruby-cloud-wrapper-of: v1:0.4
-    title_override: BeyondCorp API
-  - name: google-cloud-beyond_corp-app_connections-v1
-    version: 0.16.0
-    apis:
-      - path: google/cloud/beyondcorp/appconnections/v1
-        ruby:
-          ruby_cloud_opts:
-            ruby-cloud-wrapper-gem-override: google-cloud-beyond_corp
-  - name: google-cloud-beyond_corp-app_connectors-v1
-    version: 0.16.0
-    apis:
-      - path: google/cloud/beyondcorp/appconnectors/v1
-        ruby:
-          ruby_cloud_opts:
-            ruby-cloud-wrapper-gem-override: google-cloud-beyond_corp
-  - name: google-cloud-beyond_corp-app_gateways-v1
-    version: 0.16.0
-    apis:
-      - path: google/cloud/beyondcorp/appgateways/v1
-        ruby:
-          ruby_cloud_opts:
-            ruby-cloud-wrapper-gem-override: google-cloud-beyond_corp
-  - name: google-cloud-beyond_corp-client_gateways-v1
-    version: 0.15.0
-    apis:
-      - path: google/cloud/beyondcorp/clientgateways/v1
-        ruby:
-          ruby_cloud_opts:
-            ruby-cloud-wrapper-gem-override: google-cloud-beyond_corp
   - name: google-cloud-bigquery-analytics_hub
     version: 1.6.0
     apis:
@@ -692,7 +640,7 @@ libraries:
           ruby_cloud_opts:
             ruby-cloud-env-prefix: BIGQUERY_STORAGE
   - name: google-cloud-bigtable-admin-v2
-    version: 1.25.0
+    version: 1.27.0
     apis:
       - path: google/bigtable/admin/v2
         ruby:
@@ -795,7 +743,7 @@ libraries:
       wrapper_of:
         - v1:0.26
   - name: google-cloud-build-v1
-    version: 1.17.0
+    version: 1.18.0
     apis:
       - path: google/devtools/cloudbuild/v1
         ruby:
@@ -1299,7 +1247,7 @@ libraries:
       wrapper_of:
         - v1beta1:0.6
   - name: google-cloud-dataform-v1
-    version: 1.7.0
+    version: 1.8.0
     apis:
       - path: google/cloud/dataform/v1
   - name: google-cloud-dataform-v1beta1
@@ -1335,7 +1283,7 @@ libraries:
       wrapper_of:
         - v1:0.24
   - name: google-cloud-dataproc-v1
-    version: 1.21.0
+    version: 1.22.0
     apis:
       - path: google/cloud/dataproc/v1
         ruby:
@@ -1432,7 +1380,7 @@ libraries:
       wrapper_of:
         - v1:0.0
   - name: google-cloud-design_center-v1
-    version: 0.2.0
+    version: 0.3.0
     apis:
       - path: google/cloud/designcenter/v1
         ruby:
@@ -1900,7 +1848,7 @@ libraries:
       wrapper_of:
         - v1:0.5
   - name: google-cloud-gsuite_add_ons-v1
-    version: 1.10.0
+    version: 1.11.0
     apis:
       - path: google/cloud/gsuiteaddons/v1
         ruby:
@@ -2536,21 +2484,6 @@ libraries:
             - google/cloud/oslogin/common/common.proto
           ruby_cloud_opts:
             ruby-cloud-env-prefix: OS_LOGIN
-  - name: google-cloud-parallelstore
-    version: 2.3.0
-    apis:
-      - path: google/cloud/parallelstore/v1
-    ruby:
-      wrapper_of:
-        - v1:1.0
-  - name: google-cloud-parallelstore-v1
-    version: 1.10.0
-    apis:
-      - path: google/cloud/parallelstore/v1
-  - name: google-cloud-parallelstore-v1beta
-    version: 0.16.0
-    apis:
-      - path: google/cloud/parallelstore/v1beta
   - name: google-cloud-parameter_manager
     version: 1.1.0
     apis:
@@ -3458,11 +3391,11 @@ libraries:
           ruby_cloud_opts:
             ruby-cloud-env-prefix: SPEECH
   - name: google-cloud-sql-v1
-    version: 0.9.0
+    version: 0.10.0
     apis:
       - path: google/cloud/sql/v1
   - name: google-cloud-sql-v1beta4
-    version: 0.7.0
+    version: 0.8.0
     apis:
       - path: google/cloud/sql/v1beta4
   - name: google-cloud-storage-control
@@ -3525,14 +3458,14 @@ libraries:
     apis:
       - path: google/cloud/storagebatchoperations/v1
   - name: google-cloud-storage_insights
-    version: 2.3.0
+    version: 2.4.0
     apis:
       - path: google/cloud/storageinsights/v1
     ruby:
       wrapper_of:
         - v1:1.0
   - name: google-cloud-storage_insights-v1
-    version: 1.9.0
+    version: 1.10.0
     apis:
       - path: google/cloud/storageinsights/v1
   - name: google-cloud-storage_transfer
@@ -3753,7 +3686,7 @@ libraries:
       wrapper_of:
         - v1:0.0
   - name: google-cloud-universal_ledger-v1
-    version: 0.1.0
+    version: 0.3.0
     apis:
       - path: google/cloud/universalledger/v1
   - name: google-cloud-vector_search
@@ -3962,7 +3895,6 @@ libraries:
             ruby-cloud-env-prefix: VIDEO_INTELLIGENCE
     keep:
       - MIGRATING.md
-      - acceptance/google/cloud/video_intelligence/v1/video_intelligence_service_smoke_test.rb
     ruby:
       wrapper_of:
         - v1:1.2
@@ -4276,7 +4208,7 @@ libraries:
       wrapper_of:
         - v1:0.0
   - name: google-developers-developer_knowledge-v1
-    version: 0.9.0
+    version: 0.10.0
     apis:
       - path: google/developers/knowledge/v1
   - name: google-iam-client

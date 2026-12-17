@@ -90,6 +90,9 @@ module Google
       # @param [Integer] timeout Default timeout to use in requests. Optional.
       # @param [String] endpoint Override of the endpoint host name. Optional.
       #   If the param is nil, uses the default endpoint.
+      # @param [String] universe_domain Override of the universe domain. Optional.
+      #   If the param is nil, uses the configured `universe_domain`,
+      #   `ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"]`, or `"googleapis.com"`.
       # @param [String] emulator_host Datastore emulator host. Optional.
       #   If the param is nil, uses the value of the `emulator_host` config.
       # @param [String] database_id Identifier for a Datastore database in the project. If not
@@ -122,6 +125,7 @@ module Google
                    scope: nil,
                    timeout: nil,
                    endpoint: nil,
+                   universe_domain: nil,
                    emulator_host: nil,
                    database_id: nil,
                    project: nil,
@@ -130,6 +134,7 @@ module Google
         scope ||= configure.scope
         timeout ||= configure.timeout
         endpoint ||= configure.endpoint
+        universe_domain ||= configure.universe_domain
         emulator_host ||= configure.emulator_host
         database_id ||= configure.database_id
 
@@ -140,7 +145,7 @@ module Google
           return Datastore::Dataset.new(
             Datastore::Service.new(
               project_id, :this_channel_is_insecure, database_id,
-              host: emulator_host, timeout: timeout
+              host: emulator_host, timeout: timeout, universe_domain: universe_domain
             )
           )
         end
@@ -159,7 +164,7 @@ module Google
         Datastore::Dataset.new(
           Datastore::Service.new(
             project_id, credentials, database_id,
-            host: endpoint, timeout: timeout
+            host: endpoint, timeout: timeout, universe_domain: universe_domain
           )
         )
       end
@@ -185,6 +190,9 @@ module Google
       # * `timeout` - (Integer) Default timeout to use in requests.
       # * `endpoint` - (String) Override of the endpoint host name, or `nil`
       #   to use the default endpoint.
+      # * `universe_domain` - (String) Override of the universe domain, or
+      #   `nil` to use `ENV["GOOGLE_CLOUD_UNIVERSE_DOMAIN"]` or the default
+      #   universe domain (`"googleapis.com"`).
       # * `emulator_host` - (String) Host name of the emulator. Defaults to
       #   `ENV["DATASTORE_EMULATOR_HOST"]`
       #

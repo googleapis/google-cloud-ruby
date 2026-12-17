@@ -737,6 +737,17 @@ module Google
           #     machine-type with lowest rank and fallback to next rank based on
           #     availability. Machine types and instance selections with the same rank
           #     have the same preference.
+          # @!attribute [rw] disks
+          #   @return [::Array<::Google::Cloud::Batch::V1::AllocationPolicy::AttachedDisk>]
+          #     Optional. List of disks to be attached to instances created from this
+          #     selection. They override the disks specified in the instance properties.
+          # @!attribute [rw] boot_disk
+          #   @return [::Google::Cloud::Batch::V1::AllocationPolicy::Disk]
+          #     Optional. Boot disk to be created and attached to instances created from
+          #     this selection. It overrides the boot disk specified in the instance
+          #     properties.
+          #     (e.g., overriding `boot` disk type to Hyperdisk for 4th-gen machine
+          #     types)
           class InstanceSelection
             include ::Google::Protobuf::MessageExts
             extend ::Google::Protobuf::MessageExts::ClassMethods

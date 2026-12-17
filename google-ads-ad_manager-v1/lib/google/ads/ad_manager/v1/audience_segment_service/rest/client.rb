@@ -311,6 +311,7 @@ module Google
               #     **Filterable fields:**
               #
               #     * `adIdSize`
+              #     * `audienceSegmentCategories`
               #     * `categoryIds`
               #     * `dataProviderDisplayName`
               #     * `displayName`

@@ -26,6 +26,20 @@ module Google
         #   @return [::String]
         #     Identifier. The resource name of the `AdCategory`.
         #     Format: `networks/{network_code}/adCategories/{ad_category_id}`
+        # @!attribute [r] display_name
+        #   @return [::String]
+        #     Output only. Display name of the AdCategory.
+        # @!attribute [r] parent
+        #   @return [::String]
+        #     Output only. The resource name of the `AdCategory` parent.
+        #     Format: `networks/{network_code}/adCategories/{ad_category_id}`
+        # @!attribute [r] children
+        #   @return [::Array<::String>]
+        #     Output only. The resource names of the `AdCategory` children.
+        #     Format: `networks/{network_code}/adCategories/{ad_category_id}`
+        # @!attribute [r] type
+        #   @return [::Google::Ads::AdManager::V1::AdCategoryTypeEnum::AdCategoryType]
+        #     Output only. The type of the AdCategory.
         class AdCategory
           include ::Google::Protobuf::MessageExts
           extend ::Google::Protobuf::MessageExts::ClassMethods

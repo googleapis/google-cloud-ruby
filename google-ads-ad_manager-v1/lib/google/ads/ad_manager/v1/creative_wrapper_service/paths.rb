@@ -90,20 +90,20 @@ module Google
             end
 
             ##
-            # Create a fully-qualified ThirdPartyCompany resource string.
+            # Create a fully-qualified RichMediaAdsCompany resource string.
             #
             # The resource will be in the following format:
             #
-            # `networks/{network_code}/thirdPartyCompanies/{third_party_company}`
+            # `networks/{network_code}/richMediaAdsCompanies/{rich_media_ads_company}`
             #
             # @param network_code [String]
-            # @param third_party_company [String]
+            # @param rich_media_ads_company [String]
             #
             # @return [::String]
-            def third_party_company_path network_code:, third_party_company:
+            def rich_media_ads_company_path network_code:, rich_media_ads_company:
               raise ::ArgumentError, "network_code cannot contain /" if network_code.to_s.include? "/"
 
-              "networks/#{network_code}/thirdPartyCompanies/#{third_party_company}"
+              "networks/#{network_code}/richMediaAdsCompanies/#{rich_media_ads_company}"
             end
 
             extend self

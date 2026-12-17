@@ -1146,7 +1146,7 @@ module Google
               #   @param options [::Gapic::CallOptions, ::Hash]
               #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
               #
-              # @overload batch_request_buyer_accept_proposals(parent: nil, names: nil, overbooking_allowed: nil)
+              # @overload batch_request_buyer_accept_proposals(parent: nil, names: nil, allow_overbook: nil)
               #   Pass arguments to `batch_request_buyer_accept_proposals` via keyword arguments. Note that at
               #   least one keyword argument is required. To specify no parameters, or to keep all
               #   the default parameter values, pass an empty Hash as a request object (see above).
@@ -1157,7 +1157,7 @@ module Google
               #   @param names [::Array<::String>]
               #     Required. The resource names of the Proposals to request buyer accept.
               #     Format: `networks/{network_code}/proposals/{proposal_id}`
-              #   @param overbooking_allowed [::Boolean]
+              #   @param allow_overbook [::Boolean]
               #     Optional. Whether to allow overbooking when requesting buyer acceptance.
               # @yield [result, operation] Access the result along with the TransportOperation object
               # @yieldparam result [::Google::Ads::AdManager::V1::BatchRequestBuyerAcceptProposalsResponse]
@@ -1230,7 +1230,7 @@ module Google
               #   @param options [::Gapic::CallOptions, ::Hash]
               #     Overrides the default settings for this call, e.g, timeout, retries etc. Optional.
               #
-              # @overload batch_reserve_proposals(parent: nil, names: nil, overbooking_allowed: nil)
+              # @overload batch_reserve_proposals(parent: nil, names: nil, allow_overbook: nil)
               #   Pass arguments to `batch_reserve_proposals` via keyword arguments. Note that at
               #   least one keyword argument is required. To specify no parameters, or to keep all
               #   the default parameter values, pass an empty Hash as a request object (see above).
@@ -1241,7 +1241,7 @@ module Google
               #   @param names [::Array<::String>]
               #     Required. The resource names of the Proposals to reserve.
               #     Format: `networks/{network_code}/proposals/{proposal_id}`
-              #   @param overbooking_allowed [::Boolean]
+              #   @param allow_overbook [::Boolean]
               #     Optional. Whether to allow overbooking when reserving inventory.
               # @yield [result, operation] Access the result along with the TransportOperation object
               # @yieldparam result [::Google::Ads::AdManager::V1::BatchReserveProposalsResponse]

@@ -307,7 +307,6 @@ module Google
               #
               #     * `address`
               #     * `comment`
-              #     * `companyId`
               #     * `creditStatus`
               #     * `displayName`
               #     * `email`

@@ -40,6 +40,9 @@ module Google
         # @!attribute [r] transcode_status
         #   @return [::Google::Ads::AdManager::V1::VideoTranscodeStatusEnum::VideoTranscodeStatus]
         #     Output only. Server side transcoding status of the current slate.
+        # @!attribute [r] hevc_transcode_status
+        #   @return [::Google::Ads::AdManager::V1::VideoTranscodeStatusEnum::VideoTranscodeStatus]
+        #     Output only. Server side HEVC transcoding status of the current slate.
         # @!attribute [rw] video_source_url
         #   @return [::String]
         #     Optional. The location of the original asset if publisher provided and

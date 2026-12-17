@@ -42,6 +42,23 @@ module Google
             end
 
             ##
+            # Create a fully-qualified Application resource string.
+            #
+            # The resource will be in the following format:
+            #
+            # `networks/{network_code}/applications/{application}`
+            #
+            # @param network_code [String]
+            # @param application [String]
+            #
+            # @return [::String]
+            def application_path network_code:, application:
+              raise ::ArgumentError, "network_code cannot contain /" if network_code.to_s.include? "/"
+
+              "networks/#{network_code}/applications/#{application}"
+            end
+
+            ##
             # Create a fully-qualified Label resource string.
             #
             # The resource will be in the following format:

@@ -230,6 +230,11 @@ module Google
                   initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
                 }
 
+                default_config.rpcs.fetch_shared_template_revision_assessment_report.timeout = 60.0
+                default_config.rpcs.fetch_shared_template_revision_assessment_report.retry_policy = {
+                  initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                }
+
                 default_config.rpcs.create_catalog_template_revision.timeout = 60.0
 
                 default_config.rpcs.get_catalog_template_revision.timeout = 60.0
@@ -239,6 +244,11 @@ module Google
 
                 default_config.rpcs.list_catalog_template_revisions.timeout = 60.0
                 default_config.rpcs.list_catalog_template_revisions.retry_policy = {
+                  initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
+                }
+
+                default_config.rpcs.fetch_catalog_template_revision_assessment_report.timeout = 60.0
+                default_config.rpcs.fetch_catalog_template_revision_assessment_report.retry_policy = {
                   initial_delay: 1.0, max_delay: 10.0, multiplier: 1.3, retry_codes: [14]
                 }
 
@@ -5061,6 +5071,92 @@ module Google
             end
 
             ##
+            # Fetches the assessment report of a shared template revision if present.
+            #
+            # @overload fetch_shared_template_revision_assessment_report(request, options = nil)
+            #   Pass arguments to `fetch_shared_template_revision_assessment_report` via a request object, either of type
+            #   {::Google::Cloud::DesignCenter::V1::FetchSharedTemplateRevisionAssessmentReportRequest} or an equivalent Hash.
+            #
+            #   @param request [::Google::Cloud::DesignCenter::V1::FetchSharedTemplateRevisionAssessmentReportRequest, ::Hash]
+            #     A request object representing the call parameters. Required. To specify no
+            #     parameters, or to keep all the default parameter values, pass an empty Hash.
+            #   @param options [::Gapic::CallOptions, ::Hash]
+            #     Overrides the default settings for this call, e.g, timeout, retries, etc. Optional.
+            #
+            # @overload fetch_shared_template_revision_assessment_report(name: nil)
+            #   Pass arguments to `fetch_shared_template_revision_assessment_report` via keyword arguments. Note that at
+            #   least one keyword argument is required. To specify no parameters, or to keep all
+            #   the default parameter values, pass an empty Hash as a request object (see above).
+            #
+            #   @param name [::String]
+            #     Required. The shared template revision name in the following format:
+            #     `projects/{project}/locations/{location}/spaces/{space}/sharedTemplates/{shared_template}/revisions/{revision}`
+            #
+            # @yield [response, operation] Access the result along with the RPC operation
+            # @yieldparam response [::Google::Cloud::DesignCenter::V1::FetchSharedTemplateRevisionAssessmentReportResponse]
+            # @yieldparam operation [::GRPC::ActiveCall::Operation]
+            #
+            # @return [::Google::Cloud::DesignCenter::V1::FetchSharedTemplateRevisionAssessmentReportResponse]
+            #
+            # @raise [::Google::Cloud::Error] if the RPC is aborted.
+            #
+            # @example Basic example
+            #   require "google/cloud/design_center/v1"
+            #
+            #   # Create a client object. The client can be reused for multiple calls.
+            #   client = Google::Cloud::DesignCenter::V1::DesignCenter::Client.new
+            #
+            #   # Create a request. To set request fields, pass in keyword arguments.
+            #   request = Google::Cloud::DesignCenter::V1::FetchSharedTemplateRevisionAssessmentReportRequest.new
+            #
+            #   # Call the fetch_shared_template_revision_assessment_report method.
+            #   result = client.fetch_shared_template_revision_assessment_report request
+            #
+            #   # The returned object is of type Google::Cloud::DesignCenter::V1::FetchSharedTemplateRevisionAssessmentReportResponse.
+            #   p result
+            #
+            def fetch_shared_template_revision_assessment_report request, options = nil
+              raise ::ArgumentError, "request must be provided" if request.nil?
+
+              request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::DesignCenter::V1::FetchSharedTemplateRevisionAssessmentReportRequest
+
+              # Converts hash and nil to an options object
+              options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+              # Customize the options with defaults
+              metadata = @config.rpcs.fetch_shared_template_revision_assessment_report.metadata.to_h
+
+              # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+              metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                lib_name: @config.lib_name, lib_version: @config.lib_version,
+                gapic_version: ::Google::Cloud::DesignCenter::V1::VERSION
+              metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+              metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+              header_params = {}
+              if request.name
+                header_params["name"] = request.name
+              end
+
+              request_params_header = header_params.map { |k, v| "#{k}=#{v}" }.join("&")
+              metadata[:"x-goog-request-params"] ||= request_params_header
+
+              options.apply_defaults timeout:      @config.rpcs.fetch_shared_template_revision_assessment_report.timeout,
+                                     metadata:     metadata,
+                                     retry_policy: @config.rpcs.fetch_shared_template_revision_assessment_report.retry_policy
+
+              options.apply_defaults timeout:      @config.timeout,
+                                     metadata:     @config.metadata,
+                                     retry_policy: @config.retry_policy
+
+              @design_center_stub.call_rpc :fetch_shared_template_revision_assessment_report, request, options: options do |response, operation|
+                yield response, operation if block_given?
+              end
+            rescue ::GRPC::BadStatus => e
+              raise ::Google::Cloud::Error.from_error(e)
+            end
+
+            ##
             # Creates a template revision.
             #
             # @overload create_catalog_template_revision(request, options = nil)
@@ -5346,6 +5442,92 @@ module Google
                 response = ::Gapic::PagedEnumerable.new @design_center_stub, :list_catalog_template_revisions, request, response, operation, options
                 yield response, operation if block_given?
                 throw :response, response
+              end
+            rescue ::GRPC::BadStatus => e
+              raise ::Google::Cloud::Error.from_error(e)
+            end
+
+            ##
+            # Fetches the assessment report of a catalog template revision if present.
+            #
+            # @overload fetch_catalog_template_revision_assessment_report(request, options = nil)
+            #   Pass arguments to `fetch_catalog_template_revision_assessment_report` via a request object, either of type
+            #   {::Google::Cloud::DesignCenter::V1::FetchCatalogTemplateRevisionAssessmentReportRequest} or an equivalent Hash.
+            #
+            #   @param request [::Google::Cloud::DesignCenter::V1::FetchCatalogTemplateRevisionAssessmentReportRequest, ::Hash]
+            #     A request object representing the call parameters. Required. To specify no
+            #     parameters, or to keep all the default parameter values, pass an empty Hash.
+            #   @param options [::Gapic::CallOptions, ::Hash]
+            #     Overrides the default settings for this call, e.g, timeout, retries, etc. Optional.
+            #
+            # @overload fetch_catalog_template_revision_assessment_report(name: nil)
+            #   Pass arguments to `fetch_catalog_template_revision_assessment_report` via keyword arguments. Note that at
+            #   least one keyword argument is required. To specify no parameters, or to keep all
+            #   the default parameter values, pass an empty Hash as a request object (see above).
+            #
+            #   @param name [::String]
+            #     Required. The catalog template revision name in the following format:
+            #     `projects/{project}/locations/{location}/spaces/{space}/catalogs/{catalog}/templates/{template}/revisions/{revision}`
+            #
+            # @yield [response, operation] Access the result along with the RPC operation
+            # @yieldparam response [::Google::Cloud::DesignCenter::V1::FetchCatalogTemplateRevisionAssessmentReportResponse]
+            # @yieldparam operation [::GRPC::ActiveCall::Operation]
+            #
+            # @return [::Google::Cloud::DesignCenter::V1::FetchCatalogTemplateRevisionAssessmentReportResponse]
+            #
+            # @raise [::Google::Cloud::Error] if the RPC is aborted.
+            #
+            # @example Basic example
+            #   require "google/cloud/design_center/v1"
+            #
+            #   # Create a client object. The client can be reused for multiple calls.
+            #   client = Google::Cloud::DesignCenter::V1::DesignCenter::Client.new
+            #
+            #   # Create a request. To set request fields, pass in keyword arguments.
+            #   request = Google::Cloud::DesignCenter::V1::FetchCatalogTemplateRevisionAssessmentReportRequest.new
+            #
+            #   # Call the fetch_catalog_template_revision_assessment_report method.
+            #   result = client.fetch_catalog_template_revision_assessment_report request
+            #
+            #   # The returned object is of type Google::Cloud::DesignCenter::V1::FetchCatalogTemplateRevisionAssessmentReportResponse.
+            #   p result
+            #
+            def fetch_catalog_template_revision_assessment_report request, options = nil
+              raise ::ArgumentError, "request must be provided" if request.nil?
+
+              request = ::Gapic::Protobuf.coerce request, to: ::Google::Cloud::DesignCenter::V1::FetchCatalogTemplateRevisionAssessmentReportRequest
+
+              # Converts hash and nil to an options object
+              options = ::Gapic::CallOptions.new(**options.to_h) if options.respond_to? :to_h
+
+              # Customize the options with defaults
+              metadata = @config.rpcs.fetch_catalog_template_revision_assessment_report.metadata.to_h
+
+              # Set x-goog-api-client, x-goog-user-project and x-goog-api-version headers
+              metadata[:"x-goog-api-client"] ||= ::Gapic::Headers.x_goog_api_client \
+                lib_name: @config.lib_name, lib_version: @config.lib_version,
+                gapic_version: ::Google::Cloud::DesignCenter::V1::VERSION
+              metadata[:"x-goog-api-version"] = API_VERSION unless API_VERSION.empty?
+              metadata[:"x-goog-user-project"] = @quota_project_id if @quota_project_id
+
+              header_params = {}
+              if request.name
+                header_params["name"] = request.name
+              end
+
+              request_params_header = header_params.map { |k, v| "#{k}=#{v}" }.join("&")
+              metadata[:"x-goog-request-params"] ||= request_params_header
+
+              options.apply_defaults timeout:      @config.rpcs.fetch_catalog_template_revision_assessment_report.timeout,
+                                     metadata:     metadata,
+                                     retry_policy: @config.rpcs.fetch_catalog_template_revision_assessment_report.retry_policy
+
+              options.apply_defaults timeout:      @config.timeout,
+                                     metadata:     @config.metadata,
+                                     retry_policy: @config.retry_policy
+
+              @design_center_stub.call_rpc :fetch_catalog_template_revision_assessment_report, request, options: options do |response, operation|
+                yield response, operation if block_given?
               end
             rescue ::GRPC::BadStatus => e
               raise ::Google::Cloud::Error.from_error(e)
@@ -8574,6 +8756,11 @@ module Google
                 #
                 attr_reader :list_shared_template_revisions
                 ##
+                # RPC-specific configuration for `fetch_shared_template_revision_assessment_report`
+                # @return [::Gapic::Config::Method]
+                #
+                attr_reader :fetch_shared_template_revision_assessment_report
+                ##
                 # RPC-specific configuration for `create_catalog_template_revision`
                 # @return [::Gapic::Config::Method]
                 #
@@ -8588,6 +8775,11 @@ module Google
                 # @return [::Gapic::Config::Method]
                 #
                 attr_reader :list_catalog_template_revisions
+                ##
+                # RPC-specific configuration for `fetch_catalog_template_revision_assessment_report`
+                # @return [::Gapic::Config::Method]
+                #
+                attr_reader :fetch_catalog_template_revision_assessment_report
                 ##
                 # RPC-specific configuration for `delete_catalog_template_revision`
                 # @return [::Gapic::Config::Method]
@@ -8829,12 +9021,16 @@ module Google
                   @get_shared_template_revision = ::Gapic::Config::Method.new get_shared_template_revision_config
                   list_shared_template_revisions_config = parent_rpcs.list_shared_template_revisions if parent_rpcs.respond_to? :list_shared_template_revisions
                   @list_shared_template_revisions = ::Gapic::Config::Method.new list_shared_template_revisions_config
+                  fetch_shared_template_revision_assessment_report_config = parent_rpcs.fetch_shared_template_revision_assessment_report if parent_rpcs.respond_to? :fetch_shared_template_revision_assessment_report
+                  @fetch_shared_template_revision_assessment_report = ::Gapic::Config::Method.new fetch_shared_template_revision_assessment_report_config
                   create_catalog_template_revision_config = parent_rpcs.create_catalog_template_revision if parent_rpcs.respond_to? :create_catalog_template_revision
                   @create_catalog_template_revision = ::Gapic::Config::Method.new create_catalog_template_revision_config
                   get_catalog_template_revision_config = parent_rpcs.get_catalog_template_revision if parent_rpcs.respond_to? :get_catalog_template_revision
                   @get_catalog_template_revision = ::Gapic::Config::Method.new get_catalog_template_revision_config
                   list_catalog_template_revisions_config = parent_rpcs.list_catalog_template_revisions if parent_rpcs.respond_to? :list_catalog_template_revisions
                   @list_catalog_template_revisions = ::Gapic::Config::Method.new list_catalog_template_revisions_config
+                  fetch_catalog_template_revision_assessment_report_config = parent_rpcs.fetch_catalog_template_revision_assessment_report if parent_rpcs.respond_to? :fetch_catalog_template_revision_assessment_report
+                  @fetch_catalog_template_revision_assessment_report = ::Gapic::Config::Method.new fetch_catalog_template_revision_assessment_report_config
                   delete_catalog_template_revision_config = parent_rpcs.delete_catalog_template_revision if parent_rpcs.respond_to? :delete_catalog_template_revision
                   @delete_catalog_template_revision = ::Gapic::Config::Method.new delete_catalog_template_revision_config
                   create_application_config = parent_rpcs.create_application if parent_rpcs.respond_to? :create_application

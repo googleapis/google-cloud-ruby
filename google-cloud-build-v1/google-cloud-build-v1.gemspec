@@ -25,4 +25,6 @@ Gem::Specification.new do |gem|
 
   gem.add_dependency "gapic-common", "~> 1.6"
   gem.add_dependency "google-cloud-errors", "~> 1.0"
+  gem.add_dependency "google-cloud-location", "~> 1.0"
+  gem.add_dependency "google-iam-v1", "~> 1.3"
 end

@@ -2083,6 +2083,78 @@ module Google
       end
 
       ##
+      # Create a new client object for SemanticGovernancePolicyService.
+      #
+      # By default, this returns an instance of
+      # [Google::Cloud::AIPlatform::V1::SemanticGovernancePolicyService::Client](https://cloud.google.com/ruby/docs/reference/google-cloud-ai_platform-v1/latest/Google-Cloud-AIPlatform-V1-SemanticGovernancePolicyService-Client)
+      # for a gRPC client for version V1 of the API.
+      # However, you can specify a different API version by passing it in the
+      # `version` parameter. If the SemanticGovernancePolicyService service is
+      # supported by that API version, and the corresponding gem is available, the
+      # appropriate versioned client will be returned.
+      # You can also specify a different transport by passing `:rest` or `:grpc` in
+      # the `transport` parameter.
+      #
+      # Raises an exception if the currently installed versioned client gem for the
+      # given API version does not support the given transport of the SemanticGovernancePolicyService service.
+      # You can determine whether the method will succeed by calling
+      # {Google::Cloud::AIPlatform.semantic_governance_policy_service_available?}.
+      #
+      # ## About SemanticGovernancePolicyService
+      #
+      # Manages SemanticGovernancePolicies.
+      # A SemanticGovernancePolicy is a resource that represents a user-specified
+      # policy applied to an Agent and optionally a specific Tool within that Agent.
+      #
+      # @param version [::String, ::Symbol] The API version to connect to. Optional.
+      #   Defaults to `:v1`.
+      # @param transport [:grpc, :rest] The transport to use. Defaults to `:grpc`.
+      # @return [::Object] A client object for the specified version.
+      #
+      def self.semantic_governance_policy_service version: :v1, transport: :grpc, &block
+        require "google/cloud/ai_platform/#{version.to_s.downcase}"
+
+        package_name = Google::Cloud::AIPlatform
+                       .constants
+                       .select { |sym| sym.to_s.downcase == version.to_s.downcase.tr("_", "") }
+                       .first
+        service_module = Google::Cloud::AIPlatform.const_get(package_name).const_get(:SemanticGovernancePolicyService)
+        service_module = service_module.const_get(:Rest) if transport == :rest
+        service_module.const_get(:Client).new(&block)
+      end
+
+      ##
+      # Determines whether the SemanticGovernancePolicyService service is supported by the current client.
+      # If true, you can retrieve a client object by calling {Google::Cloud::AIPlatform.semantic_governance_policy_service}.
+      # If false, that method will raise an exception. This could happen if the given
+      # API version does not exist or does not support the SemanticGovernancePolicyService service,
+      # or if the versioned client gem needs an update to support the SemanticGovernancePolicyService service.
+      #
+      # @param version [::String, ::Symbol] The API version to connect to. Optional.
+      #   Defaults to `:v1`.
+      # @param transport [:grpc, :rest] The transport to use. Defaults to `:grpc`.
+      # @return [boolean] Whether the service is available.
+      #
+      def self.semantic_governance_policy_service_available? version: :v1, transport: :grpc
+        require "google/cloud/ai_platform/#{version.to_s.downcase}"
+        package_name = Google::Cloud::AIPlatform
+                       .constants
+                       .select { |sym| sym.to_s.downcase == version.to_s.downcase.tr("_", "") }
+                       .first
+        return false unless package_name
+        service_module = Google::Cloud::AIPlatform.const_get package_name
+        return false unless service_module.const_defined? :SemanticGovernancePolicyService
+        service_module = service_module.const_get :SemanticGovernancePolicyService
+        if transport == :rest
+          return false unless service_module.const_defined? :Rest
+          service_module = service_module.const_get :Rest
+        end
+        service_module.const_defined? :Client
+      rescue ::LoadError
+        false
+      end
+
+      ##
       # Create a new client object for SessionService.
       #
       # By default, this returns an instance of

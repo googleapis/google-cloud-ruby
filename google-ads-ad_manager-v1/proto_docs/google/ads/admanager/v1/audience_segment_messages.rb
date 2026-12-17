@@ -58,10 +58,17 @@ module Google
         #     Required. Display name of the `AudienceSegment`. The attribute has a
         #     maximum length of 255 characters.
         # @!attribute [rw] category_ids
+        #   @deprecated This field is deprecated and may be removed in the next major version update.
         #   @return [::Array<::Integer>]
-        #     Optional. Unordered list. IDs of the categories that this audience segment
-        #     belongs to. See `segment_categories` for additional information about the
-        #     categories.
+        #     Optional. Unordered list. Deprecated: Use `audience_segment_categories`
+        #     instead. IDs of the categories that this audience segment belongs to. See
+        #     `segment_categories` for additional information about the categories.
+        # @!attribute [rw] audience_segment_categories
+        #   @return [::Array<::String>]
+        #     Optional. Unordered list. The resource names of the
+        #     {::Google::Ads::AdManager::V1::AudienceSegmentCategory AudienceSegmentCategory}
+        #     resources that this audience segment belongs to. Format:
+        #     `networks/{network_code}/audienceSegmentCategories/{audience_segment_category_id}`
         # @!attribute [rw] description
         #   @return [::String]
         #     Optional. Description of the `AudienceSegment`. This has a maximum length

@@ -2799,6 +2799,60 @@ class ::Google::Cloud::DesignCenter::V1::DesignCenter::Rest::ClientTest < Minite
     end
   end
 
+  def test_fetch_shared_template_revision_assessment_report
+    # Create test objects.
+    client_result = ::Google::Cloud::DesignCenter::V1::FetchSharedTemplateRevisionAssessmentReportResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+
+    fetch_shared_template_revision_assessment_report_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::DesignCenter::V1::DesignCenter::Rest::ServiceStub.stub :transcode_fetch_shared_template_revision_assessment_report_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, fetch_shared_template_revision_assessment_report_client_stub do
+        # Create client
+        c = ::Google::Cloud::DesignCenter::V1::DesignCenter::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.fetch_shared_template_revision_assessment_report({ name: name }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.fetch_shared_template_revision_assessment_report name: name do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.fetch_shared_template_revision_assessment_report ::Google::Cloud::DesignCenter::V1::FetchSharedTemplateRevisionAssessmentReportRequest.new(name: name) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.fetch_shared_template_revision_assessment_report({ name: name }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.fetch_shared_template_revision_assessment_report(::Google::Cloud::DesignCenter::V1::FetchSharedTemplateRevisionAssessmentReportRequest.new(name: name), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, fetch_shared_template_revision_assessment_report_client_stub.call_count
+      end
+    end
+  end
+
   def test_create_catalog_template_revision
     # Create test objects.
     client_result = ::Google::Longrunning::Operation.new
@@ -2963,6 +3017,60 @@ class ::Google::Cloud::DesignCenter::V1::DesignCenter::Rest::ClientTest < Minite
 
         # Verify method calls
         assert_equal 5, list_catalog_template_revisions_client_stub.call_count
+      end
+    end
+  end
+
+  def test_fetch_catalog_template_revision_assessment_report
+    # Create test objects.
+    client_result = ::Google::Cloud::DesignCenter::V1::FetchCatalogTemplateRevisionAssessmentReportResponse.new
+    http_response = OpenStruct.new body: client_result.to_json
+
+    call_options = {}
+
+    # Create request parameters for a unary method.
+    name = "hello world"
+
+    fetch_catalog_template_revision_assessment_report_client_stub = ClientStub.new http_response do |_verb, uri:, body:, params:, options:, method_name:|
+      assert options.metadata.key? :"x-goog-api-client"
+      assert options.metadata[:"x-goog-api-client"].include? "rest"
+      refute options.metadata[:"x-goog-api-client"].include? "grpc"
+    end
+
+    ::Google::Cloud::DesignCenter::V1::DesignCenter::Rest::ServiceStub.stub :transcode_fetch_catalog_template_revision_assessment_report_request, ["", "", {}] do
+      Gapic::Rest::ClientStub.stub :new, fetch_catalog_template_revision_assessment_report_client_stub do
+        # Create client
+        c = ::Google::Cloud::DesignCenter::V1::DesignCenter::Rest::Client.new do |config|
+          config.credentials = :dummy_value
+        end
+
+        # Use hash object
+        c.fetch_catalog_template_revision_assessment_report({ name: name }) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use named arguments
+        c.fetch_catalog_template_revision_assessment_report name: name do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object
+        c.fetch_catalog_template_revision_assessment_report ::Google::Cloud::DesignCenter::V1::FetchCatalogTemplateRevisionAssessmentReportRequest.new(name: name) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use hash object with options
+        c.fetch_catalog_template_revision_assessment_report({ name: name }, call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Use protobuf object with options
+        c.fetch_catalog_template_revision_assessment_report(::Google::Cloud::DesignCenter::V1::FetchCatalogTemplateRevisionAssessmentReportRequest.new(name: name), call_options) do |_result, response|
+          assert_equal http_response, response.underlying_op
+        end
+
+        # Verify method calls
+        assert_equal 5, fetch_catalog_template_revision_assessment_report_client_stub.call_count
       end
     end
   end
