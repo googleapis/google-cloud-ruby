@@ -67,11 +67,11 @@ module Google
             policy_str = escape_characters p.to_json
 
             policy = Base64.strict_encode64(policy_str).force_encoding "utf-8"
+            url = post_object_ext_url scheme, virtual_hosted_style, bucket_bound_hostname
             signature = generate_signature s, policy
 
             post_fields["x-goog-signature"] = signature
             post_fields["policy"] = policy
-            url = post_object_ext_url scheme, virtual_hosted_style, bucket_bound_hostname
             hostname = "#{url}#{bucket_path path_style?(virtual_hosted_style, bucket_bound_hostname)}"
             Google::Cloud::Storage::PostObject.new hostname, post_fields
           end
@@ -339,16 +339,14 @@ module Google
           ##
           # The external url to the file.
           def post_object_ext_url scheme, virtual_hosted_style, bucket_bound_hostname
-            url = GOOGLEAPIS_URL.dup
             if virtual_hosted_style
-              parts = url.split "//"
-              parts[1] = "#{@bucket_name}.#{parts[1]}/"
-              parts.join "//"
+              scheme_part, rest = @service.validated_endpoint.first.split "//", 2
+              "#{scheme_part}//#{@bucket_name}.#{rest}/"
             elsif bucket_bound_hostname
               raise ArgumentError, "scheme is required" unless scheme
               URI "#{scheme.to_s.downcase}://#{bucket_bound_hostname}/"
             else
-              url
+              @service.validated_endpoint.first
             end
           end
 

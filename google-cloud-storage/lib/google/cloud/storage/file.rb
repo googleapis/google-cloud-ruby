@@ -1693,13 +1693,24 @@ module Google
         # {Bucket::DefaultAcl#public!}) To share a file that is not public see
         # {#signed_url}.
         #
+        # The scheme, host, port (if non-default), and any path prefix are taken
+        # from the client's configured `endpoint`, or from its `universe_domain`
+        # when no endpoint is set; `protocol`, if given, overrides the scheme.
+        # Clients configured with a private, Private Service Connect, or
+        # emulator endpoint therefore get URLs on that endpoint.
+        #
         # @see https://cloud.google.com/storage/docs/access-public-data
         #   Accessing Public Data
         #
-        # @param [String] protocol The protocol to use for the URL. Default is
-        #   `HTTPS`.
+        # @param [String, Symbol] protocol The protocol to use for the URL.
+        #   Optional. When omitted, the scheme of the configured endpoint is
+        #   used (`https` for the default endpoint and for `universe_domain`
+        #   endpoints). Pass `protocol: :https` to always force HTTPS.
         #
         # @return [String]
+        #
+        # @raise [ArgumentError] If the configured endpoint is not an HTTP/HTTPS
+        #   URL with a host, or contains userinfo, a query, or a fragment.
         #
         # @example
         #   require "google/cloud/storage"
@@ -1719,8 +1730,19 @@ module Google
         #   file = bucket.file "avatars/heidi/400x400.png"
         #   public_url = file.public_url protocol: "http"
         #
-        def public_url protocol: :https
-          "#{protocol}://storage.googleapis.com/#{bucket}/#{name}"
+        # @example Force HTTPS on a client with an HTTP endpoint:
+        #   require "google/cloud/storage"
+        #
+        #   storage = Google::Cloud::Storage.new endpoint: "http://storage.example.com/"
+        #
+        #   bucket = storage.bucket "my-todo-app"
+        #   file = bucket.file "avatars/heidi/400x400.png"
+        #   public_url = file.public_url protocol: :https
+        #
+        def public_url protocol: nil
+          base_url = service ? service.validated_endpoint.first : GOOGLEAPIS_URL
+          base_url = base_url.sub %r{\Ahttps?(?=://)}i, protocol.to_s.downcase if protocol
+          "#{base_url}/#{bucket}/#{name}"
         end
         alias url public_url
 

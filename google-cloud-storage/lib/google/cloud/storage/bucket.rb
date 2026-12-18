@@ -2612,6 +2612,9 @@ module Google
         # steps in [Service Account Authentication](
         # https://cloud.google.com/iam/docs/service-accounts).
         #
+        # The returned `post.url` uses the client's configured `endpoint` (or
+        # `universe_domain`).
+        #
         # @see https://cloud.google.com/storage/docs/xml-api/post-object
         #
         # @param [String] path Path to the file in Google Cloud Storage.
@@ -2649,6 +2652,7 @@ module Google
         #   are missing. Service account credentials are acquired by following the
         #   steps in [Service Account Authentication](
         #   https://cloud.google.com/iam/docs/service-accounts).
+        # @raise [ArgumentError] If the configured endpoint is not a valid http/https URL.
         #
         # @example
         #   require "google/cloud/storage"
@@ -2819,16 +2823,19 @@ module Google
         #   policy conditions that every upload must satisfy. For example:
         #   `[["eq", "$Content-Type", "image/jpeg"]]`. Optional. See [Signatures - Policy
         #   document](https://cloud.google.com/storage/docs/authentication/signatures#policy-document).
-        # @param [String] scheme The URL scheme. The default value is `HTTPS`.
+        # @param [String] scheme The URL scheme. Only used with
+        #   `bucket_bound_hostname`; otherwise the scheme of the configured
+        #   endpoint (or `universe_domain`) is used. The default value is `HTTPS`.
         # @param [Boolean] virtual_hosted_style Whether to use a virtual hosted-style
-        #   hostname, which adds the bucket into the host portion of the URI rather
-        #   than the path, e.g. `https://mybucket.storage.googleapis.com/...`.
-        #   The default value of `false` uses the
-        #   form of `https://storage.googleapis.com/mybucket`.
+        #   hostname, which adds the bucket into the host portion of the configured
+        #   endpoint (or `universe_domain`) rather than the path, e.g.
+        #   `https://mybucket.storage.googleapis.com/...`. The default value of `false`
+        #   appends the bucket to the path, e.g.
+        #   `https://storage.googleapis.com/mybucket/`.
         # @param [String] bucket_bound_hostname Use a bucket-bound hostname, which
-        #   replaces the `storage.googleapis.com` host with the name of a `CNAME`
-        #   bucket, e.g. a bucket named `gcs-subdomain.my.domain.tld`, or a Google
-        #   Cloud Load Balancer which routes to a bucket you own, e.g.
+        #   replaces the configured endpoint (or `universe_domain`) with the name of a
+        #   `CNAME` bucket, e.g. a bucket named `gcs-subdomain.my.domain.tld`, or a
+        #   Google Cloud Load Balancer which routes to a bucket you own, e.g.
         #   `my-load-balancer-domain.tld`.
         #
         # @return [PostObject] An object containing the URL, fields, and values needed to
@@ -2837,6 +2844,7 @@ module Google
         # @raise [SignedUrlUnavailable] If the service account credentials are missing.
         #   Service account credentials are acquired by following the steps in [Service
         #   Account Authentication](https://cloud.google.com/iam/docs/service-accounts).
+        # @raise [ArgumentError] If the configured endpoint is not a valid http/https URL.
         #
         # @example
         #   require "google/cloud/storage"
