@@ -13,6 +13,9 @@
 # limitations under the License.
 
 require "minitest/autorun"
+# Load the library before the tests capture stderr, so that warnings printed
+# while dependencies load are not mistaken for output from the samples.
+require "google/cloud/dlp"
 require_relative "../sample"
 
 describe "DLP sample" do
