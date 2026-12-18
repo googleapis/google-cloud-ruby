@@ -127,6 +127,18 @@ describe Google::Cloud::Storage::Bucket, :generate_signed_post_policy_v4, :mock_
     _(post.url).must_equal "http://cdn.example.com/"
   end
 
+  it "skips endpoint validation with bucket_bound_hostname" do
+    service = Google::Cloud::Storage::Service.new project, credentials, host: "localhost:9000"
+    bucket = build_bucket service
+
+    post = bucket.generate_signed_post_policy_v4 file_path,
+                                                 issuer: "native_client_email",
+                                                 signer: signer,
+                                                 scheme: "http",
+                                                 bucket_bound_hostname: "cdn.example.com"
+    _(post.url).must_equal "http://cdn.example.com/"
+  end
+
   ["storage.example.com/", "localhost:9000", "", "ftp://example.com/"].each do |bad_endpoint|
     [false, true].each do |virtual_hosted_style|
       it "raises ArgumentError without calling signer for an invalid endpoint (#{bad_endpoint.inspect}, virtual_hosted_style: #{virtual_hosted_style})" do
