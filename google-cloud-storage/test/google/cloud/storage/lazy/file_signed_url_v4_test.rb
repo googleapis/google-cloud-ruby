@@ -179,6 +179,70 @@ describe Google::Cloud::Storage::Project, :signed_url, :v4, :lazy, :mock_storage
     end
   end
 
+  describe "Supports custom endpoint" do
+    let(:custom_universe_domain) { "mydomain1.com" }
+    let(:custom_endpoint) { "https://storage.#{custom_universe_domain}/" }
+
+    it "returns signed_url with custom universe_domain" do
+      service = Google::Cloud::Storage::Service.new project, credentials, universe_domain: custom_universe_domain
+      lazy_file = Google::Cloud::Storage::File.new_lazy bucket_name, file_name, service
+
+      Time.stub :now, Time.new(2012,1,1,0,0,0, "+00:00") do
+        signing_key_mock = Minitest::Mock.new
+        signing_key_mock.expect :is_a?, false, [Proc]
+        signing_key_mock.expect :sign, "native-signature", [
+          OpenSSL::Digest::SHA256,
+          "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\n51083551bf82e79fc763d296b3b601abe50cf25dea82d5265adc883b9855f538"
+        ]
+
+        credentials.issuer = "native_client_email"
+        credentials.signing_key = signing_key_mock
+
+        signed_url = URI(lazy_file.signed_url(version: :v4))
+        _(signed_url.host).must_equal URI(custom_endpoint).host
+        signing_key_mock.verify
+      end
+    end
+
+    it "returns signed_url with custom endpoint" do
+      service = Google::Cloud::Storage::Service.new project, credentials, host: custom_endpoint
+      lazy_file = Google::Cloud::Storage::File.new_lazy bucket_name, file_name, service
+
+      Time.stub :now, Time.new(2012,1,1,0,0,0, "+00:00") do
+        signing_key_mock = Minitest::Mock.new
+        signing_key_mock.expect :is_a?, false, [Proc]
+        signing_key_mock.expect :sign, "native-signature", [
+          OpenSSL::Digest::SHA256,
+          "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\n51083551bf82e79fc763d296b3b601abe50cf25dea82d5265adc883b9855f538"
+        ]
+
+        signed_url = URI(lazy_file.signed_url(issuer: "native_client_email", signing_key: signing_key_mock, version: :v4))
+        _(signed_url.host).must_equal URI(custom_endpoint).host
+        signing_key_mock.verify
+      end
+    end
+
+    it "returns signed_url with custom HTTP endpoint and non-default port" do
+      service = Google::Cloud::Storage::Service.new project, credentials, host: "http://localhost:9000/"
+      lazy_file = Google::Cloud::Storage::File.new_lazy bucket_name, file_name, service
+
+      Time.stub :now, Time.new(2012,1,1,0,0,0, "+00:00") do
+        signing_key_mock = Minitest::Mock.new
+        signing_key_mock.expect :is_a?, false, [Proc]
+        signing_key_mock.expect :sign, "native-signature", [
+          OpenSSL::Digest::SHA256,
+          "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\n771fb1c3bcbc6791a29d417511e72cdd799d9cbef0866fe8a53538793b35c188"
+        ]
+
+        signed_url = URI(lazy_file.signed_url(issuer: "native_client_email", signing_key: signing_key_mock, version: :v4))
+        _(signed_url.scheme).must_equal "http"
+        _(signed_url.host).must_equal "localhost"
+        _(signed_url.port).must_equal 9000
+        signing_key_mock.verify
+      end
+    end
+  end
+
   class PoisonSigningKey
     def sign kind, sig
       raise "The wrong signing_key was used"
