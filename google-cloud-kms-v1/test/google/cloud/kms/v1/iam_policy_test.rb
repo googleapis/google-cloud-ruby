@@ -319,6 +319,31 @@ class ::Google::Cloud::Kms::V1::IAMPolicy::ClientTest < Minitest::Test
     end
   end
 
+  def test_credentials_accepts_auth_base_client_objects
+    with_universe_domain_env TPC_UNIVERSE do
+      base_client_creds(universe_domain: TPC_UNIVERSE).each do |creds|
+        client = new_client creds
+        assert_same creds, client.configure.credentials, creds.class.name
+        assert_equal TPC_UNIVERSE, client.iam_policy_stub.universe_domain, creds.class.name
+        assert_equal "cloudkms.#{TPC_UNIVERSE}", client.iam_policy_stub.endpoint, creds.class.name
+      end
+    end
+  end
+
+  def test_auth_base_client_universe_domain_mismatch_fails_closed
+    with_universe_domain_env nil do
+      base_client_creds(universe_domain: TPC_UNIVERSE).each do |creds|
+        assert_raises(::Gapic::UniverseDomainMismatch, creds.class.name) { new_client creds }
+      end
+    end
+  end
+
+  def test_credentials_rejects_unsupported_types
+    [42, Object.new].each do |value|
+      assert_raises(::ArgumentError, value.class.name) { new_client value }
+    end
+  end
+
   def test_nil_endpoint_inherited_from_parent_config_does_not_raise
     grpc_channel = GRPC::Core::Channel.new "localhost:8888", nil, :this_channel_is_insecure
     parent = Struct.new(:endpoint).new nil
@@ -379,6 +404,16 @@ class ::Google::Cloud::Kms::V1::IAMPolicy::ClientTest < Minitest::Test
     }
     cred_json["universe_domain"] = universe_domain if universe_domain
     Google::Auth::ServiceAccountCredentials.make_creds json_key_io: StringIO.new(cred_json.to_json)
+  end
+
+  # Builds in-memory credentials that include Google::Auth::BaseClient but are
+  # neither Google::Auth::Credentials nor Signet::OAuth2::Client objects, each
+  # reporting the given universe domain. Performs no network access.
+  def base_client_creds universe_domain:
+    [
+      Google::Auth::BearerTokenCredentials.make_creds(token: "test-token", universe_domain: universe_domain),
+      Google::Auth::APIKeyCredentials.make_creds(api_key: "test-api-key", universe_domain: universe_domain)
+    ]
   end
 
   # Runs the block with GOOGLE_CLOUD_UNIVERSE_DOMAIN set to the given value
