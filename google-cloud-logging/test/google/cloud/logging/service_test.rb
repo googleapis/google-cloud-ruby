@@ -386,4 +386,30 @@ describe Google::Cloud::Logging::Service do
     logging = Google::Cloud::Logging.new project_id: project, credentials: wrapped_creds, universe_domain: custom_universe
     _(logging.service.logging.universe_domain).must_equal custom_universe
   end
+
+  it "applies the timeout to every RPC config of each client" do
+    service = Google::Cloud::Logging::Service.new project, credentials, timeout: 5
+    [
+      [service.logging, Google::Cloud::Logging::V2::LoggingService::Client],
+      [service.sinks, Google::Cloud::Logging::V2::ConfigService::Client],
+      [service.metrics, Google::Cloud::Logging::V2::MetricsService::Client]
+    ].each do |client, klass|
+      config = client.configure
+      rpc_names = klass.configure.rpcs.methods - Object.methods
+      _(config.timeout).must_equal 5
+      _(rpc_names).wont_be :empty?
+      rpc_names.each do |rpc_name|
+        rpc = config.rpcs.send rpc_name
+        next unless rpc.respond_to? :timeout=
+        _(rpc.timeout).must_equal 5, "expected #{klass} #{rpc_name} timeout to be 5"
+      end
+    end
+  end
+
+  it "keeps the RPC default timeouts when no timeout is given" do
+    service = Google::Cloud::Logging::Service.new project, credentials
+    defaults = Google::Cloud::Logging::V2::LoggingService::Client.configure
+
+    _(service.logging.configure.rpcs.list_log_entries.timeout).must_equal defaults.rpcs.list_log_entries.timeout
+  end
 end
