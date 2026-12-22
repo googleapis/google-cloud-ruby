@@ -362,6 +362,27 @@ describe Google::Cloud::Storage::File, :mock_storage do
     end
   end
 
+  it "raises when the destination path is a symlink at gzip decompression read time" do
+    skip "File::NOFOLLOW is not supported on this platform" unless defined? ::File::NOFOLLOW
+    Dir.mktmpdir "google-cloud-gzip" do |dir|
+      dest_path = ::File.join dir, "downloaded.txt"
+      victim_path = ::File.join dir, "victim.txt"
+      ::File.binwrite victim_path, "victim-data"
+      ::File.symlink victim_path, dest_path
+
+      mock = Minitest::Mock.new
+      mock.expect :get_object, [nil, download_http_resp(gzip: true)],
+        [bucket.name, file.name], download_dest: dest_path, generation: generation, user_project: nil, options: {}
+      bucket.service.mocked_service = mock
+
+      assert_raises(Errno::ELOOP, Errno::EMLINK) { file.download dest_path, verify: :none }
+
+      _(::File.symlink?(dest_path)).must_equal true
+      _(::File.binread(victim_path)).must_equal "victim-data"
+      mock.verify
+    end
+  end
+
   gzip_failure_payloads = {
     "truncated" => ->(gzipped) { gzipped[0, gzipped.bytesize / 2] },
     "corrupt" => ->(_gzipped) { "invalid-gzip-data" },
