@@ -81,6 +81,11 @@ module Google
       # @param [Integer] upload_chunk_size The chunk size of storage upload, in bytes.
       #                  The default value is 100 MB, i.e. 104_857_600 bytes. To disable chunking and upload
       #                  the complete file regardless of size, pass 0 as the chunk size.
+      # @param [Symbol, Class] http_adapter The Faraday adapter for HTTP connections of this client, for
+      #   example `:net_http_persistent` to reuse connections. The application must install and load the
+      #   adapter. Optional. If nil, uses the google-apis-core default. Requires a google-apis-core
+      #   version that has the `adapter` client option, otherwise raises `ArgumentError`. See
+      #   `Google::Apis::ClientOptions#adapter` for the requirements of an adapter.
       # @param [String] project Alias for the `project_id` argument. Deprecated.
       # @param [String] keyfile Alias for the `credentials` argument.
       #   Deprecated.
@@ -103,7 +108,8 @@ module Google
                    timeout: nil, open_timeout: nil, read_timeout: nil,
                    send_timeout: nil, endpoint: nil, project: nil, keyfile: nil,
                    max_elapsed_time: nil, base_interval: nil, max_interval: nil,
-                   multiplier: nil, upload_chunk_size: nil, universe_domain: nil
+                   multiplier: nil, upload_chunk_size: nil, universe_domain: nil,
+                   http_adapter: nil
         scope             ||= configure.scope
         retries           ||= configure.retries
         timeout           ||= configure.timeout
@@ -118,6 +124,7 @@ module Google
         multiplier        ||= configure.multiplier
         upload_chunk_size ||= configure.upload_chunk_size
         universe_domain   ||= configure.universe_domain
+        http_adapter      ||= configure.http_adapter
 
         unless credentials.is_a? Google::Auth::Credentials
           credentials = Storage::Credentials.new credentials, scope: scope
@@ -134,7 +141,7 @@ module Google
             host: endpoint, quota_project: configure.quota_project,
             max_elapsed_time: max_elapsed_time, base_interval: base_interval,
             max_interval: max_interval, multiplier: multiplier, upload_chunk_size: upload_chunk_size,
-            universe_domain: universe_domain
+            universe_domain: universe_domain, http_adapter: http_adapter
           )
         )
       end
@@ -169,6 +176,11 @@ module Google
       # @param [Integer] upload_chunk_size The chunk size of storage upload, in bytes.
       #                  The default value is 100 MB, i.e. 104_857_600 bytes. To disable chunking and upload
       #                  the complete file regardless of size, pass 0 as the chunk size.
+      # @param [Symbol, Class] http_adapter The Faraday adapter for HTTP connections of this client, for
+      #   example `:net_http_persistent` to reuse connections. The application must install and load the
+      #   adapter. Optional. If nil, uses the google-apis-core default. Requires a google-apis-core
+      #   version that has the `adapter` client option, otherwise raises `ArgumentError`. See
+      #   `Google::Apis::ClientOptions#adapter` for the requirements of an adapter.
       #
       # @return [Google::Cloud::Storage::Project]
       #
@@ -187,7 +199,8 @@ module Google
       def self.anonymous retries: nil, timeout: nil, open_timeout: nil,
                          read_timeout: nil, send_timeout: nil, endpoint: nil,
                          max_elapsed_time: nil, base_interval: nil, max_interval: nil,
-                         multiplier: nil, upload_chunk_size: nil, universe_domain: nil
+                         multiplier: nil, upload_chunk_size: nil, universe_domain: nil,
+                         http_adapter: nil
         open_timeout ||= timeout
         read_timeout ||= timeout
         send_timeout ||= timeout
@@ -197,7 +210,7 @@ module Google
             read_timeout: read_timeout, send_timeout: send_timeout, host: endpoint,
             max_elapsed_time: max_elapsed_time, base_interval: base_interval,
             max_interval: max_interval, multiplier: multiplier, upload_chunk_size: upload_chunk_size,
-            universe_domain: universe_domain
+            universe_domain: universe_domain, http_adapter: http_adapter
           )
         )
       end
@@ -238,6 +251,8 @@ module Google
       # * `read_timeout` - (Integer) How long, in seconds, before requests time out.
       # * `send_timeout` - (Integer) How long, in seconds, before receiving response from server times out.
       # * `upload_chunk_size` - (Integer) The chunk size of storage upload, in bytes.
+      # * `http_adapter` - (Symbol, Class) The Faraday adapter for HTTP connections, or `nil` to use
+      #   the google-apis-core default.
       #
       # @return [Google::Cloud::Config] The configuration object the
       #   Google::Cloud::Storage library uses.

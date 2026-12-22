@@ -72,6 +72,55 @@ describe Google::Cloud::Storage::Project, :mock_storage do
     _(service.service.request_options.header["Accept-Encoding"]).must_be :nil?
   end
   
+  it "uses the google-apis-core default http adapter by default" do
+    service = Google::Cloud::Storage::Service.new "my-project", default_credentials
+    if service.service.client_options.respond_to? :adapter
+      default_adapter = Google::Apis::ClientOptions.default.adapter
+      assert_equal [default_adapter], [service.service.client_options.adapter]
+    end
+  end
+
+  it "sets http_adapter on one client only" do
+    skip "google-apis-core has no adapter option" unless Google::Apis::ClientOptions.method_defined? :adapter
+
+    default_adapter = Google::Apis::ClientOptions.default.adapter
+    service = Google::Cloud::Storage::Service.new "my-project", default_credentials, http_adapter: :test
+    other = Google::Cloud::Storage::Service.new "my-project", default_credentials
+
+    _(service.service.client_options.adapter).must_equal :test
+    assert_equal [default_adapter], [other.service.client_options.adapter]
+    assert_equal [default_adapter], [Google::Apis::ClientOptions.default.adapter]
+  end
+
+  it "accepts http_adapter in Storage.new, Storage.anonymous, and the configuration" do
+    skip "google-apis-core has no adapter option" unless Google::Apis::ClientOptions.method_defined? :adapter
+
+    adapter_of = ->(storage) { storage.service.service.client_options.adapter }
+
+    storage = Google::Cloud::Storage.new project_id: "my-project", credentials: default_credentials,
+                                         http_adapter: :test
+    _(adapter_of.call(storage)).must_equal :test
+    _(adapter_of.call(Google::Cloud::Storage.anonymous(http_adapter: :test))).must_equal :test
+
+    Google::Cloud::Storage.configure { |config| config.http_adapter = :test }
+    storage = Google::Cloud::Storage.new project_id: "my-project", credentials: default_credentials
+    _(adapter_of.call(storage)).must_equal :test
+  end
+
+  it "raises if http_adapter is set and google-apis-core has no adapter option" do
+    old_options = Struct.new(*(Google::Apis::ClientOptions.members - [:adapter])).new
+    api_service = Google::Cloud::Storage::Service::API::StorageService.new
+    api_service.client_options = old_options
+
+    Google::Cloud::Storage::Service::API::StorageService.stub :new, api_service do
+      Google::Cloud::Storage::Service.new "my-project", default_credentials
+      error = expect do
+        Google::Cloud::Storage::Service.new "my-project", default_credentials, http_adapter: :test
+      end.must_raise ArgumentError
+      _(error.message).must_match(/google-apis-core/)
+    end
+  end
+
   it "supports setting a universe domain argument" do
     service = Google::Cloud::Storage::Service.new "my-project", default_credentials, universe_domain: "mydomain1.com"
     _(service.universe_domain).must_equal "mydomain1.com"
