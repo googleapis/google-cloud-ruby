@@ -344,16 +344,16 @@ describe Google::Cloud::Storage::File, :mock_storage do
         [bucket.name, file.name], download_dest: dest_path, generation: generation, user_project: nil, options: {}
       bucket.service.mocked_service = mock
 
-      orig_open = Zlib::GzipReader.method :open
-      swap_after_read = lambda do |*args, &block|
-        orig_open.call(*args, &block).tap do
-          ::File.delete dest_path
-          ::File.symlink victim_path, dest_path
-        end
+      # Replace the destination with a symlink after the compressed file is opened.
+      orig_new = Zlib::GzipReader.method :new
+      swap_after_open = lambda do |*args, **kwargs|
+        ::File.delete dest_path
+        ::File.symlink victim_path, dest_path
+        orig_new.call(*args, **kwargs)
       end
 
-      Zlib::GzipReader.stub :open, swap_after_read do
-        assert_raises(SystemCallError) { file.download dest_path }
+      Zlib::GzipReader.stub :new, swap_after_open do
+        assert_raises(Errno::ELOOP, Errno::EMLINK) { file.download dest_path }
       end
 
       _(::File.symlink?(dest_path)).must_equal true

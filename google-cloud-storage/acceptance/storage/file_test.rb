@@ -549,17 +549,16 @@ describe Google::Cloud::Storage::File, :storage do
       victim_path = File.join dir, "victim.txt"
       File.binwrite victim_path, "victim-data"
 
-      # Replace the destination with a symlink after the compressed data is read.
-      orig_open = Zlib::GzipReader.method :open
-      swap_after_read = lambda do |*args, &block|
-        orig_open.call(*args, &block).tap do
-          File.delete dest_path
-          File.symlink victim_path, dest_path
-        end
+      # Replace the destination with a symlink after the compressed file is opened.
+      orig_new = Zlib::GzipReader.method :new
+      swap_after_open = lambda do |*args, **kwargs|
+        File.delete dest_path
+        File.symlink victim_path, dest_path
+        orig_new.call(*args, **kwargs)
       end
 
-      Zlib::GzipReader.stub :open, swap_after_read do
-        expect { uploaded.download dest_path }.must_raise SystemCallError
+      Zlib::GzipReader.stub :new, swap_after_open do
+        expect { uploaded.download dest_path }.must_raise Errno::ELOOP, Errno::EMLINK
       end
 
       _(File.symlink?(dest_path)).must_equal true
