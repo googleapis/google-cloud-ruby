@@ -44,7 +44,8 @@ describe Google::Cloud::Storage, :signed_url, :v2, :storage do
 
       five_min_from_now = 5 * 60
       url = storage.signed_url bucket.name, file.name, method: "GET",
-                               expires: five_min_from_now
+                               expires: five_min_from_now,
+                               version: :v2
 
       uri = URI url
       http = Net::HTTP.new uri.host, uri.port
@@ -90,7 +91,8 @@ describe Google::Cloud::Storage, :signed_url, :v2, :storage do
 
       five_min_from_now = 5 * 60
       url = bucket.signed_url file.name, method: "GET",
-                              expires: five_min_from_now
+                              expires: five_min_from_now,
+                              version: :v2
 
       uri = URI url
       http = Net::HTTP.new uri.host, uri.port
@@ -133,7 +135,8 @@ describe Google::Cloud::Storage, :signed_url, :v2, :storage do
                               method: "GET",
                               expires: five_min_from_now,
                               issuer: issuer,
-                              signer: signer
+                              signer: signer,
+                              version: :v2
 
       uri = URI url
       http = Net::HTTP.new uri.host, uri.port
@@ -159,7 +162,8 @@ describe Google::Cloud::Storage, :signed_url, :v2, :storage do
       five_min_from_now = 5 * 60
       url = bucket.signed_url file.name, method: "GET",
                               expires: five_min_from_now,
-                              query: { "response-content-disposition" => "attachment; filename=\"google-cloud.png\"" }
+                              query: { "response-content-disposition" => "attachment; filename=\"google-cloud.png\"" },
+                              version: :v2
 
       uri = URI url
       http = Net::HTTP.new uri.host, uri.port
@@ -176,7 +180,7 @@ describe Google::Cloud::Storage, :signed_url, :v2, :storage do
       file = bucket.create_file local_file, "CloudLogoSignedUrlGetBucket.png"
 
       five_min_from_now = 5 * 60
-      url = bucket.signed_url method: "GET", expires: five_min_from_now
+      url = bucket.signed_url method: "GET", expires: five_min_from_now, version: :v2
 
       uri = URI url
       _(uri.path).must_equal "/#{bucket_name}/"
@@ -198,7 +202,8 @@ describe Google::Cloud::Storage, :signed_url, :v2, :storage do
 
       five_min_from_now = 5 * 60
       url = file.signed_url method: "GET",
-                            expires: five_min_from_now
+                            expires: five_min_from_now,
+                            version: :v2
 
       uri = URI url
       http = Net::HTTP.new uri.host, uri.port
@@ -224,7 +229,8 @@ describe Google::Cloud::Storage, :signed_url, :v2, :storage do
       five_min_from_now = 5 * 60
       url = file.signed_url method: "GET",
                             expires: five_min_from_now,
-                            query: { "response-content-disposition" => "attachment; filename=\"google-cloud.png\"" }
+                            query: { "response-content-disposition" => "attachment; filename=\"google-cloud.png\"" },
+                            version: :v2
 
       uri = URI url
       http = Net::HTTP.new uri.host, uri.port
@@ -241,7 +247,8 @@ describe Google::Cloud::Storage, :signed_url, :v2, :storage do
 
       five_min_from_now = 5 * 60
       url = file.signed_url method: "DELETE",
-                            expires: five_min_from_now
+                            expires: five_min_from_now,
+                            version: :v2
 
       uri = URI url
       http = Net::HTTP.new uri.host, uri.port
@@ -259,7 +266,8 @@ describe Google::Cloud::Storage, :signed_url, :v2, :storage do
       five_min_from_now = 5 * 60
       url = file.signed_url method: "GET",
                             headers: { "X-Goog-META-Foo" => "bar,baz",
-                                       "X-Goog-ACL" => "public-read" }
+                                       "X-Goog-ACL" => "public-read" },
+                            version: :v2
 
       uri = URI url
       http = Net::HTTP.new uri.host, uri.port

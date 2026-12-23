@@ -97,8 +97,9 @@ module Google
             scope = "#{datestamp}/auto/storage/goog4_request"
 
             base_url, base_host = @service.validated_endpoint allow_path: false unless bucket_bound_hostname
+            canonical_headers = normalize_headers headers
             canonical_headers_str, signed_headers_str = canonical_and_signed_headers \
-              headers, virtual_hosted_style, bucket_bound_hostname, base_host: base_host
+              canonical_headers, virtual_hosted_style, bucket_bound_hostname, base_host: base_host
 
             algorithm = "GOOG4-RSA-SHA256"
             expires = determine_expires expires
@@ -109,7 +110,7 @@ module Google
             # Request, because when you create a presigned URL, you don't know
             # the payload content because the URL is used to upload an arbitrary
             # payload. Instead, you use a constant string UNSIGNED-PAYLOAD.
-            payload = headers&.key?("X-Goog-Content-SHA256") ? headers["X-Goog-Content-SHA256"] : "UNSIGNED-PAYLOAD"
+            payload = canonical_headers.fetch "x-goog-content-sha256", "UNSIGNED-PAYLOAD"
 
             canonical_request = [method,
                                  file_path(!(virtual_hosted_style || bucket_bound_hostname)),
@@ -235,18 +236,21 @@ module Google
             [issuer, signer]
           end
 
-          def canonical_and_signed_headers headers, virtual_hosted_style, bucket_bound_hostname, base_host:
+          def normalize_headers headers
+            (headers || {}).to_h do |k, v|
+              [k.to_s.downcase, v.to_s.strip.gsub(/[^\S\t]+/, " ").gsub(/\t+/, " ")]
+            end
+          end
+
+          def canonical_and_signed_headers canonical_headers, virtual_hosted_style, bucket_bound_hostname, base_host:
             if virtual_hosted_style && bucket_bound_hostname
               raise "virtual_hosted_style: #{virtual_hosted_style} and bucket_bound_hostname: " \
                     "#{bucket_bound_hostname} params cannot both be passed together"
             end
 
-            canonical_headers = headers || {}
-            headers_arr = canonical_headers.map do |k, v|
-              [k.downcase, v.strip.gsub(/[^\S\t]+/, " ").gsub(/\t+/, " ")]
-            end
-            canonical_headers = headers_arr.to_h
-            canonical_headers["host"] = host_name virtual_hosted_style, bucket_bound_hostname, base_host: base_host
+            canonical_headers = canonical_headers.merge(
+              "host" => host_name(virtual_hosted_style, bucket_bound_hostname, base_host: base_host)
+            )
 
             canonical_headers = canonical_headers.sort_by(&:first).to_h
             canonical_headers_str = canonical_headers.map { |k, v| "#{k}:#{v}\n" }.join
@@ -263,7 +267,7 @@ module Google
           end
 
           def canonical_query query, algorithm, credential, goog_date, expires, signed_headers_str
-            query ||= {}
+            query = query ? query.transform_keys(&:to_s) : {}
             query["X-Goog-Algorithm"] = algorithm
             query["X-Goog-Credential"] = credential
             query["X-Goog-Date"] = goog_date
