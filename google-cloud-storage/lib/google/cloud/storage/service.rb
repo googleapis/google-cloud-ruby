@@ -108,7 +108,9 @@ module Google
           @service.request_options.multiplier = multiplier if multiplier
           @service.request_options.add_invocation_id_header = true
           @service.request_options.upload_chunk_size = upload_chunk_size if upload_chunk_size
-          @service.authorization = @credentials.client if @credentials
+          # Credentials are nil for anonymous clients. Assign nil explicitly so the
+          # default authorization of Google::Apis is not used in their place.
+          @service.authorization = @credentials&.client
           @service.root_url = host if host
           @service.universe_domain = universe_domain || Google::Cloud::Storage.configure.universe_domain
           begin

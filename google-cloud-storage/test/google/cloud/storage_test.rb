@@ -194,6 +194,30 @@ describe Google::Cloud do
         end
       end
     end
+
+    it "does not use the default authorization of Google::Apis" do
+      default_options = Google::Apis::RequestOptions.default
+      default_authorization = default_options.authorization
+      default_options.authorization = "token-of-another-credential"
+      storage = Google::Cloud::Storage.anonymous
+
+      _(storage.service.credentials).must_be :nil?
+      _(storage.service.service.authorization).must_be :nil?
+    ensure
+      default_options.authorization = default_authorization
+    end
+
+    it "ignores the universe domain of the default authorization of Google::Apis" do
+      default_options = Google::Apis::RequestOptions.default
+      default_authorization = default_options.authorization
+      default_options.authorization = OpenStruct.new universe_domain: "other-universe.example.com"
+      storage = Google::Cloud::Storage.anonymous universe_domain: "googleapis.com"
+
+      _(storage.service.service.authorization).must_be :nil?
+      _(storage.service.universe_domain).must_equal "googleapis.com"
+    ensure
+      default_options.authorization = default_authorization
+    end
   end
 
   describe "Storage.new" do
