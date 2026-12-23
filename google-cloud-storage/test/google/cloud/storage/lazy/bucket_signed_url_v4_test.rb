@@ -43,6 +43,31 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :v4, :lazy, :mock_storage 
     end
   end
 
+  it "defaults to v4 when version is omitted or nil" do
+    [{}, { version: nil }].each do |opts|
+      Time.stub :now, Time.new(2012,1,1,0,0,0, "+00:00") do
+        signing_key_mock = Minitest::Mock.new
+        signing_key_mock.expect :is_a?, false, [Proc]
+        signing_key_mock.expect :sign, "native-signature", [OpenSSL::Digest::SHA256, "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\ndefeee4e2131c1e8e39d4bd739b856297e93b20265a427c5a70a2fd65c4cfd0a"]
+        credentials.issuer = "native_client_email"
+        credentials.signing_key = signing_key_mock
+
+        signed_url = bucket.signed_url file_path, **opts
+
+        signed_url_params = CGI::parse(URI(signed_url).query)
+        _(signed_url_params["X-Goog-Algorithm"]).must_equal ["GOOG4-RSA-SHA256"]
+        _(signed_url_params["X-Goog-Credential"]).must_equal ["native_client_email/20120101/auto/storage/goog4_request"]
+        _(signed_url_params["X-Goog-Date"]).must_equal ["20120101T000000Z"]
+        _(signed_url_params["X-Goog-Expires"]).must_equal ["604800"]
+        _(signed_url_params["X-Goog-SignedHeaders"]).must_equal ["host"]
+        _(signed_url_params["X-Goog-Signature"]).must_equal ["6e61746976652d7369676e6174757265"]
+        _(signed_url_params).wont_include "GoogleAccessId"
+
+        signing_key_mock.verify
+      end
+    end
+  end
+
   it "allows issuer and signing_key to be passed in as options" do
     Time.stub :now, Time.new(2012,1,1,0,0,0, "+00:00") do
       credentials.issuer = "native_client_email"

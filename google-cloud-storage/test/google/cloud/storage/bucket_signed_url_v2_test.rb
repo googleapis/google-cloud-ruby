@@ -31,7 +31,7 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :mock_storage do
       credentials.issuer = "native_client_email"
       credentials.signing_key = signing_key_mock
 
-      signed_url = bucket.signed_url
+      signed_url = bucket.signed_url version: :v2
 
       signed_uri = URI(signed_url)
       _(signed_uri.path).must_equal "/bucket/"
@@ -51,7 +51,7 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :mock_storage do
       credentials.issuer = "native_client_email"
       credentials.signing_key = signing_key_mock
 
-      signed_url = bucket.signed_url file_path
+      signed_url = bucket.signed_url file_path, version: :v2
 
       signed_url_params = CGI::parse(URI(signed_url).query)
       _(signed_url_params["GoogleAccessId"]).must_equal ["native_client_email"]
@@ -71,7 +71,8 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :mock_storage do
       signing_key_mock.expect :sign, "option-signature", [OpenSSL::Digest::SHA256, "GET\n\n\n1325376300\n/bucket/file.ext"]
 
       signed_url = bucket.signed_url file_path, issuer: "option_issuer",
-                                                signing_key: signing_key_mock
+                                                signing_key: signing_key_mock,
+                                                version: :v2
 
       signed_url_params = CGI::parse(URI(signed_url).query)
       _(signed_url_params["GoogleAccessId"]).must_equal ["option_issuer"]
@@ -92,7 +93,8 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :mock_storage do
       OpenSSL::PKey::RSA.stub :new, signing_key_mock do
 
         signed_url = bucket.signed_url file_path, client_email: "option_client_email",
-                                                  private_key: "option_private_key"
+                                                  private_key: "option_private_key",
+                                                  version: :v2
 
         signed_url_params = CGI::parse(URI(signed_url).query)
         _(signed_url_params["GoogleAccessId"]).must_equal ["option_client_email"]
@@ -114,7 +116,8 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :mock_storage do
       signer_mock.expect :call, "option-signature", ["GET\n\n\n1325376300\n/bucket/file.ext"]
 
       signed_url = bucket.signed_url file_path, issuer: "option_client_email",
-                                                signer: signer_mock
+                                                signer: signer_mock,
+                                                version: :v2
 
       signed_url_params = CGI::parse(URI(signed_url).query)
       _(signed_url_params["GoogleAccessId"]).must_equal ["option_client_email"]
@@ -133,7 +136,8 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :mock_storage do
       credentials.signing_key = signing_key_mock
 
       signed_url = bucket.signed_url file_path, headers: { "X-Goog-Meta-FOO" => "bar,baz",
-                                                           "X-Goog-ACL" => "public-read" }
+                                                           "X-Goog-ACL" => "public-read" },
+                                                version: :v2
 
       signed_url_params = CGI::parse(URI(signed_url).query)
       _(signed_url_params["GoogleAccessId"]).must_equal ["native_client_email"]
@@ -148,7 +152,7 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :mock_storage do
     credentials.signing_key = PoisonSigningKey.new
 
     expect {
-      bucket.signed_url file_path
+      bucket.signed_url file_path, version: :v2
     }.must_raise Google::Cloud::Storage::SignedUrlUnavailable
   end
 
@@ -157,7 +161,7 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :mock_storage do
     credentials.signing_key = nil
 
     expect {
-      bucket.signed_url file_path
+      bucket.signed_url file_path, version: :v2
     }.must_raise Google::Cloud::Storage::SignedUrlUnavailable
   end
 
@@ -169,7 +173,8 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :mock_storage do
 
     expect {
       bucket.signed_url file_path, issuer: "option_client_email",
-                                   signer: signer
+                                   signer: signer,
+                                   version: :v2
     }.must_raise ArgumentError
   end
 
@@ -183,7 +188,7 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :mock_storage do
         credentials.issuer = "native_client_email"
         credentials.signing_key = signing_key_mock
 
-        signed_url = bucket.signed_url file_path
+        signed_url = bucket.signed_url file_path, version: :v2
 
         signed_uri = URI signed_url
         _(signed_uri.path).must_equal "/bucket/hello%20world.txt"
@@ -206,7 +211,8 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :mock_storage do
       credentials.signing_key = signing_key_mock
 
       signed_url = bucket.signed_url file_path,
-                                     query: { "response-content-disposition" => "attachment; filename=\"google-cloud.png\"" }
+                                     query: { "response-content-disposition" => "attachment; filename=\"google-cloud.png\"" },
+                                     version: :v2
 
       signed_url_params = CGI::parse(URI(signed_url).query)
       _(signed_url_params["GoogleAccessId"]).must_equal ["native_client_email"]
@@ -226,7 +232,8 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :mock_storage do
       credentials.signing_key = signing_key_mock
 
       signed_url = bucket.signed_url file_path,
-                                      query: { disposition: :inline }
+                                      query: { disposition: :inline },
+                                      version: :v2
 
       signed_url_params = CGI::parse(URI(signed_url).query)
       _(signed_url_params["GoogleAccessId"]).must_equal ["native_client_email"]
@@ -250,7 +257,7 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :mock_storage do
         credentials.issuer = "native_client_email"
         credentials.signing_key = signing_key_mock
 
-        signed_url = bucket.signed_url file_path
+        signed_url = bucket.signed_url file_path, version: :v2
 
         signed_url = URI(signed_url)
         _(signed_url.host).must_equal URI(custom_endpoint).host
@@ -267,7 +274,7 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :mock_storage do
         signing_key_mock.expect :is_a?, false, [Proc]
         signing_key_mock.expect :sign, "native-signature", [OpenSSL::Digest::SHA256, "GET\n\n\n1325376300\n/bucket/file.ext"]
 
-        signed_url = bucket.signed_url file_path, issuer: "native_client_email", signing_key: signing_key_mock
+        signed_url = bucket.signed_url file_path, issuer: "native_client_email", signing_key: signing_key_mock, version: :v2
 
         signed_url = URI(signed_url)
         _(signed_url.host).must_equal URI(custom_endpoint).host
@@ -280,7 +287,7 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :mock_storage do
       service.service.root_url = Addressable::URI.parse custom_endpoint
       bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
 
-      signed_url = bucket.signed_url file_path, issuer: "native_client_email", signer: ->(_s) { "sig" }
+      signed_url = bucket.signed_url file_path, issuer: "native_client_email", signer: ->(_s) { "sig" }, version: :v2
       _(URI(signed_url).host).must_equal URI(custom_endpoint).host
     end
 
@@ -295,7 +302,7 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :mock_storage do
         end
 
         error = expect do
-          bucket.signed_url file_path, issuer: "native_client_email", signer: signer
+          bucket.signed_url file_path, issuer: "native_client_email", signer: signer, version: :v2
         end.must_raise ArgumentError
         _(signer_called).must_equal false
         _(error.message).must_include "https://storage.example.com/"
@@ -307,7 +314,7 @@ describe Google::Cloud::Storage::Bucket, :signed_url, :mock_storage do
       bucket = Google::Cloud::Storage::Bucket.from_gapi bucket_gapi, service
 
       error = expect do
-        bucket.signed_url file_path, issuer: "native_client_email", signer: ->(_s) { "sig" }
+        bucket.signed_url file_path, issuer: "native_client_email", signer: ->(_s) { "sig" }, version: :v2
       end.must_raise ArgumentError
       _(error.message).must_include "path"
     end

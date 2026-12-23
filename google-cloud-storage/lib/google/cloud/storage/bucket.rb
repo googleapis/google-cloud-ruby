@@ -2335,12 +2335,12 @@ module Google
         # steps in [Service Account Authentication](
         # https://cloud.google.com/iam/docs/service-accounts).
         #
-        # **Warning:** By default, this method uses the legacy V2 signing
-        # process (`:v2`), which isn't considered secure and lacks the security
-        # protections of V4 signing. For stronger security, use the
+        # **Warning:** By default, this method uses the
         # [V4 signing process](https://cloud.google.com/storage/docs/access-control/signed-urls)
-        # (`version: :v4`) instead and migrate any existing V2 signed URL
-        # workflows to V4.
+        # (`:v4`). Specifying the legacy V2 signing process (`version: :v2`) is
+        # discouraged because V2 isn't considered secure and lacks the security
+        # protections of V4 signing. Migrate any existing V2 signed URL
+        # workflows to the default V4 signing process.
         #
         # @see https://cloud.google.com/storage/docs/access-control/signed-urls
         #   Signed URLs guide
@@ -2356,15 +2356,18 @@ module Google
         #   If the `version` is `:v2`, the default is 300 (5 minutes). If the
         #   `version` is `:v4`, the default is 604800 (7 days).
         # @param [String] content_type When provided, the client (browser) must
-        #   send this value in the HTTP header. e.g. `text/plain`. This param is
-        #   not used if the `version` is `:v4`.
+        #   send this value in the HTTP header, e.g. `text/plain`. This param is
+        #   only used if `version` is `:v2`; under `:v4` (the default), pass
+        #   `"content-type"` in `headers` instead.
         # @param [String] content_md5 The MD5 digest value in base64. If you
         #   provide this in the string, the client (usually a browser) must
         #   provide this HTTP header with this same value in its request. This
-        #   param is not used if the `version` is `:v4`.
-        # @param [Hash] headers Google extension headers (custom HTTP headers
-        #   that begin with `x-goog-`) that must be included in requests that
-        #   use the signed URL.
+        #   param is only used if `version` is `:v2`; under `:v4` (the default),
+        #   pass `"content-md5"` in `headers` instead.
+        # @param [Hash] headers HTTP headers (such as `"content-type"`,
+        #   `"content-md5"`, or Google extension headers that begin with
+        #   `x-goog-`) that must be included in requests that use the signed
+        #   URL. Under `:v2`, only `x-goog-` extension headers are signed here.
         # @param [String] issuer Service Account's Client Email.
         # @param [String] client_email Service Account's Client Email.
         # @param [OpenSSL::PKey::RSA, String, Proc] signing_key Service Account's
@@ -2384,9 +2387,8 @@ module Google
         #   [Service Account Credentials signBlob](https://cloud.google.com/iam/docs/reference/credentials/rest/v1/projects.serviceAccounts/signBlob)
         #   method as shown in the example below.
         # @param [Hash] query Query string parameters to include in the signed
-        #   URL. Under `:v2` (the default), the given parameters are not
-        #   verified by the signature; under `:v4`, they are included in the
-        #   signature.
+        #   URL. Under `:v4` (the default), the given parameters are included in
+        #   the signature; under `:v2`, they are not verified by the signature.
         #
         #   Parameters such as `response-content-disposition` and
         #   `response-content-type` can alter the behavior of the response when
@@ -2409,7 +2411,8 @@ module Google
         #   `my-load-balancer-domain.tld`.
         # @param [Symbol, String] version The version of the signed credential
         #   to create. Must be one of `:v2` or `:v4`. The default value is
-        #   `:v2`. For stronger security, use `:v4` (see the warning above).
+        #   `:v4`. Specifying `:v2` uses the legacy V2 signing process (see the
+        #   warning above).
         #
         # @return [String] The signed URL.
         #
@@ -2504,8 +2507,8 @@ module Google
         #   bucket = storage.bucket "my-todo-app"
         #   url = bucket.signed_url "avatars/heidi/400x400.png",
         #                           method: "POST",
-        #                           content_type: "image/png",
         #                           headers: {
+        #                             "content-type" => "image/png",
         #                             "x-goog-resumable" => "start"
         #                           }
         #   # Send the `x-goog-resumable:start` header and the content type
@@ -2536,7 +2539,7 @@ module Google
                        bucket_bound_hostname: nil,
                        version: nil
           ensure_service!
-          version ||= :v2
+          version ||= :v4
           case version.to_sym
           when :v2
             sign = File::SignerV2.from_bucket self, path
