@@ -202,6 +202,11 @@ Google provides official support for Ruby versions as described in the
 policy. Older versions of Ruby _may_ still work, but are unsupported and not
 recommended.
 
+Before you raise, add, or drop a supported Ruby version, follow
+[go/sdk-platform:language-runtime](http://go/sdk-platform:language-runtime)
+(Google internal). It lists every place to update, in order, so presubmits and
+releases keep working. The language team decides when to change the runtime.
+
 ## Library Versioning
 
 The libraries in this repository follow [Semantic Versioning](https://semver.org/).
