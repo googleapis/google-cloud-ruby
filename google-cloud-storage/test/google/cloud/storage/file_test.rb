@@ -290,6 +290,28 @@ describe Google::Cloud::Storage::File, :mock_storage do
     end
   end
 
+  it "writes only the decompressed data when it is smaller than the gzipped data" do
+    data = "hello world"
+    gzipped_data = gzip_data data
+    file.gapi.crc32c = Digest::CRC32c.base64digest gzipped_data
+
+    Tempfile.open "google-cloud" do |tmpfile|
+      tmpfile.binmode
+      tmpfile.write gzipped_data
+      tmpfile.flush
+
+      mock = Minitest::Mock.new
+      mock.expect :get_object, [nil, download_http_resp(gzip: true)],
+        [bucket.name, file.name], download_dest: tmpfile.path, generation: generation, user_project: nil, options: {}
+      bucket.service.mocked_service = mock
+
+      file.download tmpfile.path
+      _(::File.binread(tmpfile.path)).must_equal data
+
+      mock.verify
+    end
+  end
+
   [Errno::EACCES, Errno::EROFS].each do |error_class|
     it "falls back to system tmpdir when destination directory raises #{error_class} during gzip download" do
       data = "example-line-data\n" * 4096
@@ -325,6 +347,61 @@ describe Google::Cloud::Storage::File, :mock_storage do
         _(fallback_temp_file).must_be :closed?
         _(::File.exist?(fallback_temp_path)).must_equal false
       end
+    end
+  end
+
+  it "raises when the destination path is a symlink at gzip decompression write time" do
+    skip "File::NOFOLLOW is not supported on this platform" unless defined? ::File::NOFOLLOW
+    gzipped_data = gzip_data "decompressed-data"
+    file.gapi.crc32c = Digest::CRC32c.base64digest gzipped_data
+
+    Dir.mktmpdir "google-cloud-gzip" do |dir|
+      dest_path = ::File.join dir, "downloaded.txt"
+      target_path = ::File.join dir, "target.txt"
+      ::File.binwrite dest_path, gzipped_data
+      ::File.binwrite target_path, "target-data"
+
+      mock = Minitest::Mock.new
+      mock.expect :get_object, [nil, download_http_resp(gzip: true)],
+        [bucket.name, file.name], download_dest: dest_path, generation: generation, user_project: nil, options: {}
+      bucket.service.mocked_service = mock
+
+      # Replace the destination with a symlink after the compressed file is opened.
+      orig_new = Zlib::GzipReader.method :new
+      swap_after_open = lambda do |*args, **kwargs|
+        ::File.delete dest_path
+        ::File.symlink target_path, dest_path
+        orig_new.call(*args, **kwargs)
+      end
+
+      Zlib::GzipReader.stub :new, swap_after_open do
+        assert_raises(Errno::ELOOP, Errno::EMLINK) { file.download dest_path }
+      end
+
+      _(::File.symlink?(dest_path)).must_equal true
+      _(::File.binread(target_path)).must_equal "target-data"
+      mock.verify
+    end
+  end
+
+  it "raises when the destination path is a symlink at gzip decompression read time" do
+    skip "File::NOFOLLOW is not supported on this platform" unless defined? ::File::NOFOLLOW
+    Dir.mktmpdir "google-cloud-gzip" do |dir|
+      dest_path = ::File.join dir, "downloaded.txt"
+      target_path = ::File.join dir, "target.txt"
+      ::File.binwrite target_path, "target-data"
+      ::File.symlink target_path, dest_path
+
+      mock = Minitest::Mock.new
+      mock.expect :get_object, [nil, download_http_resp(gzip: true)],
+        [bucket.name, file.name], download_dest: dest_path, generation: generation, user_project: nil, options: {}
+      bucket.service.mocked_service = mock
+
+      assert_raises(Errno::ELOOP, Errno::EMLINK) { file.download dest_path, verify: :none }
+
+      _(::File.symlink?(dest_path)).must_equal true
+      _(::File.binread(target_path)).must_equal "target-data"
+      mock.verify
     end
   end
 
