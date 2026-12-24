@@ -290,6 +290,28 @@ describe Google::Cloud::Storage::File, :mock_storage do
     end
   end
 
+  it "writes only the decompressed data when it is smaller than the gzipped data" do
+    data = "hello world"
+    gzipped_data = gzip_data data
+    file.gapi.crc32c = Digest::CRC32c.base64digest gzipped_data
+
+    Tempfile.open "google-cloud" do |tmpfile|
+      tmpfile.binmode
+      tmpfile.write gzipped_data
+      tmpfile.flush
+
+      mock = Minitest::Mock.new
+      mock.expect :get_object, [nil, download_http_resp(gzip: true)],
+        [bucket.name, file.name], download_dest: tmpfile.path, generation: generation, user_project: nil, options: {}
+      bucket.service.mocked_service = mock
+
+      file.download tmpfile.path
+      _(::File.binread(tmpfile.path)).must_equal data
+
+      mock.verify
+    end
+  end
+
   [Errno::EACCES, Errno::EROFS].each do |error_class|
     it "falls back to system tmpdir when destination directory raises #{error_class} during gzip download" do
       data = "example-line-data\n" * 4096
