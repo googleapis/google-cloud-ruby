@@ -335,9 +335,9 @@ describe Google::Cloud::Storage::File, :mock_storage do
 
     Dir.mktmpdir "google-cloud-gzip" do |dir|
       dest_path = ::File.join dir, "downloaded.txt"
-      victim_path = ::File.join dir, "victim.txt"
+      target_path = ::File.join dir, "target.txt"
       ::File.binwrite dest_path, gzipped_data
-      ::File.binwrite victim_path, "victim-data"
+      ::File.binwrite target_path, "target-data"
 
       mock = Minitest::Mock.new
       mock.expect :get_object, [nil, download_http_resp(gzip: true)],
@@ -348,7 +348,7 @@ describe Google::Cloud::Storage::File, :mock_storage do
       orig_new = Zlib::GzipReader.method :new
       swap_after_open = lambda do |*args, **kwargs|
         ::File.delete dest_path
-        ::File.symlink victim_path, dest_path
+        ::File.symlink target_path, dest_path
         orig_new.call(*args, **kwargs)
       end
 
@@ -357,7 +357,7 @@ describe Google::Cloud::Storage::File, :mock_storage do
       end
 
       _(::File.symlink?(dest_path)).must_equal true
-      _(::File.binread(victim_path)).must_equal "victim-data"
+      _(::File.binread(target_path)).must_equal "target-data"
       mock.verify
     end
   end
@@ -366,9 +366,9 @@ describe Google::Cloud::Storage::File, :mock_storage do
     skip "File::NOFOLLOW is not supported on this platform" unless defined? ::File::NOFOLLOW
     Dir.mktmpdir "google-cloud-gzip" do |dir|
       dest_path = ::File.join dir, "downloaded.txt"
-      victim_path = ::File.join dir, "victim.txt"
-      ::File.binwrite victim_path, "victim-data"
-      ::File.symlink victim_path, dest_path
+      target_path = ::File.join dir, "target.txt"
+      ::File.binwrite target_path, "target-data"
+      ::File.symlink target_path, dest_path
 
       mock = Minitest::Mock.new
       mock.expect :get_object, [nil, download_http_resp(gzip: true)],
@@ -378,7 +378,7 @@ describe Google::Cloud::Storage::File, :mock_storage do
       assert_raises(Errno::ELOOP, Errno::EMLINK) { file.download dest_path, verify: :none }
 
       _(::File.symlink?(dest_path)).must_equal true
-      _(::File.binread(victim_path)).must_equal "victim-data"
+      _(::File.binread(target_path)).must_equal "target-data"
       mock.verify
     end
   end

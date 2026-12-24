@@ -2306,8 +2306,11 @@ module Google
           begin
             ::File.open local_path, ::File::RDONLY | nofollow, binmode: true do |compressed_file|
               gz = Zlib::GzipReader.new compressed_file
-              IO.copy_stream gz, temp_file
-              gz.finish
+              begin
+                IO.copy_stream gz, temp_file
+              ensure
+                gz.finish
+              end
             end
             temp_file.rewind
             flags = ::File::WRONLY | ::File::CREAT | ::File::TRUNC | nofollow

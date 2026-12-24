@@ -546,14 +546,14 @@ describe Google::Cloud::Storage::File, :storage do
 
     Dir.mktmpdir "google-cloud-gzip" do |dir|
       dest_path = File.join dir, "downloaded.txt"
-      victim_path = File.join dir, "victim.txt"
-      File.binwrite victim_path, "victim-data"
+      target_path = File.join dir, "target.txt"
+      File.binwrite target_path, "target-data"
 
       # Replace the destination with a symlink after the compressed file is opened.
       orig_new = Zlib::GzipReader.method :new
       swap_after_open = lambda do |*args, **kwargs|
         File.delete dest_path
-        File.symlink victim_path, dest_path
+        File.symlink target_path, dest_path
         orig_new.call(*args, **kwargs)
       end
 
@@ -562,7 +562,7 @@ describe Google::Cloud::Storage::File, :storage do
       end
 
       _(File.symlink?(dest_path)).must_equal true
-      _(File.binread(victim_path)).must_equal "victim-data"
+      _(File.binread(target_path)).must_equal "target-data"
     end
   end
 
