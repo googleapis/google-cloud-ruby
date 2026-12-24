@@ -1,5 +1,12 @@
 # Release History
 
+### 1.63.2 (2026-12-24)
+
+#### Bug Fixes
+
+* respect custom endpoint and universe_domain in public_url and signed POST policies ([#36822](https://github.com/googleapis/google-cloud-ruby/issues/36822)) 
+* respect custom endpoint and universe_domain in signed url ([#36821](https://github.com/googleapis/google-cloud-ruby/issues/36821)) 
+
 ### 1.63.1 (2026-12-14)
 
 #### Documentation
