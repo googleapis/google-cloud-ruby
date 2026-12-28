@@ -2337,12 +2337,19 @@ module Google
           local_path = Pathname(local_file).to_path
           local_file.flush if local_file.respond_to?(:flush) && !local_file.closed?
           temp_file = open_gzip_temp_file ::File.dirname(local_path)
+          nofollow = defined?(::File::NOFOLLOW) ? ::File::NOFOLLOW : 0
           begin
-            Zlib::GzipReader.open local_path do |gz|
-              IO.copy_stream gz, temp_file
+            ::File.open local_path, ::File::RDONLY | nofollow, binmode: true do |compressed_file|
+              gz = Zlib::GzipReader.new compressed_file
+              begin
+                IO.copy_stream gz, temp_file
+              ensure
+                gz.finish
+              end
             end
             temp_file.rewind
-            ::File.open local_path, "wb" do |decompressed_file|
+            flags = ::File::WRONLY | ::File::CREAT | ::File::TRUNC | nofollow
+            ::File.open local_path, flags, binmode: true do |decompressed_file|
               IO.copy_stream temp_file, decompressed_file
               decompressed_file
             end
