@@ -77,14 +77,6 @@
       "component": "google-apps-meet-v2beta",
       "version_file": "lib/google/apps/meet/v2beta/version.rb"
     },
-    "google-area120-tables": {
-      "component": "google-area120-tables",
-      "version_file": "lib/google/area120/tables/version.rb"
-    },
-    "google-area120-tables-v1alpha1": {
-      "component": "google-area120-tables-v1alpha1",
-      "version_file": "lib/google/area120/tables/v1alpha1/version.rb"
-    },
     "google-cloud-access_approval": {
       "component": "google-cloud-access_approval",
       "version_file": "lib/google/cloud/access_approval/version.rb"
