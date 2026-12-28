@@ -84,11 +84,17 @@ module Google
                                                 max: @max,
                                                 versions: @versions,
                                                 user_project: @user_project,
-                                                match_glob: @match_glob
+                                                match_glob: @match_glob,
+                                                include_folders_as_prefixes: @include_folders_as_prefixes,
+                                                soft_deleted: @soft_deleted,
+                                                filter: @filter
             File::List.from_gapi gapi, @service, @bucket, @prefix,
                                  @delimiter, @max, @versions,
                                  user_project: @user_project,
-                                 match_glob: @match_glob
+                                 match_glob: @match_glob,
+                                 include_folders_as_prefixes: @include_folders_as_prefixes,
+                                 soft_deleted: @soft_deleted,
+                                 filter: @filter
           end
 
           ##
