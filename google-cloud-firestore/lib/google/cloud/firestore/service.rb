@@ -61,7 +61,7 @@ module Google
             universe = resolved_universe_domain
             firestore_client_class.new do |config|
               config.credentials = credentials if credentials
-              config.timeout = timeout if timeout
+              override_client_config_timeouts config if timeout
               config.endpoint = endpoint if endpoint
               config.universe_domain = universe if universe
               config.lib_name = "gccl"
@@ -275,6 +275,20 @@ module Google
           return nil if mask.empty?
 
           Google::Cloud::Firestore::V1::DocumentMask.new field_paths: mask
+        end
+
+        ##
+        # @private
+        # Applies the timeout to the client-wide config and to every RPC config.
+        # The generated client gives each RPC its own default timeout, which takes
+        # precedence over the client-wide one.
+        def override_client_config_timeouts config
+          config.timeout = timeout
+          rpc_names = config.rpcs.methods - Object.methods
+          rpc_names.each do |rpc_name|
+            rpc = config.rpcs.send rpc_name
+            rpc.timeout = timeout if rpc.respond_to? :timeout=
+          end
         end
 
         private

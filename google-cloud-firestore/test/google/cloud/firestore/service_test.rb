@@ -557,4 +557,30 @@ describe Google::Cloud::Firestore::Service do
     _(service_with_fallback.universe_domain).must_equal other_universe
     nil_mock.verify
   end
+
+  describe "timeout" do
+    let(:rpc_names) { Google::Cloud::Firestore::V1::Firestore::Client.configure.rpcs.methods - Object.methods }
+
+    it "applies the timeout to the client and every RPC config" do
+      service = Google::Cloud::Firestore::Service.new project, :this_channel_is_insecure, database: database, timeout: 5
+      config = service.firestore.configure
+
+      _(config.timeout).must_equal 5
+      _(rpc_names).wont_be :empty?
+      rpc_names.each do |rpc_name|
+        rpc = config.rpcs.send rpc_name
+        next unless rpc.respond_to? :timeout=
+        _(rpc.timeout).must_equal 5, "expected #{rpc_name} timeout to be 5"
+      end
+    end
+
+    it "keeps the RPC default timeouts when no timeout is given" do
+      service = Google::Cloud::Firestore::Service.new project, :this_channel_is_insecure, database: database
+      config = service.firestore.configure
+      defaults = Google::Cloud::Firestore::V1::Firestore::Client.configure
+
+      _(config.rpcs.get_document.timeout).must_equal defaults.rpcs.get_document.timeout
+      _(config.rpcs.batch_get_documents.timeout).must_equal defaults.rpcs.batch_get_documents.timeout
+    end
+  end
 end
