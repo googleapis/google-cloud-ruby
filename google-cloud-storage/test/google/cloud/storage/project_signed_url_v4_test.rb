@@ -40,6 +40,60 @@ describe Google::Cloud::Storage::Project, :signed_url, :v4, :mock_storage do
     end
   end
 
+  it "defaults to v4 when version is omitted or nil" do
+    [{}, { version: nil }].each do |opts|
+      Time.stub :now, Time.new(2012,1,1,0,0,0, "+00:00") do
+        signing_key_mock = Minitest::Mock.new
+        signing_key_mock.expect :is_a?, false, [Proc]
+        signing_key_mock.expect :sign, "native-signature", [OpenSSL::Digest::SHA256, "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\ndefeee4e2131c1e8e39d4bd739b856297e93b20265a427c5a70a2fd65c4cfd0a"]
+        credentials.issuer = "native_client_email"
+        credentials.signing_key = signing_key_mock
+
+        signed_url = storage.signed_url bucket_name, file_path, **opts
+
+        signed_url_params = CGI::parse(URI(signed_url).query)
+        _(signed_url_params["X-Goog-Algorithm"]).must_equal ["GOOG4-RSA-SHA256"]
+        _(signed_url_params["X-Goog-Credential"]).must_equal ["native_client_email/20120101/auto/storage/goog4_request"]
+        _(signed_url_params["X-Goog-Date"]).must_equal ["20120101T000000Z"]
+        _(signed_url_params["X-Goog-Expires"]).must_equal ["604800"]
+        _(signed_url_params["X-Goog-SignedHeaders"]).must_equal ["host"]
+        _(signed_url_params["X-Goog-Signature"]).must_equal ["6e61746976652d7369676e6174757265"]
+        _(signed_url_params).wont_include "GoogleAccessId"
+
+        signing_key_mock.verify
+      end
+    end
+  end
+
+  it "supports explicit string versions, rejects unsupported versions, and enforces 7-day limit by default" do
+    Time.stub :now, Time.new(2012,1,1,0,0,0, "+00:00") do
+      credentials.issuer = "native_client_email"
+
+      v4_key = Minitest::Mock.new
+      v4_key.expect :is_a?, false, [Proc]
+      v4_key.expect :sign, "native-signature", [OpenSSL::Digest::SHA256, "GOOG4-RSA-SHA256\n20120101T000000Z\n20120101/auto/storage/goog4_request\ndefeee4e2131c1e8e39d4bd739b856297e93b20265a427c5a70a2fd65c4cfd0a"]
+      credentials.signing_key = v4_key
+      _(CGI::parse(URI(storage.signed_url(bucket_name, file_path, version: "v4")).query)["X-Goog-Algorithm"]).must_equal ["GOOG4-RSA-SHA256"]
+      v4_key.verify
+
+      v2_key = Minitest::Mock.new
+      v2_key.expect :is_a?, false, [Proc]
+      v2_key.expect :sign, "native-signature", [OpenSSL::Digest::SHA256, "GET\n\n\n1325980801\n/bucket/file.ext"]
+      credentials.signing_key = v2_key
+      v2_params = CGI::parse(URI(storage.signed_url(bucket_name, file_path, expires: 604_801, version: "v2")).query)
+      _(v2_params["GoogleAccessId"]).must_equal ["native_client_email"]
+      _(v2_params["Expires"]).must_equal ["1325980801"]
+      v2_key.verify
+
+      credentials.signing_key = PoisonSigningKey.new
+      cap_error = expect { storage.signed_url bucket_name, file_path, expires: 604_801 }.must_raise ArgumentError
+      _(cap_error.message).must_equal "Expiration time can't be longer than a week"
+
+      ver_error = expect { storage.signed_url bucket_name, file_path, version: :v3 }.must_raise ArgumentError
+      _(ver_error.message).must_include "v3"
+    end
+  end
+
   it "allows issuer and signing_key to be passed in as options" do
     Time.stub :now, Time.new(2012,1,1,0,0,0, "+00:00") do
       credentials.issuer = "native_client_email"

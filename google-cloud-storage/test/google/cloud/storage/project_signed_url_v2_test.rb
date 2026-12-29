@@ -26,7 +26,7 @@ describe Google::Cloud::Storage::Project, :signed_url, :v2, :mock_storage do
       credentials.issuer = "native_client_email"
       credentials.signing_key = signing_key_mock
 
-      signed_url = storage.signed_url bucket_name, file_path
+      signed_url = storage.signed_url bucket_name, file_path, version: :v2
 
       signed_url_params = CGI::parse(URI(signed_url).query)
       _(signed_url_params["GoogleAccessId"]).must_equal ["native_client_email"]
@@ -47,7 +47,8 @@ describe Google::Cloud::Storage::Project, :signed_url, :v2, :mock_storage do
 
       signed_url = storage.signed_url bucket_name, file_path,
                                       issuer: "option_issuer",
-                                      signing_key: signing_key_mock
+                                      signing_key: signing_key_mock,
+                                      version: :v2
 
       signed_url_params = CGI::parse(URI(signed_url).query)
       _(signed_url_params["GoogleAccessId"]).must_equal ["option_issuer"]
@@ -68,7 +69,8 @@ describe Google::Cloud::Storage::Project, :signed_url, :v2, :mock_storage do
 
       signed_url = storage.signed_url bucket_name, file_path,
                                       issuer: "option_client_email",
-                                      signer: signer_mock
+                                      signer: signer_mock,
+                                      version: :v2
 
       signed_url_params = CGI::parse(URI(signed_url).query)
       _(signed_url_params["GoogleAccessId"]).must_equal ["option_client_email"]
@@ -90,7 +92,8 @@ describe Google::Cloud::Storage::Project, :signed_url, :v2, :mock_storage do
 
         signed_url = storage.signed_url bucket_name, file_path,
                                         client_email: "option_client_email",
-                                        private_key: "option_private_key"
+                                        private_key: "option_private_key",
+                                        version: :v2
 
         signed_url_params = CGI::parse(URI(signed_url).query)
         _(signed_url_params["GoogleAccessId"]).must_equal ["option_client_email"]
@@ -112,7 +115,8 @@ describe Google::Cloud::Storage::Project, :signed_url, :v2, :mock_storage do
 
       signed_url = storage.signed_url bucket_name, file_path,
                                       headers: { "X-Goog-Meta-FOO" => "bar,baz",
-                                                 "X-Goog-ACL" => "public-read" }
+                                                 "X-Goog-ACL" => "public-read" },
+                                      version: :v2
 
       signed_url_params = CGI::parse(URI(signed_url).query)
       _(signed_url_params["GoogleAccessId"]).must_equal ["native_client_email"]
@@ -130,7 +134,7 @@ describe Google::Cloud::Storage::Project, :signed_url, :v2, :mock_storage do
       credentials.issuer = "native_client_email"
       credentials.signing_key = signing_key_mock
 
-      signed_url = storage.signed_url bucket_name, file_path, query: { "response-content-disposition" => "attachment; filename=\"test.png\"" }
+      signed_url = storage.signed_url bucket_name, file_path, query: { "response-content-disposition" => "attachment; filename=\"test.png\"" }, version: :v2
 
       signed_url_params = CGI::parse(URI(signed_url).query)
       _(signed_url_params["GoogleAccessId"]).must_equal ["native_client_email"]
@@ -146,7 +150,7 @@ describe Google::Cloud::Storage::Project, :signed_url, :v2, :mock_storage do
     credentials.signing_key = PoisonSigningKey.new
 
     expect {
-      storage.signed_url bucket_name, file_path
+      storage.signed_url bucket_name, file_path, version: :v2
     }.must_raise Google::Cloud::Storage::SignedUrlUnavailable
   end
 
@@ -155,7 +159,7 @@ describe Google::Cloud::Storage::Project, :signed_url, :v2, :mock_storage do
     credentials.signing_key = nil
 
     expect {
-      storage.signed_url bucket_name, file_path
+      storage.signed_url bucket_name, file_path, version: :v2
     }.must_raise Google::Cloud::Storage::SignedUrlUnavailable
   end
 
@@ -168,7 +172,8 @@ describe Google::Cloud::Storage::Project, :signed_url, :v2, :mock_storage do
     expect {
       storage.signed_url bucket_name, file_path,
                          issuer: "option_client_email",
-                         signer: signer
+                         signer: signer,
+                         version: :v2
     }.must_raise ArgumentError
   end
 
@@ -183,7 +188,7 @@ describe Google::Cloud::Storage::Project, :signed_url, :v2, :mock_storage do
         credentials.issuer = "native_client_email"
         credentials.signing_key = signing_key_mock
 
-        signed_url = storage.signed_url bucket_name, file_path
+        signed_url = storage.signed_url bucket_name, file_path, version: :v2
 
         signed_uri = URI signed_url
         _(signed_uri.path).must_equal "/bucket/hello%20world.txt"
@@ -206,7 +211,8 @@ describe Google::Cloud::Storage::Project, :signed_url, :v2, :mock_storage do
       credentials.signing_key = signing_key_mock
 
       signed_url = storage.signed_url bucket_name, file_path,
-                                      query: { "response-content-disposition" => "attachment; filename=\"google-cloud.png\"" }
+                                      query: { "response-content-disposition" => "attachment; filename=\"google-cloud.png\"" },
+                                      version: :v2
 
       signed_url_params = CGI::parse(URI(signed_url).query)
       _(signed_url_params["GoogleAccessId"]).must_equal ["native_client_email"]
@@ -226,7 +232,8 @@ describe Google::Cloud::Storage::Project, :signed_url, :v2, :mock_storage do
       credentials.signing_key = signing_key_mock
 
       signed_url = storage.signed_url bucket_name, file_path,
-                                      query: { disposition: :inline }
+                                      query: { disposition: :inline },
+                                      version: :v2
 
       signed_url_params = CGI::parse(URI(signed_url).query)
       _(signed_url_params["GoogleAccessId"]).must_equal ["native_client_email"]
@@ -244,7 +251,8 @@ describe Google::Cloud::Storage::Project, :signed_url, :v2, :mock_storage do
 
       signed_url = custom_storage.signed_url bucket_name, file_path,
                                              issuer: "native_client_email",
-                                             signer: ->(_s) { "sig" }
+                                             signer: ->(_s) { "sig" },
+                                             version: :v2
       _(signed_url).must_match %r{\Ahttps://storage\.mydomain1\.com/bucket/file\.ext\?}
     end
 
@@ -254,7 +262,8 @@ describe Google::Cloud::Storage::Project, :signed_url, :v2, :mock_storage do
 
       signed_url = custom_storage.signed_url bucket_name, file_path,
                                              issuer: "native_client_email",
-                                             signer: ->(_s) { "sig" }
+                                             signer: ->(_s) { "sig" },
+                                             version: :v2
       _(signed_url).must_match %r{\Ahttps://storage\.mydomain1\.com/bucket/file\.ext\?}
     end
   end
