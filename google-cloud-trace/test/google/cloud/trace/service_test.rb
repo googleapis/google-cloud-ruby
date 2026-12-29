@@ -401,4 +401,25 @@ describe Google::Cloud::Trace::Service do
   ensure
     $stderr = original_stderr
   end
+
+  it "applies the timeout to every RPC config" do
+    service = Google::Cloud::Trace::Service.new project, credentials, timeout: 5
+    config = service.lowlevel_client.configure
+    rpc_names = Google::Cloud::Trace::V1::TraceService::Client.configure.rpcs.methods - Object.methods
+
+    _(config.timeout).must_equal 5
+    _(rpc_names).wont_be :empty?
+    rpc_names.each do |rpc_name|
+      rpc = config.rpcs.send rpc_name
+      next unless rpc.respond_to? :timeout=
+      _(rpc.timeout).must_equal 5, "expected #{rpc_name} timeout to be 5"
+    end
+  end
+
+  it "keeps the RPC default timeouts when no timeout is given" do
+    service = Google::Cloud::Trace::Service.new project, credentials
+    defaults = Google::Cloud::Trace::V1::TraceService::Client.configure
+
+    _(service.lowlevel_client.configure.rpcs.get_trace.timeout).must_equal defaults.rpcs.get_trace.timeout
+  end
 end
