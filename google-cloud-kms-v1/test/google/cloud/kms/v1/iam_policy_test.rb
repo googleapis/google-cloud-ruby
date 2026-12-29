@@ -293,6 +293,23 @@ class ::Google::Cloud::Kms::V1::IAMPolicy::ClientTest < Minitest::Test
     end
   end
 
+  def test_universe_domain_reader_returns_effective_universe_domain
+    with_universe_domain_env nil do
+      assert_equal "googleapis.com", new_client(service_account_creds).universe_domain
+    end
+    with_universe_domain_env TPC_UNIVERSE do
+      client = new_client service_account_creds(universe_domain: TPC_UNIVERSE)
+      assert_nil client.configure.universe_domain
+      assert_equal TPC_UNIVERSE, client.universe_domain
+    end
+    with_universe_domain_env "env.example.com" do
+      client = new_client service_account_creds(universe_domain: TPC_UNIVERSE) do |config|
+        config.universe_domain = TPC_UNIVERSE
+      end
+      assert_equal TPC_UNIVERSE, client.universe_domain
+    end
+  end
+
   def test_explicit_endpoint_overrides_template
     with_universe_domain_env TPC_UNIVERSE do
       client = new_client service_account_creds(universe_domain: TPC_UNIVERSE) do |config|
