@@ -86,7 +86,8 @@ module Google
                        timeout: nil, open_timeout: nil, read_timeout: nil,
                        send_timeout: nil, host: nil, quota_project: nil,
                        max_elapsed_time: nil, base_interval: nil, max_interval: nil,
-                       multiplier: nil, upload_chunk_size: nil, universe_domain: nil
+                       multiplier: nil, upload_chunk_size: nil, universe_domain: nil,
+                       http_adapter: nil
           host ||= Google::Cloud::Storage.configure.endpoint
           @project = project
           @credentials = credentials
@@ -97,6 +98,7 @@ module Google
           @service.client_options.read_timeout_sec = (read_timeout || timeout)
           @service.client_options.send_timeout_sec = (send_timeout || timeout)
           @service.client_options.transparent_gzip_decompression = false
+          self.http_adapter = http_adapter if http_adapter
           @service.request_options.retries = retries || 3
           @service.request_options.header ||= {}
           @service.request_options.header["x-goog-api-client"] =
@@ -1079,6 +1081,15 @@ module Google
 
         def retry? query_params
           query_params.any? { |_key, val| !val.nil? }
+        end
+
+        # Older google-apis-core versions have no adapter client option.
+        def http_adapter= adapter
+          unless @service.client_options.respond_to? :adapter=
+            raise ArgumentError, "http_adapter requires a google-apis-core version that supports " \
+                                 "the adapter client option"
+          end
+          @service.client_options.adapter = adapter
         end
 
         # Check raw url for @ because URI#userinfo returns nil for a bare @ (e.g. https://@storage.example.com/).

@@ -193,4 +193,5 @@ Google::Cloud.configure.add_config! :storage do |config|
   config.add_field! :upload_chunk_size, nil, match: Integer
   config.add_field! :endpoint, nil, match: String, allow_nil: true
   config.add_field! :universe_domain, nil, match: String, allow_nil: true
+  config.add_field! :http_adapter, nil, match: [Symbol, Class], allow_nil: true
 end
