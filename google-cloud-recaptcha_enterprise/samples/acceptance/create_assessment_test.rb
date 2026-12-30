@@ -45,10 +45,10 @@ describe "Create Assessment" do
   end
 
   after :all do
-    shutdown_server
-    @driver.quit
+    shutdown_server if @pid
+    @driver&.quit
     FileUtils.rm_f html_file
-    client.delete_key name: @key.name
+    client.delete_key name: @key.name if @key
   end
 
   def get_site_key
